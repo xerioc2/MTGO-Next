@@ -1,5 +1,7 @@
 # Architecture
 
+M2.6 adds owner-bound native bridge recovery, fresh decision generations, table-bound recovered sideboarding, authorized decision-card candidates and bounded runtime diagnostics. Native reconnection retains the original live XMage server/table/player; engine-process failure remains match loss. Application/domain records contain normalized immutable data and no Java dependencies. Angular DOM, explicit priority, mock mode and the deck library remain. See [recovery and security boundaries](M26SessionRecovery.md), [soak methodology](M26SoakTesting.md), [decision coverage](M26DecisionCoverage.md) and [player review](M26PlayerExperience.md).
+
 M2.5 adds an optional local match lifecycle through `IMatchLifecycleProvider` and normalized immutable match/deck/sideboard DTOs. The existing SQLite library is now wired for saved-deck selection, import and stable-ID/revision resolution in the match panel. XMage validates Modern decks and temporary sideboards, controls London mulligans, starts following games and supplies final best-of-three results. Angular keeps its DOM renderer and explicit decision controls. See [playable alpha](M25PlayableAlpha.md), [native lifecycle/contracts](M25MatchLifecycle.md) and [recovery/measurements](M25SessionReliability.md). Broader M1.2 bulk catalog/library editing remains incomplete.
 
 M2.4 expands verified native combat/target/replacement coverage and adds a small OnPush `GameCard` presentation component, separated DOM lanes, snapshot-derived inspection and a coalesced SVG relationship overlay. Immutable state and legal actions remain independent of CSS motion and geometry. [Gameplay report](M24GameplayAndUX.md), [coverage](M24RulesCoverage.md) and [battlefield design](M24BattlefieldDesign.md) describe actual evidence and remaining limits. No renderer migration, new engine, authentication bypass or multiplayer deployment was introduced.
@@ -13,13 +15,16 @@ The optional independent XMage gameplay spike adds `MtgoNext.XMage` and an isola
 M0 is a modular monolith: one .NET 10 ASP.NET Core service, one Angular 21 frontend, and independently testable domain/application/mock projects. The SDK adapter project has only a disabled availability declaration. No SDK dependency or installation inspection occurs.
 
 ```text
-Angular signals + OnPush + tracked card IDs
-    | REST commands and complete snapshot SSE
-ASP.NET Core loopback host
-    | application provider contracts
-Domain records <--- Mock replay adapter <--- local JSON snapshots
-    ^
-Optional SDK adapter (disabled)
+Angular DOM + signals + OnPush + tracked card IDs
+    | authenticated REST decisions and complete snapshot SSE
+ASP.NET Core loopback host / application provider contracts
+    |-- Mock replay adapter <--- local JSON fixtures
+    |-- Local SQLite deck library
+    `-- Optional XMageAdapter --- loopback JSON ---> headless Java bridge
+                                                       | native SessionImpl
+                                                       `-- local XMage server
+Domain records remain independent of all adapters.
+Official MTGO SDK adapter remains disabled.
 ```
 
 ## Boundaries
@@ -30,9 +35,11 @@ Mock owns scripted transitions, the 24-card mock catalog with real card names an
 
 ## Ordering and recovery
 
+In the optional playable engine lane, a protected Windows-owner recovery record supplies native reconnection metadata only. The Java bridge verifies original server-instance/table/seats, attaches the owned native sessions and waits for fresh native views/queries. It rotates the public session and decision generation; .NET rejects old or unrelated restored lineage, and Angular disables stale controls until fresh state arrives. A standalone sideboard decision can exist before a post-recovery GameView. No uncertain action is replayed. The mutation executor is bounded to 128 queued tasks; SSE keeps only the latest view per subscriber and promptly detects dead connections. See M2.6 for the finite recovery window and unresolved anonymous-remoting risks.
+
 Commands carry unique ID, game ID and expected sequence. ReplayAdapter serializes mutations under a lock, rejects stale/unavailable/invalid actions and remembers at most 256 receipts. Duplicate IDs with the same payload return the original result; changed payloads are rejected. Receipt eviction means idempotency is bounded and session-local, not a server guarantee. Stale command retries cannot advance the replay.
 
-Every SSE event is a complete immutable snapshot. One channel slot per subscriber drops superseded snapshots, never accumulates deltas. Subscribe before reading the initial snapshot; frontend rejects older/equal sequences, including races between HTTP and SSE. Browser EventSource reconnect establishes a new full snapshot; explicit synchronization fetches another. StateCursor additionally specifies delta ordering and requests a full snapshot across gaps. Recovery cannot fabricate state. Disconnection appears as stale service feedback or an explicit disconnected fixture; only its reconnect fixture action remains usable.
+Every SSE event is a complete immutable snapshot. One channel slot per subscriber drops superseded snapshots, never accumulates deltas. Subscribe before reading the initial snapshot; frontend rejects older state and keeps equal-sequence state unchanged, including races between HTTP and SSE. A current equal-sequence full snapshot can re-establish connection health after SSE reopens; reopening alone cannot enable old controls. Browser EventSource reconnect establishes a new full snapshot; explicit synchronization fetches another. StateCursor additionally specifies delta ordering and requests a full snapshot across gaps. Recovery cannot fabricate state. Disconnection disables engine decisions; the mock reconnect fixture remains independent.
 
 ## Hidden information
 
@@ -40,7 +47,7 @@ Projection is an adapter responsibility before transport. Hidden card identities
 
 ## Transport and local security
 
-XMage HTTP now requires an ephemeral backend-only bearer token; the Windows bootstrap file has a user-only DACL and is removed on orderly shutdown. Engine routes add Host/Origin/fetch-site/body-size guards. This does not authenticate the whole .NET development API or upstream XMage anonymous remoting, and does not isolate malicious software running as the current user. See the security model before considering shared-machine or network deployment.
+Every .NET API route requires the local automation capability or a paired HttpOnly browser session. XMage HTTP separately requires an ephemeral backend-only bearer token; the Windows bootstrap file has a user-only DACL and is removed on orderly shutdown. Engine routes retain Host/Origin/fetch-site/body-size guards. These application boundaries do not authenticate upstream XMage anonymous remoting or isolate malicious software running as the current user. See the security model before considering shared-machine or network deployment.
 
 REST plus SSE carries one-direction complete snapshots and infrequent commands. Request cancellation and stream teardown dispose subscriptions. All API paths now require a per-launch automation capability or a paired HttpOnly browser cookie; JSON/Origin/Host/fetch-site rules protect mutations and reads without CORS grants. Streams rotate to reauthorize and never replay commands. Kestrel and Java listeners remain loopback-only, including H2's formerly wildcard automatic listener. The optional Windows supervisor owns child jobs, while native anonymous Java remoting remains a separate high-risk boundary requiring authentication/isolation before shared-machine deployment. See the M2.2 transport audit and desktop design; no desktop account host exists yet.
 
@@ -56,11 +63,11 @@ Choose DOM components initially for accessible text, focus, forms and inspectabl
 
 Browser-hosted local execution is the validated M0 host. Tauri supports external binary sidecars, making it a candidate for the .NET service, but requires Rust tooling, target-specific packaging, WebView setup, lifecycle handling and signing. WebView2 with a .NET host is a Windows-specific alternative. Electron adds a bundled runtime and larger footprint. Defer final host selection until packaged lifecycle prototypes are measured. [Tauri sidecar documentation](https://v2.tauri.app/develop/sidecar/).
 
-SQLite is deferred until multi-deck storage, migrations and catalog caching justify it. Theme and card scale use browser preferences. The single local deck persists in ignored `.local/deck.json` using validate/write-temporary/replace semantics; invalid saves do not replace the previous deck. Startup reports corrupt saved files without replacing them. This is a single-process local store. See ADR 0002. No credentials are accepted or stored. No updater or installer is implemented.
+The local SQLite library retains saved decks with stable IDs/revisions and idempotent starter seeds; legacy draft migration preserves the original editor. Theme and card scale use browser preferences. The original draft also persists in ignored `.local/deck.json` using validate/write-temporary/replace semantics; invalid saves do not replace the previous deck. Startup reports corrupt saved files without replacing them. API pairing and the bridge use separate local capabilities. M2.6 native recovery metadata is encrypted and bound to the Windows owner; no official MTGO account credentials are used. No updater or installer is implemented.
 
 ## Diagnostics and reliability
 
-Host uses structured JSON logs and global problem details. UI has visible errors, stale connection feedback and top-level startup error handling. Browser performance/heap tools and dotnet-counters can profile allocations; telemetry export, custom UI metrics and real soak testing remain future work. Replay tests repeat short sessions and do not establish hours-long stability. Graceful host shutdown uses ASP.NET Core lifetime cancellation; stream cleanup runs in finally. There are no persistent event caches; fixtures and logs are finite. Subscriber count is not capped: restrict to local development until connection limits are added for packaging.
+Host uses structured JSON logs and global problem details. UI has visible errors, stale connection feedback and top-level startup error handling. M2.6 adds authenticated .NET/bridge scalar resource diagnostics and repeatable OS/JVM/CDP measurements. The actual 85.73-minute run completed 25 games but failed its two-hour target on missing native decision delivery; finite memory observations do not establish indefinite stability. Graceful host shutdown uses ASP.NET Core lifetime cancellation; stream cleanup runs in finally. The bridge bounds mutation queues, snapshot subscriptions, receipts and log history, and uses SSE heartbeats to release dead subscribers. See [executed measurements and capacities](M26SoakTesting.md). Upstream anonymous remoting remains local-only and unsuitable for public deployment.
 
 ## M2.3 gameplay extension
 

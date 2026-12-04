@@ -373,4 +373,26 @@ describe("application interaction contract", () => {
     app.apply(next);release({ok:true,json:async()=>({accepted:true,status:{...next.engine.match,status:'starting',revision:2}})} as Response);await pending;
     expect(app.state()?.gameId).toBe('new-native-game');expect(app.match()?.status).toBe('playing');app.apply({...next,sequence:4});expect(app.state()?.sequence).toBe(4);
   });
+  it('keeps old controls disabled until a fresh equal-sequence SSE view is received',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>frame} as Response);await app.selectEngine('xmage');
+    const events=MockEvents.instances.at(-1)!;events.onmessage?.({data:JSON.stringify(frame)});expect(app.connected()).toBe(true);events.onerror?.();events.onopen?.();expect(app.connected()).toBe(false);
+    events.onmessage?.({data:JSON.stringify(frame)});expect(app.connected()).toBe(true);
+  });
+  it('automatically reads a verified restored generation without replaying a command',async()=>{
+    const app=(await setup()).componentInstance,f=engineFrame(),m={...alphaMatch(),sessionId:engineFrame().engine!.sessionId};app.engine.set('xmage');app.apply({...f,engine:{...f.engine!,match:m}});
+    const next={...m,sessionId:'restored-session',revision:2,recovery:{stage:'restored',fromSessionId:m.sessionId,hadUncertainSubmission:true,error:null}};
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>next} as Response).mockResolvedValueOnce({ok:true,json:async()=>({...f,sequence:1,engine:{...f.engine!,sessionId:next.sessionId,match:next}})} as Response).mockResolvedValueOnce({ok:true,json:async()=>({decks:[],activeId:null})} as Response);
+    const before=vi.mocked(fetch).mock.calls.length;await app.refreshMatch();expect(app.state()?.engine?.sessionId).toBe('restored-session');expect(app.notice()).toContain('uncertain');expect(vi.mocked(fetch).mock.calls.slice(before).every(c=>c[1]?.method!=='POST')).toBe(true);
+    app.apply({...f,sequence:100,engine:{...f.engine!,match:m}});expect(app.state()?.engine?.sessionId).toBe('restored-session');
+  });
+  it('inspects only current engine-offered decision cards without changing zone counts',async()=>{
+    const app=(await setup()).componentInstance,f=engineFrame(),candidate={id:'library-choice',name:'Island',owner:'',controller:'',zone:'choice',visible:true,tapped:false,rules:['{T}: Add {U}.']};
+    app.apply({...f,engine:{...f.engine!,decision:{...f.engine!.decision!,candidates:[candidate]}}});app.pinCard(candidate.id);expect(app.inspected()?.name).toBe('Island');expect(app.state()?.cards).toEqual(f.cards);
+    app.apply({...f,sequence:2,engine:{...f.engine!,decision:{...f.engine!.decision!,revision:2,candidates:[]}}});expect(app.inspected()).toBeNull();
+  });
+  it('requests explicit session recovery without replaying a gameplay command',async()=>{
+    const app=(await setup()).componentInstance,f=engineFrame(),m={...alphaMatch(),sessionId:f.engine!.sessionId,canRecover:true};app.engine.set('xmage');app.apply({...f,engine:{...f.engine!,match:m,decision:{...f.engine!.decision!,status:'unknown'}}});
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>({accepted:true,error:null})} as Response);const before=vi.mocked(fetch).mock.calls.length;await app.recoverSession();
+    const calls=vi.mocked(fetch).mock.calls.slice(before);expect(calls.length).toBe(1);expect(calls[0][0]).toBe('/api/xmage/recover');expect(JSON.parse(calls[0][1]!.body as string).decisionId).toBe(f.engine!.decision!.id);expect(app.recovering()).toBe(true);expect(app.connected()).toBe(false);await app.recoverSession();expect(vi.mocked(fetch).mock.calls.length).toBe(before+1);
+  });
 });

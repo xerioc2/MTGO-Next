@@ -5,6 +5,7 @@ const api='http://127.0.0.1:5274/api/xmage', snapshots=[], commands=[];
 const mode=process.argv[2]??'advanced';assert.ok(['advanced','stack'].includes(mode));
 let page,browser;const errors=[];
 if(process.env.XMAGE_BROWSER==='1'){
+ await ready(); // Bind the browser after the fixture has an authoritative decision.
  const {chromium}=await import('../../.local/xmage-browser/node_modules/playwright/index.mjs');
  browser=await chromium.launch({channel:'chrome',headless:true});page=await browser.newPage({viewport:{width:1600,height:1100}});
  page.on('pageerror',e=>errors.push(e.message));await pairPage(page);

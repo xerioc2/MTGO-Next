@@ -1025,6 +1025,7 @@ summary { cursor: pointer; font-size: 13px; }
 .sideboard-editor label { display: grid; grid-template-columns: minmax(0, 1fr) 65px; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
 .sideboard-editor small { grid-column: 1 / -1; }
 .sideboard-editor input { width: 65px; }
+.decision-cards { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px; max-height: 240px; }
 button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #c5e6ef; outline-offset: 3px; }
 @keyframes card-arrival { from { opacity: .45; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
 @keyframes damage-arrival { from { scale: 1.15; } to { scale: 1; } }

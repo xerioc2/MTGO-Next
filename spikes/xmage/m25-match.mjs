@@ -30,9 +30,10 @@ async function ready(after=-1){
   }await wait(60);
  }throw Error('No open decision: '+latest?.scenario+' '+latest?.engine?.decision?.status);
 }
-async function send(s,a,sideboard=false){
+async function send(s,a,sideboard=false,values=[]){
  assert.ok(a,'No offered response: '+s.scenario);
  await page.waitForFunction(n=>Number(document.querySelector('.match-meta')?.textContent?.match(/Snapshot #(\d+)/)?.[1])>=n,s.sequence);
+ if(a.id==='amount')for(let i=0;i<values.length;i++)await page.getByLabel('Amount '+(i+1),{exact:true}).fill(values[i]);
  const response=page.waitForResponse(r=>r.url().endsWith('/api/xmage/commands')&&r.request().method()==='POST');
  await page.locator('button[data-action-id="'+a.id+'"]').click();
  const r=await response,j=await r.json();assert.equal(j.accepted,true,j.error);
@@ -72,7 +73,7 @@ try{
   if(m.status==='playing'&&((mode==='three'&&m.gameNumber===1&&!conceded&&s.scenario.startsWith('GAME_ASK: Mulligan'))||(mode==='stress'&&((m.gameNumber===1&&ownBoardCount(s)>=36)||(m.gameNumber===2&&s.scenario.startsWith('GAME_ASK: Mulligan')))))){
    if(mode==='stress')await shot('large-battlefield');await page.getByLabel('Confirm concession',{exact:true}).check();const r=page.waitForResponse(r=>r.url().endsWith('/api/xmage/match')&&r.request().method()==='POST');await page.getByRole('button',{name:'Concede this game',exact:true}).click();assert.equal((await(await r).json()).accepted,true);conceded=true;s=await ready(s.sequence);continue;
   }
-  let a;
+  let a,values=[];
   const offered=c=>c&&s.actions.find(a=>a.id==='uuid:'+c.id),own=s.cards.filter(c=>c.zone==='battlefield'&&c.controller===me);
   if(d.category==='sideboard'){
    await page.getByLabel('Sideboard editor',{exact:true}).waitFor();
@@ -88,6 +89,13 @@ try{
   else if(d.category==='mana')a=s.actions.find(a=>a.id.startsWith('mana:'))??offered(own.find(c=>!c.tapped&&c.types?.includes('LAND')&&offered(c)))??pass;
   else if(d.category==='target')a=s.actions.find(a=>a.id==='uuid:'+enemy.id)??s.actions.find(a=>a.id.startsWith('uuid:'))??pass;
   else if(d.category==='question')a=pass;
+  else if(d.category==='amount'){
+   values=d.amounts.map(row=>row.min);let remaining=Math.max(0,d.totalMin-values.reduce((n,v)=>n+v,0));
+   for(let i=0;i<values.length;i++){const add=Math.min(remaining,d.amounts[i].max-values[i]);values[i]+=add;remaining-=add;}
+   assert.equal(remaining,0,'Engine-supplied amount bounds must be feasible');
+   assert.ok(values.reduce((n,v)=>n+v,0)<=d.totalMax,'Amount vector stays within native total bounds');
+   values=values.map(String);a=s.actions.find(a=>a.id==='amount');
+  }
   else if(d.category==='attackers'){
    a=s.actions.find(a=>a.id.startsWith('uuid:')&&!selectedAttackers.has(a.id));if(a)selectedAttackers.add(a.id);a??=pass;
   }else if(d.category==='blockers')a=pass;
@@ -99,7 +107,7 @@ try{
    a??=offered(hand.find(c=>!['Shatter'].includes(c.name)&&c.types?.some(t=>t==='INSTANT'||t==='SORCERY')));
    a??=pass;
   }else throw Error('Unhandled actual decision '+d.category+' '+s.scenario);
-  s=await send(s,a,d.category==='sideboard');
+  s=await send(s,a,d.category==='sideboard',values);
  }
  assert.ok(s.finished,'Match did not finish within action bound');evidence.result=s.finished;
  if(mode==='stress'){assert.ok(evidence.maxBattlefield>=36,'Actual native battlefield stress reached 36 lands');assert.ok(evidence.logTruncated,'Single-match log reached the visible bounded-history marker');}

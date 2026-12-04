@@ -4,8 +4,8 @@ import {request as httpRequest} from 'node:http';
 import {rawFetch,localFetch,pairPage,closeBrowser} from '../../scripts/local-client.mjs';
 import {chromium} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
 const api='http://127.0.0.1:5274/api',origin='http://localhost:4200';
-for(const path of ['/state','/session','/collection','/deck','/decks','/events','/xmage/state','/xmage/events','/xmage/match'])assert.equal((await rawFetch(api+path)).status,401,path);
-for(const path of ['/decks/import','/decks/from-draft','/xmage/match'])assert.equal((await rawFetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401,path);
+for(const path of ['/state','/session','/collection','/deck','/decks','/events','/xmage/state','/xmage/events','/xmage/match','/xmage/diagnostics'])assert.equal((await rawFetch(api+path)).status,401,path);
+for(const path of ['/decks/import','/decks/from-draft','/xmage/match','/xmage/sideboard','/xmage/recover'])assert.equal((await rawFetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401,path);
 assert.equal((await rawFetch(api+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401);
 assert.equal((await rawFetch(api+'/auth/grant',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401);
 assert.equal((await rawFetch(api+'/auth/pair',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:' '.repeat(65537)})).status,413);
@@ -31,6 +31,6 @@ try{
  assert.ok(!(await page.evaluate(()=>document.cookie)).includes('mtgonext.local'));
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('nav button').first().waitFor();
  assert.equal((await page.request.get(origin+'/api/state')).status(),200);assert.deepEqual(commands,[]);assert.deepEqual(errors,[]);
- mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m22-api.json',JSON.stringify({verifiedAt:new Date().toISOString(),unauthorizedRoutes:13,csrfRejected:true,originRejected:true,hostRejected:true,oversizedRejected:true,singleUseGrant:true,httpOnly:true,refreshAuthenticated:true,gameplayReplayCount:commands.length,errors},null,2));
+ mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m22-api.json',JSON.stringify({verifiedAt:new Date().toISOString(),unauthorizedRequests:17,csrfRejected:true,originRejected:true,hostRejected:true,oversizedRejected:true,singleUseGrant:true,httpOnly:true,refreshAuthenticated:true,gameplayReplayCount:commands.length,errors},null,2));
  console.log('PASS API authentication, pairing, HttpOnly cookie, CSRF/Host/Origin, logout and browser refresh without replay.');
 }finally{await closeBrowser(browser);}

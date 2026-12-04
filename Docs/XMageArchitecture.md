@@ -1,5 +1,7 @@
 # Optional XMage architecture
 
+M2.6's current recovery, decision-card and resource contracts are in [session recovery](M26SessionRecovery.md), [decision coverage](M26DecisionCoverage.md) and [soak testing](M26SoakTesting.md). They supersede the historical no-restoration statements below for the optional `play` lane. Actual engine restart remains unsupported; the original engine boundary is unchanged.
+
 For the current M2.5 local playable alpha, see [match/deck/sideboard contracts](M25MatchLifecycle.md), [launch and verified gameplay](M25PlayableAlpha.md) and [recovery research](M25SessionReliability.md). The original spike boundary below is preserved; the optional match lane now uses the retained SQLite deck library without replacing the application backend.
 
 Current M2.1 contracts/security/recovery are specified in [XMageDecisionProtocol.md](XMageDecisionProtocol.md), [XMageBridgeSecurity.md](XMageBridgeSecurity.md) and [M21XMage.md](M21XMage.md).
@@ -27,6 +29,10 @@ public interface IEngineStateStream
 ```
 
 `XMageAdapter` implements these interfaces, validates bridge projections and caches the latest snapshot. The host retains an explicitly separate `/api/xmage` route group so the spike never changes the behavior of existing mock endpoints. No runtime is launched implicitly by a browser request. The bridge URI is fixed to `http://127.0.0.1:5280/` for the spike.
+
+`IMatchLifecycleProvider` retains normalized start/status/control and adds `SubmitMatchDecisionAsync(MatchDecision, CancellationToken)`. `MatchDecision` binds command UUID, protocol/public generation, native table/player, fresh decision UUID, expected revision and bounded quantity responses. It supports recovered native sideboarding when no player GameView exists. `RecoveryInfo` carries only stage/previous public generation/uncertainty/error; native restore credentials stay inside the protected Java launcher boundary. Optional `GameDecision.Candidates` contains current viewer-authorized choice cards; physical snapshot zones and counts remain separate. `EngineDiagnostics` is an authenticated scalar resource whitelist, not a generic engine inspection API.
+
+`IEngineRecoveryProvider.RequestRecoveryAsync` accepts a normalized generation/game/player/decision/sequence-bound lifecycle request. Native `MatchInfo.CanRecover` advertises whether a protected, supervised uncertain session can be recovered. It does not add a Magic action. The bridge preserves its native sessions during this explicit exit; the owned supervisor uses the same bounded restoration path as crash recovery. The new generation invalidates old commands. Standalone/unmanaged or exhausted supervisors do not advertise this control, and the browser never starts a runtime or sends a native restore secret.
 
 ## JSON boundary
 

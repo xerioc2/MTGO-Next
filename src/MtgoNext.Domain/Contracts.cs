@@ -22,7 +22,7 @@ public record EngineCommandContext(int ProtocolVersion, string SessionId, string
 public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null);
 public record GameDecision(string Id, string Category, string Status, long Revision, int MinSelections, int MaxSelections,
  bool Optional, ImmutableArray<Choice> Choices, ImmutableArray<string> SelectableObjects,
- ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null);
+ ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null);
 public record EngineSubmission(string CommandId, string DecisionId, string Status, string EngineAcceptance, long? ObservedRevision);
 public record CommandResult(bool Accepted, string? Error, GameSnapshot Snapshot);
 public record CollectionCard(string Id, string Name, string Type, string Color, int Quantity);

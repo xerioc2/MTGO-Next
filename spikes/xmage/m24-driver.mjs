@@ -50,6 +50,8 @@ export class EngineRun {
    await this.checkpoint('amount-'+this.commands.length);
   }
   const response=p.waitForResponse(r=>r.url().endsWith('/api/xmage/commands')&&r.request().method()==='POST');
+  response.catch(()=>{});
+  await p.waitForFunction(()=>document.querySelector('.decision-controls')?.getAttribute('aria-busy')==='false');
   const cardControl=a.id.startsWith('uuid:')?p.locator('button[data-card-action="'+a.id.substring(5)+'"]'):null;
   const useCard=cardControl&&await cardControl.count()===1;
   if(useCard)await cardControl.click();else await p.locator('button[data-action-id="'+a.id+'"]').click();

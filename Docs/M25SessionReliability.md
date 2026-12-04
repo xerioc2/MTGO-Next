@@ -1,5 +1,7 @@
 # M2.5 session reliability and recovery
 
+This records M2.5's historical scope. [M2.6 session recovery](M26SessionRecovery.md) now implements protected immediate bridge restoration while the original engine survives; [the M2.6 soak](M26SoakTesting.md) records the subsequent endurance failure and verified recovery.
+
 The alpha never automatically replays gameplay or match controls. Complete snapshots can recover a UI gap; an acknowledgment does not prove a game action resolved. Session ownership and decision generations are independent of animations and application navigation.
 
 ## Verified recovery boundaries

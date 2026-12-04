@@ -10,6 +10,13 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void OnlyExplicitlyOfferedDecisionCardsMayBeProjected(){
+        var candidate=new Card("offered","Island","","","choice",true,ManaCost:"",TypeLine:"Basic Land — Island");
+        var state=State() with{Actions=[new("uuid:offered","Select Island","xmage",[])],Engine=new(1,"session","me",new("decision","target","open",1,1,1,false,[new("uuid:offered","Select Island")],["offered"],Candidates:[candidate]),null)};
+        XMageAdapter.ValidateProjection(state);
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine! with{Decision=state.Engine!.Decision! with{Candidates=[candidate with{Id="unoffered"}]}}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine! with{Decision=state.Engine!.Decision! with{Candidates=[candidate with{Visible=false}]}}}));
+    }
     [Fact] public void OpponentHandIdentityIsRejected()
     {
         var state = State();

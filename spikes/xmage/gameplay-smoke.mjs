@@ -5,6 +5,7 @@ const base=process.argv[2]??'http://127.0.0.1:5274/api/xmage';
 const snapshots=[],commands=[];
 let browser,page;const browserErrors=[];
 if(process.env.XMAGE_BROWSER==='1'){
+ await ready(); // The HTTP listener precedes the first native game view during fixture startup.
  const {chromium}=await import('../../.local/xmage-browser/node_modules/playwright/index.mjs');
  browser=await chromium.launch({channel:'chrome',headless:true});
  page=await browser.newPage({viewport:{width:1600,height:1050}});

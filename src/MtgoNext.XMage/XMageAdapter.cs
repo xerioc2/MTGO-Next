@@ -8,7 +8,7 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IDisposable
+public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IDisposable
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private GameSnapshot? snapshot;
@@ -16,6 +16,20 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
     private readonly object gate = new();
     private readonly HashSet<string> retiredSessions = [];
     private readonly HashSet<string> issuedMatchStarts = [];
+    public async Task<EngineRecoveryResult> RequestRecoveryAsync(EngineRecoveryRequest recovery,CancellationToken ct){
+        var credential=credentials();if(recovery.Id==Guid.Empty||recovery.ProtocolVersion!=1||recovery.SessionId!=credential.SessionId)return new(false,"Invalid recovery session");
+        using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));using var request=Request(HttpMethod.Post,"recover",credential);request.Content=JsonContent.Create(recovery,options:Json);
+        using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();return await response.Content.ReadFromJsonAsync<EngineRecoveryResult>(Json,timeout.Token)??throw new InvalidDataException("Missing recovery receipt");
+    }
+    public async Task<EngineDiagnostics> ReadDiagnosticsAsync(CancellationToken ct){
+        using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));using var request=Request(HttpMethod.Get,"diagnostics",credentials());
+        using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();return await response.Content.ReadFromJsonAsync<EngineDiagnostics>(Json,timeout.Token)??throw new InvalidDataException("Missing diagnostics");
+    }
+    public async Task<MatchControlResult> SubmitMatchDecisionAsync(MatchDecision decision,CancellationToken ct){
+        var credential=credentials();if(decision.Id==Guid.Empty||decision.ProtocolVersion!=1||decision.SessionId!=credential.SessionId||decision.Choices.IsDefault)return new(false,"Invalid match decision context",null);
+        using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));using var request=Request(HttpMethod.Post,"sideboard",credential);request.Content=JsonContent.Create(decision,options:Json);
+        using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();return await response.Content.ReadFromJsonAsync<MatchControlResult>(Json,timeout.Token)??throw new InvalidDataException("Missing match decision receipt");
+    }
     public async Task<MatchInfo> ReadMatchAsync(CancellationToken ct){
         var credential=credentials();using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
         using var request=Request(HttpMethod.Get,"match",credential);using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
@@ -52,7 +66,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         var credential = credentials();
         if (command.Engine is not { ProtocolVersion: 1 } context || context.SessionId != credential.SessionId ||
             (snapshot?.Engine is { } owner && owner.SessionId == context.SessionId && owner.PlayerId != context.PlayerId))
-            return new(false, "Invalid session/player decision context.", snapshot ?? await ReadAsync(cancellationToken));
+            return new(false, "Invalid session/player decision context.", snapshot?.Engine?.SessionId==credential.SessionId?snapshot:await ReadAsync(cancellationToken));
         using var request = Request(HttpMethod.Post, "commands", credential);
         request.Content = JsonContent.Create(command, options: Json);
         using var response = await Send(request, HttpCompletionOption.ResponseContentRead, timeout.Token);
@@ -106,6 +120,11 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
                 throw new InvalidDataException("Invalid engine amount constraints.");
             if (engine.Decision is { Category: "amount", Amounts: null }) throw new InvalidDataException("Missing amount constraints.");
             if(engine.Match is { } match && (!match.Enabled||match.SessionId!=engine.SessionId||match.GameIds.IsDefaultOrEmpty||match.GameNumber!=match.GameIds.Length||!match.GameIds.Contains(state.GameId)||string.IsNullOrWhiteSpace(match.TableId)||string.IsNullOrWhiteSpace(match.StartCommandId)||match.Sideboard.IsDefault||match.Scores.IsDefault))throw new InvalidDataException("Invalid match projection");
+            if(engine.Decision?.Candidates is { } candidates){
+                if(candidates.IsDefault||candidates.Length>1000||candidates.Any(c=>c.Zone!="choice"||c.Owner!=""||c.Controller!=""||
+                    (!engine.Decision.SelectableObjects.Contains(c.Id)&&!(engine.Decision.SelectedObjects?.Contains(c.Id)??false))))throw new InvalidDataException("Unprovided decision card projection");
+                ValidateProjection(state with{Cards=candidates,Actions=[],Engine=null});
+            }
             if (engine.Submission is { } submission && (submission.EngineAcceptance != "unconfirmed" || submission.Status is not ("queued" or "sent" or "failed" or "callbackObserved" or "unknown"))) throw new InvalidDataException("Invalid submission lifecycle.");
         }
     }
@@ -136,6 +155,9 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
             }
             if (previous?.Engine?.SessionId != sessionId)
             {
+                if(previous?.Engine is {Match:{ } oldMatch} oldEngine&&state.Engine is {Match:{Recovery:{Stage:"restored"} recovery} newMatch}&&
+                    (recovery.FromSessionId!=oldEngine.SessionId||oldEngine.PlayerId!=state.Engine.PlayerId||oldMatch.TableId!=newMatch.TableId||!newMatch.GameIds.Take(oldMatch.GameIds.Length).SequenceEqual(oldMatch.GameIds)))
+                    throw new InvalidDataException("Restored match/player lineage does not match the current owner.");
                 if (previous?.Engine is { } old) retiredSessions.Add(old.SessionId);
                 snapshot = state;
             }

@@ -1,5 +1,7 @@
 # M2.5 local playable alpha
 
+Current bridge recovery and its limits are documented in [M2.6 session recovery](M26SessionRecovery.md); subsequent validation and the failed two-hour endurance target are in [Progress](Progress.md). The match workflow below remains supported.
+
 MTGO Next can start and play a real best-of-three Modern match through Angular → .NET → the isolated Java bridge → XMage. XMage validates the submitted deck, supplies every gameplay decision, performs the rules processing and reports game/match results. The mock replay remains independent. This is a local alpha, not multiplayer deployment or an official MTGO connection.
 
 ## Launch and play

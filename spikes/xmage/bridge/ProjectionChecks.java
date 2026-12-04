@@ -21,6 +21,12 @@ public final class ProjectionChecks {
         if(result.get("manaCost")!=null||result.get("typeLine")!=null||result.get("attachedTo")!=null||!java.util.List.of().equals(result.get("rules"))||!java.util.List.of().equals(result.get("types"))||!Map.of().equals(result.get("counters")))throw new AssertionError("Hidden inspection metadata exposed");
         if(!result.keySet().equals(java.util.Set.of("id","name","owner","controller","zone","visible","tapped","power","toughness","damage","attachedTo","manaCost","typeLine","rules","types","counters")))throw new AssertionError("Unexpected engine field crossed projection");
         if(!JsonParser.parseString("{\"sequence\":17}").getAsJsonObject().get("sequence").toString().equals("17"))throw new AssertionError("Integer representation regressed");
+        Class<?> peerClass=java.util.Arrays.stream(HeadlessBridge.class.getDeclaredClasses()).filter(c->c.getSimpleName().equals("Peer")).findFirst().orElseThrow();
+        var constructor=peerClass.getDeclaredConstructor(String.class,boolean.class);constructor.setAccessible(true);
+        mage.interfaces.MageClient peer=(mage.interfaces.MageClient)constructor.newInstance("projection-check",false);
+        var captured=new java.io.ByteArrayOutputStream();var previous=System.out;
+        try(var output=new java.io.PrintStream(captured, true,java.nio.charset.StandardCharsets.UTF_8)){System.setOut(output);peer.showMessage("NATIVE_SESSION_SENTINEL");peer.showError("NATIVE_SESSION_SENTINEL");}finally{System.setOut(previous);}
+        if(captured.toString(java.nio.charset.StandardCharsets.UTF_8).contains("NATIVE_SESSION_SENTINEL"))throw new AssertionError("Raw native notice leaked into bridge diagnostics");
         System.out.println("PASS Java boundary: face-down identity redaction, explicit field whitelist and integer JSON.");
     }
 }

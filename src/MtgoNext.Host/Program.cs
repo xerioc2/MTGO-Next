@@ -16,7 +16,7 @@ builder.Services.AddSingleton(services=>{
     var path=builder.Configuration["LibraryPath"]??Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/library.sqlite"));
     var store=new LocalStore(path);store.Seed(MockCatalog.Cards);
     store.MigrateLegacy(builder.Configuration["DeckPath"]??Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/deck.json")));
-    store.SeedPlayableDecks();return store;
+    store.SeedPlayableDecks();store.SeedReliabilityDecks();return store;
 });
 var bridgeCredentialPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "../../.local/xmage-private/credentials.json"));
 builder.Services.AddSingleton(new XMageAdapter(new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5280/"), Timeout = Timeout.InfiniteTimeSpan }, () => BridgeCredentials.Load(bridgeCredentialPath)));
@@ -65,13 +65,15 @@ app.Use(async (context, next) =>
 {
     try { await next(context); }
     catch (Exception error) when (context.Request.Path.StartsWithSegments("/api/xmage") &&
-        error is HttpRequestException or IOException or System.Text.Json.JsonException or OperationCanceledException)
+        error is HttpRequestException or IOException or InvalidDataException or System.Text.Json.JsonException or OperationCanceledException)
     {
         app.Logger.LogWarning("Local XMage bridge unavailable or invalid ({ErrorType})",error.GetType().Name);
         if (!context.Response.HasStarted && !context.RequestAborted.IsCancellationRequested)
         {
             context.Response.StatusCode = 503;
-            await context.Response.WriteAsJsonAsync(new { error = "XMage bridge unavailable. Start the isolated server and bridge; mock mode remains available." });
+            var message="XMage bridge unavailable. Start the isolated server and bridge; mock mode remains available.";
+            try{var path=Path.Combine(Path.GetDirectoryName(bridgeCredentialPath)!,"lifecycle.json");if(File.Exists(path)&&new FileInfo(path).Length<4096){using var status=System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));if(status.RootElement.GetProperty("reason").GetString()=="engineLost"&&DateTimeOffset.TryParse(status.RootElement.GetProperty("utc").GetString(),out var ended)&&DateTimeOffset.UtcNow-ended<TimeSpan.FromMinutes(10))message="The XMage rules-engine process terminated. The active match was lost. Start a new local session; UI snapshots cannot restore the engine.";}}catch(IOException){}catch(System.Text.Json.JsonException){}catch(KeyNotFoundException){}
+            await context.Response.WriteAsJsonAsync(new { error = message });
         }
     }
 });
@@ -106,6 +108,13 @@ app.MapPost("/api/decks/{id:guid}",(Guid id,LibraryDeck deck,LocalStore store)=>
     try{return Results.Ok(store.Save(deck));}catch(MtgoNext.Application.RevisionConflictException error){return Results.Conflict(new{error=error.Message});}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
 app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
+app.MapPost("/api/xmage/sideboard",(MatchDecision decision,XMageAdapter adapter,CancellationToken ct)=>adapter.SubmitMatchDecisionAsync(decision,ct));
+app.MapPost("/api/xmage/recover",(EngineRecoveryRequest request,XMageAdapter adapter,CancellationToken ct)=>adapter.RequestRecoveryAsync(request,ct));
+app.MapGet("/api/xmage/diagnostics",async(XMageAdapter adapter,CancellationToken ct)=>{
+    var bridge=await adapter.ReadDiagnosticsAsync(ct);using var process=System.Diagnostics.Process.GetCurrentProcess();
+    return Results.Ok(new{bridge,api=new{managedBytes=GC.GetTotalMemory(false),privateBytes=process.PrivateMemorySize64,workingSetBytes=process.WorkingSet64,
+        gen0Collections=GC.CollectionCount(0),gen1Collections=GC.CollectionCount(1),gen2Collections=GC.CollectionCount(2),subscriptions=8-streams.CurrentCount}});
+});
 app.MapPost("/api/xmage/match",async(MatchControl control,LocalStore store,XMageAdapter adapter,CancellationToken ct)=>{
     EngineDeckEntry[] entries=[];
     if(control.Operation=="start"){

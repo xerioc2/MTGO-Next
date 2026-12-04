@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 const api='http://127.0.0.1:5274/api/xmage',snapshots=[],commands=[];
 let browser,page;const errors=[];
 if(process.env.XMAGE_BROWSER==='1'){
+ await ready(); // A listening bridge can still be waiting for its first native game callback.
  const {chromium}=await import('../../.local/xmage-browser/node_modules/playwright/index.mjs');
  browser=await chromium.launch({channel:'chrome',headless:true});page=await browser.newPage({viewport:{width:1600,height:1100}});
  page.on('pageerror',e=>errors.push(e.message));await pairPage(page);await page.locator('nav button').filter({hasText:'Match'}).click();await page.getByLabel('Gameplay source').selectOption('xmage');

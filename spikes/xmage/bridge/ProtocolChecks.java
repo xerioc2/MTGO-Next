@@ -22,6 +22,11 @@ public final class ProtocolChecks {
         p.observe(9,8);check(p.observedRevision==null,"Old callback is not completion");p.observe(11,8);p.sent("id",true);
         check("callbackObserved".equals(p.submissionStatus)&&p.observedRevision==8,"Late RPC receipt does not undo observed callback");
         check("unconfirmed".equals(p.engineAcceptance),"Callback must not claim engine acceptance");
+        p.timeout();check("unknown".equals(p.status)&&"unknown".equals(p.submissionStatus),"Informational callback without a fresh decision can still time out safely");
+        check(p.reject(command(p),9,Set.of("offered"))!=null,"Observed callback never authorizes replay of an unresolved response");
+        p.open("game","viewer",12,"sideboard",false);p.submitted("old-response");p.open("game","viewer",13,"ability",false);p.sent("old-response",false);
+        check("open".equals(p.status)&&"ability".equals(p.category),"Late failed RPC cannot close a fresh view-less native query");
+        p.submitted("new-response");p.sent("old-response",false);check("submitted".equals(p.status)&&"queued".equals(p.submissionStatus),"Old RPC cannot clear a newer submission");
         p.open("game","viewer",12,"mana",false);p.submitted("timeout");p.timeout();p.sent("timeout",true);check("unknown".equals(p.submissionStatus),"Late transport receipt cannot resolve a timeout");
         check(p.reject(command(p),9,Set.of("offered"))!=null,"Ambiguous command is never automatically replayed");
         p.open("game","viewer",13,"priority",false);p.submitted("ending");p.invalidate("completed");p.sent("ending",false);

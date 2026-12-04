@@ -17,8 +17,8 @@ for(const [name,command] of Object.entries(cases)){
 for(const name of ['wrongPlayer','wrongSession','wrongDecision','unsupportedVersion']){
  const r=await fetch(bridge+'/commands',{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(cases[name])});assert.equal(r.status,200);assert.equal((await r.json()).accepted,false,'Bridge independently rejects '+name);
 }
-for(const path of ['/state','/events','/commands','/shutdown','/match'])for(const credentialHeaders of [{},{Authorization:'Bearer wrong'}]){
- const write=path==='/commands'||path==='/shutdown';
+for(const path of ['/state','/events','/commands','/shutdown','/match','/sideboard','/diagnostics','/recover','/test/miss-next-decision'])for(const credentialHeaders of [{},{Authorization:'Bearer wrong'}]){
+ const write=path==='/commands'||path==='/shutdown'||path==='/sideboard'||path==='/recover'||path==='/test/miss-next-decision';
  const r=await fetch(bridge+path,{method:write?'POST':'GET',headers:{'Content-Type':'application/json',...credentialHeaders},...(write?{body:'{}'}:{})});assert.equal(r.status,401);
 }
 assert.equal((await fetch(bridge+'/state',{headers:{...auth,Origin:'http://localhost:4200'}})).status,403);
@@ -33,5 +33,5 @@ for(let i=0;i<2;i++){
  const state=JSON.parse(text.split('data: ')[1].split('\n')[0]);assert.equal(state.gameId,s.gameId);assert.equal(state.sequence,s.sequence);await reader.cancel();
 }
 assert.equal((await(await fetch(api+'/state')).json()).sequence,s.sequence,'Negative tests and SSE reconnect never replay a command');
-mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m21-hardening.json',JSON.stringify({verifiedAt:new Date().toISOString(),gameId:s.gameId,sessionId:s.engine.sessionId,rejected,unauthenticatedRoutes:5,wrongCredentialsRejected:true,bridgeOriginRejected:true,hostRejected:true,apiOriginRejected:true,oversizedRejected:true,tokenAbsentFromPayload:true,viewReconnectsWithoutReplay:2},null,2));
+mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m21-hardening.json',JSON.stringify({verifiedAt:new Date().toISOString(),gameId:s.gameId,sessionId:s.engine.sessionId,rejected,unauthenticatedRoutes:9,wrongCredentialsRejected:true,bridgeOriginRejected:true,hostRejected:true,apiOriginRejected:true,oversizedRejected:true,tokenAbsentFromPayload:true,viewReconnectsWithoutReplay:2},null,2));
 console.log('PASS real-session negative decisions, unauthenticated endpoints, origin/host/size boundaries, token redaction and read-only SSE recovery.');

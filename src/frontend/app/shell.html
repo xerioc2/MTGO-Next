@@ -298,7 +298,9 @@
       @if(engine()==='xmage'&&match()?.enabled){
         <section class="match-lifecycle" aria-label="Local match">
           <div class="match-status"><h2>Best of three · Modern</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
+          @if(match()?.canRecover||recovering()){<p>An engine response is uncertain. Recovery requests fresh decisions; an unfinished cast may be cancelled.</p><button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">{{recovering()?'Recovering session…':'Recover session'}}</button>}
           @if(match()?.error){<p class="error" role="alert">{{match()?.error}}</p>}
+          @if(match()?.recovery?.stage==='restored'){<p role="status">Session restored from the engine. Earlier controls are no longer valid. @if(match()?.recovery?.hadUncertainSubmission){An earlier submission had an uncertain outcome; use the current decision.}</p>}
           @if(match()?.lastGameResult){<p class="game-result">{{match()?.lastGameResult}}</p>}
           @if(match()?.result){<p class="match-result" role="status">{{match()?.result}}</p>}
           @if(match()?.scores?.length){<p>@for(score of match()?.scores??[];track score.playerId){<span>{{playerName(score.playerId)}}: {{score.wins}} wins · </span>}</p>}
@@ -323,13 +325,20 @@
             </div>
           }
         </section>
+        @if(!state()&&match()?.status==='sideboarding'){
+          <section class="match-lifecycle" aria-label="Recovered sideboard"><h2>Sideboard before the next game</h2><p>Current cards supplied by the engine. The saved deck is preserved.</p>
+            <div class="sideboard-editor">@for(row of match()?.sideboard??[];track row.id){<label>{{row.name}} · pool {{row.main+row.side}}
+              <input type="number" [attr.aria-label]="'Mainboard '+row.name" min="0" [max]="row.main+row.side" step="1" [ngModel]="sideboardMain()[row.id]" (ngModelChange)="sideboardValue(row.id,$event)" [disabled]="matchBusy()||!match()?.sideboardDecisionId" /><small>Sideboard: {{row.main+row.side-(sideboardMain()[row.id]??row.main)}}</small></label>}
+            </div><button class="primary" [disabled]="matchBusy()||!matchAvailable()||!match()?.sideboardDecisionId||!sideboardReady()" (click)="confirmMatchSideboard()">Confirm sideboard</button>
+          </section>
+        }
       }
       @if(engine()==='xmage'){
       <p class="disclosure">
         Independent local XMage engine · only your player-visible state. Opponent behavior is identified in match setup. Unsupported decisions pause play. No official MTGO connection.
       </p>
       } @if(state();as s){
-      <div class="match-meta">
+      <div class="match-meta" [attr.data-session-id]="s.engine?.sessionId??''" [attr.data-game-id]="s.gameId" [attr.data-decision-id]="s.engine?.decision?.id??''">
         <span>Turn {{s.turn}} · {{s.phase==='null'?'Pregame':s.phase}}</span
         ><span>Active: {{playerName(s.activePlayer)}}</span><span>Priority: {{playerName(s.priorityPlayer)}}</span
         ><span>Snapshot #{{s.sequence}}</span>
@@ -377,9 +386,12 @@
           }
         </div>
         <aside class="match-controls">
-          <section class="decision-controls" data-line-origin aria-label="Game decisions">
+          <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()">
             <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
             <h2 class="decision-heading" role="status">{{decisionPrompt()}}</h2>
+            @if(decisionCards().length){<div class="decision-cards" aria-label="Cards offered by the engine">@for(card of decisionCards();track card.id){
+              <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [pinned]="pinnedId()===card.id" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
+            }</div>}
             @if(s.engine?.decision;as decision){
               <p>{{decision.category}} · {{decision.status}}</p>
               @if(decision.status!=='open'){<p>Waiting for the engine or opponent. No automatic replay.</p>}
@@ -394,7 +406,7 @@
               }
               @if(decision.amounts?.length){<p>Total permitted: {{decision.totalMin}}–{{decision.totalMax}}</p>}
               @if(decision.category==='sideboard'){
-                <div class="sideboard-editor" aria-label="Sideboard editor"><p>Temporary configuration for the next game. Saved deck is preserved.</p>
+                <div class="sideboard-editor" aria-label="Sideboard editor"><p>Temporary configuration for the next game. Saved deck is preserved.</p><p>Mainboard {{sideboardTotals().main}} · Sideboard {{sideboardTotals().side}}</p>
                   @for(row of s.engine?.match?.sideboard??[];track row.id){<label>{{row.name}} · pool {{row.main+row.side}}
                     <input type="number" [attr.aria-label]="'Mainboard '+row.name" min="0" [max]="row.main+row.side" step="1" [ngModel]="sideboardMain()[row.id]" (ngModelChange)="sideboardValue(row.id,$event)" [disabled]="busy()||decision.status!=='open'" />
                     <small>Sideboard: {{row.main+row.side-(sideboardMain()[row.id]??row.main)}}</small></label>

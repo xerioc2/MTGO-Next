@@ -7,11 +7,13 @@ public interface IGameActionProvider { Task<CommandResult> DispatchAsync(GameCom
 public interface ICollectionProvider { ImmutableArray<CollectionCard> Collection { get; } }
 public interface IDeckProvider { Deck ReadDeck(); Deck SaveDeck(Deck deck); }
 public interface ISessionProvider { SessionStatus Status { get; } }
+public interface IEngineRecoveryProvider { Task<EngineRecoveryResult> RequestRecoveryAsync(EngineRecoveryRequest request,CancellationToken cancellationToken); }
 // Optional local match lifecycle. Deck identity is resolved by the application before adapter submission.
 public interface IMatchLifecycleProvider
 {
     Task<MatchInfo> ReadMatchAsync(CancellationToken cancellationToken);
     Task<MatchControlResult> ControlMatchAsync(MatchControl control, EngineDeckEntry[] deck, CancellationToken cancellationToken);
+    Task<MatchControlResult> SubmitMatchDecisionAsync(MatchDecision decision,CancellationToken cancellationToken);
 }
 // Optional event-driven engines can supply full snapshots without changing mock providers.
 public interface IEngineStateStream

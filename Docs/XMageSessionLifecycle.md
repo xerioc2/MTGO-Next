@@ -1,5 +1,7 @@
 # XMage session lifecycle and recovery
 
+For the current playable lane, [M2.6 session recovery](M26SessionRecovery.md) supersedes this historical M2.2 fail-stop behavior: immediate bridge crashes can restore the original live native match with protected ownership and a new public generation. `-DisableBridgeRecovery` retains fail-stop operation. Engine-process loss remains unsupported. The original M2.2 fixture/fault tests below still use their documented non-play profiles.
+
 M2.2 adds explicit local process ownership, bounded cleanup and the native application heartbeat. It preserves protocol v1 and does not implement engine-session restoration or automatic gameplay retry.
 
 ## Three different recoveries

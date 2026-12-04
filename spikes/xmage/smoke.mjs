@@ -2,12 +2,21 @@ import assert from 'node:assert/strict';
 import '../../scripts/local-client.mjs';
 import{mkdirSync,writeFileSync}from'node:fs';
 const base=process.argv[2]??'http://127.0.0.1:5274/api/xmage';
-const evidence=[];
+const evidence=[],definiteStaleRejections=[];
 async function state(){const r=await fetch(base+'/state',{signal:AbortSignal.timeout(5000)});assert.equal(r.status,200);return r.json()}
 async function send(s,a){
- const command={id:crypto.randomUUID(),gameId:s.gameId,expectedSequence:s.sequence,actionId:a.id,choices:[],...(s.engine?{engine:{protocolVersion:s.engine.protocolVersion,sessionId:s.engine.sessionId,playerId:s.engine.playerId,decisionId:s.engine.decision.id}}:{})};
- const r=await fetch(base+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(5000)});
- assert.equal(r.status,200);const result=await r.json();assert.equal(result.accepted,true,result.error);
+ let command,result;
+ for(let attempt=0;attempt<4;attempt++){
+  command={id:crypto.randomUUID(),gameId:s.gameId,expectedSequence:s.sequence,actionId:a.id,choices:[],...(s.engine?{engine:{protocolVersion:s.engine.protocolVersion,sessionId:s.engine.sessionId,playerId:s.engine.playerId,decisionId:s.engine.decision.id}}:{})};
+  const r=await fetch(base+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(5000)});
+  assert.equal(r.status,200);result=await r.json();if(result.accepted)break;
+  // Only an explicit, pre-dispatch revision rejection permits a new test-player choice.
+  // Transport/unknown failures are never retried, and a changed native decision fails the test.
+  assert.equal(result.error,'Stale state revision');const fresh=result.snapshot;
+  assert.equal(fresh.gameId,s.gameId);assert.equal(fresh.engine.sessionId,s.engine.sessionId);assert.equal(fresh.engine.playerId,s.engine.playerId);assert.equal(fresh.engine.decision.id,s.engine.decision.id);assert.equal(fresh.engine.decision.status,'open');assert.ok(fresh.actions.some(offered=>offered.id===a.id));assert.ok(fresh.sequence>s.sequence);
+  definiteStaleRejections.push({commandId:command.id,sequence:s.sequence,currentSequence:fresh.sequence,decisionId:s.engine.decision.id});s=fresh;
+ }
+ assert.equal(result.accepted,true,result.error);
  const repeat=await(await fetch(base+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(command)})).json();assert.deepEqual(repeat,result,'Duplicate command must return the original receipt');
  const changed=await(await fetch(base+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...command,actionId:'changed-payload'})})).json();assert.equal(changed.accepted,false);
  return command;
@@ -36,5 +45,5 @@ assert.ok(evidence.some(n=>n.cards.some(c=>c.zone==='hand'&&c.visible)),'Actual 
 // Reject fabricated and stale responses without advancing the game.
 const bad={id:crypto.randomUUID(),gameId:s.gameId,expectedSequence:s.sequence-100,actionId:'invented',choices:[],...(s.engine?{engine:{protocolVersion:s.engine.protocolVersion,sessionId:s.engine.sessionId,playerId:s.engine.playerId,decisionId:s.engine.decision.id}}:{})};
 const rejected=await(await fetch(base+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(bad)})).json();assert.equal(rejected.accepted,false);
-mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/engine-connection.json',JSON.stringify({base,verifiedAt:new Date().toISOString(),landPlayed,passed,snapshots:evidence},null,2));
+mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/engine-connection.json',JSON.stringify({base,verifiedAt:new Date().toISOString(),landPlayed,passed,definiteStaleRejections,automaticUncertainActionReplays:0,snapshots:evidence},null,2));
 console.log('PASS local engine game, player-visible hand, legal action, resulting battlefield, opponent priority, hidden projection and stale command rejection.');

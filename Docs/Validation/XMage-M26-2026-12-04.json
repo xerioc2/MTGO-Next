@@ -1,0 +1,3449 @@
+{
+  "recordedAt": "2026-12-04T17:35:05.845Z",
+  "clientDate": "2026-12-04 America/Chicago",
+  "status": "implemented; two-hour endurance target not achieved",
+  "checkpoint": {
+    "commit": "fabdcd9c7018dd4c3c5577412d7309df6305132d",
+    "pushed": false
+  },
+  "runtime": {
+    "version": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false,
+    "archiveSha256": "B6F5D182AAFD40E531E05647A15245456FF9E7E3D5EF684CD946AF397150F191"
+  },
+  "validation": {
+    "backendTests": 71,
+    "frontendTests": 43,
+    "releaseBuild": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "angularBuild": {
+      "initialKB": 241.82
+    },
+    "javaChecks": [
+      "ProjectionChecks",
+      "ProtocolChecks",
+      "AmountChecks",
+      "SerializationChecks",
+      "MatchChecks",
+      "RecoveryChecks",
+      "SelectionChecks",
+      "RemotingChecks",
+      "RestoreChecks",
+      "CrashRestoreChecks"
+    ],
+    "crashRecovery": {
+      "priority": {
+        "verifiedAt": "2026-12-04T17:27:48.241Z",
+        "mode": "priority",
+        "originalGame": "cc16115f-9491-4a17-93a2-9de0bc69ff04",
+        "restoredGame": "cc16115f-9491-4a17-93a2-9de0bc69ff04",
+        "tablePreserved": true,
+        "playerPreserved": true,
+        "newPublicGeneration": true,
+        "newDecision": true,
+        "oldCommandsRejected": true,
+        "automaticGameplayReplays": 0,
+        "postRecoveryAction": true,
+        "originalCategory": "priority",
+        "restoredCategory": "priority",
+        "recovery": {
+          "stage": "restored",
+          "fromSessionId": "01ea4b3c-7865-48a4-986d-e2a25eff05ad",
+          "hadUncertainSubmission": true,
+          "error": null
+        },
+        "activeReloadRefused": true,
+        "sideboardNegativeChecks": []
+      },
+      "target": {
+        "verifiedAt": "2026-12-04T17:28:09.386Z",
+        "mode": "target",
+        "originalGame": "cc16115f-9491-4a17-93a2-9de0bc69ff04",
+        "restoredGame": "cc16115f-9491-4a17-93a2-9de0bc69ff04",
+        "tablePreserved": true,
+        "playerPreserved": true,
+        "newPublicGeneration": true,
+        "newDecision": true,
+        "oldCommandsRejected": true,
+        "automaticGameplayReplays": 0,
+        "postRecoveryAction": true,
+        "originalCategory": "target",
+        "restoredCategory": "priority",
+        "declaredSpell": {
+          "id": "e076dae1-3e0d-479d-9b12-caef3400cc4d",
+          "name": "Shock"
+        },
+        "recovery": {
+          "stage": "restored",
+          "fromSessionId": "7e3e80c0-b2e0-4b5a-b8a4-f0fcc9621af7",
+          "hadUncertainSubmission": false,
+          "error": null
+        },
+        "activeReloadRefused": true,
+        "sideboardNegativeChecks": []
+      },
+      "sideboard": {
+        "verifiedAt": "2026-12-04T17:28:29.838Z",
+        "mode": "sideboard",
+        "originalGame": "cc16115f-9491-4a17-93a2-9de0bc69ff04",
+        "restoredGame": "eab3196a-a162-48e3-94b8-564501ca18aa",
+        "tablePreserved": true,
+        "playerPreserved": true,
+        "newPublicGeneration": true,
+        "newDecision": true,
+        "oldCommandsRejected": true,
+        "automaticGameplayReplays": 0,
+        "postRecoveryAction": true,
+        "originalCategory": "sideboard",
+        "restoredCategory": "target",
+        "recovery": {
+          "stage": "restored",
+          "fromSessionId": "6f327e71-f7c7-44b6-875d-56b95ef1b400",
+          "hadUncertainSubmission": false,
+          "error": null
+        },
+        "activeReloadRefused": true,
+        "sideboardNegativeChecks": [
+          "oldGeneration",
+          "oldDecision",
+          "wrongPlayer",
+          "wrongTable",
+          "staleRevision",
+          "wrongVersion",
+          "fractional-protocolVersion",
+          "fractional-expectedRevision"
+        ]
+      }
+    },
+    "synchronization": {
+      "transition": {
+        "at": "2026-12-04T17:28:35.709Z",
+        "originalGame": "c436ac3d-25f3-41ce-a9eb-39fbd660da59",
+        "nextGame": "04c34348-6a12-4e4f-ba62-b8b1c74155dd",
+        "nativeOperation": "concede",
+        "explicitNodeSideboard": true,
+        "browserOffline": true,
+        "freshAuthoritativeView": true,
+        "oldGameCommandRejected": true,
+        "automaticGameplayReplays": 0,
+        "pageErrors": []
+      },
+      "termination": {
+        "at": "2026-12-04T17:28:40.308Z",
+        "originalGame": "b785d9a3-e056-4a39-9167-cf80f0c4f43a",
+        "nextGame": null,
+        "nativeOperation": "terminate",
+        "explicitNodeSideboard": false,
+        "browserOffline": true,
+        "freshAuthoritativeView": true,
+        "oldGameCommandRejected": true,
+        "automaticGameplayReplays": 0,
+        "pageErrors": []
+      },
+      "decision-recovery": {
+        "at": "2026-12-04T17:29:16.318Z",
+        "gameId": "78555831-c1c4-45ea-af69-65678e69d7e1",
+        "oneRealNativeQueryIntentionallyMissed": true,
+        "oldControlsDisabled": true,
+        "explicitUIRecovery": true,
+        "lostRecoveryAcknowledgment": false,
+        "sameGameTablePlayer": true,
+        "newPublicGeneration": true,
+        "newDecision": true,
+        "negativeRecoveryContexts": 3,
+        "automaticGameplayReplays": 0,
+        "freshActionAfterRecovery": true,
+        "pageErrors": []
+      },
+      "decision-recovery-lost-ack": {
+        "at": "2026-12-04T17:29:52.181Z",
+        "gameId": "2db28e03-9a08-451b-898e-86acdf2378db",
+        "oneRealNativeQueryIntentionallyMissed": true,
+        "oldControlsDisabled": true,
+        "explicitUIRecovery": false,
+        "lostRecoveryAcknowledgment": true,
+        "sameGameTablePlayer": true,
+        "newPublicGeneration": true,
+        "newDecision": true,
+        "negativeRecoveryContexts": 3,
+        "automaticGameplayReplays": 0,
+        "freshActionAfterRecovery": true,
+        "pageErrors": []
+      },
+      "engine-loss": {
+        "at": "2026-12-04T17:29:57.409Z",
+        "originalGame": "9c082e8b-7d1a-46ea-8635-6d96f2445c31",
+        "actualOwnedServerTerminated": true,
+        "ownedPortsClosed": true,
+        "explicitMatchLoss": true,
+        "oldCommandStatus": 503,
+        "staleControlsDisabled": true,
+        "noReconstruction": true,
+        "automaticGameplayReplays": 0,
+        "mockAvailable": true,
+        "pageErrors": []
+      }
+    },
+    "actualStallRecovery": {
+      "at": "2026-12-04T16:26:21.637Z",
+      "originalGame": "e73bcb7d-56bd-44ac-bebc-a6d4af090b90",
+      "originalCategory": "mana",
+      "originalStatus": "unknown",
+      "sameNativeGame": true,
+      "sameTable": true,
+      "samePlayer": true,
+      "newPublicGeneration": true,
+      "newDecision": true,
+      "freshCategory": "mana",
+      "automaticGameplayReplays": 0,
+      "recovery": {
+        "stage": "restored",
+        "fromSessionId": "00d4c383-6293-4b69-a98d-655196b44ec4",
+        "hadUncertainSubmission": true,
+        "error": null
+      },
+      "freshUIAction": "Play / activate Mountain",
+      "freshActionProducedNewNativeDecision": true
+    },
+    "backendRestart": {
+      "verifiedAt": "2026-12-04T16:32:32.113Z",
+      "gameId": "1d1b8c49-889a-4c1b-8d56-c6a00245d720",
+      "oldCookieRejected": true,
+      "repaired": true,
+      "sameEngineGame": true,
+      "lostReceiptWithoutRetry": true,
+      "gameplayPostsAfterRestart": 0
+    },
+    "advancedNativeDecisions": {
+      "modal": {
+        "verifiedAt": "2026-12-04T17:30:37.736Z",
+        "passed": true,
+        "gameId": "18d80ee9-e4c0-4dac-9214-41908857f63b",
+        "commands": 25,
+        "result": {
+          "spell": "359a69ff-e2e8-465e-af1d-cc57a3e04207",
+          "libraryBefore": 1,
+          "libraryAfter": 0,
+          "modes": [
+            {
+              "prompt": "GAME_CHOOSE_ABILITY: Choose mode (selected 0 of 2, min 2)Cryptic Command [359]",
+              "offered": [
+                "2. Return target permanent to its owner's hand.",
+                "3. Tap all creatures your opponents control.",
+                "4. Draw a card.",
+                "Cancel"
+              ],
+              "response": "3. Tap all creatures your opponents control."
+            },
+            {
+              "prompt": "GAME_CHOOSE_ABILITY: Choose mode (selected 1 of 2, min 2)Cryptic Command [359]",
+              "offered": [
+                "2. Return target permanent to its owner's hand.",
+                "4. Draw a card.",
+                "Cancel"
+              ],
+              "response": "4. Draw a card."
+            }
+          ],
+          "gameId": "18d80ee9-e4c0-4dac-9214-41908857f63b"
+        },
+        "uiChecks": {
+          "hover": true,
+          "pin": true,
+          "keyboard": true,
+          "reducedMotion": true,
+          "mobileWidth": 390,
+          "noGameplayPosts": true
+        },
+        "evidenceSha256": "da316329119a7d57a4fdc7cb01e06192236cf342b01257b0933ef0570b1cdeff"
+      },
+      "phyrexian": {
+        "verifiedAt": "2026-12-04T17:31:24.970Z",
+        "passed": true,
+        "gameId": "95a1b383-ace8-4658-a9e2-75f5bd3ee370",
+        "commands": 32,
+        "result": {
+          "gameId": "95a1b383-ace8-4658-a9e2-75f5bd3ee370",
+          "firstBolt": "42f03be1-3dc6-404b-983e-82f16c37196a",
+          "secondBolt": "da189ba6-4aed-445f-b0e1-1b9278ccb527",
+          "revival": "c741ef3c-1d28-45c2-9a6d-1fad4f7352ce",
+          "surgical": "0ade30e3-04d3-4072-a03e-8bcffffb9d21",
+          "paidLife": 2,
+          "life": 16,
+          "libraryBeforeRevival": 1,
+          "libraryBeforeExtraction": 2,
+          "libraryAfter": 1,
+          "searches": [
+            {
+              "prompt": "GAME_TARGET: Select up to one card named Lightning Bolt in the graveyard of next_p_7c215d",
+              "offered": [
+                "da189ba6-4aed-445f-b0e1-1b9278ccb527"
+              ],
+              "candidates": [
+                {
+                  "id": "da189ba6-4aed-445f-b0e1-1b9278ccb527",
+                  "name": "Lightning Bolt"
+                }
+              ]
+            },
+            {
+              "prompt": "GAME_TARGET: Select card named Lightning Bolt in the hand of next_p_7c215d (selected 0 of 2)",
+              "offered": [
+                "8219d78b-108f-437f-b831-965e0f9fc47b",
+                "20080d08-bfe7-4e2c-978b-80726e0d52c5"
+              ],
+              "candidates": [
+                {
+                  "id": "20080d08-bfe7-4e2c-978b-80726e0d52c5",
+                  "name": "Lightning Bolt"
+                },
+                {
+                  "id": "8219d78b-108f-437f-b831-965e0f9fc47b",
+                  "name": "Lightning Bolt"
+                }
+              ]
+            },
+            {
+              "prompt": "GAME_TARGET: Select card named Lightning Bolt in the hand of next_p_7c215d (selected 1 of 2)",
+              "offered": [
+                "20080d08-bfe7-4e2c-978b-80726e0d52c5"
+              ],
+              "candidates": [
+                {
+                  "id": "20080d08-bfe7-4e2c-978b-80726e0d52c5",
+                  "name": "Lightning Bolt"
+                },
+                {
+                  "id": "8219d78b-108f-437f-b831-965e0f9fc47b",
+                  "name": "Lightning Bolt"
+                }
+              ]
+            },
+            {
+              "prompt": "GAME_TARGET: Select up to one card named Lightning Bolt in the library of next_p_7c215d",
+              "offered": [
+                "42f03be1-3dc6-404b-983e-82f16c37196a"
+              ],
+              "candidates": [
+                {
+                  "id": "42f03be1-3dc6-404b-983e-82f16c37196a",
+                  "name": "Lightning Bolt"
+                }
+              ]
+            }
+          ]
+        },
+        "uiChecks": {
+          "hover": true,
+          "pin": true,
+          "keyboard": true,
+          "reducedMotion": true,
+          "mobileWidth": 390,
+          "noGameplayPosts": true
+        },
+        "evidenceSha256": "3fe76b063194e40b3f7314eb43b7134b645be3ae29616c086919fac83dbd7263"
+      }
+    },
+    "m24Regressions": [
+      {
+        "name": "first",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:43:56.229Z",
+        "commands": 33,
+        "sourceSha256": "5f930273e708a57d5b461c027f0860ac51663b4cce4c1c583646f567336477ec"
+      },
+      {
+        "name": "first-double",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:44:52.039Z",
+        "commands": 63,
+        "sourceSha256": "9a80751b3ffa731e8249b5b0010ab73417fefea65fe4cfaf32c583abf2a999d1"
+      },
+      {
+        "name": "combo",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:45:51.978Z",
+        "commands": 61,
+        "sourceSha256": "c1eb4e843ac3e94375e282c468119ef68267bb87a5fdcf784dd568d0b9b2319c"
+      },
+      {
+        "name": "trample",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:46:43.828Z",
+        "commands": 33,
+        "sourceSha256": "f37a75aa13ba9ce630fb42fdbb5aee49273e4b97ffc61f3e93c80d2ac9c88689"
+      },
+      {
+        "name": "prevent",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:47:35.662Z",
+        "commands": 36,
+        "sourceSha256": "84085696010fd85c5e7e154b26fc1677c8cda5c0ab04bb61b3925f22112f4ad0"
+      },
+      {
+        "name": "targets",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:48:26.757Z",
+        "commands": 40,
+        "sourceSha256": "bcb2019471028e18fcc92ce14cb3ebbc6c18ce9a8e0c78ed0e9186281a92790a"
+      },
+      {
+        "name": "target-partial",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:49:18.372Z",
+        "commands": 43,
+        "sourceSha256": "0b1ec041cadca08cc7cf0fd42c0214852480d37a98d58ea9889aa149c346464d"
+      },
+      {
+        "name": "target-all",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:50:10.462Z",
+        "commands": 48,
+        "sourceSha256": "0b6ceece8c0eff06fbab504dd1e53b030e5fcdf36e81ed03fad907dbeba21eec"
+      },
+      {
+        "name": "repeat",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:51:02.844Z",
+        "commands": 41,
+        "sourceSha256": "9056498bd59c8081abd0e118259a85fdc819cb1716f99d2b894893eb31963545"
+      },
+      {
+        "name": "revise",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:51:53.798Z",
+        "commands": 47,
+        "sourceSha256": "df90e8ca32f6dd7aacb82850b3d1b25bd8706c90f9d73f7b593a8fd8fd0a0f86"
+      },
+      {
+        "name": "replace-exile",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:52:45.879Z",
+        "commands": 48,
+        "sourceSha256": "326b90221693b1320ef742b5f997366076c32f9293fb93f694d85999a6611074"
+      },
+      {
+        "name": "replace-library",
+        "passed": true,
+        "verifiedAt": "2026-12-04T16:53:37.732Z",
+        "commands": 48,
+        "sourceSha256": "68b41bb6bd98d77ef7ca32c9e8f5c9d1ace63af74d18791f6493a72f15df0564"
+      }
+    ],
+    "m25Matches": [
+      {
+        "mode": "three",
+        "started": "2026-12-04T16:58:46.190Z",
+        "finished": "2026-12-04T16:59:14.899Z",
+        "games": 3,
+        "gameIds": [
+          "b656dc03-d1ea-4099-ae88-ae000dd5a332",
+          "941c8cd3-6bb3-4dc4-a10c-47a6d08f196b",
+          "4da45d34-ede9-41ac-a36f-a735bb945c11"
+        ],
+        "result": "next_h_adb65d [1-2], next_p_adb65d [2-1]",
+        "commands": 156,
+        "maxBattlefield": 6,
+        "maxLog": 539,
+        "sourceSha256": "76b38277d4faade1111d816acd2554a8c1f04cb53cd3b8b53ce1669aed39bd9c"
+      },
+      {
+        "mode": "sweep",
+        "started": "2026-12-04T16:59:15.757Z",
+        "finished": "2026-12-04T16:59:36.483Z",
+        "games": 2,
+        "gameIds": [
+          "d84b2cca-44a7-491e-ba42-b65403172c1e",
+          "337ee2ac-fbdf-442d-a6c0-ef1eed5d7207"
+        ],
+        "result": "next_p_adb65d [2-0], next_h_adb65d [0-2]",
+        "commands": 184,
+        "maxBattlefield": 8,
+        "maxLog": 604,
+        "sourceSha256": "a83596854c8a4f9b9d020bd322ab294fe13d80503f51ff6ce91705d27b433693"
+      },
+      {
+        "mode": "computer",
+        "started": "2026-12-04T16:59:37.379Z",
+        "finished": "2026-12-04T17:00:13.457Z",
+        "games": 3,
+        "gameIds": [
+          "5bd9fbb3-2a80-47ce-b83b-e6d7098ed101",
+          "359d291f-dd47-40c4-8e87-2d74d3da07f9",
+          "dce14612-0f6d-4d0f-9d0a-a59afac7a86d"
+        ],
+        "result": "XMage computer [1-2], next_p_adb65d [2-1]",
+        "commands": 349,
+        "maxBattlefield": 15,
+        "maxLog": 1001,
+        "sourceSha256": "a3d955c28d2251a60c85d0969591129f96963201db79c5c35279d70530e86e87"
+      },
+      {
+        "mode": "stress",
+        "started": "2026-12-04T17:00:14.311Z",
+        "finished": "2026-12-04T17:00:54.667Z",
+        "games": 2,
+        "gameIds": [
+          "4ebc2e8a-cc7d-4a29-8384-8cc721b53d30",
+          "f4defabb-ac79-4a75-8420-c280988d3402"
+        ],
+        "result": "next_p_adb65d [0-2], next_h_adb65d [2-0]",
+        "commands": 250,
+        "maxBattlefield": 36,
+        "maxLog": 1001,
+        "sourceSha256": "d98760cd0f34a36dce4a291dff2a2590441b2d433f867b796f4a61c3e78c7ce8"
+      }
+    ],
+    "additionalM25Games": 10,
+    "additionalM25UiDecisions": 939,
+    "nativeDeckValidation": {
+      "verifiedAt": "2026-12-04T17:01:01.012Z",
+      "cases": [
+        {
+          "name": "Too few cards",
+          "list": "20 Mountain",
+          "nativeError": "You (next_p_adb65d) have an invalid deck for the selected Constructed - Modern Format. \n\nDeck: Must contain at least 60 cards: has only 20 cards\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "noGameStarted": true,
+          "repeatIdentical": true,
+          "changedIdPayloadRejected": true,
+          "savedDeckUnchanged": true
+        },
+        {
+          "name": "Too many copies",
+          "list": "55 Mountain\n5 Lightning Bolt",
+          "nativeError": "You (next_p_adb65d) have an invalid deck for the selected Constructed - Modern Format. \n\nLightning Bolt: Too many: 5\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "noGameStarted": true,
+          "repeatIdentical": true,
+          "changedIdPayloadRejected": true,
+          "savedDeckUnchanged": true
+        },
+        {
+          "name": "Too large sideboard",
+          "list": "60 Mountain\nSideboard\n16 Mountain",
+          "nativeError": "You (next_p_adb65d) have an invalid deck for the selected Constructed - Modern Format. \n\nSideboard: Must contain no more than 15 cards : has 16 cards\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "noGameStarted": true,
+          "repeatIdentical": true,
+          "changedIdPayloadRejected": true,
+          "savedDeckUnchanged": true
+        }
+      ],
+      "unknownImportRejected": true,
+      "staleSavedRevisionRejected": true,
+      "saved": {
+        "id": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+        "name": "Modern red starter",
+        "format": "Modern",
+        "description": "Local practice deck; original placeholder artwork. XMage validates format and implementation at start.",
+        "favorite": false,
+        "entries": [
+          {
+            "cardId": "m25-red-0",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-1",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-2",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-3",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-4",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-5",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-6",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-7",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-8",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-mountain",
+            "quantity": 24,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-side-shatter",
+            "quantity": 4,
+            "sideboard": true
+          },
+          {
+            "cardId": "m25-side-goblin",
+            "quantity": 4,
+            "sideboard": true
+          },
+          {
+            "cardId": "m25-mountain",
+            "quantity": 7,
+            "sideboard": true
+          }
+        ],
+        "revision": 1,
+        "updatedAt": "2026-12-04T13:57:37.6141850+00:00"
+      }
+    },
+    "authentication": {
+      "verifiedAt": "2026-12-04T17:31:26.042Z",
+      "unauthorizedRequests": 17,
+      "csrfRejected": true,
+      "originRejected": true,
+      "hostRejected": true,
+      "oversizedRejected": true,
+      "singleUseGrant": true,
+      "httpOnly": true,
+      "refreshAuthenticated": true,
+      "gameplayReplayCount": 0,
+      "errors": []
+    },
+    "negativeDecisions": {
+      "verifiedAt": "2026-12-04T17:28:30.144Z",
+      "gameId": "eab3196a-a162-48e3-94b8-564501ca18aa",
+      "sessionId": "fed9d7c6-78cc-47dd-9f54-a7e5ef6278eb",
+      "rejected": {
+        "stale": true,
+        "wrongPlayer": true,
+        "wrongSession": true,
+        "wrongDecision": true,
+        "wrongGame": true,
+        "unsupportedVersion": true,
+        "inventedChoice": true,
+        "missingContext": true
+      },
+      "unauthenticatedRoutes": 9,
+      "wrongCredentialsRejected": true,
+      "bridgeOriginRejected": true,
+      "hostRejected": true,
+      "apiOriginRejected": true,
+      "oversizedRejected": true,
+      "tokenAbsentFromPayload": true,
+      "viewReconnectsWithoutReplay": 2
+    },
+    "listenerAudit": {
+      "verifiedAt": "2026-12-04T17:34:39.9267637Z",
+      "listeners": [
+        {
+          "port": 5274,
+          "parentPid": 75772,
+          "pid": 44240,
+          "loopback": true,
+          "address": "127.0.0.1",
+          "role": ".NET API",
+          "ownerIsCurrentUser": true
+        },
+        {
+          "port": 4200,
+          "parentPid": 10596,
+          "pid": 68336,
+          "loopback": true,
+          "address": "::1",
+          "role": "Angular dev server",
+          "ownerIsCurrentUser": true
+        },
+        {
+          "port": 57303,
+          "parentPid": 29924,
+          "pid": 69980,
+          "loopback": true,
+          "address": "127.0.0.1",
+          "role": "XMage server",
+          "ownerIsCurrentUser": true
+        },
+        {
+          "port": 17182,
+          "parentPid": 29924,
+          "pid": 69980,
+          "loopback": true,
+          "address": "127.0.0.1",
+          "role": "XMage server",
+          "ownerIsCurrentUser": true
+        },
+        {
+          "port": 17181,
+          "parentPid": 29924,
+          "pid": 69980,
+          "loopback": true,
+          "address": "127.0.0.1",
+          "role": "XMage server",
+          "ownerIsCurrentUser": true
+        },
+        {
+          "port": 5280,
+          "parentPid": 35852,
+          "pid": 36344,
+          "loopback": true,
+          "address": "127.0.0.1",
+          "role": "Java bridge",
+          "ownerIsCurrentUser": true
+        }
+      ]
+    },
+    "mockSmoke": {
+      "passed": true,
+      "transitions": 12,
+      "isolatedStorage": true,
+      "concurrentWithActualEngine": true
+    },
+    "agentReview": {
+      "at": "2026-12-04T14:57:48.897Z",
+      "review": "agent-operated browser; human playtest not performed",
+      "inspectionText": "PINNED CARD×MountainBasic Land  - Mountain{T}: Add {R}.hand · Untapped · You",
+      "escapeCloses": true,
+      "reducedMotion": true,
+      "mobileWidth": 390,
+      "noHorizontalOverflow": true,
+      "gameplayPosts": 0,
+      "pageErrors": []
+    },
+    "humanPlaytest": "not performed",
+    "legacyLifecycle": {
+      "verifiedAt": "2026-12-04T17:23:20.0919042Z",
+      "completedTail": "m26-legacy-tail.log",
+      "legacyNativeServerDisconnect": true,
+      "passed": true,
+      "legacySideboard": true,
+      "originalOrderlyShutdown": true,
+      "supervisorFaults": [
+        "bridge",
+        "server",
+        "supervisor",
+        "stop"
+      ],
+      "idleHeartbeatSeconds": 220,
+      "realEngineFixtures": [
+        "advanced",
+        "stack",
+        "mana",
+        "effects",
+        "triggers",
+        "combat",
+        "smoke",
+        "original-browser-gameplay"
+      ],
+      "legacyBridgeFailStop": true,
+      "completedFirstPortion": "m26-legacy-lifecycle-final.log"
+    },
+    "resourceSampler": {
+      "missingProcessMarkedUnavailable": true,
+      "continuedAfterAttachmentFailure": true,
+      "liveJvmHeapAndGc": true,
+      "verifiedAt": "2026-12-04T17:07:12.4166979Z",
+      "passed": true
+    },
+    "normalServices": {
+      "verifiedAt": "2026-12-04T17:34:32.148Z",
+      "passed": true,
+      "normalLibrary": true,
+      "idleNativeLobby": true,
+      "mockSequence": 1,
+      "testControlDisabled": true,
+      "realStarterDecks": true,
+      "noGameplayPosts": true
+    },
+    "legacyGameplay": [
+      {
+        "name": "m23-turn",
+        "verifiedAt": "2026-12-04T17:13:18.234Z",
+        "commands": 51,
+        "browser": true,
+        "sourceSha256": "6f243ce9e9419797b21ea0576927717d5da68c387d0b19e4697730b7d493177e"
+      },
+      {
+        "name": "m23-stack",
+        "verifiedAt": "2026-12-04T17:13:41.152Z",
+        "commands": 58,
+        "browser": true,
+        "sourceSha256": "1cc30bb007a643315d62ffaf42a5d0053790ef65d0ddc3f99e920a57a7c4c362"
+      },
+      {
+        "name": "m23-mana",
+        "verifiedAt": "2026-12-04T17:14:07.534Z",
+        "commands": 51,
+        "browser": true,
+        "sourceSha256": "098a02e5acb73a3bcf8be55b827c514fb9fee513ccd9a9cf58e9b38cede45118"
+      },
+      {
+        "name": "m23-effects",
+        "verifiedAt": "2026-12-04T17:14:27.774Z",
+        "commands": 38,
+        "browser": false,
+        "sourceSha256": "2cb039a440bd67730a94f3b13b61d1dd490d82c98ccbd4e2bb00af998504195f"
+      },
+      {
+        "name": "m21-triggers",
+        "verifiedAt": "2026-12-04T17:14:46.820Z",
+        "commands": 27,
+        "browser": false,
+        "sourceSha256": "2c0cfca53355531afd190fbae4158e23e69bfddf3ad0f1444097ed0305209689"
+      },
+      {
+        "name": "m21-combat",
+        "verifiedAt": "2026-12-04T17:15:04.758Z",
+        "commands": 27,
+        "browser": false,
+        "sourceSha256": "486898b33fa57cee483788a1e101f4ade0855314482dc67317be61cab30cb675"
+      },
+      {
+        "name": "engine-connection",
+        "verifiedAt": "2026-12-04T17:18:58.042Z",
+        "commands": null,
+        "browser": false,
+        "sourceSha256": "a4b33c27ecd230e9134e67d0de84afce685653f6e9fe4ee5ee10be0a98a78c0f"
+      },
+      {
+        "name": "m2-gameplay",
+        "verifiedAt": "2026-12-04T17:22:56.158Z",
+        "commands": 17,
+        "browser": true,
+        "sourceSha256": "5f8d8937e4c193b954928d5aa8421f1be54bcb90032d9cae6d88182120719ae0"
+      }
+    ],
+    "heartbeat": {
+      "verifiedAt": "2026-12-04T17:22:38.795Z",
+      "gameId": "44fcfc83-a41a-413e-be5b-5554fcd61b17",
+      "idleMilliseconds": 220672,
+      "connected": true,
+      "postIdleActionAuthoritative": true,
+      "restored": false
+    },
+    "supervisorFaults": {
+      "bridge": {
+        "verifiedAt": "2026-12-04T17:09:53.901Z",
+        "action": "bridge",
+        "priorGameId": "4cc77ba2-2578-45ee-b39b-ccc7d35903c7",
+        "priorSessionId": "5b5ba7ee-57ff-4d21-85f6-e16305400566",
+        "allOwnedPortsClosed": true,
+        "apiStatus": 503,
+        "mockAvailable": true,
+        "replayedActions": 0
+      },
+      "server": {
+        "verifiedAt": "2026-12-04T17:10:37.523Z",
+        "action": "server",
+        "priorGameId": "60185b15-31d0-42b4-9d8f-b6640ac32230",
+        "priorSessionId": "906e7874-b7ad-4198-b1d3-53fff866d87b",
+        "allOwnedPortsClosed": true,
+        "apiStatus": 503,
+        "mockAvailable": true,
+        "replayedActions": 0
+      },
+      "supervisor": {
+        "verifiedAt": "2026-12-04T17:11:20.519Z",
+        "action": "supervisor",
+        "priorGameId": "49abc5b0-1a5a-4945-90c7-65ad46d51b70",
+        "priorSessionId": "6bffd2f6-271e-426f-86c1-fb5027f8d25c",
+        "allOwnedPortsClosed": true,
+        "apiStatus": 503,
+        "mockAvailable": true,
+        "replayedActions": 0
+      },
+      "stop": {
+        "verifiedAt": "2026-12-04T17:12:01.224Z",
+        "action": "stop",
+        "priorGameId": "2a10f82a-98b1-4af0-88cb-1c982d840080",
+        "priorSessionId": "5ae57a70-ef8f-4023-bbce-43e931a25bc2",
+        "allOwnedPortsClosed": true,
+        "apiStatus": 503,
+        "mockAvailable": true,
+        "replayedActions": 0
+      }
+    },
+    "invalidSideboardCorrection": {
+      "verifiedAt": "2026-12-04T17:09:08.487Z",
+      "nativeError": "Invalid deck for the selected Constructed - Modern format. \n\nDeck: Must contain at least 60 cards: has only 59 cards\nSideboard: Must contain no more than 15 cards : has 16 cards\n\n\nAdd enough cards and try again!",
+      "reopenedWithNewDecision": true,
+      "validResubmitStartedGame2": true,
+      "explicitLeaveFinished": true
+    },
+    "interruptedAmountRecovery": {
+      "verifiedAt": "2026-12-04T17:14:06.206Z",
+      "browser": "158.0.8127.89",
+      "sessionId": "543a70d1-f3c9-49ba-a32a-32ec019cb5ee",
+      "category": "amount",
+      "interrupted": true,
+      "recovered": true,
+      "decisionPreserved": true,
+      "postRequests": 0,
+      "pageErrors": []
+    }
+  },
+  "soak": {
+    "recordedAt": "2026-12-04T17:29:02.938Z",
+    "directory": "C:/Users/xerio/mtgo2.0/.local/xmage-evidence/m26-soak/2026-12-04T14-48-53-778Z",
+    "status": "finished",
+    "summary": {
+      "started": "2026-12-04T14:48:54.125Z",
+      "durationTargetSeconds": 7200,
+      "minimumGames": 20,
+      "delayMs": 1500,
+      "decks": [
+        "red"
+      ],
+      "opponent": "computer",
+      "games": 25,
+      "matches": [
+        {
+          "at": "2026-12-04T14:57:45.280Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "303f85fd-cb19-42de-b1bd-28119724b13d",
+            "713dd486-d49f-46c6-b1af-37af7bd65779",
+            "858ccb58-e62e-4575-aa2c-7e2332bf089b"
+          ],
+          "games": 3,
+          "result": "XMage computer [2-1], next_p_14f117 [1-2]",
+          "scores": [
+            {
+              "playerId": "951fe5bc-f668-47ea-87d4-fee5ffd188b7",
+              "name": "XMage computer",
+              "wins": 2
+            },
+            {
+              "playerId": "f86212d7-297a-4dd6-8763-738ac3604eb0",
+              "name": "next_p_14f117",
+              "wins": 1
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:06:42.872Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "6d09183e-936e-4bb0-a8ba-c0ca889deadc",
+            "de1184fc-ada6-451d-a716-4914052f21c4",
+            "c3603fe3-75d1-4c3d-b6dc-bc412f178edf"
+          ],
+          "games": 3,
+          "result": "next_p_14f117 [1-2], XMage computer [2-1]",
+          "scores": [
+            {
+              "playerId": "a4613f18-1269-4748-b205-18bee8a3a7b7",
+              "name": "next_p_14f117",
+              "wins": 1
+            },
+            {
+              "playerId": "f986cdd3-278c-47b3-8161-ddafc8eeadc6",
+              "name": "XMage computer",
+              "wins": 2
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:12:45.955Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "2e292b9b-8a19-4d97-a842-c893cc2817f1",
+            "2b2e2d1a-26c1-4b68-b597-ddf22005a00e"
+          ],
+          "games": 2,
+          "result": "next_p_14f117 [0-2], XMage computer [2-0]",
+          "scores": [
+            {
+              "playerId": "f702927e-6445-4452-8742-3a6b8f1e59d3",
+              "name": "next_p_14f117",
+              "wins": 0
+            },
+            {
+              "playerId": "01b3a41a-9ed4-43c9-865f-890e2881dbc4",
+              "name": "XMage computer",
+              "wins": 2
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:22:28.853Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "d00a3e4a-e21c-4a7e-85c9-8cbc59fd08b3",
+            "195c33ec-286d-47bc-89f4-5505553ddc91",
+            "21aa7297-4c73-4148-8534-9bfb86f97de5"
+          ],
+          "games": 3,
+          "result": "XMage computer [2-1], next_p_14f117 [1-2]",
+          "scores": [
+            {
+              "playerId": "cf3b0ba2-a659-4378-aaf8-044f3a9076f7",
+              "name": "XMage computer",
+              "wins": 2
+            },
+            {
+              "playerId": "243fba8b-2e61-4b02-a46b-25b991028d6d",
+              "name": "next_p_14f117",
+              "wins": 1
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:31:26.734Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "e28f1122-991f-4c53-8d5e-4f8097bb0bf2",
+            "d2ce32f8-fd9b-4664-ab12-44254b944cdd",
+            "c42b6663-eda3-4b3d-8811-5002b7e949a6"
+          ],
+          "games": 3,
+          "result": "next_p_14f117 [2-1], XMage computer [1-2]",
+          "scores": [
+            {
+              "playerId": "448772b7-68ba-4750-bd3f-a730a74e1b7a",
+              "name": "next_p_14f117",
+              "wins": 2
+            },
+            {
+              "playerId": "a49c2b22-d46c-47b0-be55-6f53bf7b1ee1",
+              "name": "XMage computer",
+              "wins": 1
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:36:16.268Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "4cefa7b3-3c11-4e9f-83ae-b04ea14260dc",
+            "2b60fe3e-981e-4ab1-9efc-3e6be964beaa"
+          ],
+          "games": 2,
+          "result": "XMage computer [2-0], next_p_14f117 [0-2]",
+          "scores": [
+            {
+              "playerId": "00438099-1a0c-48ca-a00e-5d3132bb5cc8",
+              "name": "XMage computer",
+              "wins": 2
+            },
+            {
+              "playerId": "cec04df8-75ff-40cd-89b8-adf8f5d535ea",
+              "name": "next_p_14f117",
+              "wins": 0
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:45:20.234Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "c92b66e9-a0dc-4320-87b1-b8e0e7adbcf6",
+            "064f43e7-50f2-4d40-92ee-55b1a6d8e7bb",
+            "6a995dd7-6372-4b15-a394-2e2da7af41ba"
+          ],
+          "games": 3,
+          "result": "next_p_14f117 [1-2], XMage computer [2-1]",
+          "scores": [
+            {
+              "playerId": "fb1be426-bf0b-48f3-bdce-f55460b8c2e3",
+              "name": "next_p_14f117",
+              "wins": 1
+            },
+            {
+              "playerId": "c0a4bf4d-7715-4108-a399-88296a622cba",
+              "name": "XMage computer",
+              "wins": 2
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T15:55:29.718Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "7fc5c764-0452-4d06-96f7-37fcd94b0869",
+            "d7e31fed-8fab-461f-a2c1-6a637a54df9d",
+            "2405db76-de00-4461-a3cc-cffe45a40c36"
+          ],
+          "games": 3,
+          "result": "next_p_14f117 [1-2], XMage computer [2-1]",
+          "scores": [
+            {
+              "playerId": "b628e5d2-2b6d-4395-af1a-c5d2aaa641b9",
+              "name": "next_p_14f117",
+              "wins": 1
+            },
+            {
+              "playerId": "82983951-a4be-488d-952d-baebe881d2f6",
+              "name": "XMage computer",
+              "wins": 2
+            }
+          ]
+        },
+        {
+          "at": "2026-12-04T16:06:36.662Z",
+          "deck": "Modern red starter",
+          "deckId": "3a6637f9-d624-418e-ba95-a6a770d72a34",
+          "revision": 1,
+          "gameIds": [
+            "8d5822c7-9a62-4451-b2e4-4b1bfa5dd89f",
+            "cac544bf-047f-4d76-82e2-106c41417996",
+            "993fd619-6401-4aab-aa81-803b1d159794"
+          ],
+          "games": 3,
+          "result": "XMage computer [2-1], next_p_14f117 [1-2]",
+          "scores": [
+            {
+              "playerId": "9f608521-b58b-4fdc-bb97-3b425d0823c8",
+              "name": "XMage computer",
+              "wins": 2
+            },
+            {
+              "playerId": "ae32aae7-1f7e-4a73-8044-e8793d8a130b",
+              "name": "next_p_14f117",
+              "wins": 1
+            }
+          ]
+        }
+      ],
+      "acceptedDecisions": 2902,
+      "definiteRejections": 0,
+      "metrics": 533,
+      "pageErrors": [],
+      "unsupported": [],
+      "maxBattlefield": 19,
+      "maximumLog": 1001,
+      "refreshes": 1,
+      "offlineRecoveries": 5,
+      "automaticGameplayReplays": 0,
+      "passed": false,
+      "error": "No fresh authoritative decision: Engine confirmation timed out; synchronize. Do not automatically retry.",
+      "finished": "2026-12-04T16:14:37.711Z",
+      "elapsedSeconds": 5143.586
+    },
+    "uniqueCompletedGameIds": 25,
+    "acceptedCommandRows": 2902,
+    "metrics": {
+      "observations": 533,
+      "successful": 533,
+      "errors": [],
+      "inputToAuthoritativeMs": {
+        "samples": 2901,
+        "min": 5.099999904632568,
+        "p50": 25.600000143051147,
+        "p95": 64.79999995231628,
+        "p99": 115.5,
+        "max": 3094.2000000476837
+      },
+      "sseToDomFrameMs": {
+        "samples": 13380,
+        "min": 0.5999999046325684,
+        "p50": 3.299999952316284,
+        "p95": 5.599999904632568,
+        "p99": 6.8999998569488525,
+        "max": 48.299999952316284
+      },
+      "uncorrelatedCommands": 1,
+      "raf": {
+        "weightedFps": 239.60877128318555,
+        "intervalP95Ms": {
+          "samples": 533,
+          "min": 4.2999999998137355,
+          "p50": 4.300000000046566,
+          "p95": 4.300000000279397,
+          "p99": 4.400000000139698,
+          "max": 429.80000000000007
+        },
+        "maximumFrameMs": 429.80000000000007
+      },
+      "browser": {
+        "JSHeapUsedSize": {
+          "samples": 533,
+          "min": 4786308,
+          "p50": 7398000,
+          "p95": 8568092,
+          "p99": 9088156,
+          "max": 10081832,
+          "first": 4786308,
+          "last": 7878916
+        },
+        "JSHeapTotalSize": {
+          "samples": 533,
+          "min": 6955008,
+          "p50": 10694656,
+          "p95": 13770752,
+          "p99": 14102528,
+          "max": 16986112,
+          "first": 7933952,
+          "last": 10694656
+        },
+        "Nodes": {
+          "samples": 533,
+          "min": 697,
+          "p50": 2032,
+          "p95": 2944,
+          "p99": 3069,
+          "max": 3378,
+          "first": 697,
+          "last": 2360
+        },
+        "Documents": {
+          "samples": 533,
+          "min": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 6,
+          "first": 6,
+          "last": 1
+        },
+        "JSEventListeners": {
+          "samples": 533,
+          "min": 125,
+          "p50": 189,
+          "p95": 307,
+          "p99": 457,
+          "max": 641,
+          "first": 180,
+          "last": 148
+        },
+        "pendingClientCommands": {
+          "samples": 533,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 1,
+          "max": 1,
+          "first": 0,
+          "last": 0
+        }
+      },
+      "bridge": {
+        "heapUsedBytes": {
+          "samples": 533,
+          "min": 41119448,
+          "p50": 149604336,
+          "p95": 653159888,
+          "p99": 703491536,
+          "max": 739875712,
+          "first": 231579056,
+          "last": 48006736
+        },
+        "heapCommittedBytes": {
+          "samples": 533,
+          "min": 234881024,
+          "p50": 318767104,
+          "p95": 1207959552,
+          "p99": 1207959552,
+          "max": 1207959552,
+          "first": 285212672,
+          "last": 285212672
+        },
+        "gcCollections": {
+          "samples": 533,
+          "min": 22,
+          "p50": 84,
+          "p95": 139,
+          "p99": 144,
+          "max": 147,
+          "first": 22,
+          "last": 147
+        },
+        "gcMilliseconds": {
+          "samples": 533,
+          "min": 105,
+          "p50": 283,
+          "p95": 418,
+          "p99": 430,
+          "max": 434,
+          "first": 105,
+          "last": 434
+        },
+        "threads": {
+          "samples": 533,
+          "min": 45,
+          "p50": 49,
+          "p95": 76,
+          "p99": 82,
+          "max": 83,
+          "first": 80,
+          "last": 45
+        },
+        "callbacks": {
+          "samples": 533,
+          "min": 11,
+          "p50": 7325,
+          "p95": 13973,
+          "p99": 14503,
+          "max": 14503,
+          "first": 11,
+          "last": 14503
+        },
+        "duplicateCallbacks": {
+          "samples": 533,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "first": 0,
+          "last": 0
+        },
+        "projections": {
+          "samples": 533,
+          "min": 2,
+          "p50": 10202,
+          "p95": 19485,
+          "p99": 20234,
+          "max": 20234,
+          "first": 2,
+          "last": 20234
+        },
+        "coalescedProjections": {
+          "samples": 533,
+          "min": 0,
+          "p50": 1,
+          "p95": 3,
+          "p99": 3,
+          "max": 3,
+          "first": 0,
+          "last": 3
+        },
+        "subscriptions": {
+          "samples": 533,
+          "min": 0,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 2,
+          "first": 0,
+          "last": 1
+        },
+        "queueDepth": {
+          "samples": 533,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "first": 0,
+          "last": 0
+        },
+        "pendingCommands": {
+          "samples": 533,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 1,
+          "max": 1,
+          "first": 0,
+          "last": 0
+        },
+        "commandQueueDepth": {
+          "samples": 533,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "first": 0,
+          "last": 0
+        },
+        "receipts": {
+          "samples": 533,
+          "min": 0,
+          "p50": 256,
+          "p95": 256,
+          "p99": 256,
+          "max": 256,
+          "first": 0,
+          "last": 256
+        },
+        "receiptCharacters": {
+          "samples": 533,
+          "min": 0,
+          "p50": 10079400,
+          "p95": 13024905,
+          "p99": 14136632,
+          "max": 14445274,
+          "first": 0,
+          "last": 9047963
+        },
+        "matchReceipts": {
+          "samples": 533,
+          "min": 0,
+          "p50": 6,
+          "p95": 11,
+          "p99": 11,
+          "max": 11,
+          "first": 0,
+          "last": 11
+        },
+        "retainedLog": {
+          "samples": 533,
+          "min": 6,
+          "p50": 548,
+          "p95": 1000,
+          "p99": 1000,
+          "max": 1000,
+          "first": 8,
+          "last": 813
+        }
+      },
+      "api": {
+        "managedBytes": {
+          "samples": 533,
+          "min": 5945432,
+          "p50": 12286576,
+          "p95": 18881608,
+          "p99": 20807096,
+          "max": 24808784,
+          "first": 14264224,
+          "last": 10993544
+        },
+        "privateBytes": {
+          "samples": 533,
+          "min": 56909824,
+          "p50": 65908736,
+          "p95": 72015872,
+          "p99": 76279808,
+          "max": 77418496,
+          "first": 59998208,
+          "last": 65290240
+        },
+        "gen0Collections": {
+          "samples": 533,
+          "min": 741,
+          "p50": 1554,
+          "p95": 2281,
+          "p99": 2357,
+          "max": 2386,
+          "first": 741,
+          "last": 2386
+        },
+        "gen1Collections": {
+          "samples": 533,
+          "min": 352,
+          "p50": 812,
+          "p95": 1245,
+          "p99": 1285,
+          "max": 1285,
+          "first": 352,
+          "last": 1285
+        },
+        "gen2Collections": {
+          "samples": 533,
+          "min": 349,
+          "p50": 792,
+          "p95": 1174,
+          "p99": 1214,
+          "max": 1214,
+          "first": 349,
+          "last": 1214
+        },
+        "subscriptions": {
+          "samples": 533,
+          "min": 0,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 2,
+          "first": 0,
+          "last": 1
+        }
+      },
+      "processes": {
+        "api": {
+          "pids": [
+            71336
+          ],
+          "samples": 303,
+          "firstAt": "2026-12-04T14:49:08.7141366Z",
+          "lastAt": "2026-12-04T16:14:26.6504495Z",
+          "resources": {
+            "privateBytes": {
+              "samples": 303,
+              "min": 55291904,
+              "p50": 64565248,
+              "p95": 70955008,
+              "p99": 74887168,
+              "max": 75984896,
+              "first": 57794560,
+              "last": 63221760
+            },
+            "workingSet": {
+              "samples": 303,
+              "min": 109801472,
+              "p50": 118775808,
+              "p95": 125251584,
+              "p99": 128598016,
+              "max": 129413120,
+              "first": 111689728,
+              "last": 117268480
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "heapCommittedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "handles": {
+              "samples": 303,
+              "min": 574,
+              "p50": 580,
+              "p95": 589,
+              "p99": 593,
+              "max": 595,
+              "first": 575,
+              "last": 582
+            },
+            "threads": {
+              "samples": 303,
+              "min": 51,
+              "p50": 53,
+              "p95": 54,
+              "p99": 55,
+              "max": 55,
+              "first": 53,
+              "last": 53
+            },
+            "tcpConnections": {
+              "samples": 303,
+              "min": 7,
+              "p50": 9,
+              "p95": 11,
+              "p99": 11,
+              "max": 12,
+              "first": 11,
+              "last": 9
+            },
+            "established": {
+              "samples": 303,
+              "min": 5,
+              "p50": 6,
+              "p95": 7,
+              "p99": 7,
+              "max": 8,
+              "first": 7,
+              "last": 6
+            }
+          },
+          "warmedResources": {
+            "privateBytes": {
+              "samples": 267,
+              "min": 57831424,
+              "p50": 64598016,
+              "p95": 70455296,
+              "p99": 74928128,
+              "max": 75984896,
+              "first": 70299648,
+              "last": 63221760
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "handles": {
+              "samples": 267,
+              "min": 575,
+              "p50": 580,
+              "p95": 589,
+              "p99": 594,
+              "max": 595,
+              "first": 592,
+              "last": 582
+            },
+            "threads": {
+              "samples": 267,
+              "min": 51,
+              "p50": 53,
+              "p95": 54,
+              "p99": 55,
+              "max": 55,
+              "first": 55,
+              "last": 53
+            },
+            "established": {
+              "samples": 267,
+              "min": 5,
+              "p50": 6,
+              "p95": 7,
+              "p99": 7,
+              "max": 8,
+              "first": 6,
+              "last": 6
+            }
+          },
+          "gc": null,
+          "tenMinuteBuckets": [
+            {
+              "fromMinute": 0,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 55291904,
+                "p50": 61530112,
+                "p95": 72957952,
+                "p99": 73674752,
+                "max": 73674752,
+                "first": 57794560,
+                "last": 70086656
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 10,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 59678720,
+                "p50": 67297280,
+                "p95": 75554816,
+                "p99": 75984896,
+                "max": 75984896,
+                "first": 70299648,
+                "last": 67231744
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 20,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 63213568,
+                "p50": 64712704,
+                "p95": 68485120,
+                "p99": 68571136,
+                "max": 68571136,
+                "first": 67231744,
+                "last": 63995904
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 30,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 62726144,
+                "p50": 64294912,
+                "p95": 68587520,
+                "p99": 68702208,
+                "max": 68702208,
+                "first": 63377408,
+                "last": 63426560
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 40,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 63135744,
+                "p50": 64565248,
+                "p95": 68911104,
+                "p99": 68911104,
+                "max": 68911104,
+                "first": 63377408,
+                "last": 63901696
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 50,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 58015744,
+                "p50": 62967808,
+                "p95": 64860160,
+                "p99": 65347584,
+                "max": 65347584,
+                "first": 64008192,
+                "last": 64647168
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 60,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 57831424,
+                "p50": 63868928,
+                "p95": 69730304,
+                "p99": 70455296,
+                "max": 70455296,
+                "first": 64753664,
+                "last": 63709184
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 70,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 58134528,
+                "p50": 65912832,
+                "p95": 70131712,
+                "p99": 70283264,
+                "max": 70283264,
+                "first": 65970176,
+                "last": 70283264
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            },
+            {
+              "fromMinute": 80,
+              "samples": 20,
+              "privateBytes": {
+                "samples": 20,
+                "min": 61317120,
+                "p50": 68284416,
+                "p95": 70955008,
+                "p99": 71970816,
+                "max": 71970816,
+                "first": 70221824,
+                "last": 63221760
+              },
+              "heapUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              },
+              "metaspaceUsedBytes": {
+                "samples": 0,
+                "min": null,
+                "p50": null,
+                "p95": null,
+                "p99": null,
+                "max": null,
+                "first": null,
+                "last": null
+              }
+            }
+          ]
+        },
+        "bridge": {
+          "pids": [
+            75240
+          ],
+          "samples": 303,
+          "firstAt": "2026-12-04T14:49:08.7141366Z",
+          "lastAt": "2026-12-04T16:14:26.6504495Z",
+          "resources": {
+            "privateBytes": {
+              "samples": 303,
+              "min": 705331200,
+              "p50": 836415488,
+              "p95": 1753587712,
+              "p99": 1753853952,
+              "max": 1753923584,
+              "first": 799375360,
+              "last": 802185216
+            },
+            "workingSet": {
+              "samples": 303,
+              "min": 626802688,
+              "p50": 747233280,
+              "p95": 1426661376,
+              "p99": 1432657920,
+              "max": 1435521024,
+              "first": 690909184,
+              "last": 722624512
+            },
+            "heapUsedBytes": {
+              "samples": 303,
+              "min": 42205184,
+              "p50": 170573824,
+              "p95": 673989632,
+              "p99": 717440000,
+              "max": 752134144,
+              "first": 84885504,
+              "last": 59145216
+            },
+            "heapCommittedBytes": {
+              "samples": 303,
+              "min": 234881024,
+              "p50": 318767104,
+              "p95": 1207959552,
+              "p99": 1207959552,
+              "max": 1207959552,
+              "first": 318767104,
+              "last": 285212672
+            },
+            "metaspaceUsedBytes": {
+              "samples": 303,
+              "min": 271664128,
+              "p50": 273377280,
+              "p95": 273429504,
+              "p99": 273430528,
+              "max": 273430528,
+              "first": 271664128,
+              "last": 273430528
+            },
+            "handles": {
+              "samples": 303,
+              "min": 881,
+              "p50": 894,
+              "p95": 976,
+              "p99": 986,
+              "max": 1000,
+              "first": 997,
+              "last": 881
+            },
+            "threads": {
+              "samples": 303,
+              "min": 84,
+              "p50": 89,
+              "p95": 121,
+              "p99": 124,
+              "max": 129,
+              "first": 126,
+              "last": 84
+            },
+            "tcpConnections": {
+              "samples": 303,
+              "min": 10,
+              "p50": 13,
+              "p95": 14,
+              "p99": 14,
+              "max": 15,
+              "first": 15,
+              "last": 11
+            },
+            "established": {
+              "samples": 303,
+              "min": 5,
+              "p50": 7,
+              "p95": 8,
+              "p99": 8,
+              "max": 8,
+              "first": 8,
+              "last": 6
+            }
+          },
+          "warmedResources": {
+            "privateBytes": {
+              "samples": 267,
+              "min": 764747776,
+              "p50": 836857856,
+              "p95": 1753653248,
+              "p99": 1753853952,
+              "max": 1753923584,
+              "first": 1682264064,
+              "last": 802185216
+            },
+            "heapUsedBytes": {
+              "samples": 267,
+              "min": 48999424,
+              "p50": 174621696,
+              "p95": 673989632,
+              "p99": 719495168,
+              "max": 752134144,
+              "first": 217885696,
+              "last": 59145216
+            },
+            "handles": {
+              "samples": 267,
+              "min": 881,
+              "p50": 894,
+              "p95": 947,
+              "p99": 956,
+              "max": 957,
+              "first": 957,
+              "last": 881
+            },
+            "threads": {
+              "samples": 267,
+              "min": 84,
+              "p50": 88,
+              "p95": 112,
+              "p99": 115,
+              "max": 116,
+              "first": 116,
+              "last": 84
+            },
+            "established": {
+              "samples": 267,
+              "min": 5,
+              "p50": 7,
+              "p95": 8,
+              "p99": 8,
+              "max": 8,
+              "first": 7,
+              "last": 6
+            }
+          },
+          "gc": {
+            "YGC": 74,
+            "YGCT": 0.24100000000000002,
+            "FGC": 0,
+            "FGCT": 0,
+            "CGC": 50,
+            "CGCT": 0.08,
+            "GCT": 0.32
+          },
+          "tenMinuteBuckets": [
+            {
+              "fromMinute": 0,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 705331200,
+                "p50": 767418368,
+                "p95": 1697017856,
+                "p99": 1706971136,
+                "max": 1706971136,
+                "first": 799375360,
+                "last": 1681997824
+              },
+              "heapUsedBytes": {
+                "samples": 36,
+                "min": 42205184,
+                "p50": 128530432,
+                "p95": 691923968,
+                "p99": 714869760,
+                "max": 714869760,
+                "first": 84885504,
+                "last": 177399808
+              },
+              "metaspaceUsedBytes": {
+                "samples": 36,
+                "min": 271664128,
+                "p50": 272882688,
+                "p95": 273181696,
+                "p99": 273182720,
+                "max": 273182720,
+                "first": 271664128,
+                "last": 273182720
+              }
+            },
+            {
+              "fromMinute": 10,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 765259776,
+                "p50": 802222080,
+                "p95": 1706840064,
+                "p99": 1706840064,
+                "max": 1706840064,
+                "first": 1682264064,
+                "last": 802525184
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 51375104,
+                "p50": 154478592,
+                "p95": 640428032,
+                "p99": 699058176,
+                "max": 699058176,
+                "first": 217885696,
+                "last": 189466624
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 273184768,
+                "p50": 273241088,
+                "p95": 273310720,
+                "p99": 273310720,
+                "max": 273310720,
+                "first": 273184768,
+                "last": 273310720
+              }
+            },
+            {
+              "fromMinute": 20,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 802054144,
+                "p50": 1734340608,
+                "p95": 1740206080,
+                "p99": 1744916480,
+                "max": 1744916480,
+                "first": 1710784512,
+                "last": 802054144
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 74852352,
+                "p50": 258153472,
+                "p95": 712389632,
+                "p99": 731794432,
+                "max": 731794432,
+                "first": 74852352,
+                "last": 115812352
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 273319936,
+                "p50": 273334272,
+                "p95": 273339392,
+                "p99": 273339392,
+                "max": 273339392,
+                "first": 273319936,
+                "last": 273339392
+              }
+            },
+            {
+              "fromMinute": 30,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 801972224,
+                "p50": 1753587712,
+                "p95": 1753853952,
+                "p99": 1753853952,
+                "max": 1753853952,
+                "first": 802054144,
+                "last": 1753853952
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 69925888,
+                "p50": 184786944,
+                "p95": 648167424,
+                "p99": 712111104,
+                "max": 712111104,
+                "first": 184786944,
+                "last": 548712448
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 273339392,
+                "p50": 273346560,
+                "p95": 273348608,
+                "p99": 273349632,
+                "max": 273349632,
+                "first": 273339392,
+                "last": 273349632
+              }
+            },
+            {
+              "fromMinute": 40,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 764747776,
+                "p50": 793456640,
+                "p95": 1753853952,
+                "p99": 1753923584,
+                "max": 1753923584,
+                "first": 1753853952,
+                "last": 1736007680
+              },
+              "heapUsedBytes": {
+                "samples": 36,
+                "min": 48999424,
+                "p50": 134845440,
+                "p95": 616306688,
+                "p99": 673989632,
+                "max": 673989632,
+                "first": 616306688,
+                "last": 279815168
+              },
+              "metaspaceUsedBytes": {
+                "samples": 36,
+                "min": 273349632,
+                "p50": 273387520,
+                "p95": 273389568,
+                "p99": 273389568,
+                "max": 273389568,
+                "first": 273349632,
+                "last": 273389568
+              }
+            },
+            {
+              "fromMinute": 50,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 793698304,
+                "p50": 829898752,
+                "p95": 1736302592,
+                "p99": 1736302592,
+                "max": 1736302592,
+                "first": 1736007680,
+                "last": 795619328
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 53860352,
+                "p50": 199400448,
+                "p95": 712335360,
+                "p99": 719495168,
+                "max": 719495168,
+                "first": 355229696,
+                "last": 53860352
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 273389568,
+                "p50": 273395712,
+                "p95": 273413120,
+                "p99": 273413120,
+                "max": 273413120,
+                "first": 273389568,
+                "last": 273413120
+              }
+            },
+            {
+              "fromMinute": 60,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 795619328,
+                "p50": 1738231808,
+                "p95": 1738817536,
+                "p99": 1739493376,
+                "max": 1739493376,
+                "first": 795619328,
+                "last": 814043136
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 57793536,
+                "p50": 242796544,
+                "p95": 690276352,
+                "p99": 705478656,
+                "max": 705478656,
+                "first": 112589824,
+                "last": 83601408
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 273413120,
+                "p50": 273423360,
+                "p95": 273426432,
+                "p99": 273427456,
+                "max": 273427456,
+                "first": 273413120,
+                "last": 273427456
+              }
+            },
+            {
+              "fromMinute": 70,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 796901376,
+                "p50": 814043136,
+                "p95": 1740615680,
+                "p99": 1740615680,
+                "max": 1740615680,
+                "first": 814043136,
+                "last": 1740615680
+              },
+              "heapUsedBytes": {
+                "samples": 36,
+                "min": 55140352,
+                "p50": 158306304,
+                "p95": 678118400,
+                "p99": 717440000,
+                "max": 717440000,
+                "first": 138678272,
+                "last": 306317312
+              },
+              "metaspaceUsedBytes": {
+                "samples": 36,
+                "min": 273427456,
+                "p50": 273427456,
+                "p95": 273429504,
+                "p99": 273429504,
+                "max": 273429504,
+                "first": 273427456,
+                "last": 273429504
+              }
+            },
+            {
+              "fromMinute": 80,
+              "samples": 20,
+              "privateBytes": {
+                "samples": 20,
+                "min": 801214464,
+                "p50": 836575232,
+                "p95": 1743818752,
+                "p99": 1743818752,
+                "max": 1743818752,
+                "first": 1740615680,
+                "last": 802185216
+              },
+              "heapUsedBytes": {
+                "samples": 20,
+                "min": 59145216,
+                "p50": 174444544,
+                "p95": 675339264,
+                "p99": 752134144,
+                "max": 752134144,
+                "first": 344042496,
+                "last": 59145216
+              },
+              "metaspaceUsedBytes": {
+                "samples": 20,
+                "min": 273429504,
+                "p50": 273430528,
+                "p95": 273430528,
+                "p99": 273430528,
+                "max": 273430528,
+                "first": 273429504,
+                "last": 273430528
+              }
+            }
+          ]
+        },
+        "engine": {
+          "pids": [
+            61904
+          ],
+          "samples": 303,
+          "firstAt": "2026-12-04T14:49:08.7141366Z",
+          "lastAt": "2026-12-04T16:14:26.6504495Z",
+          "resources": {
+            "privateBytes": {
+              "samples": 303,
+              "min": 997601280,
+              "p50": 1099546624,
+              "p95": 1104150528,
+              "p99": 1105666048,
+              "max": 1105666048,
+              "first": 1098960896,
+              "last": 997601280
+            },
+            "workingSet": {
+              "samples": 303,
+              "min": 932044800,
+              "p50": 1031487488,
+              "p95": 1037651968,
+              "p99": 1038802944,
+              "max": 1038802944,
+              "first": 1030877184,
+              "last": 932044800
+            },
+            "heapUsedBytes": {
+              "samples": 303,
+              "min": 147863552,
+              "p50": 289136640,
+              "p95": 417494016,
+              "p99": 426387456,
+              "max": 430273536,
+              "first": 191095808,
+              "last": 277545984
+            },
+            "heapCommittedBytes": {
+              "samples": 303,
+              "min": 479199232,
+              "p50": 479199232,
+              "p95": 479199232,
+              "p99": 479199232,
+              "max": 479199232,
+              "first": 479199232,
+              "last": 479199232
+            },
+            "metaspaceUsedBytes": {
+              "samples": 303,
+              "min": 289282048,
+              "p50": 289548288,
+              "p95": 289761280,
+              "p99": 289768448,
+              "max": 289768448,
+              "first": 289317888,
+              "last": 289768448
+            },
+            "handles": {
+              "samples": 303,
+              "min": 744,
+              "p50": 764,
+              "p95": 785,
+              "p99": 798,
+              "max": 817,
+              "first": 817,
+              "last": 744
+            },
+            "threads": {
+              "samples": 303,
+              "min": 71,
+              "p50": 76,
+              "p95": 84,
+              "p99": 88,
+              "max": 93,
+              "first": 93,
+              "last": 71
+            },
+            "tcpConnections": {
+              "samples": 303,
+              "min": 7,
+              "p50": 8,
+              "p95": 8,
+              "p99": 9,
+              "max": 9,
+              "first": 9,
+              "last": 7
+            },
+            "established": {
+              "samples": 303,
+              "min": 4,
+              "p50": 5,
+              "p95": 5,
+              "p99": 5,
+              "max": 5,
+              "first": 5,
+              "last": 4
+            }
+          },
+          "warmedResources": {
+            "privateBytes": {
+              "samples": 267,
+              "min": 997601280,
+              "p50": 1101651968,
+              "p95": 1104150528,
+              "p99": 1105666048,
+              "max": 1105666048,
+              "first": 1076461568,
+              "last": 997601280
+            },
+            "heapUsedBytes": {
+              "samples": 267,
+              "min": 147863552,
+              "p50": 293505024,
+              "p95": 416958464,
+              "p99": 426265600,
+              "max": 430273536,
+              "first": 387098624,
+              "last": 277545984
+            },
+            "handles": {
+              "samples": 267,
+              "min": 744,
+              "p50": 764,
+              "p95": 781,
+              "p99": 786,
+              "max": 796,
+              "first": 763,
+              "last": 744
+            },
+            "threads": {
+              "samples": 267,
+              "min": 71,
+              "p50": 76,
+              "p95": 80,
+              "p99": 81,
+              "max": 84,
+              "first": 77,
+              "last": 71
+            },
+            "established": {
+              "samples": 267,
+              "min": 4,
+              "p50": 5,
+              "p95": 5,
+              "p99": 5,
+              "max": 5,
+              "first": 5,
+              "last": 4
+            }
+          },
+          "gc": {
+            "YGC": 176,
+            "YGCT": 0.3640000000000001,
+            "FGC": 0,
+            "FGCT": 0,
+            "CGC": 78,
+            "CGCT": 0.247,
+            "GCT": 0.6109999999999999
+          },
+          "tenMinuteBuckets": [
+            {
+              "fromMinute": 0,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 1013563392,
+                "p50": 1062252544,
+                "p95": 1099227136,
+                "p99": 1099546624,
+                "max": 1099546624,
+                "first": 1098960896,
+                "last": 1076645888
+              },
+              "heapUsedBytes": {
+                "samples": 36,
+                "min": 153809920,
+                "p50": 270117888,
+                "p95": 426387456,
+                "p99": 427568128,
+                "max": 427568128,
+                "first": 191095808,
+                "last": 211458048
+              },
+              "metaspaceUsedBytes": {
+                "samples": 36,
+                "min": 289282048,
+                "p50": 289317888,
+                "p95": 289390592,
+                "p99": 289393664,
+                "max": 289393664,
+                "first": 289317888,
+                "last": 289337344
+              }
+            },
+            {
+              "fromMinute": 10,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 1076375552,
+                "p50": 1079525376,
+                "p95": 1084678144,
+                "p99": 1086689280,
+                "max": 1086689280,
+                "first": 1076461568,
+                "last": 1086689280
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 161764352,
+                "p50": 329826304,
+                "p95": 420270080,
+                "p99": 421284864,
+                "max": 421284864,
+                "first": 387098624,
+                "last": 331968512
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 289308672,
+                "p50": 289368064,
+                "p95": 289382400,
+                "p99": 289382400,
+                "max": 289382400,
+                "first": 289338368,
+                "last": 289311744
+              }
+            },
+            {
+              "fromMinute": 20,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 1086853120,
+                "p50": 1088090112,
+                "p95": 1089609728,
+                "p99": 1089609728,
+                "max": 1089609728,
+                "first": 1086853120,
+                "last": 1089523712
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 159622144,
+                "p50": 290270208,
+                "p95": 412617728,
+                "p99": 415204352,
+                "max": 415204352,
+                "first": 377581568,
+                "last": 402797568
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 289316864,
+                "p50": 289352704,
+                "p95": 289387520,
+                "p99": 289387520,
+                "max": 289387520,
+                "first": 289316864,
+                "last": 289387520
+              }
+            },
+            {
+              "fromMinute": 30,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 1089347584,
+                "p50": 1090072576,
+                "p95": 1092472832,
+                "p99": 1092472832,
+                "max": 1092472832,
+                "first": 1089691648,
+                "last": 1092472832
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 155753472,
+                "p50": 277232640,
+                "p95": 416958464,
+                "p99": 430273536,
+                "max": 430273536,
+                "first": 277232640,
+                "last": 189689856
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 289391616,
+                "p50": 289424384,
+                "p95": 289507328,
+                "p99": 289508352,
+                "max": 289508352,
+                "first": 289391616,
+                "last": 289508352
+              }
+            },
+            {
+              "fromMinute": 40,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 1092227072,
+                "p50": 1101160448,
+                "p95": 1101828096,
+                "p99": 1102045184,
+                "max": 1102045184,
+                "first": 1092472832,
+                "last": 1101615104
+              },
+              "heapUsedBytes": {
+                "samples": 36,
+                "min": 147863552,
+                "p50": 288335872,
+                "p95": 418321408,
+                "p99": 421820416,
+                "max": 421820416,
+                "first": 167878656,
+                "last": 388520960
+              },
+              "metaspaceUsedBytes": {
+                "samples": 36,
+                "min": 289514496,
+                "p50": 289556480,
+                "p95": 289589248,
+                "p99": 289592320,
+                "max": 289592320,
+                "first": 289514496,
+                "last": 289592320
+              }
+            },
+            {
+              "fromMinute": 50,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 1101615104,
+                "p50": 1102016512,
+                "p95": 1103093760,
+                "p99": 1103097856,
+                "max": 1103097856,
+                "first": 1101615104,
+                "last": 1103097856
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 159927296,
+                "p50": 288820224,
+                "p95": 417494016,
+                "p99": 418966528,
+                "max": 418966528,
+                "first": 255906816,
+                "last": 397660160
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 289592320,
+                "p50": 289636352,
+                "p95": 289645568,
+                "p99": 289645568,
+                "max": 289645568,
+                "first": 289592320,
+                "last": 289645568
+              }
+            },
+            {
+              "fromMinute": 60,
+              "samples": 35,
+              "privateBytes": {
+                "samples": 35,
+                "min": 1102520320,
+                "p50": 1103097856,
+                "p95": 1103790080,
+                "p99": 1103958016,
+                "max": 1103958016,
+                "first": 1103097856,
+                "last": 1103282176
+              },
+              "heapUsedBytes": {
+                "samples": 35,
+                "min": 148153344,
+                "p50": 308764672,
+                "p95": 424285184,
+                "p99": 430169088,
+                "max": 430169088,
+                "first": 187047936,
+                "last": 394807296
+              },
+              "metaspaceUsedBytes": {
+                "samples": 35,
+                "min": 289645568,
+                "p50": 289658880,
+                "p95": 289724416,
+                "p99": 289733632,
+                "max": 289733632,
+                "first": 289645568,
+                "last": 289733632
+              }
+            },
+            {
+              "fromMinute": 70,
+              "samples": 36,
+              "privateBytes": {
+                "samples": 36,
+                "min": 1103212544,
+                "p50": 1103904768,
+                "p95": 1104158720,
+                "p99": 1104158720,
+                "max": 1104158720,
+                "first": 1103863808,
+                "last": 1103904768
+              },
+              "heapUsedBytes": {
+                "samples": 36,
+                "min": 157753344,
+                "p50": 300691456,
+                "p95": 418349056,
+                "p99": 426265600,
+                "max": 426265600,
+                "first": 230420480,
+                "last": 242753536
+              },
+              "metaspaceUsedBytes": {
+                "samples": 36,
+                "min": 289733632,
+                "p50": 289759232,
+                "p95": 289761280,
+                "p99": 289761280,
+                "max": 289761280,
+                "first": 289733632,
+                "last": 289761280
+              }
+            },
+            {
+              "fromMinute": 80,
+              "samples": 20,
+              "privateBytes": {
+                "samples": 20,
+                "min": 997601280,
+                "p50": 1104150528,
+                "p95": 1105666048,
+                "p99": 1105666048,
+                "max": 1105666048,
+                "first": 1103904768,
+                "last": 997601280
+              },
+              "heapUsedBytes": {
+                "samples": 20,
+                "min": 169496576,
+                "p50": 276249600,
+                "p95": 353458176,
+                "p99": 371539968,
+                "max": 371539968,
+                "first": 301507584,
+                "last": 277545984
+              },
+              "metaspaceUsedBytes": {
+                "samples": 20,
+                "min": 289761280,
+                "p50": 289765376,
+                "p95": 289768448,
+                "p99": 289768448,
+                "max": 289768448,
+                "first": 289761280,
+                "last": 289768448
+              }
+            }
+          ]
+        }
+      },
+      "cdpWork": {
+        "TaskDuration": {
+          "seconds": 329.2384109999998,
+          "resets": 1,
+          "method": "sum of positive interval deltas; current value on counter reset"
+        },
+        "LayoutDuration": {
+          "seconds": 8.457589000000008,
+          "resets": 1,
+          "method": "sum of positive interval deltas; current value on counter reset"
+        },
+        "RecalcStyleDuration": {
+          "seconds": 14.176421000000008,
+          "resets": 1,
+          "method": "sum of positive interval deltas; current value on counter reset"
+        }
+      },
+      "processWindow": {
+        "started": "2026-12-04T14:48:54.125Z",
+        "finished": "2026-12-04T16:14:37.711Z",
+        "excludedOutsideWindow": 85
+      },
+      "afterGameplay": {
+        "api": {
+          "samples": 4,
+          "privateBytes": {
+            "samples": 4,
+            "min": 63557632,
+            "p50": 63557632,
+            "p95": 63934464,
+            "p99": 63934464,
+            "max": 63934464,
+            "first": 63934464,
+            "last": 63557632
+          },
+          "heapUsedBytes": {
+            "samples": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "first": null,
+            "last": null
+          },
+          "handles": {
+            "samples": 4,
+            "min": 572,
+            "p50": 575,
+            "p95": 580,
+            "p99": 580,
+            "max": 580,
+            "first": 580,
+            "last": 576
+          },
+          "threads": {
+            "samples": 4,
+            "min": 49,
+            "p50": 49,
+            "p95": 53,
+            "p99": 53,
+            "max": 53,
+            "first": 53,
+            "last": 49
+          }
+        },
+        "bridge": {
+          "samples": 4,
+          "privateBytes": {
+            "samples": 4,
+            "min": 802185216,
+            "p50": 802185216,
+            "p95": 802185216,
+            "p99": 802185216,
+            "max": 802185216,
+            "first": 802185216,
+            "last": 802185216
+          },
+          "heapUsedBytes": {
+            "samples": 4,
+            "min": 75687936,
+            "p50": 77202432,
+            "p95": 79910912,
+            "p99": 79910912,
+            "max": 79910912,
+            "first": 75687936,
+            "last": 79910912
+          },
+          "handles": {
+            "samples": 4,
+            "min": 879,
+            "p50": 879,
+            "p95": 880,
+            "p99": 880,
+            "max": 880,
+            "first": 880,
+            "last": 879
+          },
+          "threads": {
+            "samples": 4,
+            "min": 84,
+            "p50": 84,
+            "p95": 84,
+            "p99": 84,
+            "max": 84,
+            "first": 84,
+            "last": 84
+          }
+        },
+        "engine": {
+          "samples": 4,
+          "privateBytes": {
+            "samples": 4,
+            "min": 997601280,
+            "p50": 997810176,
+            "p95": 997920768,
+            "p99": 997920768,
+            "max": 997920768,
+            "first": 997601280,
+            "last": 997920768
+          },
+          "heapUsedBytes": {
+            "samples": 4,
+            "min": 278167552,
+            "p50": 278852608,
+            "p95": 280104960,
+            "p99": 280104960,
+            "max": 280104960,
+            "first": 278167552,
+            "last": 280104960
+          },
+          "handles": {
+            "samples": 4,
+            "min": 744,
+            "p50": 744,
+            "p95": 744,
+            "p99": 744,
+            "max": 744,
+            "first": 744,
+            "last": 744
+          },
+          "threads": {
+            "samples": 4,
+            "min": 71,
+            "p50": 71,
+            "p95": 71,
+            "p99": 71,
+            "max": 71,
+            "first": 71,
+            "last": 71
+          }
+        }
+      }
+    },
+    "coverage": {
+      "categories": [
+        "question",
+        "priority",
+        "mana",
+        "target",
+        "attackers",
+        "amount",
+        "sideboard",
+        "blockers"
+      ],
+      "phases": [
+        "null",
+        "Precombat Main",
+        "Declare Attackers",
+        "Declare Blockers",
+        "Combat Damage",
+        "Postcombat Main",
+        "End Turn",
+        "Cleanup"
+      ],
+      "prompts": [
+        "GAME_ASK: Mulligan down to 6 cards?",
+        "GAME_GET_MULTI_AMOUNT: Assign combat damage (with trample)",
+        "GAME_PLAY_MANA: Pay {1}Goblin Piker [card]",
+        "GAME_PLAY_MANA: Pay {1}Hill Giant [card]",
+        "GAME_PLAY_MANA: Pay {1}Incinerate [card]",
+        "GAME_PLAY_MANA: Pay {1}Lava Axe [card]",
+        "GAME_PLAY_MANA: Pay {1}Volcanic Hammer [card]",
+        "GAME_PLAY_MANA: Pay {1}{R}Goblin Piker [card]",
+        "GAME_PLAY_MANA: Pay {1}{R}Incinerate [card]",
+        "GAME_PLAY_MANA: Pay {1}{R}Volcanic Hammer [card]",
+        "GAME_PLAY_MANA: Pay {2}Hill Giant [card]",
+        "GAME_PLAY_MANA: Pay {2}Lava Axe [card]",
+        "GAME_PLAY_MANA: Pay {3}Hill Giant [card]",
+        "GAME_PLAY_MANA: Pay {3}Lava Axe [card]",
+        "GAME_PLAY_MANA: Pay {3}{R}Hill Giant [card]",
+        "GAME_PLAY_MANA: Pay {4}Lava Axe [card]",
+        "GAME_PLAY_MANA: Pay {4}{R}Lava Axe [card]",
+        "GAME_PLAY_MANA: Pay {R}Lightning Bolt [card]",
+        "GAME_PLAY_MANA: Pay {R}Raging Goblin [card]",
+        "GAME_PLAY_MANA: Pay {R}Shock [card]",
+        "GAME_PLAY_MANA: Pay {R}Spark Elemental [card]",
+        "GAME_SELECT: Play instants and activated abilities",
+        "GAME_SELECT: Play spells and abilities",
+        "GAME_SELECT: Select attackers",
+        "GAME_SELECT: Select blockers",
+        "GAME_TARGET: Select a card to discard",
+        "GAME_TARGET: Select a player or planeswalker",
+        "GAME_TARGET: Select a starting player",
+        "GAME_TARGET: Select any target",
+        "Sideboard before the next game"
+      ],
+      "responses": [
+        "Confirm amounts",
+        "Confirm selection",
+        "Confirm sideboard",
+        "No / keep hand",
+        "Pass priority",
+        "Play / activate Goblin Piker",
+        "Play / activate Hill Giant",
+        "Play / activate Incinerate",
+        "Play / activate Lava Axe",
+        "Play / activate Lightning Bolt",
+        "Play / activate Mountain",
+        "Play / activate Raging Goblin",
+        "Play / activate Shock",
+        "Play / activate Spark Elemental",
+        "Play / activate Volcanic Hammer",
+        "Select XMage computer",
+        "Select next_p_14f117",
+        "Target Volcanic Hammer"
+      ]
+    },
+    "boundaries": [
+      {
+        "at": "2026-12-04T14:48:54.840Z",
+        "label": "start",
+        "apiManagedBytes": 14264224,
+        "apiPrivateBytes": 59998208,
+        "bridgeHeapBytes": 231579056,
+        "bridgeReceipts": 0,
+        "retainedLog": 8,
+        "subscriptions": 0,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 4786308,
+        "browserNodes": 697,
+        "browserListeners": 180
+      },
+      {
+        "at": "2026-12-04T14:48:55.149Z",
+        "label": "before-match-1",
+        "apiManagedBytes": 6247928,
+        "apiPrivateBytes": 60354560,
+        "bridgeHeapBytes": 231579056,
+        "bridgeReceipts": 0,
+        "retainedLog": 11,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 6394384,
+        "browserNodes": 1572,
+        "browserListeners": 377
+      },
+      {
+        "at": "2026-12-04T14:57:45.311Z",
+        "label": "after-match-1",
+        "apiManagedBytes": 12472616,
+        "apiPrivateBytes": 69828608,
+        "bridgeHeapBytes": 632814840,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 2,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7150416,
+        "browserNodes": 2990,
+        "browserListeners": 229
+      },
+      {
+        "at": "2026-12-04T14:57:45.372Z",
+        "label": "before-match-2",
+        "apiManagedBytes": 12630832,
+        "apiPrivateBytes": 69828608,
+        "bridgeHeapBytes": 632814840,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 2,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 6678980,
+        "browserNodes": 2824,
+        "browserListeners": 173
+      },
+      {
+        "at": "2026-12-04T15:06:42.896Z",
+        "label": "after-match-2",
+        "apiManagedBytes": 12992472,
+        "apiPrivateBytes": 65564672,
+        "bridgeHeapBytes": 50826472,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 9196568,
+        "browserNodes": 2971,
+        "browserListeners": 229
+      },
+      {
+        "at": "2026-12-04T15:06:42.961Z",
+        "label": "before-match-3",
+        "apiManagedBytes": 13114232,
+        "apiPrivateBytes": 65798144,
+        "bridgeHeapBytes": 50826472,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 9751048,
+        "browserNodes": 2974,
+        "browserListeners": 229
+      },
+      {
+        "at": "2026-12-04T15:12:45.979Z",
+        "label": "after-match-3",
+        "apiManagedBytes": 8195904,
+        "apiPrivateBytes": 61333504,
+        "bridgeHeapBytes": 81830400,
+        "bridgeReceipts": 256,
+        "retainedLog": 746,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7179924,
+        "browserNodes": 2425,
+        "browserListeners": 197
+      },
+      {
+        "at": "2026-12-04T15:12:46.042Z",
+        "label": "before-match-4",
+        "apiManagedBytes": 8325736,
+        "apiPrivateBytes": 61337600,
+        "bridgeHeapBytes": 81830400,
+        "bridgeReceipts": 256,
+        "retainedLog": 746,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7649684,
+        "browserNodes": 2428,
+        "browserListeners": 197
+      },
+      {
+        "at": "2026-12-04T15:22:28.868Z",
+        "label": "after-match-4",
+        "apiManagedBytes": 10454040,
+        "apiPrivateBytes": 65859584,
+        "bridgeHeapBytes": 51673984,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7494812,
+        "browserNodes": 2951,
+        "browserListeners": 213
+      },
+      {
+        "at": "2026-12-04T15:22:28.913Z",
+        "label": "before-match-5",
+        "apiManagedBytes": 10587960,
+        "apiPrivateBytes": 65847296,
+        "bridgeHeapBytes": 51673984,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 8050164,
+        "browserNodes": 2954,
+        "browserListeners": 213
+      },
+      {
+        "at": "2026-12-04T15:31:26.757Z",
+        "label": "after-match-5",
+        "apiManagedBytes": 14221256,
+        "apiPrivateBytes": 67481600,
+        "bridgeHeapBytes": 67249544,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 8552924,
+        "browserNodes": 2954,
+        "browserListeners": 221
+      },
+      {
+        "at": "2026-12-04T15:31:28.112Z",
+        "label": "before-match-6",
+        "apiManagedBytes": 9440496,
+        "apiPrivateBytes": 66097152,
+        "bridgeHeapBytes": 67249544,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 2,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 6812052,
+        "browserNodes": 2804,
+        "browserListeners": 165
+      },
+      {
+        "at": "2026-12-04T15:36:16.292Z",
+        "label": "after-match-6",
+        "apiManagedBytes": 8141344,
+        "apiPrivateBytes": 65855488,
+        "bridgeHeapBytes": 82015080,
+        "bridgeReceipts": 256,
+        "retainedLog": 632,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7574808,
+        "browserNodes": 2192,
+        "browserListeners": 213
+      },
+      {
+        "at": "2026-12-04T15:36:16.349Z",
+        "label": "before-match-7",
+        "apiManagedBytes": 8269688,
+        "apiPrivateBytes": 65855488,
+        "bridgeHeapBytes": 82015080,
+        "bridgeReceipts": 256,
+        "retainedLog": 632,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 8027708,
+        "browserNodes": 2195,
+        "browserListeners": 213
+      },
+      {
+        "at": "2026-12-04T15:45:20.259Z",
+        "label": "after-match-7",
+        "apiManagedBytes": 11565856,
+        "apiPrivateBytes": 64262144,
+        "bridgeHeapBytes": 184283048,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 8730284,
+        "browserNodes": 2900,
+        "browserListeners": 199
+      },
+      {
+        "at": "2026-12-04T15:45:20.315Z",
+        "label": "before-match-8",
+        "apiManagedBytes": 11695880,
+        "apiPrivateBytes": 64307200,
+        "bridgeHeapBytes": 184283048,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7214288,
+        "browserNodes": 2723,
+        "browserListeners": 133
+      },
+      {
+        "at": "2026-12-04T15:55:29.742Z",
+        "label": "after-match-8",
+        "apiManagedBytes": 13585152,
+        "apiPrivateBytes": 65056768,
+        "bridgeHeapBytes": 335822552,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7760452,
+        "browserNodes": 2866,
+        "browserListeners": 171
+      },
+      {
+        "at": "2026-12-04T15:55:29.805Z",
+        "label": "before-match-9",
+        "apiManagedBytes": 13713848,
+        "apiPrivateBytes": 65056768,
+        "bridgeHeapBytes": 335822552,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 8301164,
+        "browserNodes": 2869,
+        "browserListeners": 171
+      },
+      {
+        "at": "2026-12-04T16:06:36.680Z",
+        "label": "after-match-9",
+        "apiManagedBytes": 15468832,
+        "apiPrivateBytes": 67674112,
+        "bridgeHeapBytes": 603953424,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 7945148,
+        "browserNodes": 2879,
+        "browserListeners": 189
+      },
+      {
+        "at": "2026-12-04T16:06:36.717Z",
+        "label": "before-match-10",
+        "apiManagedBytes": 15594128,
+        "apiPrivateBytes": 67719168,
+        "bridgeHeapBytes": 603953424,
+        "bridgeReceipts": 256,
+        "retainedLog": 1000,
+        "subscriptions": 1,
+        "pendingCommands": 0,
+        "queuedCommands": 0,
+        "queuedStates": 0,
+        "browserHeapBytes": 8492872,
+        "browserNodes": 2882,
+        "browserListeners": 189
+      }
+    ],
+    "analysisSourceSha256": "01c79ca8d4de7c749688fef0488dc60abd6aa00dab2dc820fc921f65bda0aa39"
+  },
+  "limitations": [
+    "The requested continuous two-hour run stopped at 85.73 minutes after a missing native mana-decision update; not a two-hour pass",
+    "Twenty-five games in nine fully completed matches are certified; incomplete tenth match is excluded",
+    "Missing native decision delivery cause remains unresolved; original action executed, native restoration and a fresh action worked without replay",
+    "Explicit managed recovery can cancel an unfinished cast; no automatic uncertain-action replay",
+    "Immediate native recovery record expires after120seconds; not durable match persistence",
+    "Actual engine-process restart loses the active match",
+    "Anonymous Java remoting remains unsuitable for shared-machine/public deployment",
+    "Native binary Git commit unverified; exact release archive hash is pinned",
+    "Browser reloads reset the JavaScript realm; finite measurements do not prove absence of every leak",
+    "No human comprehension/accessibility or low-end hardware playtest",
+    "Legacy pile and X-mana callback variants and arbitrary card interactions remain unsupported or uncertified",
+    "M1.2 bulk catalog/library editor remains unfinished"
+  ]
+}
