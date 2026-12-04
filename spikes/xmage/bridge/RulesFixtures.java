@@ -6,8 +6,9 @@ import java.util.*;
 
 /** Explicit local regression intentions, never a rules implementation or browser data source. */
 final class RulesFixtures {
-    static boolean enabled(String name){return Set.of("m26-modal","m26-phyrexian","m24-first","m24-first-double","m24-combo","m24-trample","m24-prevent","m24-targets","m24-target-partial","m24-target-all","m24-repeat","m24-revise","m24-replace-exile","m24-replace-library").contains(name);}
+    static boolean enabled(String name){return Set.of("m27-payment","m26-modal","m26-phyrexian","m24-first","m24-first-double","m24-combo","m24-trample","m24-prevent","m24-targets","m24-target-partial","m24-target-all","m24-repeat","m24-revise","m24-replace-exile","m24-replace-library").contains(name);}
     static List<String> cards(String name,boolean opponent){
+        if(!opponent&&name.equals("m27-payment"))return List.of("Mountain","Goblin Piker","Lightning Bolt","Mox Ruby","Forest","Island","Plains","Swamp","Memnite");
         if(!opponent&&name.equals("m26-modal"))return List.of("Mox Sapphire","Black Lotus","Cryptic Command","Island","Plains","Forest","Mountain","Swamp","Memnite");
         if(!opponent&&name.equals("m26-phyrexian"))return List.of("Mox Ruby","Lightning Bolt","Noxious Revival","Surgical Extraction","Island","Plains","Forest","Mountain","Memnite");
         if(opponent&&name.equals("m24-first-double"))return List.of("Mox Ruby","Fervent Champion","Ornithopter","Plains","Forest","Island","Mountain","Shock","Swamp");

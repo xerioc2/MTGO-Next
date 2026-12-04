@@ -12,7 +12,7 @@ try{
  let match=await get('/xmage/match');if(['idle','failed','finished'].includes(match.status)){
   await p.locator('.match-lifecycle > details').first().evaluate(el=>el.open=true);const deck=(await get('/decks')).decks.find(d=>d.name==='Modern red starter');await p.getByLabel('Saved deck',{exact:true}).selectOption(deck.id);await p.getByLabel('Local opponent',{exact:true}).selectOption('practice');await p.getByRole('button',{name:'Validate deck and start match',exact:true}).click();
  }
- let s=await ready(),declaredSpell;for(let i=0;i<8&&s.engine.decision.category!=='priority';i++)s=await action(s,s.scenario.includes('Select a starting player')?'uuid:'+s.engine.playerId:'boolean:false');
+ let s=await ready(),declaredSpell,manaContext;for(let i=0;i<8&&s.engine.decision.category!=='priority';i++)s=await action(s,s.scenario.includes('Select a starting player')?'uuid:'+s.engine.playerId:'boolean:false');
  assert.equal(s.engine.decision.category,'priority');
  if(mode==='sideboard'){await p.getByLabel('Confirm concession',{exact:true}).check();await p.getByRole('button',{name:'Concede this game',exact:true}).click();s=await ready();assert.equal(s.engine.decision.category,'sideboard');}
  if(mode==='target'){
@@ -25,6 +25,17 @@ try{
    else if(d.category==='target')a=s.actions.find(a=>a.id.startsWith('uuid:'))??a;
    assert.ok(a,s.scenario);s=await action(s,a.id);
   }assert.equal(s.engine.decision.category,'target');
+ }
+ if(mode==='mana'){
+  for(let step=0;step<900;step++){
+   const d=s.engine.decision,own=s.cards.filter(c=>c.zone==='battlefield'&&c.controller===s.engine.playerId),offered=c=>c&&s.actions.find(a=>a.id==='uuid:'+c.id),lands=own.filter(c=>!c.tapped&&c.types?.includes('LAND')&&offered(c));let a=s.actions.find(a=>a.id==='boolean:false');
+   if(d.category==='mana'&&s.scenario.includes('{R}')&&/\{[1-9]/.test(s.scenario)&&lands.length>=2){const before=s.scenario;s=await action(s,offered(lands[0]).id);assert.equal(s.engine.decision.category,'mana');assert.notEqual(s.scenario,before);manaContext={originalPrompt:before,remainingPrompt:s.scenario,offeredSources:lands.length,firstPaymentExecuted:true};break;}
+   if(d.category==='priority'){const hand=s.cards.filter(c=>c.zone==='hand'&&offered(c));a=offered(hand.find(c=>c.types?.includes('LAND')))??offered(hand.find(c=>['Goblin Piker','Hill Giant','Volcanic Hammer','Lava Axe'].includes(c.name)))??a;if(a?.id.startsWith('uuid:')){const card=hand.find(c=>'uuid:'+c.id===a.id);if(card&&!card.types?.includes('LAND'))declaredSpell={id:card.id,name:card.name};}}
+   else if(d.category==='target')a=s.actions.find(a=>a.id==='uuid:'+s.players.find(p=>p.id!==s.engine.playerId).id)??s.actions.find(a=>a.id.startsWith('uuid:'))??a;
+   else if(d.category==='mana')a=s.actions.find(a=>a.id.startsWith('mana:'))??offered(lands[0])??a;
+   else if(d.category==='choice'||d.category==='ability')a=s.actions[0];
+   assert.ok(a,s.scenario);s=await action(s,a.id);
+  }assert.ok(manaContext,'A real colored payment completed before crash during the remaining generic cost');
  }
  const before=s,postCount=posts,oldCommand={id:crypto.randomUUID(),gameId:s.gameId,expectedSequence:s.sequence,actionId:s.actions[0].id,choices:[],engine:{protocolVersion:1,sessionId:s.engine.sessionId,playerId:s.engine.playerId,decisionId:s.engine.decision.id}};
  const owned=readdirSync('.local/engine-runs').map(d=>'.local/engine-runs/'+d).find(d=>{try{const o=JSON.parse(readFileSync(d+'/ownership.json','utf8'));return o.sessionId===s.engine.sessionId&&o.testControls;}catch{return false;}});assert.ok(owned,'Owned test supervisor required');
@@ -49,11 +60,13 @@ try{
   await p.getByRole('button',{name:'Confirm sideboard',exact:true}).click();s=await ready();assert.equal(s.engine.match.gameNumber,2);
  }else{
   s=await ready();assert.equal(s.gameId,before.gameId);assert.notEqual(s.engine.decision.id,before.engine.decision.id);
-  if(mode==='target'&&s.engine.decision.category!=='target'){assert.equal(s.engine.decision.category,'priority');assert.ok(s.cards.some(c=>c.id===declaredSpell.id&&c.zone==='hand'),'Native reconnect canceled the announcement and returned the exact spell to hand');}else assert.equal(s.engine.decision.category,before.engine.decision.category);
+  if((mode==='target'||mode==='mana')&&s.engine.decision.category!==before.engine.decision.category){assert.equal(s.engine.decision.category,'priority');assert.ok(s.cards.some(c=>c.id===declaredSpell.id&&c.zone==='hand'),'Native reconnect canceled the announcement and returned the exact spell to hand');}else assert.equal(s.engine.decision.category,before.engine.decision.category);
   const rejected=await(await fetch(api+'/xmage/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(oldCommand)})).json();assert.equal(rejected.accepted,false);
-  let id=mode==='target'&&s.engine.decision.category==='target'?s.actions.find(a=>a.id==='uuid:'+s.players.find(p=>p.id!==s.engine.playerId).id)?.id:s.actions.find(a=>a.id==='boolean:false')?.id;assert.ok(id);await action(s,id);
+  let id=mode==='target'&&s.engine.decision.category==='target'?s.actions.find(a=>a.id==='uuid:'+s.players.find(p=>p.id!==s.engine.playerId).id)?.id:s.actions.find(a=>a.id==='boolean:false')?.id;
+  if(mode==='mana'&&s.engine.decision.category==='mana'){manaContext.restoredPrompt=s.scenario;id=s.actions.find(a=>a.id.startsWith('mana:'))?.id??s.actions.find(a=>a.id.startsWith('uuid:')&&s.cards.some(c=>a.id==='uuid:'+c.id&&c.zone==='battlefield'&&!c.tapped&&c.types?.includes('LAND')))?.id;}
+  assert.ok(id);await action(s,id);
  }
- mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m26-recovery-'+mode+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),mode,originalGame:before.gameId,restoredGame:s.gameId,tablePreserved:true,playerPreserved:true,newPublicGeneration:true,newDecision:true,oldCommandsRejected:true,automaticGameplayReplays:0,postRecoveryAction:true,originalCategory:before.engine.decision.category,restoredCategory:s.engine.decision.category,declaredSpell,recovery:restored.recovery,activeReloadRefused,sideboardNegativeChecks},null,2));
+ mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m26-recovery-'+mode+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),mode,originalGame:before.gameId,restoredGame:s.gameId,tablePreserved:true,playerPreserved:true,newPublicGeneration:true,newDecision:true,oldCommandsRejected:true,automaticGameplayReplays:0,postRecoveryAction:true,originalCategory:before.engine.decision.category,restoredCategory:s.engine.decision.category,declaredSpell,manaContext,recovery:restored.recovery,activeReloadRefused,sideboardNegativeChecks},null,2));
  console.log('PASS actual bridge-process recovery:',mode,'same native match/player, new decision generation, no gameplay replay.');
 }catch(error){mkdirSync('.local/xmage-evidence',{recursive:true});await p.screenshot({path:'.local/xmage-evidence/m26-recovery-'+mode+'-failure.png',fullPage:true});throw error;}
 finally{await closeBrowser(b);}

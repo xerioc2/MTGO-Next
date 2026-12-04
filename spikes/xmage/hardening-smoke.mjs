@@ -17,8 +17,8 @@ for(const [name,command] of Object.entries(cases)){
 for(const name of ['wrongPlayer','wrongSession','wrongDecision','unsupportedVersion']){
  const r=await fetch(bridge+'/commands',{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(cases[name])});assert.equal(r.status,200);assert.equal((await r.json()).accepted,false,'Bridge independently rejects '+name);
 }
-for(const path of ['/state','/events','/commands','/shutdown','/match','/sideboard','/diagnostics','/recover','/test/miss-next-decision'])for(const credentialHeaders of [{},{Authorization:'Bearer wrong'}]){
- const write=path==='/commands'||path==='/shutdown'||path==='/sideboard'||path==='/recover'||path==='/test/miss-next-decision';
+for(const path of ['/state','/events','/commands','/shutdown','/match','/sideboard','/diagnostics','/recover','/test/miss-next-decision','/test/decision-fault'])for(const credentialHeaders of [{},{Authorization:'Bearer wrong'}]){
+ const write=path==='/commands'||path==='/shutdown'||path==='/sideboard'||path==='/recover'||path==='/test/miss-next-decision'||path==='/test/decision-fault';
  const r=await fetch(bridge+path,{method:write?'POST':'GET',headers:{'Content-Type':'application/json',...credentialHeaders},...(write?{body:'{}'}:{})});assert.equal(r.status,401);
 }
 assert.equal((await fetch(bridge+'/state',{headers:{...auth,Origin:'http://localhost:4200'}})).status,403);

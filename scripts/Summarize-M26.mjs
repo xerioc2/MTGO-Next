@@ -3,7 +3,7 @@ import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 const directory=resolve(process.argv.slice(2).find(a=>!a.startsWith('--'))??JSON.parse(readFileSync('.local/xmage-evidence/m26-long-run.json','utf8')).directory);
 const lines=name=>{const file=join(directory,name+'.ndjson');return existsSync(file)?readFileSync(file,'utf8').trim().split(/\r?\n/).filter(Boolean).flatMap((line,index,all)=>{try{return [JSON.parse(line)];}catch(e){if(index===all.length-1)return [];throw e;}}):[];};
-const summary=JSON.parse(readFileSync(join(directory,'summary.json'),'utf8')),metrics=lines('metrics'),allProcesses=lines('process'),commands=lines('commands'),matches=lines('matches');
+const summary=JSON.parse(readFileSync(join(directory,'summary.json'),'utf8')),allMetrics=lines('metrics'),metrics=allMetrics.filter(e=>Date.parse(e.at)>=Date.parse(summary.started)&&(!summary.finished||Date.parse(e.at)<=Date.parse(summary.finished))),allProcesses=lines('process'),commands=lines('commands'),matches=lines('matches');
 const processes=allProcesses.filter(entry=>Date.parse(entry.utc)>=Date.parse(summary.started)&&(!summary.finished||Date.parse(entry.utc)<=Date.parse(summary.finished)));
 const percentile=(sorted,q)=>sorted.length?sorted[Math.max(0,Math.ceil(sorted.length*q)-1)]:null;
 const stats=values=>{const a=values.filter(Number.isFinite).toSorted((a,b)=>a-b);return {samples:a.length,min:a[0]??null,p50:percentile(a,.5),p95:percentile(a,.95),p99:percentile(a,.99),max:a.at(-1)??null};};

@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { parseDeck, exportDeck } from "./deck-tools";
+import {ClientDecisionTrace} from './decision-trace';
 import {
   Snapshot,
   CollectionCard,
@@ -29,6 +30,8 @@ import {GameCard} from './game-card';
   templateUrl: "./shell.html",
 })
 export class App implements OnInit, OnDestroy, AfterViewChecked {
+  private readonly deliveryTrace=new ClientDecisionTrace();
+  private presentedTrace='';
   readonly tabs = [
     "Overview",
     "Collection",
@@ -192,7 +195,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     events.onmessage = (e) => {
       if (this.events !== events) return;
       try {
-        const next=JSON.parse(e.data) as Snapshot;this.apply(next);
+        const next=JSON.parse(e.data) as Snapshot;this.deliveryTrace.record('frontend.sse_received',next,'received');this.apply(next);
         const current=this.state();
         if(this.engine()==='xmage'&&current?.engine?.sessionId===next.engine?.sessionId&&current?.gameId===next.gameId&&current?.sequence===next.sequence)this.connected.set(next.connection==='connected');
       } catch {
@@ -237,6 +240,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }
   }
   ngOnDestroy() {
+    this.deliveryTrace.close();
     if(this.matchTimer)clearInterval(this.matchTimer);
     document.removeEventListener('scroll',this.onScroll,true);this.stageObserver?.disconnect();cancelAnimationFrame(this.geometryFrame);
     this.events?.close();
@@ -245,8 +249,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   apply(next: Snapshot) {
     const current = this.state();
     const session = next.engine?.sessionId;
-    if(session&&this.retiredEngineGames.has(session+'/'+next.gameId))return;
-    if (session && this.retiredEngineSessions.has(session)) return;
+    if(session&&this.retiredEngineGames.has(session+'/'+next.gameId)){this.deliveryTrace.record('frontend.snapshot_filtered',next,'retired_game');return;}
+    if (session && this.retiredEngineSessions.has(session)){this.deliveryTrace.record('frontend.snapshot_filtered',next,'retired_session');return;}
     if (acceptSnapshot(this.state(), next)) {
       if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.stackExits.set([]);}
       else{
@@ -262,13 +266,14 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
           this.sideboardMain.set(Object.fromEntries(next.engine.match.sideboard.map(r=>[r.id,r.main])));
       }
       this.state.set(next);
+      this.deliveryTrace.record('frontend.snapshot_applied',next,'current');
       this.geometryDirty=true;
       if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) this.choices.set({});
       if (this.engine() === 'xmage') {
         this.connected.set(next.connection === 'connected');
         if (next.engine?.submission?.status === 'callbackObserved') this.notice.set('A later authoritative engine view was received.');
       }
-    }
+    }else this.deliveryTrace.record('frontend.snapshot_filtered',next,'older_or_equal');
   }
   async request<T>(path: string, body?: unknown): Promise<T> {
     const response = await fetch("/api" + path, {
@@ -298,12 +303,13 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     this.error.set("");
     try {
       const selected = this.choices()[action.id];
+      const commandId=crypto.randomUUID();this.deliveryTrace.record('frontend.player_submitted',state,'explicit',commandId);
       const result = await this.request<{
         accepted: boolean;
         error: string | null;
         snapshot: Snapshot;
       }>(this.enginePath("/commands"), {
-        id: crypto.randomUUID(),
+        id: commandId,
         gameId: state.gameId,
         expectedSequence: state.sequence,
         actionId: action.id,
@@ -311,6 +317,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         ...(this.engine() === 'xmage' ? { engine: decisionContext(state) } : {}),
       });
       this.apply(result.snapshot);
+      this.deliveryTrace.record('frontend.receipt_received',result.snapshot,result.accepted?'bridge_queued_unconfirmed':'rejected',commandId);
       if (!result.accepted) this.error.set(result.error ?? "Command rejected");
       else if (this.engine() === 'xmage' && this.state()?.engine?.submission?.status !== 'callbackObserved') this.notice.set('Response queued. Waiting for an authoritative engine update; no automatic retry.');
     } catch (e) {
@@ -347,6 +354,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   @HostListener('window:resize') resizeBoard(){this.queueRelations();}
   @HostListener('document:click') presentationClick(){this.geometryDirty=true;}
   ngAfterViewChecked(){
+    if(this.deliveryTrace.enabled){const s=this.state(),el=document.querySelector<HTMLElement>('.match-meta');if(s?.engine&&el?.dataset.sessionId===s.engine.sessionId&&el?.dataset.gameId===s.gameId&&el.textContent?.includes('Snapshot #'+s.sequence)){const key=s.engine.sessionId+'/'+s.sequence;if(key!==this.presentedTrace){this.presentedTrace=key;this.deliveryTrace.record('frontend.ui_presented',s,'dom_committed');}}}
     const stage=document.querySelector('.battlefield-stage');
     if(stage!==this.observedStage){
       this.stageObserver?.disconnect();this.observedStage=stage;

@@ -8,8 +8,9 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IDisposable
+public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IDisposable
 {
+    public void Trace(string stage,GameSnapshot state,string status,string? commandId=null){if(trace?.Enabled==true&&state.Engine is { } e)trace.Write(new(DateTimeOffset.UtcNow,stage,e.SessionId,state.GameId,e.PlayerId,e.Decision?.Id,state.Sequence,commandId,status,state.Actions.Length));}
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private GameSnapshot? snapshot;
     private bool transportHealthy;
@@ -57,7 +58,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         using var response = await Send(request, HttpCompletionOption.ResponseContentRead, timeout.Token);
         response.EnsureSuccessStatusCode();
         var state = await response.Content.ReadFromJsonAsync<GameSnapshot>(Json, timeout.Token) ?? throw new InvalidDataException("Missing bridge snapshot.");
-        return Remember(state, credential.SessionId);
+        var latest=Remember(state, credential.SessionId);Trace("api.snapshot_received",state,"http");return latest;
     }
     public async Task<CommandResult> DispatchAsync(GameCommand command, CancellationToken cancellationToken)
     {
@@ -68,12 +69,13 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
             (snapshot?.Engine is { } owner && owner.SessionId == context.SessionId && owner.PlayerId != context.PlayerId))
             return new(false, "Invalid session/player decision context.", snapshot?.Engine?.SessionId==credential.SessionId?snapshot:await ReadAsync(cancellationToken));
         using var request = Request(HttpMethod.Post, "commands", credential);
+        if(snapshot is { } current)Trace("api.submission_received",current,"received",command.Id.ToString());
         request.Content = JsonContent.Create(command, options: Json);
         using var response = await Send(request, HttpCompletionOption.ResponseContentRead, timeout.Token);
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<CommandResult>(Json, timeout.Token) ?? throw new InvalidDataException("Missing bridge receipt.");
         if(result.Snapshot is null)throw new InvalidDataException("Missing authoritative receipt snapshot.");
-        Remember(result.Snapshot, credential.SessionId); return result;
+        Remember(result.Snapshot, credential.SessionId);Trace("api.submission_receipt",result.Snapshot,result.Accepted?"bridge_queued_unconfirmed":"rejected",command.Id.ToString());return result;
     }
     public async IAsyncEnumerable<GameSnapshot> WatchAsync([EnumeratorCancellation] CancellationToken ct)
     {
@@ -90,7 +92,8 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
             if (line.Length > 2_000_000) throw new InvalidDataException("Bridge event too large.");
             var state = JsonSerializer.Deserialize<GameSnapshot>(line.AsSpan(6), Json) ?? throw new InvalidDataException("Invalid bridge event.");
             var latest = Remember(state, credential.SessionId);
-            if (latest.Sequence <= lastSequence) continue;
+            Trace("api.snapshot_received",state,"sse");
+            if (latest.Sequence <= lastSequence){Trace("api.snapshot_filtered",state,"outdated");continue;}
             lastSequence = latest.Sequence;
             yield return latest;
         }
@@ -162,6 +165,8 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
                 snapshot = state;
             }
             else if (state.Sequence > previous.Sequence) snapshot = state;
+            else Trace("api.snapshot_filtered",state,"older_or_equal");
+            Trace("api.snapshot_current",snapshot!,"validated");
             transportHealthy=true;
             return snapshot!;
         }

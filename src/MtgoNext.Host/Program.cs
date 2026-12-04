@@ -4,6 +4,7 @@ using MtgoNext.Mock;
 using MtgoNext.XMage;
 using MtgoNext.Data;
 using MtgoNext.Host.Security;
+using MtgoNext.Application;
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://127.0.0.1:5274");
 builder.WebHost.ConfigureKestrel(options=>{options.Limits.MaxConcurrentConnections=64;options.Limits.MaxRequestBodySize=65536;options.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(10);options.Limits.KeepAliveTimeout=TimeSpan.FromSeconds(30);});
@@ -19,7 +20,10 @@ builder.Services.AddSingleton(services=>{
     store.SeedPlayableDecks();store.SeedReliabilityDecks();return store;
 });
 var bridgeCredentialPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "../../.local/xmage-private/credentials.json"));
-builder.Services.AddSingleton(new XMageAdapter(new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5280/"), Timeout = Timeout.InfiniteTimeSpan }, () => BridgeCredentials.Load(bridgeCredentialPath)));
+var traceDirectory=string.IsNullOrWhiteSpace(builder.Configuration["DecisionTracePath"])?null:builder.Configuration["DecisionTracePath"];
+if(!string.IsNullOrEmpty(traceDirectory)){traceDirectory=Path.GetFullPath(traceDirectory);var local=Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local"))+Path.DirectorySeparatorChar;if(!traceDirectory.StartsWith(local,StringComparison.OrdinalIgnoreCase))throw new ArgumentException("Diagnostic trace must remain in the workspace .local directory.");}
+builder.Services.AddSingleton<IDecisionTrace>(new BoundedDecisionTrace(traceDirectory));
+builder.Services.AddSingleton(services=>new XMageAdapter(new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5280/"), Timeout = Timeout.InfiniteTimeSpan }, () => BridgeCredentials.Load(bridgeCredentialPath),services.GetRequiredService<IDecisionTrace>()));
 var app = builder.Build();
 using var access = new LocalAccess();
 var accessDirectory=Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/app-private"));
@@ -110,10 +114,10 @@ app.MapPost("/api/decks/{id:guid}",(Guid id,LibraryDeck deck,LocalStore store)=>
 app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
 app.MapPost("/api/xmage/sideboard",(MatchDecision decision,XMageAdapter adapter,CancellationToken ct)=>adapter.SubmitMatchDecisionAsync(decision,ct));
 app.MapPost("/api/xmage/recover",(EngineRecoveryRequest request,XMageAdapter adapter,CancellationToken ct)=>adapter.RequestRecoveryAsync(request,ct));
-app.MapGet("/api/xmage/diagnostics",async(XMageAdapter adapter,CancellationToken ct)=>{
+app.MapGet("/api/xmage/diagnostics",async(XMageAdapter adapter,IDecisionTrace trace,CancellationToken ct)=>{
     var bridge=await adapter.ReadDiagnosticsAsync(ct);using var process=System.Diagnostics.Process.GetCurrentProcess();
     return Results.Ok(new{bridge,api=new{managedBytes=GC.GetTotalMemory(false),privateBytes=process.PrivateMemorySize64,workingSetBytes=process.WorkingSet64,
-        gen0Collections=GC.CollectionCount(0),gen1Collections=GC.CollectionCount(1),gen2Collections=GC.CollectionCount(2),subscriptions=8-streams.CurrentCount}});
+        gen0Collections=GC.CollectionCount(0),gen1Collections=GC.CollectionCount(1),gen2Collections=GC.CollectionCount(2),subscriptions=8-streams.CurrentCount,decisionTracing=trace.Enabled,traceErrors=(trace as BoundedDecisionTrace)?.WriteErrors??0}});
 });
 app.MapPost("/api/xmage/match",async(MatchControl control,LocalStore store,XMageAdapter adapter,CancellationToken ct)=>{
     EngineDeckEntry[] entries=[];
@@ -134,6 +138,7 @@ app.MapGet("/api/xmage/events", async (HttpContext context, XMageAdapter adapter
     {
         await context.Response.WriteAsync("data: " + System.Text.Json.JsonSerializer.Serialize(state, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) + "\n\n", context.RequestAborted);
         await context.Response.Body.FlushAsync(context.RequestAborted);
+        adapter.Trace("api.sse_published",state,"written");
     }
 });
 app.MapPost("/api/deck", (Deck d, ReplayAdapter a) => { try { return Results.Ok(a.SaveDeck(d)); } catch (ArgumentException e) { return Results.BadRequest(new { error = e.Message }); } });

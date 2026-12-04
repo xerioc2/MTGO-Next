@@ -14,7 +14,8 @@ public record EngineRecoveryResult(bool Accepted,string? Error);
 public record MatchDecision(Guid Id,int ProtocolVersion,string SessionId,string TableId,string PlayerId,string DecisionId,long ExpectedRevision,ImmutableArray<string> Choices);
 public record EngineDiagnostics(long UptimeMs,long HeapUsedBytes,long HeapCommittedBytes,long GcCollections,long GcMilliseconds,int Threads,
  long Callbacks,long DuplicateCallbacks,long Projections,long CoalescedProjections,int Subscriptions,int QueueDepth,int PendingCommands,
- int CommandQueueDepth,int Receipts,long ReceiptCharacters,int MatchReceipts,int RetainedLog,string RecoveryStage);
+ int CommandQueueDepth,int Receipts,long ReceiptCharacters,int MatchReceipts,int RetainedLog,string RecoveryStage,
+ string? RuntimeVersion=null,bool DecisionTracing=false,long TraceWritten=0,long TraceErrors=0,long PendingCallbackHandlers=0);
 public record MatchControl(Guid Id,int ProtocolVersion,string SessionId,long ExpectedRevision,string Operation,
  Guid? DeckId,long? DeckRevision,string Opponent,string? TableId,string? GameId,string? PlayerId);
 public record EngineDeckEntry(string Name,string Set,string Number,int Quantity,bool Sideboard);

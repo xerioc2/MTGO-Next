@@ -8,6 +8,7 @@ export class EngineRun {
   this.name=name;this.snapshots=[];this.commands=[];this.errors=[];this.api='http://127.0.0.1:5274/api/xmage';
   await this.ready();
   this.browser=await chromium.launch({channel:'chrome',headless:true});this.page=await this.browser.newPage({viewport:{width:1600,height:1050}});
+  if(process.env.MTGONEXT_BROWSER_TRACE==='1')await this.page.addInitScript(()=>{if(location.origin==='http://localhost:4200')localStorage.setItem('mtgo-decision-trace','1');});
   this.gameplayPosts=0;this.page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/api/xmage/commands'))this.gameplayPosts++;});
   this.page.on('pageerror',e=>this.errors.push(e.message));await pairPage(this.page);
   await this.page.locator('nav button').filter({hasText:'Match'}).click();await this.page.getByLabel('Gameplay source').selectOption('xmage');
@@ -82,10 +83,11 @@ export class EngineRun {
   this.uiChecks={hover:true,pin:true,keyboard:true,reducedMotion:true,mobileWidth:390,noGameplayPosts:true};
  }
  async finish(result,error){
+  const finalError=error??(this.errors.length?new Error('Uncaught browser errors: '+this.errors.join('; ')):null);
   try{
-   if(this.page){this.performance=await this.page.evaluate(()=>{window.__m24.active=false;return window.__m24;});await this.checkpoint(error?'failure':'final');}
-   if(!error)assert.deepEqual(this.errors,[]);
-   mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/'+this.name+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),passed:!error,error:error?.message,browser:true,pageErrors:this.errors,uiChecks:this.uiChecks,relationshipChecks:{combat:!!this.combatLinesChecked,selected:!!this.selectedLinesChecked,stack:!!this.stackLinesChecked},recoveryChecked:this.recoveryChecked??false,result,commands:this.commands,snapshots:this.snapshots,final:this.latest,performance:this.performance},null,2));
+   if(this.page){this.performance=await this.page.evaluate(()=>{if(window.__m24)window.__m24.active=false;return window.__m24;});await this.checkpoint(finalError?'failure':'final');}
+   mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/'+this.name+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),passed:!finalError,error:finalError?.message,browser:true,pageErrors:this.errors,uiChecks:this.uiChecks,relationshipChecks:{combat:!!this.combatLinesChecked,selected:!!this.selectedLinesChecked,stack:!!this.stackLinesChecked},recoveryChecked:this.recoveryChecked??false,result,commands:this.commands,snapshots:this.snapshots,final:this.latest,performance:this.performance},null,2));
   }finally{if(this.browser)await closeBrowser(this.browser);}
+  if(!error&&finalError)throw finalError;
  }
 }
