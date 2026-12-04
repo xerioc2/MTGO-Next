@@ -1,0 +1,942 @@
+{
+  "recordedAt": "2026-12-04T01:49:21.866Z",
+  "clientDate": "2026-12-03 America/Chicago",
+  "runtime": {
+    "version": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false,
+    "archiveSha256": "B6F5D182AAFD40E531E05647A15245456FF9E7E3D5EF684CD946AF397150F191"
+  },
+  "validation": {
+    "backendTests": 50,
+    "frontendTests": 30,
+    "releaseBuild": "passed",
+    "angularBuild": "passed",
+    "javaChecks": [
+      "ProjectionChecks",
+      "ProtocolChecks",
+      "AmountChecks",
+      "SerializationChecks",
+      "RemotingChecks"
+    ],
+    "mockSmoke": "passed",
+    "apiSecurityBrowser": "passed",
+    "negativeBridgeChecks": "passed"
+  },
+  "fullTurn": {
+    "verifiedAt": "2026-12-04T01:25:34.044Z",
+    "browser": true,
+    "pageErrors": [],
+    "gameId": "81dd5e7a-9a55-443d-ae10-2e54c9230b6a",
+    "commands": 51,
+    "categories": [
+      "question",
+      "priority",
+      "ability",
+      "mana",
+      "attackers",
+      "target"
+    ],
+    "finalTurn": 3,
+    "finalPhase": "Precombat Main",
+    "life": [
+      20,
+      20
+    ],
+    "graveyards": [
+      "Giant Growth",
+      "Lightning Bolt",
+      "Raging Goblin",
+      "Shock",
+      "Mountain",
+      "Giant Growth",
+      "Mox Ruby",
+      "Shock",
+      "Shock",
+      "Mox Emerald",
+      "Raging Goblin",
+      "Raging Goblin",
+      "Mountain",
+      "Giant Growth",
+      "Lightning Bolt",
+      "Mox Emerald",
+      "Raging Goblin",
+      "Giant Growth",
+      "Raging Goblin",
+      "Mox Emerald",
+      "Mountain",
+      "Shock",
+      "Shock",
+      "Mox Ruby",
+      "Giant Growth",
+      "Mountain",
+      "Lightning Bolt",
+      "Giant Growth",
+      "Shock",
+      "Lightning Bolt",
+      "Mox Emerald",
+      "Mountain",
+      "Raging Goblin"
+    ],
+    "exiled": [],
+    "battlefield": [
+      {
+        "name": "Mox Ruby",
+        "power": "0",
+        "toughness": "0",
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": "0",
+        "toughness": "0",
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": "0",
+        "toughness": "0",
+        "damage": 0
+      },
+      {
+        "name": "Mox Emerald",
+        "power": "0",
+        "toughness": "0",
+        "damage": 0
+      },
+      {
+        "name": "Mountain",
+        "power": "0",
+        "toughness": "0",
+        "damage": 0
+      },
+      {
+        "name": "Mountain",
+        "power": "0",
+        "toughness": "0",
+        "damage": 0
+      }
+    ],
+    "amountAnswers": [],
+    "stackExamples": [
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Raging Goblin",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Ruby",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Emerald",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Declare Blockers",
+        "objects": [
+          {
+            "label": "Giant Growth",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Postcombat Main",
+        "objects": [
+          {
+            "label": "Shock",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Postcombat Main",
+        "objects": [
+          {
+            "label": "Lightning Bolt",
+            "targets": []
+          },
+          {
+            "label": "Shock",
+            "targets": [
+              "27642495-96ba-4c66-8fcf-0548eb14a729"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "counterspellMultipleBlockers": {
+    "verifiedAt": "2026-12-04T01:46:23.928Z",
+    "browser": true,
+    "pageErrors": [],
+    "gameId": "0533a25b-ee22-48f1-8b17-34d78657964f",
+    "commands": 59,
+    "categories": [
+      "target",
+      "question",
+      "priority",
+      "ability",
+      "mana",
+      "attackers",
+      "amount"
+    ],
+    "finalTurn": 3,
+    "finalPhase": "Precombat Main",
+    "life": [
+      20,
+      20
+    ],
+    "graveyards": [
+      "Raging Goblin",
+      "Giant Growth",
+      "Lightning Bolt",
+      "Raging Goblin",
+      "Shock",
+      "Mountain",
+      "Shock",
+      "Mountain",
+      "Mox Ruby",
+      "Mountain",
+      "Mox Emerald",
+      "Lightning Bolt",
+      "Shock",
+      "Giant Growth",
+      "Giant Growth",
+      "Mountain",
+      "Island",
+      "Mountain",
+      "Mox Sapphire",
+      "Forest",
+      "Forest",
+      "Ornithopter",
+      "Island",
+      "Mountain",
+      "Memnite",
+      "Memnite",
+      "Ornithopter",
+      "Forest",
+      "Mountain",
+      "Mox Sapphire",
+      "Counterspell",
+      "Memnite",
+      "Ornithopter"
+    ],
+    "exiled": [],
+    "battlefield": [
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Emerald",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mountain",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Sapphire",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Sapphire",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      }
+    ],
+    "amountAnswers": [
+      {
+        "turn": 2,
+        "phase": "Combat Damage",
+        "prompt": "GAME_GET_MULTI_AMOUNT: Choose amounts",
+        "category": "amount",
+        "response": "Confirm amounts",
+        "choices": [
+          "2",
+          "2"
+        ]
+      }
+    ],
+    "stackExamples": [
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Sapphire",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Memnite",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Ornithopter",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Ruby",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Emerald",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Raging Goblin",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Counterspell",
+            "targets": [
+              "e88d52e7-f98f-443e-8893-99b23b63da2b"
+            ]
+          },
+          {
+            "label": "Raging Goblin",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Declare Blockers",
+        "objects": [
+          {
+            "label": "Giant Growth",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Postcombat Main",
+        "objects": [
+          {
+            "label": "Shock",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Postcombat Main",
+        "objects": [
+          {
+            "label": "Lightning Bolt",
+            "targets": []
+          },
+          {
+            "label": "Shock",
+            "targets": [
+              "c8563793-00b1-42e1-9b37-8206be9ac25b"
+            ]
+          }
+        ]
+      }
+    ],
+    "counterspellResolved": true,
+    "twoBlockersObserved": true,
+    "assignedBlockerIds": [
+      "2d650520-522d-48f5-a12f-a965dcdf9411",
+      "0732d2fd-4f00-42e1-ba9b-69718b67503a"
+    ],
+    "exactBlockerDeathsVerified": true
+  },
+  "mana": {
+    "verifiedAt": "2026-12-04T01:42:47.696Z",
+    "browser": true,
+    "pageErrors": [],
+    "gameId": "41ecc146-7d85-4ba4-b0ea-b92e375c6400",
+    "commands": 51,
+    "categories": [
+      "question",
+      "priority",
+      "ability",
+      "choice",
+      "mana",
+      "amount",
+      "target"
+    ],
+    "finalTurn": 2,
+    "finalPhase": "Precombat Main",
+    "life": [
+      19,
+      17
+    ],
+    "graveyards": [
+      "Black Lotus",
+      "Fireball",
+      "Mox Emerald",
+      "Boros Recruit",
+      "Shivan Reef",
+      "Mox Pearl",
+      "Mox Emerald",
+      "Mox Pearl",
+      "Mox Ruby",
+      "Boros Recruit",
+      "Mox Ruby",
+      "Boros Recruit",
+      "Mox Emerald",
+      "Shivan Reef",
+      "Black Lotus",
+      "Black Lotus",
+      "Grizzly Bears",
+      "Boros Recruit",
+      "Mox Pearl",
+      "Grizzly Bears",
+      "Shivan Reef",
+      "Black Lotus",
+      "Grizzly Bears",
+      "Mox Ruby",
+      "Black Lotus"
+    ],
+    "exiled": [],
+    "battlefield": [
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Emerald",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Pearl",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Shivan Reef",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Grizzly Bears",
+        "power": "2",
+        "toughness": "2",
+        "damage": 0
+      },
+      {
+        "name": "Boros Recruit",
+        "power": "1",
+        "toughness": "1",
+        "damage": 0
+      }
+    ],
+    "amountAnswers": [
+      {
+        "prompt": "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [0f2])",
+        "category": "amount",
+        "response": "Confirm amounts",
+        "choices": [
+          "9"
+        ]
+      },
+      {
+        "prompt": "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [0f2])",
+        "category": "amount",
+        "response": "Confirm amounts",
+        "choices": [
+          "3"
+        ]
+      }
+    ],
+    "stackExamples": [
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Ruby",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Emerald",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Pearl",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Black Lotus",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Grizzly Bears",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Boros Recruit",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Fireball",
+            "targets": []
+          }
+        ]
+      }
+    ],
+    "canceledCardReturned": true,
+    "multipleTargetsBeforeCancellation": true,
+    "outOfRangeStaleWrongPlayerRejected": true
+  },
+  "effects": {
+    "verifiedAt": "2026-12-04T01:38:45.479Z",
+    "browser": false,
+    "pageErrors": [],
+    "gameId": "b798eb93-9e40-463f-ba26-d3024b083ce8",
+    "commands": 38,
+    "categories": [
+      "target",
+      "question",
+      "priority",
+      "ability",
+      "mana"
+    ],
+    "finalTurn": 1,
+    "finalPhase": "Precombat Main",
+    "life": [
+      20,
+      20
+    ],
+    "graveyards": [],
+    "exiled": [
+      "Shock",
+      "Doomed Traveler",
+      "Shock",
+      "Doomed Traveler"
+    ],
+    "battlefield": [
+      {
+        "name": "Mox Pearl",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Pearl",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Pearl",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Mox Ruby",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Plains",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Spirit Token",
+        "power": "1",
+        "toughness": "1",
+        "damage": 0
+      },
+      {
+        "name": "Rest in Peace",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      }
+    ],
+    "amountAnswers": [],
+    "stackExamples": [
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Pearl",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Mox Ruby",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Doomed Traveler",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Shock",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Ability",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 1,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Rest in Peace",
+            "targets": []
+          }
+        ]
+      }
+    ]
+  },
+  "triggerOrdering": {
+    "verifiedAt": "2026-12-04T01:44:52.637Z",
+    "browser": false,
+    "pageErrors": [],
+    "gameId": "6b167338-2f43-4dbe-8662-32018a26e979",
+    "commands": 27,
+    "categories": [
+      "question",
+      "priority",
+      "mana",
+      "triggerOrder"
+    ],
+    "finalTurn": 4,
+    "finalPhase": "Precombat Main",
+    "life": [
+      22,
+      20
+    ],
+    "graveyards": [
+      "Plains"
+    ],
+    "exiled": [],
+    "battlefield": [
+      {
+        "name": "Plains",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Soul's Attendant",
+        "power": "1",
+        "toughness": "1",
+        "damage": 0
+      },
+      {
+        "name": "Plains",
+        "power": null,
+        "toughness": null,
+        "damage": 0
+      },
+      {
+        "name": "Soul Warden",
+        "power": "1",
+        "toughness": "1",
+        "damage": 0
+      },
+      {
+        "name": "Soul Warden",
+        "power": "1",
+        "toughness": "1",
+        "damage": 0
+      }
+    ],
+    "amountAnswers": [],
+    "stackExamples": [
+      {
+        "turn": 2,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Soul's Attendant",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 4,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Soul Warden",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 4,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Ability",
+            "targets": []
+          }
+        ]
+      },
+      {
+        "turn": 4,
+        "phase": "Precombat Main",
+        "objects": [
+          {
+            "label": "Ability",
+            "targets": []
+          },
+          {
+            "label": "Ability",
+            "targets": []
+          }
+        ]
+      }
+    ],
+    "accepted": 1,
+    "declined": 1
+  },
+  "advancedDecisionRecovery": {
+    "verifiedAt": "2026-12-04T01:42:46.143Z",
+    "browser": "158.0.8127.89",
+    "sessionId": "dcb15e3b-a010-4847-b244-7f13e112e09a",
+    "category": "amount",
+    "interrupted": true,
+    "recovered": true,
+    "decisionPreserved": true,
+    "postRequests": 0,
+    "pageErrors": []
+  },
+  "listenerAudit": {
+    "verifiedAt": "2026-12-04T01:48:57.5543680Z",
+    "listeners": [
+      {
+        "port": 4200,
+        "parentPid": 23628,
+        "pid": 44888,
+        "loopback": true,
+        "address": "::1",
+        "role": "Angular dev server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 56967,
+        "parentPid": 39868,
+        "pid": 62676,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "XMage server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 17182,
+        "parentPid": 39868,
+        "pid": 62676,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "XMage server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 17181,
+        "parentPid": 39868,
+        "pid": 62676,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "XMage server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 5274,
+        "parentPid": 68484,
+        "pid": 68376,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": ".NET API",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 5280,
+        "parentPid": 65016,
+        "pid": 6076,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "Java bridge",
+        "ownerIsCurrentUser": true
+      }
+    ]
+  },
+  "limits": [
+    "Independent real engine runs, not a single durable game",
+    "Keyword combat fixtures not executed",
+    "Multiple-target selection tested on canceled cast; successful Fireball resolution used one target",
+    "Competing replacement choices not executed",
+    "No native session restoration or public networking",
+    "Receipts acknowledge submission, engine acceptance remains unconfirmed"
+  ]
+}

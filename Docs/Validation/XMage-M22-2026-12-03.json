@@ -1,0 +1,270 @@
+{
+  "recordedAt": "2026-12-04T01:03:32.025Z",
+  "runtime": {
+    "version": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "B6F5D182AAFD40E531E05647A15245456FF9E7E3D5EF684CD946AF397150F191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitCommitVerified": false
+  },
+  "validation": {
+    "backendTests": 45,
+    "frontendTests": 28,
+    "releaseBuild": "passed, zero warnings/errors",
+    "angularBuild": "passed, 194.79 kB",
+    "javaProjectionChecks": "passed",
+    "javaProtocolChecks": "passed",
+    "serializationBounds": "passed, resource bounds only",
+    "nativeTestModeOff": true,
+    "nativeBlankAdminRejected": true,
+    "nativeInvokerAttempts": 1,
+    "mockHttpSmoke": "passed with isolated deck path"
+  },
+  "network": {
+    "verifiedAt": "2026-12-04T01:02:40.3238851Z",
+    "listeners": [
+      {
+        "port": 4200,
+        "parentPid": 23628,
+        "pid": 44888,
+        "loopback": true,
+        "address": "::1",
+        "role": "Angular dev server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 5274,
+        "parentPid": 68556,
+        "pid": 69348,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": ".NET API",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 59215,
+        "parentPid": 28620,
+        "pid": 50088,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "XMage server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 17182,
+        "parentPid": 28620,
+        "pid": 50088,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "XMage server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 17181,
+        "parentPid": 28620,
+        "pid": 50088,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "XMage server",
+        "ownerIsCurrentUser": true
+      },
+      {
+        "port": 5280,
+        "parentPid": 46452,
+        "pid": 69092,
+        "loopback": true,
+        "address": "127.0.0.1",
+        "role": "Java bridge",
+        "ownerIsCurrentUser": true
+      }
+    ]
+  },
+  "api": {
+    "verifiedAt": "2026-12-04T00:58:38.833Z",
+    "unauthorizedRoutes": 8,
+    "csrfRejected": true,
+    "originRejected": true,
+    "hostRejected": true,
+    "oversizedRejected": true,
+    "singleUseGrant": true,
+    "httpOnly": true,
+    "refreshAuthenticated": true,
+    "gameplayReplayCount": 0,
+    "errors": []
+  },
+  "gameplay": {
+    "verifiedAt": "2026-12-04T00:47:25.891Z",
+    "gameId": "58ea42e3-623e-4176-9337-f6e230398967",
+    "sessionId": "74e7eb34-5248-4aa4-8238-fe67b1b6cb6a",
+    "commands": 19,
+    "finalRevision": 133,
+    "life": [
+      20,
+      20
+    ],
+    "battlefield": [
+      "Mountain"
+    ],
+    "graveyard": [
+      "Lightning Bolt",
+      "Raging Goblin",
+      "Lightning Bolt"
+    ],
+    "submission": {
+      "commandId": "c1f20dbc-b25f-49d0-903a-bd0b5607ffa0",
+      "decisionId": "417c5075-7ec2-44e6-9a7b-b5d1022d4505",
+      "status": "callbackObserved",
+      "engineAcceptance": "unconfirmed",
+      "observedRevision": 127
+    },
+    "browser": "158.0.8127.89",
+    "errors": []
+  },
+  "triggers": {
+    "verifiedAt": "2026-12-04T00:52:38.650Z",
+    "gameId": "98f4486b-9400-4810-a981-efbb6b661b29",
+    "sessionId": "5eb39766-6382-4a03-91a9-c1d074903add",
+    "commands": 27,
+    "finalRevision": 176,
+    "life": [
+      22,
+      20
+    ],
+    "battlefield": [
+      "Plains",
+      "Soul's Attendant",
+      "Plains",
+      "Soul Warden",
+      "Soul Warden"
+    ],
+    "graveyard": [
+      "Plains"
+    ],
+    "submission": {
+      "commandId": "a7c8374e-a0d7-4ed0-9d68-07ca518072ef",
+      "decisionId": "6a5b213f-95f2-443a-96c0-b8b079b10de3",
+      "status": "callbackObserved",
+      "engineAcceptance": "unconfirmed",
+      "observedRevision": 172
+    },
+    "optionalAccepted": 1,
+    "optionalDeclined": 1
+  },
+  "combat": {
+    "verifiedAt": "2026-12-04T00:54:38.485Z",
+    "gameId": "fb738f54-9071-4464-9475-c59648bf7180",
+    "sessionId": "9ecf0b61-3519-44d2-8c95-19c4af16f727",
+    "commands": 31,
+    "finalRevision": 217,
+    "life": [
+      18,
+      20
+    ],
+    "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain"
+    ],
+    "graveyard": [
+      "Raging Goblin",
+      "Raging Goblin"
+    ],
+    "submission": {
+      "commandId": "588cc4a3-d85b-441e-930c-a93928687935",
+      "decisionId": "e495a440-d52a-4e3f-8c40-322b34121d8f",
+      "status": "callbackObserved",
+      "engineAcceptance": "unconfirmed",
+      "observedRevision": 213
+    },
+    "selectedBlocker": true,
+    "zeroBlockers": true
+  },
+  "heartbeat": {
+    "verifiedAt": "2026-12-04T00:43:28.012Z",
+    "gameId": "ea98a085-b04b-451b-b2f5-701c6d7b18aa",
+    "idleMilliseconds": 220586,
+    "connected": true,
+    "postIdleActionAuthoritative": true,
+    "restored": false
+  },
+  "backendRestart": {
+    "verifiedAt": "2026-12-04T00:44:22.611Z",
+    "gameId": "ea98a085-b04b-451b-b2f5-701c6d7b18aa",
+    "missingAckNoRetry": true,
+    "oldCookieRejected": true,
+    "repaired": true,
+    "sameEngineGame": true,
+    "gameplayPostsAfterRestart": 0
+  },
+  "browserStreamRecovery": {
+    "verifiedAt": "2026-12-04T00:47:30.329Z",
+    "browser": "158.0.8127.89",
+    "sessionId": "74e7eb34-5248-4aa4-8238-fe67b1b6cb6a",
+    "interrupted": true,
+    "recovered": true,
+    "decisionPreserved": true,
+    "postRequests": 0,
+    "pageErrors": []
+  },
+  "faults": {
+    "bridge": {
+      "verifiedAt": "2026-12-04T00:44:50.194Z",
+      "action": "bridge",
+      "priorGameId": "ea98a085-b04b-451b-b2f5-701c6d7b18aa",
+      "priorSessionId": "30ea223e-3be2-4ad2-b3bb-d2382c3a3d29",
+      "allOwnedPortsClosed": true,
+      "apiStatus": 503,
+      "mockAvailable": true,
+      "replayedActions": 0
+    },
+    "server": {
+      "verifiedAt": "2026-12-04T00:45:52.698Z",
+      "action": "server",
+      "priorGameId": "e2cb721f-6b4e-41ac-b5d0-ff87f586f6eb",
+      "priorSessionId": "0ad41014-dc49-40e7-a011-9bd78797fbf2",
+      "allOwnedPortsClosed": true,
+      "apiStatus": 503,
+      "mockAvailable": true,
+      "replayedActions": 0
+    },
+    "supervisor": {
+      "verifiedAt": "2026-12-04T00:50:40.381Z",
+      "action": "supervisor",
+      "priorGameId": "d05147b3-8fcb-4e00-82b8-351b0f9cc71f",
+      "priorSessionId": "d7d57056-5e37-4177-97eb-8d38e00aca7f",
+      "allOwnedPortsClosed": true,
+      "apiStatus": 503,
+      "mockAvailable": true,
+      "replayedActions": 0
+    },
+    "stop": {
+      "verifiedAt": "2026-12-04T00:54:38.798Z",
+      "action": "stop",
+      "priorGameId": "fb738f54-9071-4464-9475-c59648bf7180",
+      "priorSessionId": "9ecf0b61-3519-44d2-8c95-19c4af16f727",
+      "allOwnedPortsClosed": true,
+      "apiStatus": 503,
+      "mockAvailable": true,
+      "replayedActions": 0
+    }
+  },
+  "gracefulLifecycle": {
+    "verifiedAt": "2026-12-04T00:57:26.416Z",
+    "gameId": "64690323-0dcc-46f2-bb7c-21df12ce58fd",
+    "unauthorizedBridgeRequestsRejected": true,
+    "staleRejected": true,
+    "fabricatedRejected": true,
+    "foreignOriginRejected": true,
+    "sseCancelled": true,
+    "orderlyBridgeExit": true,
+    "unavailableStatus": 503,
+    "mockPreserved": true
+  },
+  "scope": [
+    "Independent real test games, not a single restored match",
+    "No native session restoration",
+    "No public multiplayer or hostile-machine security certification",
+    "Anonymous pre-authentication Java serialization remains a high-risk upstream boundary",
+    "No full dependency/SBOM audit"
+  ]
+}

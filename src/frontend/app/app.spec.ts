@@ -1,0 +1,344 @@
+import { TestBed } from "@angular/core/testing";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "./app";
+import { Snapshot } from "./models";
+
+const snapshot: Snapshot = {
+  gameId: "test",
+  sequence: 1,
+  scenario: "Opening hand",
+  turn: 1,
+  phase: "Main",
+  activePlayer: "you",
+  priorityPlayer: "you",
+  connection: "connected",
+  players: [
+    { id: "you", name: "You", life: 20, clockSeconds: 1500 },
+    { id: "opponent", name: "Opponent", life: 20, clockSeconds: 1500 },
+  ],
+  cards: [
+    {
+      id: "private",
+      name: null,
+      owner: "opponent",
+      controller: "opponent",
+      zone: "hand",
+      visible: false,
+      tapped: false,
+    },
+  ],
+  zones: [{ owner: "opponent", name: "hand", count: 7 }],
+  stack: [],
+  log: [],
+  actions: [
+    {
+      id: "pass",
+      label: "Advance fixture",
+      kind: "fixture",
+      choices: [],
+      minChoices: 0,
+      maxChoices: 0,
+    },
+  ],
+};
+class MockEvents {
+  static instances: MockEvents[] = [];
+  constructor(){MockEvents.instances.push(this);}
+  onopen: (() => void) | null = null;
+  onmessage: ((e: { data: string }) => void) | null = null;
+  onerror: (() => void) | null = null;
+  close = vi.fn();
+}
+
+describe("application interaction contract", () => {
+  beforeEach(() => {
+    MockEvents.instances = [];
+    vi.stubGlobal("EventSource", MockEvents);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => ({
+        ok: true,
+        json: async () =>
+          url.endsWith("/collection")
+            ? [
+                {
+                  id: "grove",
+                  name: "Forest",
+                  quantity: 2,
+                  color: "Green",
+                  type: "Land",
+                },
+              ]
+            : url.endsWith("/deck")
+              ? { name: "Draft", entries: [] }
+              : snapshot,
+      })),
+    );
+  });
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.unstubAllGlobals();
+  });
+  async function setup() {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await vi.waitFor(() =>
+      expect(fixture.componentInstance.state()).not.toBeNull(),
+    );
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  }
+  it("renders shell and the loaded local collection", async () => {
+    const f = await setup();
+    expect(f.nativeElement.textContent).toContain(
+      "A clearer view of the game.",
+    );
+    f.componentInstance.tab.set("Collection");
+    f.detectChanges();
+    expect(f.nativeElement.textContent).toContain("Forest");
+  });
+  it("keeps hidden identities out of the rendered match", async () => {
+    const f = await setup();
+    f.componentInstance.tab.set("Match");
+    f.detectChanges();
+    expect(f.nativeElement.textContent).toContain("7 hidden cards");
+    expect(f.nativeElement.querySelectorAll(".game-card").length).toBe(0);
+  });
+  it("dispatches the supplied action with sequence and choices", async () => {
+    const f = await setup();
+    f.componentInstance.connected.set(true);
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        accepted: true,
+        error: null,
+        snapshot: { ...snapshot, sequence: 2 },
+      }),
+    } as Response);
+    await f.componentInstance.dispatch(snapshot.actions[0]);
+    const calls = vi.mocked(fetch).mock.calls;
+    const call = calls[calls.length - 1];
+    expect(call[0]).toBe("/api/commands");
+    expect(JSON.parse(String(call[1]?.body))).toMatchObject({
+      gameId: "test",
+      expectedSequence: 1,
+      actionId: "pass",
+      choices: [],
+    });
+    expect(f.componentInstance.state()?.sequence).toBe(2);
+  });
+  it("displays a rejected command and retains its supplied snapshot", async () => {
+    const f = await setup();
+    f.componentInstance.connected.set(true);
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ accepted: false, error: "Stale command", snapshot }),
+    } as Response);
+    await f.componentInstance.dispatch(snapshot.actions[0]);
+    f.detectChanges();
+    expect(f.nativeElement.querySelector("[role=alert]").textContent).toContain(
+      "Stale command",
+    );
+    expect(f.componentInstance.state()?.sequence).toBe(1);
+  });
+  it("recovers via full snapshot and rejects a late old frame", async () => {
+    const f = await setup();
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ...snapshot, sequence: 8 }),
+    } as Response);
+    await f.componentInstance.synchronize();
+    f.componentInstance.apply(snapshot);
+    expect(f.componentInstance.state()?.sequence).toBe(8);
+  });
+  it("limits draft copies to the mock inventory", async () => {
+    const f = await setup();
+    const app = f.componentInstance;
+    app.add(app.cards()[0]);
+    app.add(app.cards()[0]);
+    app.add(app.cards()[0]);
+    expect(app.total()).toBe(2);
+    expect(app.error()).toContain("owned copies");
+  });
+  it("switches to an independent engine game without rejecting its lower sequence", async () => {
+    const f = await setup();
+    f.componentInstance.apply({ ...snapshot, sequence: 50 });
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ...snapshot, gameId: "xmage-real", sequence: 1 }),
+    } as Response);
+    await f.componentInstance.selectEngine("xmage");
+    expect(f.componentInstance.engine()).toBe("xmage");
+    expect(f.componentInstance.state()?.gameId).toBe("xmage-real");
+    expect(f.componentInstance.state()?.sequence).toBe(1);
+  });
+  it("preserves mock state when the optional bridge is unavailable", async () => {
+    const f = await setup();
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 503,
+      json: async () => ({ error: "Bridge unavailable" }),
+    } as Response);
+    await f.componentInstance.selectEngine("xmage");
+    expect(f.componentInstance.engine()).toBe("mock");
+    expect(f.componentInstance.state()?.gameId).toBe("test");
+    expect(f.componentInstance.error()).toBe("Bridge unavailable");
+  });
+  it("routes engine decisions through the optional adapter endpoint", async () => {
+    const f = await setup();
+    const app = f.componentInstance;
+    app.engine.set("xmage");
+    app.connected.set(true);
+    app.state.set({ ...snapshot, engine: { protocolVersion: 1, sessionId: 'session', playerId: 'you', decision: { id:'decision',category:'priority',status:'open',revision:1,minSelections:1,maxSelections:1,optional:false,choices:[{id:'pass',label:'Pass'}],selectableObjects:[] }, submission:null } });
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        accepted: true,
+        error: null,
+        snapshot: { ...snapshot, sequence: 2 },
+      }),
+    } as Response);
+    await app.dispatch(snapshot.actions[0]);
+    expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toBe("/api/xmage/commands");
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)?.[1]?.body)).engine).toEqual({protocolVersion:1,sessionId:'session',playerId:'you',decisionId:'decision'});
+  });
+  it("merges a moved sideboard entry with its existing mainboard entry", async () => {
+    const f = await setup();
+    const app = f.componentInstance;
+    app.deck.set({
+      name: "Draft",
+      entries: [
+        { cardId: "grove", quantity: 1, sideboard: false },
+        { cardId: "grove", quantity: 1, sideboard: true },
+      ],
+    });
+    app.sideboard(1);
+    expect(app.deck().entries).toEqual([
+      { cardId: "grove", quantity: 2, sideboard: false },
+    ]);
+    expect(app.dirty()).toBe(true);
+  });
+  it("preserves the draft when an import fails", async () => {
+    const f = await setup();
+    const app = f.componentInstance;
+    app.add(app.cards()[0]);
+    const before = app.deck();
+    app.deckText.set("4 Unknown Card");
+    app.importText();
+    expect(app.deck()).toEqual(before);
+    expect(app.error()).toContain("local catalog");
+  });
+  it("bounds rendered collection cards and applies combined filters", async () => {
+    const f = await setup();
+    const app = f.componentInstance;
+    app.cards.set(
+      Array.from({ length: 1000 }, (_, i) => ({
+        id: String(i),
+        name: "Card " + String(i).padStart(4, "0"),
+        quantity: 4,
+        type: i % 2 ? "Creature" : "Instant",
+        color: i % 2 ? "Green" : "Red",
+      })),
+    );
+    app.tab.set("Collection");
+    f.detectChanges();
+    expect(f.nativeElement.querySelectorAll(".collection-card").length).toBe(
+      12,
+    );
+    app.colorFilter.set("Green");
+    app.typeFilter.set("Instant");
+    expect(app.filtered()).toHaveLength(0);
+    app.typeFilter.set("Creature");
+    expect(app.filtered()).toHaveLength(500);
+    app.page.set(1);
+    expect(app.pagedCards()[0].id).toBe("25");
+  });
+  const engineFrame=(sequence=1,sessionId='one'):Snapshot=>({...snapshot,sequence,engine:{protocolVersion:1,sessionId,playerId:'you',decision:{id:'decision-'+sequence,category:'priority',status:'open',revision:sequence,minSelections:1,maxSelections:1,optional:false,choices:[{id:'pass',label:'Pass'}],selectableObjects:[]},submission:null}});
+  it('never restores a retired bridge session from a late response',async()=>{
+    const app=(await setup()).componentInstance;
+    app.apply(engineFrame(50,'old'));app.apply(engineFrame(1,'new'));app.apply(engineFrame(51,'old'));
+    expect(app.state()?.engine?.sessionId).toBe('new');expect(app.state()?.sequence).toBe(1);
+  });
+  it('validates numeric choices and preserves edits only within the same decision',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();
+    frame.engine!.decision={...frame.engine!.decision!,category:'amount',amounts:[{label:'A',min:0,max:3},{label:'B',min:1,max:4}],totalMin:4,totalMax:4};
+    app.apply(frame);expect(app.amountReady()).toBe(false);
+    app.choose('amount:0','3');app.choose('amount:1','1');expect(app.amountReady()).toBe(true);
+    app.apply({...frame,sequence:2,engine:{...frame.engine!,decision:{...frame.engine!.decision!,revision:2}}});
+    expect(app.amountReady()).toBe(true);
+    app.choose('amount:0','2.5');expect(app.amountReady()).toBe(false);
+    app.choose('amount:0','03');expect(app.amountReady()).toBe(false);
+    app.apply(engineFrame(3));expect(app.choices()).toEqual({});
+  });
+  it('highlights only objects in the current engine allowlist',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();app.engine.set('xmage');
+    frame.engine!.decision!.selectableObjects=['legal'];frame.engine!.decision!.selectedObjects=['selected'];app.apply(frame);
+    expect(app.offeredObject('legal')).toBe(true);expect(app.offeredObject('invented')).toBe(false);expect(app.selectedObject('selected')).toBe(true);
+    app.apply({...frame,sequence:2,engine:{...frame.engine!,decision:{...frame.engine!.decision!,revision:2,status:'submitted'}}});
+    expect(app.offeredObject('legal')).toBe(false);
+  });
+  it('keeps acknowledged state authoritative and refuses another submission of a pending decision',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();app.engine.set('xmage');app.apply(frame);app.connected.set(true);
+    const pending={...frame,sequence:2,actions:[],engine:{...frame.engine!,decision:{...frame.engine!.decision!,revision:2,status:'submitted',choices:[]},submission:{commandId:'id',decisionId:'decision-1',status:'queued',engineAcceptance:'unconfirmed'}}};
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>({accepted:true,snapshot:pending})} as Response);
+    await app.dispatch(frame.actions[0]);const requests=vi.mocked(fetch).mock.calls.length;
+    expect(app.state()?.cards).toEqual(frame.cards);expect(app.notice()).toContain('queued');
+    await app.dispatch(frame.actions[0]);expect(vi.mocked(fetch).mock.calls.length).toBe(requests);
+  });
+  it('disables a disconnected engine decision',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();app.engine.set('xmage');app.apply(frame);
+    app.apply({...frame,sequence:2,connection:'disconnected',actions:[],engine:{...frame.engine!,decision:{...frame.engine!.decision!,revision:2,status:'disconnected',choices:[]}}});
+    const requests=vi.mocked(fetch).mock.calls.length;await app.dispatch(frame.actions[0]);
+    MockEvents.instances.at(-1)?.onopen?.();
+    expect(app.connected()).toBe(false);expect(vi.mocked(fetch).mock.calls.length).toBe(requests);
+  });
+  it('reconnects a view without replaying a command',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>frame} as Response);await app.selectEngine('xmage');
+    const events=MockEvents.instances.at(-1)!,requests=vi.mocked(fetch).mock.calls.length;
+    events.onerror?.();expect(app.connected()).toBe(false);events.onopen?.();events.onmessage?.({data:JSON.stringify(frame)});
+    expect(app.state()?.engine?.decision?.id).toBe('decision-1');expect(vi.mocked(fetch).mock.calls.length).toBe(requests);
+  });
+  it('disables actions on expired API authentication without retrying',async()=>{
+    const app=(await setup()).componentInstance;app.connected.set(true);
+    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:401} as Response);const before=vi.mocked(fetch).mock.calls.length;
+    await app.dispatch(snapshot.actions[0]);expect(vi.mocked(fetch).mock.calls.length).toBe(before+1);expect(app.connected()).toBe(false);expect(app.error()).toContain('Open-Client.ps1');expect(app.state()?.sequence).toBe(1);
+  });
+  it('removes a one-time browser grant before sending the pairing request',async()=>{
+    history.replaceState(null,'','#mtgo-pair=one-time-test-capability');
+    await setup();expect(location.hash).toBe('');
+    const call=vi.mocked(fetch).mock.calls.find(c=>c[0]==='/api/auth/pair');expect(call).toBeDefined();expect(call?.[1]?.headers).toMatchObject({'X-MTGO-Pairing':'one-time-test-capability'});
+  });
+  it('inspects and pins supplied rules as text without submitting a game command',async()=>{
+    const f=await setup(),app=f.componentInstance;app.tab.set('Match');
+    const card={id:'visible',name:'Fervent Champion',owner:'you',controller:'you',zone:'hand',visible:true,tapped:false,rules:['First strike, haste','<img src=x onerror=alert(1)>'],types:['CREATURE'],manaCost:'{R}',typeLine:'Creature — Human Knight'};
+    app.apply({...snapshot,sequence:2,cards:[card]});f.detectChanges();const before=vi.mocked(fetch).mock.calls.length;
+    f.nativeElement.querySelector('button[aria-label="Inspect Fervent Champion"]').click();f.detectChanges();
+    const inspector=f.nativeElement.querySelector('.card-inspector');expect(inspector.textContent).toContain('First strike, haste');expect(inspector.querySelector('img')).toBeNull();
+    expect(app.pinnedId()).toBe('visible');expect(vi.mocked(fetch).mock.calls.length).toBe(before);
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));f.detectChanges();expect(app.inspected()).toBeNull();
+  });
+  it('never retains inspection when the object becomes hidden or the session changes',async()=>{
+    const app=(await setup()).componentInstance;
+    const card={id:'card',name:'Known',owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false};
+    app.apply({...snapshot,sequence:2,cards:[card]});app.pinCard('card');expect(app.inspected()?.name).toBe('Known');
+    app.apply({...snapshot,sequence:3,cards:[{...card,visible:false,name:null}]});expect(app.inspected()).toBeNull();
+    app.apply({...snapshot,gameId:'new-game',sequence:1,cards:[card]});expect(app.pinnedId()).toBeNull();expect(app.inspected()).toBeNull();
+  });
+  it('groups permanents by supplied types without deriving types from their names',async()=>{
+    const app=(await setup()).componentInstance;
+    const base={owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false};
+    app.apply({...snapshot,sequence:2,cards:[{...base,id:'a',name:'Mountain',types:['CREATURE','ARTIFACT']},{...base,id:'b',name:'Unknown',types:['LAND']},{...base,id:'c',name:'Forest'}]});
+    const own=app.boardPlayers().find(p=>p.player.id==='you')!;expect(own.groups.map(g=>g.cards.map(c=>c.id))).toEqual([['a'],['b'],['c']]);
+  });
+  it('shows supplied counters and attachment relations in inspection',async()=>{
+    const f=await setup(),app=f.componentInstance;app.tab.set('Match');
+    const base={owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false};
+    app.apply({...snapshot,sequence:2,cards:[{...base,id:'c',name:'Creature',counters:{'+1/+1':2}},{...base,id:'e',name:'Basilisk Collar',attachedTo:'c'}]});app.pinCard('c');f.detectChanges();
+    const text=f.nativeElement.querySelector('.card-inspector').textContent;expect(text).toContain('2 +1/+1 counters');expect(text).toContain('Attachment: Basilisk Collar');
+  });
+});

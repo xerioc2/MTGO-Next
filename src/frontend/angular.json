@@ -1,0 +1,58 @@
+{
+    "version":  1,
+    "projects":  {
+                     "client":  {
+                                    "projectType":  "application",
+                                    "root":  "",
+                                    "sourceRoot":  "app",
+                                    "architect":  {
+                                                      "build":  {
+                                                                    "builder":  "@angular/build:application",
+                                                                    "options":  {
+                                                                                    "browser":  "app/main.ts",
+                                                                                    "index":  "app/index.html",
+                                                                                    "tsConfig":  "tsconfig.json",
+                                                                                    "styles":  [
+                                                                                                   "app/styles.css"
+                                                                                               ],
+                                                                                    "outputPath":  "dist/client"
+                                                                                },
+                                                                    "configurations":  {
+                                                                                           "production":  {
+                                                                                                              "optimization":  true,
+                                                                                                              "outputHashing":  "all",
+                                                                                                              "budgets":  [
+                                                                                                                              {
+                                                                                                                                  "type":  "initial",
+                                                                                                                                  "maximumWarning":  "500kB",
+                                                                                                                                  "maximumError":  "1MB"
+                                                                                                                              }
+                                                                                                                          ]
+                                                                                                          },
+                                                                                           "development":  {
+                                                                                                               "sourceMap":  true,
+                                                                                                               "optimization":  false
+                                                                                                           }
+                                                                                       },
+                                                                    "defaultConfiguration":  "production"
+                                                                },
+                                                      "serve":  {
+                                                                    "builder":  "@angular/build:dev-server",
+                                                                    "options":  {
+                                                                                    "buildTarget":  "client:build:development"
+                                                                                }
+                                                                },
+                                                      "test":  {
+                                                                   "builder":  "@angular/build:unit-test",
+                                                                   "options":  {
+                                                                                   "tsConfig":  "tsconfig.spec.json",
+                                                                                   "runner":  "vitest"
+                                                                               }
+                                                               }
+                                                  }
+                                }
+                },
+                "cli": {
+                  "analytics": "44e438ee-4e74-4e4a-ba74-94e052cdd276"
+                }
+}

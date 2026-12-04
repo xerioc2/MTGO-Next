@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync,statSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createConnection} from 'node:net';
+import '../../scripts/local-client.mjs';
+const action=process.argv[2];assert.ok(['bridge','server','stop','supervisor'].includes(action));
+const roots=readdirSync('.local/engine-runs').map(x=>join('.local/engine-runs',x)).sort((a,b)=>statSync(b).mtimeMs-statSync(a).mtimeMs);
+const root=roots.find(x=>{try{return JSON.parse(readFileSync(join(x,'ownership.json'),'utf8')).testControls;}catch{return false;}});
+assert.ok(root,'Explicit -TestControl supervisor required');
+const ownership=JSON.parse(readFileSync(join(root,'ownership.json'),'utf8'));assert.ok(ownership.serverOwned,'Fault test owns both processes');
+const before=await(await fetch('http://127.0.0.1:5274/api/xmage/state')).json();
+assert.equal(before.engine.sessionId,ownership.sessionId);
+writeFileSync(join(root,'control'),action);
+const listening=port=>new Promise(resolve=>{const socket=createConnection({host:'127.0.0.1',port});socket.on('connect',()=>{socket.destroy();resolve(true)});socket.on('error',()=>resolve(false));});
+let stopped=false;
+for(let i=0;i<150;i++){if(!(await listening(5280))&&!(await listening(17181))&&!(await listening(17182))){stopped=true;break}await new Promise(r=>setTimeout(r,100));}
+assert.ok(stopped,'Owned bridge and server trees exit');
+assert.equal((await fetch('http://127.0.0.1:5274/api/xmage/state')).status,503);
+assert.equal((await fetch('http://127.0.0.1:5274/api/collection')).status,200);
+writeFileSync('.local/xmage-evidence/m22-fault-'+action+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),action,priorGameId:before.gameId,priorSessionId:ownership.sessionId,allOwnedPortsClosed:true,apiStatus:503,mockAvailable:true,replayedActions:0},null,2));
+console.log('PASS supervisor '+action+': owned trees closed, API fails safely, mock available; restart must be explicit and creates a new game.');

@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {request as httpRequest} from 'node:http';
+import {rawFetch,localFetch,pairPage,closeBrowser} from '../../scripts/local-client.mjs';
+import {chromium} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
+const api='http://127.0.0.1:5274/api',origin='http://localhost:4200';
+for(const path of ['/state','/session','/collection','/deck','/events','/xmage/state','/xmage/events'])assert.equal((await rawFetch(api+path)).status,401,path);
+assert.equal((await rawFetch(api+'/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401);
+assert.equal((await rawFetch(api+'/auth/grant',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401);
+assert.equal((await rawFetch(api+'/auth/pair',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:' '.repeat(65537)})).status,413);
+assert.equal((await localFetch(api+'/state',{headers:{Origin:'http://evil.invalid'}})).status,403);
+assert.equal((await localFetch(api+'/state',{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
+assert.equal((await localFetch(api+'/state?token=not-accepted')).status,403);
+const host=await new Promise((resolve,reject)=>{const r=httpRequest(api+'/state',{headers:{Host:'evil.invalid'}},s=>{s.resume();resolve(s.statusCode);});r.on('error',reject);r.end();});assert.equal(host,403);
+const grant=await(await localFetch(api+'/auth/grant',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json();
+const pair=()=>rawFetch(api+'/auth/pair',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,'X-MTGO-Pairing':grant.pairingCode},body:'{}'});
+const paired=await pair();assert.equal(paired.status,200);const cookieHeader=paired.headers.get('set-cookie');assert.match(cookieHeader,/httponly/i);assert.match(cookieHeader,/samesite=strict/i);
+const cookie=cookieHeader.split(';')[0];assert.equal((await pair()).status,401,'Grant consumed');
+assert.equal((await rawFetch(api+'/state',{headers:{Cookie:cookie}})).status,200);
+assert.equal((await rawFetch(api+'/deck',{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/json'},body:'{}'})).status,403,'Cookie writes need Origin');
+assert.equal((await rawFetch(api+'/auth/logout',{method:'POST',headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},body:'{}'})).status,204);
+assert.equal((await rawFetch(api+'/state',{headers:{Cookie:cookie}})).status,401,'Logout revokes session');
+const secret=JSON.parse(readFileSync('.local/app-private/access.json','utf8')).automationToken;
+assert.ok(!(await(await localFetch(api+'/state')).text()).includes(secret));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try{
+ const page=await browser.newPage(),commands=[],errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/commands'))commands.push(r.url());});
+ await pairPage(page);await page.locator('nav button').first().waitFor();
+ await page.waitForFunction(()=>location.hash==='');
+ assert.ok(!(await page.evaluate(()=>document.cookie)).includes('mtgonext.local'));
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('nav button').first().waitFor();
+ assert.equal((await page.request.get(origin+'/api/state')).status(),200);assert.deepEqual(commands,[]);assert.deepEqual(errors,[]);
+ mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m22-api.json',JSON.stringify({verifiedAt:new Date().toISOString(),unauthorizedRoutes:8,csrfRejected:true,originRejected:true,hostRejected:true,oversizedRejected:true,singleUseGrant:true,httpOnly:true,refreshAuthenticated:true,gameplayReplayCount:commands.length,errors},null,2));
+ console.log('PASS API authentication, pairing, HttpOnly cookie, CSRF/Host/Origin, logout and browser refresh without replay.');
+}finally{await closeBrowser(browser);}

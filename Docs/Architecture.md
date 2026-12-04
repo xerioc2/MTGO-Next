@@ -1,0 +1,65 @@
+# Architecture
+
+M2.4 expands verified native combat/target/replacement coverage and adds a small OnPush `GameCard` presentation component, separated DOM lanes, snapshot-derived inspection and a coalesced SVG relationship overlay. Immutable state and legal actions remain independent of CSS motion and geometry. [Gameplay report](M24GameplayAndUX.md), [coverage](M24RulesCoverage.md) and [battlefield design](M24BattlefieldDesign.md) describe actual evidence and remaining limits. No renderer migration, new engine, authentication bypass or multiplayer deployment was introduced.
+
+M2.2 secures every application API route with per-launch automation capabilities or paired HttpOnly browser sessions, adds owned Windows process supervision and verifies native heartbeat/retry policies. See [transport audit](M22TransportSecurity.md), [desktop boundary](DesktopSecurityDesign.md) and [session lifecycle](XMageSessionLifecycle.md). API pairing is a local capability exchange, not an account platform. .NET/Angular DOM/provider boundaries and mock functionality remain; upstream anonymous Java serialization is still a documented deployment risk.
+
+M2.1 adds [versioned XMage decisions](XMageDecisionProtocol.md), [per-launch bridge authentication](XMageBridgeSecurity.md), separate submission/view lifecycles and retired-session ordering guards. [Executed M2.1 report](M21XMage.md) covers real trigger/combat scenarios and recovery limits. Existing .NET providers, optional engine routes, Angular DOM, mock mode and collection/deck workflows are preserved.
+
+The optional independent XMage gameplay spike now adds `MtgoNext.XMage` and an isolated headless Java bridge. Existing mock routes/providers and collection/deck behavior remain intact. See [XMageArchitecture.md](XMageArchitecture.md) for the implemented boundary and limitations. The in-progress `MtgoNext.Data` catalog/library work from M1.2 is retained but is not wired into the running application or certified complete by this spike.
+
+M0 is a modular monolith: one .NET 10 ASP.NET Core service, one Angular 21 frontend, and independently testable domain/application/mock projects. The SDK adapter project has only a disabled availability declaration. No SDK dependency or installation inspection occurs.
+
+```text
+Angular signals + OnPush + tracked card IDs
+    | REST commands and complete snapshot SSE
+ASP.NET Core loopback host
+    | application provider contracts
+Domain records <--- Mock replay adapter <--- local JSON snapshots
+    ^
+Optional SDK adapter (disabled)
+```
+
+## Boundaries
+
+Domain owns immutable records for players, zones, card instances, permanent state, attachments/counters, stack entries, choices and commands. Application defines IGameStateProvider, IGameActionProvider, ICollectionProvider, IDeckProvider and ISessionProvider. These are project contracts, not SDK APIs. Contracts intentionally represent supplied choices rather than infer Magic legality. M0 fixtures provide only a small subset of the possible game states.
+
+Mock owns scripted transitions, the 24-card mock catalog with real card names and local single-deck persistence. Host is the composition root and transport. Frontend handles selection/rendering and dispatches action identifiers with selected choice IDs. Future target sets and combat declarations can use explicit fixture-provided choice IDs; comprehensive gameplay and ordering permutations require expanded contracts/fixtures in M2. Timers are sampled fixture values, not an authoritative running clock.
+
+## Ordering and recovery
+
+Commands carry unique ID, game ID and expected sequence. ReplayAdapter serializes mutations under a lock, rejects stale/unavailable/invalid actions and remembers at most 256 receipts. Duplicate IDs with the same payload return the original result; changed payloads are rejected. Receipt eviction means idempotency is bounded and session-local, not a server guarantee. Stale command retries cannot advance the replay.
+
+Every SSE event is a complete immutable snapshot. One channel slot per subscriber drops superseded snapshots, never accumulates deltas. Subscribe before reading the initial snapshot; frontend rejects older/equal sequences, including races between HTTP and SSE. Browser EventSource reconnect establishes a new full snapshot; explicit synchronization fetches another. StateCursor additionally specifies delta ordering and requests a full snapshot across gaps. Recovery cannot fabricate state. Disconnection appears as stale service feedback or an explicit disconnected fixture; only its reconnect fixture action remains usable.
+
+## Hidden information
+
+Projection is an adapter responsibility before transport. Hidden card identities are null and hidden zones expose counts. Mock fixture loading rejects hidden named cards. The UI also filters invisible cards; this is defense in depth, never the privacy boundary. No opponent hidden identities are logged. A future live adapter must validate every property, zone and spectator perspective before serialization.
+
+## Transport and local security
+
+XMage HTTP now requires an ephemeral backend-only bearer token; the Windows bootstrap file has a user-only DACL and is removed on orderly shutdown. Engine routes add Host/Origin/fetch-site/body-size guards. This does not authenticate the whole .NET development API or upstream XMage anonymous remoting, and does not isolate malicious software running as the current user. See the security model before considering shared-machine or network deployment.
+
+REST plus SSE carries one-direction complete snapshots and infrequent commands. Request cancellation and stream teardown dispose subscriptions. All API paths now require a per-launch automation capability or a paired HttpOnly browser cookie; JSON/Origin/Host/fetch-site rules protect mutations and reads without CORS grants. Streams rotate to reauthorize and never replay commands. Kestrel and Java listeners remain loopback-only, including H2's formerly wildcard automatic listener. The optional Windows supervisor owns child jobs, while native anonymous Java remoting remains a separate high-risk boundary requiring authentication/isolation before shared-machine deployment. See the M2.2 transport audit and desktop design; no desktop account host exists yet.
+
+## Frontend rendering
+
+The optional [XMage adapter architecture](XMageArchitecture.md) now has a [validated M2 vertical slice](M2XMage.md): Angular DOM controls submit engine-provided decisions through .NET REST, and player-filtered authoritative snapshots return through SSE. The mock provider and collection/deck services remain independent. No Magic rules or engine objects enter the frontend.
+
+The isolated [HEX UX and renderer study](BattlefieldUXResearch.md) now compares DOM transforms, Canvas 2D and PixiJS/WebGL with executed measurements. Retain the existing Angular/DOM application. A future renderer-neutral battlefield scene may support an optional dense-board renderer; snapshots, manual priority and decisions remain independent of animations. See ADR 0003. No production renderer or dependency was changed for this research.
+
+Choose DOM components initially for accessible text, focus, forms and inspectable layout. Angular signals, OnPush and stable IDs limit unrelated work. Canvas would reduce element counts in huge battlefields but requires custom hit-testing, accessibility and text scaling. SVG supports crisp target edges but can become expensive with thousands of elements. M2 should measure realistic boards before adding an SVG target overlay or Canvas rendering. The collection now uses 12-card paging with combined filters and sorting. Full virtualization, drag/drop, keyboard gameplay controls and persisted panel layouts remain M1/M2 work. The match controls have a basic resizable panel; responsive breakpoints stack panels on narrow screens.
+
+## Desktop and persistence
+
+Browser-hosted local execution is the validated M0 host. Tauri supports external binary sidecars, making it a candidate for the .NET service, but requires Rust tooling, target-specific packaging, WebView setup, lifecycle handling and signing. WebView2 with a .NET host is a Windows-specific alternative. Electron adds a bundled runtime and larger footprint. Defer final host selection until packaged lifecycle prototypes are measured. [Tauri sidecar documentation](https://v2.tauri.app/develop/sidecar/).
+
+SQLite is deferred until multi-deck storage, migrations and catalog caching justify it. Theme and card scale use browser preferences. The single local deck persists in ignored `.local/deck.json` using validate/write-temporary/replace semantics; invalid saves do not replace the previous deck. Startup reports corrupt saved files without replacing them. This is a single-process local store. See ADR 0002. No credentials are accepted or stored. No updater or installer is implemented.
+
+## Diagnostics and reliability
+
+Host uses structured JSON logs and global problem details. UI has visible errors, stale connection feedback and top-level startup error handling. Browser performance/heap tools and dotnet-counters can profile allocations; telemetry export, custom UI metrics and real soak testing remain future work. Replay tests repeat short sessions and do not establish hours-long stability. Graceful host shutdown uses ASP.NET Core lifetime cancellation; stream cleanup runs in finally. There are no persistent event caches; fixtures and logs are finite. Subscriber count is not capped: restrict to local development until connection limits are added for packaging.
+
+## M2.3 gameplay extension
+
+The optional XMage lane now transports native scalar/vector amounts, keyed choices, mana-pool responses, selected targets, combat groups and public exile. The application contracts remain adapter-independent immutable DTOs; no Java objects or rules enter Angular/.NET. A complete Chrome-driven engine turn covers Counterspell, two blockers, a combat trick, damage assignment, stack responses, target invalidation and cleanup. Existing local authentication, supervision, session binding and uncertain-command behavior are unchanged. See [M2.3 gameplay](M23AdvancedGameplay.md) and [decision coverage](M23DecisionCoverage.md). Renderer remains Angular DOM. Native remoting and unverified mechanics retain their documented limitations.

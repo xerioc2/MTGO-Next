@@ -1,2 +1,54 @@
-# MTGO-Next
-Research and development of a modern, extensible Magic Online client with a redesigned user interface and modular integration architecture.
+# MTGO Next
+
+M2.2 authenticates the entire API, hardens local XMage launch settings and adds owned-process supervision. Read [transport findings and validation](Docs/M22TransportSecurity.md), [session lifecycle](Docs/XMageSessionLifecycle.md) and [desktop security design](Docs/DesktopSecurityDesign.md). After starting backend/frontend, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Open-Client.ps1` to pair the browser. Opening the shell URL alone does not authenticate a new browser session.
+
+M2.1 now adds authenticated bridge HTTP, versioned player decisions, stale/duplicate ownership checks, real trigger/combat scenarios and tested view recovery. See [current validation and startup profiles](Docs/M21XMage.md). Session restoration and production/shared-machine security remain unfinished.
+
+M2 now includes an optional local XMage rules-engine vertical slice: real hand, land, mana payment, creature, priority and targeted-instant resolution in the Angular battlefield. See [M2 validation and limits](Docs/M2XMage.md) and [local startup instructions](Docs/XMageIntegrationPlan.md). Mock replay remains the default.
+
+A local research foundation for a modern Magic Online client. **Mock mode by default:** no MTGO installation or account is required. Official MTGO integration is disabled; an independent local XMage engine is optional.
+
+An **optional XMage local-engine spike** is now available from Match → Gameplay source. The default remains mock replay. XMage is an independent game server with its own rules engine; it does not connect to MTGO accounts or matches. See [feasibility and recommendation](Docs/XMageFeasibility.md), [architecture](Docs/XMageArchitecture.md), and [repeatable setup/tests](Docs/XMageIntegrationPlan.md).
+
+Prepare and run its isolated server and Java bridge in separate terminals, using the runbook. The bridge then serves localhost:5280; the existing .NET host and Angular app remain the frontend. The verified spike covers real player-visible hands/battlefield, a legal land play and priority exchange. More complex decisions and recovery remain incomplete. No upstream binaries or card images are committed.
+
+Requires .NET SDK 10.0.302 (or later 10.0 patch) and Node 24.15+ with npm. From the repository root:
+
+```powershell
+dotnet restore MtgoNext.sln
+dotnet test MtgoNext.sln -c Release
+dotnet run --project src/MtgoNext.Host
+```
+
+In a second terminal:
+
+```powershell
+cd src/frontend
+npm.cmd ci
+npm.cmd start
+```
+
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Open-Client.ps1` from the repository root. It opens and pairs http://localhost:4200 using a one-time grant. The backend listens at http://127.0.0.1:5274; the Angular proxy provides same-origin authenticated API/SSE access. Stop both terminals with Ctrl+C. Re-pair after a backend restart; Java bridge credentials never enter Angular.
+
+With both services running and a fresh backend session, `node scripts/smoke.mjs` from the repository root runs the HTTP integration checks. It advances the replay to completion; restart the backend afterward for interactive exploration.
+
+Browse 24 real card names in Collection using search, color/type filters, sorting and 12-card pages. Ownership is mock data. In Deckbuilder, name the draft, add/remove cards, move copies between mainboard/sideboard, and save locally. Saved decks survive backend restarts in `.local/deck.json`. Only one draft is stored; unsaved changes remain in the editor until refresh.
+
+Expand Import / export deck to paste quantity/name lines, such as `4 Lightning Bolt`, with a `Sideboard` heading or `SB:` prefix. Import replaces the editor draft only when the entire text validates against the local catalog and inventory. Export generates text or downloads a `.txt` file. This does not validate format legality or select specific printings.
+
+In Match, advance fixture-provided actions through twelve scripted scenarios. Select an explicit choice when targeting/ordering is presented. The deliberate sequence gap is safe because events carry complete snapshots. The disconnected fixture offers only a mock reconnect. Service restart resets replay, while saved decks remain. Settings persist theme/card scale in browser storage.
+
+For isolated smoke checks, launch the backend with `dotnet run --project src/MtgoNext.Host -- --DeckPath C:/Users/xerio/mtgo2.0/.local/smoke/deck.json`. The smoke script saves a test draft, so use this isolated path to preserve your regular draft. Persistence uses atomic file replacement for one backend process; corrupt saved data is reported without being overwritten.
+
+```powershell
+dotnet build MtgoNext.sln -c Release
+cd src/frontend
+npm.cmd test
+npm.cmd run build
+```
+
+Read [feasibility](Docs/FeasibilityStudy.md), [architecture](Docs/Architecture.md), [capability matrix](Docs/SDKCapabilityMatrix.md), [roadmap](Docs/DevelopmentRoadmap.md), and [validation/progress](Docs/Progress.md).
+
+Layout: `src/MtgoNext.Domain`, `Application`, `Mock`, `Sdk` and `Host`; `src/frontend` Angular application; `fixtures/match.json`; `tests/MtgoNext.Tests`; `Docs/Decisions`.
+
+No project-wide distribution license has been chosen by the owner. No SDK code is included. Card names refer to real Magic cards; ownership and match scenarios are mock data, and CSS artwork remains original placeholders. No official card artwork or rules text is bundled. MTGO and Magic trademarks belong to their respective owners; this research application is unaffiliated.

@@ -1,0 +1,20 @@
+namespace MtgoNext.Domain;
+
+public record CardFace(string Name, string ManaCost, string TypeLine, string OracleText,
+    string[] Colors, Dictionary<string, string> Images);
+public record CatalogCard(string Id, string? OracleId, string Name, string ManaCost, double ManaValue,
+    string[] Colors, string[] ColorIdentity, string TypeLine, string OracleText, string SetCode,
+    string CollectorNumber, string Rarity, Dictionary<string, string> Legalities,
+    Dictionary<string, string> Images, CardFace[] Faces, string Layout, string Language,
+    string ReleasedAt, string[] Finishes, string? Artist, bool Digital, long? MtgoId,
+    string Source, int Owned = 0);
+public record CatalogQuery(string Search = "", string Color = "", string Type = "", string Set = "",
+    string Rarity = "", string Format = "", bool OwnedOnly = false, string Sort = "name", int Offset = 0, int Limit = 100,
+    string OracleId = "");
+public record CatalogPage(CatalogCard[] Items, int Total, int Offset, int Limit);
+public record CatalogStatus(int Cards, int OwnedCards, string Source, string? UpdatedAt);
+public record LibraryDeck(Guid Id, string Name, string Format, string Description, bool Favorite,
+    DeckEntry[] Entries, long Revision, string UpdatedAt);
+public record DeckLibrary(LibraryDeck[] Decks, Guid? ActiveId);
+public record DeckImport(string Text, string Name);
+public record CatalogImportResult(int Imported, string UpdatedAt);

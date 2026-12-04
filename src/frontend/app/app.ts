@@ -1,0 +1,494 @@
+import {
+  Component,
+  ChangeDetectionStrategy,
+  OnDestroy,
+  OnInit,
+  signal,
+  computed,
+  AfterViewChecked,
+  HostListener,
+} from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { parseDeck, exportDeck } from "./deck-tools";
+import {
+  Snapshot,
+  CollectionCard,
+  Deck,
+  Action,
+  Card,
+  acceptSnapshot,
+  decisionContext,
+} from "./models";
+import {GameCard} from './game-card';
+@Component({
+  selector: "mtgo-app",
+  standalone: true,
+  imports: [FormsModule,GameCard],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: "./shell.html",
+})
+export class App implements OnInit, OnDestroy, AfterViewChecked {
+  readonly tabs = [
+    "Overview",
+    "Collection",
+    "Deckbuilder",
+    "Match",
+    "Events",
+    "Trading",
+    "Settings",
+  ];
+  readonly tab = signal("Overview");
+  readonly state = signal<Snapshot | null>(null);
+  readonly cards = signal<CollectionCard[]>([]);
+  readonly deck = signal<Deck>({ name: "Workshop draft", entries: [] });
+  readonly search = signal("");
+  readonly colorFilter = signal("All");
+  readonly typeFilter = signal("All");
+  readonly sort = signal("name");
+  readonly page = signal(0);
+  readonly pageSize = 12;
+  readonly deckText = signal("");
+  readonly saving = signal(false);
+  readonly savedDeck = signal(JSON.stringify(this.deck()));
+  readonly dirty = computed(
+    () => JSON.stringify(this.deck()) !== this.savedDeck(),
+  );
+  readonly mainCount = computed(() =>
+    this.deck()
+      .entries.filter((e) => !e.sideboard)
+      .reduce((n, e) => n + e.quantity, 0),
+  );
+  readonly sideCount = computed(() =>
+    this.deck()
+      .entries.filter((e) => e.sideboard)
+      .reduce((n, e) => n + e.quantity, 0),
+  );
+  readonly error = signal("");
+  readonly notice = signal("");
+  readonly connected = signal(false);
+  readonly engine = signal<"mock" | "xmage">("mock");
+  readonly switchingEngine = signal(false);
+  readonly busy = signal(false);
+  readonly initializing = signal(true);
+  readonly choices = signal<Record<string, string | undefined>>({});
+  readonly hoverId=signal<string|null>(null);
+  readonly pinnedId=signal<string|null>(null);
+  readonly inspected=computed(()=>this.state()?.cards.find(c=>c.id===(this.pinnedId()??this.hoverId())&&c.visible)??null);
+  readonly decisionPrompt=computed(()=>this.state()?.scenario.replace(/^GAME_[A-Z_]+:\s*/,'')??'Waiting for game');
+  readonly boardPlayers=computed(()=>[...(this.state()?.players??[])].reverse().map(player=>{
+    const cards=(this.state()?.cards??[]).filter(c=>c.zone==='battlefield'&&c.controller===player.id);
+    return {player,groups:[
+      {name:'Creatures',cards:cards.filter(c=>c.types?.includes('CREATURE'))},
+      {name:'Lands',cards:cards.filter(c=>!c.types?.includes('CREATURE')&&c.types?.includes('LAND'))},
+      {name:'Other permanents',cards:cards.filter(c=>!c.types?.includes('CREATURE')&&!c.types?.includes('LAND'))},
+    ]};
+  }));
+  readonly relations=signal<{path:string;kind:string}[]>([]);
+  readonly relationSize=signal({width:1,height:1});
+  readonly stackExits=signal<string[]>([]);
+  private geometryDirty=true;
+  private geometryFrame=0;
+  private observedStage:Element|null=null;
+  private stageObserver?:ResizeObserver;
+  private readonly onScroll=()=>this.queueRelations();
+  readonly theme = signal(localStorage.getItem("mtgo-theme") ?? "dark");
+  readonly scale = signal(Number(localStorage.getItem("mtgo-scale") ?? "100"));
+  readonly filtered = computed(() =>
+    this.cards()
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(this.search().trim().toLowerCase()) &&
+          (this.colorFilter() === "All" || c.color === this.colorFilter()) &&
+          (this.typeFilter() === "All" || c.type.includes(this.typeFilter())),
+      )
+      .sort((a, b) =>
+        this.sort() === "quantity"
+          ? b.quantity - a.quantity || a.name.localeCompare(b.name)
+          : a.name.localeCompare(b.name),
+      ),
+  );
+  readonly pages = computed(() =>
+    Math.max(1, Math.ceil(this.filtered().length / this.pageSize)),
+  );
+  readonly currentPage = computed(() =>
+    Math.min(this.page(), this.pages() - 1),
+  );
+  readonly pagedCards = computed(() =>
+    this.filtered().slice(
+      this.currentPage() * this.pageSize,
+      (this.currentPage() + 1) * this.pageSize,
+    ),
+  );
+  readonly hand = computed(
+    () =>
+      this.state()?.cards.filter((c) => c.visible && c.zone === "hand") ?? [],
+  );
+  readonly battlefield = computed(
+    () =>
+      this.state()?.cards.filter(
+        (c) => c.visible && c.zone === "battlefield",
+      ) ?? [],
+  );
+  readonly total = computed(() =>
+    this.deck().entries.reduce((n, e) => n + e.quantity, 0),
+  );
+  private events?: EventSource;
+  private retiredEngineSessions = new Set<string>();
+  private abort = new AbortController();
+  async ngOnInit() {
+    document.addEventListener('scroll',this.onScroll,true);
+    this.applyTheme();
+    try {
+      const pairing = new URLSearchParams(location.hash.slice(1)).get('mtgo-pair');
+      if (pairing) {
+        history.replaceState(null, '', location.pathname + location.search);
+        const response = await fetch('/api/auth/pair', {method:'POST',headers:{'Content-Type':'application/json','X-MTGO-Pairing':pairing},body:'{}'});
+        if (!response.ok) throw Error('Local pairing expired. Run scripts/Open-Client.ps1 again.');
+      }
+      const [state, cards, deck] = await Promise.all([
+        this.request<Snapshot>("/state"),
+        this.request<CollectionCard[]>("/collection"),
+        this.request<Deck>("/deck"),
+      ]);
+      this.apply(state);
+      this.cards.set(cards);
+      this.deck.set(deck);
+      this.savedDeck.set(JSON.stringify(deck));
+      this.openEvents();
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.initializing.set(false);
+    }
+  }
+  private enginePath(path: string) {
+    return (this.engine() === "xmage" ? "/xmage" : "") + path;
+  }
+  private openEvents() {
+    this.events?.close();
+    const events = new EventSource("/api" + this.enginePath("/events"));
+    this.events = events;
+    events.onopen = () => {
+      if (this.events === events) {
+        this.connected.set(this.engine() !== 'xmage' || this.state()?.connection === 'connected');
+        this.error.set("");
+      }
+    };
+    events.onmessage = (e) => {
+      if (this.events !== events) return;
+      try {
+        this.apply(JSON.parse(e.data));
+      } catch {
+        this.connected.set(false);
+        this.error.set("Invalid snapshot received. Synchronize before acting.");
+      }
+    };
+    events.onerror = () => {
+      if (this.events === events) {
+        this.connected.set(false);
+        this.error.set(
+          "Connection interrupted. State may be stale. Reconnecting…",
+        );
+      }
+    };
+  }
+  async selectEngine(mode: "mock" | "xmage") {
+    if (this.initializing() || this.busy() || this.switchingEngine()) return;
+    this.switchingEngine.set(true);
+    try {
+      const state = await this.request<Snapshot>(
+        (mode === "xmage" ? "/xmage" : "") + "/state",
+      );
+      this.events?.close();
+      this.engine.set(mode);
+      this.state.set(null);
+      this.apply(state);
+      this.connected.set(false);
+      this.error.set("");
+      this.openEvents();
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.switchingEngine.set(false);
+    }
+  }
+  ngOnDestroy() {
+    document.removeEventListener('scroll',this.onScroll,true);this.stageObserver?.disconnect();cancelAnimationFrame(this.geometryFrame);
+    this.events?.close();
+    this.abort.abort();
+  }
+  apply(next: Snapshot) {
+    const current = this.state();
+    const session = next.engine?.sessionId;
+    if (session && this.retiredEngineSessions.has(session)) return;
+    if (acceptSnapshot(this.state(), next)) {
+      if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.stackExits.set([]);}
+      else{
+        const removed=(current?.stack??[]).filter(c=>!next.stack.some(n=>n.id===c.id)).map(c=>c.label);
+        if(removed.length)this.stackExits.set(removed.slice(0,3));
+      }
+      if (current?.engine && next.engine && current.engine.sessionId !== session) this.retiredEngineSessions.add(current.engine.sessionId);
+      this.state.set(next);
+      this.geometryDirty=true;
+      if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) this.choices.set({});
+      if (this.engine() === 'xmage') {
+        this.connected.set(next.connection === 'connected');
+        if (next.engine?.submission?.status === 'callbackObserved') this.notice.set('A later authoritative engine view was received.');
+      }
+    }
+  }
+  async request<T>(path: string, body?: unknown): Promise<T> {
+    const response = await fetch("/api" + path, {
+      signal: this.abort.signal,
+      ...(body === undefined
+        ? {}
+        : {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          }),
+    });
+    if (!response.ok) {
+      if (response.status === 401) {this.connected.set(false);this.events?.close();throw Error('Local session expired. Run scripts/Open-Client.ps1 to pair this browser.');}
+      const problem = await response.json().catch(() => null);
+      throw Error(
+        problem?.error ?? "Local service returned " + response.status,
+      );
+    }
+    return response.json() as Promise<T>;
+  }
+  async dispatch(action: Action) {
+    const state = this.state();
+    if (!state || this.busy() || !this.connected()) return;
+    if (this.engine() === 'xmage' && (state.connection !== 'connected' || state.engine?.decision?.status !== 'open' || !state.actions.some(a => a.id === action.id))) return;
+    this.busy.set(true);
+    this.error.set("");
+    try {
+      const selected = this.choices()[action.id];
+      const result = await this.request<{
+        accepted: boolean;
+        error: string | null;
+        snapshot: Snapshot;
+      }>(this.enginePath("/commands"), {
+        id: crypto.randomUUID(),
+        gameId: state.gameId,
+        expectedSequence: state.sequence,
+        actionId: action.id,
+        choices: action.id === 'amount' ? (state.engine?.decision?.amounts??[]).map((_,i)=>this.choices()['amount:'+i]??'') : selected ? [selected] : [],
+        ...(this.engine() === 'xmage' ? { engine: decisionContext(state) } : {}),
+      });
+      this.apply(result.snapshot);
+      if (!result.accepted) this.error.set(result.error ?? "Command rejected");
+      else if (this.engine() === 'xmage' && this.state()?.engine?.submission?.status !== 'callbackObserved') this.notice.set('Response queued. Waiting for an authoritative engine update; no automatic retry.');
+    } catch (e) {
+      this.connected.set(false);
+      if(this.engine()==='xmage')this.notice.set('Submission outcome uncertain. Synchronize; do not automatically retry.');
+      this.fail(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+  choose(action: string, value: string) {
+    this.choices.update((c) => ({ ...c, [action]: value }));
+  }
+  amountReady() {
+    const d=this.state()?.engine?.decision;
+    if(!d?.amounts?.length)return false;
+    const values=d.amounts.map((range,i)=>{
+      const raw=String(this.choices()['amount:'+i]??'');
+      const n=Number(raw);
+      return /^-?(0|[1-9][0-9]{0,9})$/.test(raw)&&Number.isSafeInteger(n)&&n>=range.min&&n<=range.max?n:NaN;
+    });
+    const sum=values.reduce((a,b)=>a+b,0);
+    return values.every(Number.isFinite)&&sum>=(d.totalMin??0)&&sum<=(d.totalMax??0);
+  }
+  offeredObject(id:string){return this.engine()==='xmage'&&this.state()?.engine?.decision?.status==='open'&&!!this.state()?.engine?.decision?.selectableObjects.includes(id);}
+  selectedObject(id:string){return !!this.state()?.engine?.decision?.selectedObjects?.includes(id);}
+  objectName(id:string){return this.state()?.cards.find(c=>c.id===id)?.name??this.state()?.stack.find(c=>c.id===id)?.label??this.playerName(id);}
+  selectObject(id:string){const a=this.state()?.actions.find(a=>a.id==='uuid:'+id);if(a&&this.offeredObject(id))void this.dispatch(a);}
+  canRemoveSelection(id:string){return this.state()?.actions.some(a=>a.id==='remove:'+id)??false;}
+  removeSelection(id:string){const a=this.state()?.actions.find(a=>a.id==='remove:'+id);if(a)void this.dispatch(a);}
+  hoverCard(id:string|null){this.hoverId.set(id);this.geometryDirty=true;}
+  pinCard(id:string){if(!this.state()?.cards.some(c=>c.id===id&&c.visible))return;this.pinnedId.set(this.pinnedId()===id?null:id);this.geometryDirty=true;}
+  @HostListener('document:keydown.escape') closeInspection(){this.pinnedId.set(null);this.hoverId.set(null);this.geometryDirty=true;}
+  @HostListener('window:resize') resizeBoard(){this.queueRelations();}
+  @HostListener('document:click') presentationClick(){this.geometryDirty=true;}
+  ngAfterViewChecked(){
+    const stage=document.querySelector('.battlefield-stage');
+    if(stage!==this.observedStage){
+      this.stageObserver?.disconnect();this.observedStage=stage;
+      if(stage&&typeof ResizeObserver!=='undefined'){this.stageObserver=new ResizeObserver(()=>this.queueRelations());this.stageObserver.observe(stage);}
+      this.geometryDirty=true;
+    }
+    if(this.geometryDirty){this.geometryDirty=false;this.queueRelations();}
+  }
+  isAttacking(id:string){return this.state()?.combat?.some(g=>g.attackers.includes(id))??false;}
+  isBlocking(id:string){return this.state()?.combat?.some(g=>g.blockers.includes(id))??false;}
+  attachments(id:string){return this.state()?.cards.filter(c=>c.visible&&c.attachedTo===id)??[];}
+  counterEntries(card:Card){return Object.entries(card.counters??{});}
+  private queueRelations(){
+    if(this.geometryFrame)return;
+    this.geometryFrame=requestAnimationFrame(()=>{this.geometryFrame=0;this.measureRelations();});
+  }
+  private measureRelations(){
+    const stage=this.observedStage;if(!stage){this.relations.set([]);return;}
+    const bounds=stage.getBoundingClientRect(),nodes=new Map<string,Element>();
+    stage.querySelectorAll('[data-object-id]').forEach(el=>nodes.set(el.getAttribute('data-object-id')!,el));
+    const paths:{path:string;kind:string}[]=[];
+    const connect=(from:Element|undefined|null,to:Element|undefined|null,kind:string)=>{
+      if(!from||!to||paths.length>=40)return;
+      const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width)return;
+      const x1=Math.round(a.left+a.width/2-bounds.left),y1=Math.round(a.top+a.height/2-bounds.top),x2=Math.round(b.left+b.width/2-bounds.left),y2=Math.round(b.top+b.height/2-bounds.top);
+      if([x1,x2].some(x=>x<0||x>bounds.width))return;
+      paths.push({path:`M ${x1} ${y1} Q ${(x1+x2)/2+24} ${(y1+y2)/2} ${x2} ${y2}`,kind});
+    };
+    for(const g of this.state()?.combat??[])for(const attacker of g.attackers){
+      if(g.blockers.length)for(const blocker of g.blockers)connect(nodes.get(attacker),nodes.get(blocker),'combat');
+      else connect(nodes.get(attacker),nodes.get(g.defender),'combat');
+    }
+    for(const item of this.state()?.stack??[])for(const target of item.targets??[])connect(nodes.get(item.id),nodes.get(target),'target');
+    for(const target of this.state()?.engine?.decision?.selectedObjects??[])connect(stage.querySelector('[data-line-origin]'),nodes.get(target),'selected');
+    if(JSON.stringify(paths)!==JSON.stringify(this.relations()))this.relations.set(paths);
+    const size={width:Math.max(1,Math.round(bounds.width)),height:Math.max(1,Math.round(bounds.height))};if(JSON.stringify(size)!==JSON.stringify(this.relationSize()))this.relationSize.set(size);
+  }
+  async synchronize() {
+    try {
+      const fresh=await this.request<Snapshot>(this.enginePath("/state"));
+      this.apply(fresh);
+      this.connected.set(this.engine()!=='xmage'||fresh.connection==='connected');
+      this.notice.set("Full snapshot synchronized.");
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+  add(card: CollectionCard) {
+    const deck = this.deck();
+    const owned = deck.entries
+      .filter((e) => e.cardId === card.id)
+      .reduce((s, e) => s + e.quantity, 0);
+    if (owned >= card.quantity) {
+      this.error.set("All owned copies are already in this draft.");
+      return;
+    }
+    const existing = deck.entries.find(
+      (e) => e.cardId === card.id && !e.sideboard,
+    );
+    this.deck.set({
+      ...deck,
+      entries: existing
+        ? deck.entries.map((e) =>
+            e === existing ? { ...e, quantity: e.quantity + 1 } : e,
+          )
+        : [...deck.entries, { cardId: card.id, quantity: 1, sideboard: false }],
+    });
+  }
+  remove(index: number) {
+    this.deck.update((d) => ({
+      ...d,
+      entries: d.entries.flatMap((e, i) =>
+        i !== index
+          ? [e]
+          : e.quantity > 1
+            ? [{ ...e, quantity: e.quantity - 1 }]
+            : [],
+      ),
+    }));
+  }
+  sideboard(index: number) {
+    this.deck.update((d) => ({
+      ...d,
+      entries: d.entries.reduce<Deck["entries"]>((entries, e, i) => {
+        const moved = i === index ? { ...e, sideboard: !e.sideboard } : e;
+        const existing = entries.find(
+          (v) => v.cardId === moved.cardId && v.sideboard === moved.sideboard,
+        );
+        if (existing) existing.quantity += moved.quantity;
+        else entries.push({ ...moved });
+        return entries;
+      }, []),
+    }));
+  }
+  renameDeck(name: string) {
+    this.deck.update((d) => ({ ...d, name }));
+  }
+  importText() {
+    try {
+      const deck = parseDeck(this.deckText(), this.cards(), this.deck().name);
+      this.deck.set(deck);
+      this.error.set("");
+      this.notice.set("Deck imported into the editor. Save to keep it.");
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+  exportText() {
+    try {
+      this.deckText.set(exportDeck(this.deck(), this.cards()));
+      this.notice.set("Deck text is ready below.");
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+  downloadDeck() {
+    try {
+      const url = URL.createObjectURL(
+        new Blob([exportDeck(this.deck(), this.cards())], {
+          type: "text/plain",
+        }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = this.deck().name.replace(/[^a-z0-9_-]/gi, "_") + ".txt";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      this.fail(e);
+    }
+  }
+  async save() {
+    if (this.saving()) return;
+    this.saving.set(true);
+    const draft = this.deck();
+    try {
+      const saved = await this.request<Deck>("/deck", draft);
+      this.savedDeck.set(JSON.stringify(saved));
+      this.error.set("");
+      this.notice.set("Deck saved locally. Available after service restart.");
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.saving.set(false);
+    }
+  }
+  cardName(id: string) {
+    return this.cards().find((c) => c.id === id)?.name ?? id;
+  }
+  playerName(id:string|null){
+    if(id==='null')return 'not assigned';
+    if(id===this.state()?.players[0]?.id)return 'You';
+    return this.state()?.players.find(p=>p.id===id)?.name??id??'none';
+  }
+  changeTheme() {
+    this.theme.update((t) => (t === "dark" ? "light" : "dark"));
+    localStorage.setItem("mtgo-theme", this.theme());
+    this.applyTheme();
+  }
+  applyTheme() {
+    document.documentElement.dataset["theme"] = this.theme();
+  }
+  setScale(value: string) {
+    this.scale.set(Number(value));
+    localStorage.setItem("mtgo-scale", value);
+  }
+  fail(e: unknown) {
+    if (!this.abort.signal.aborted)
+      this.error.set(
+        e instanceof Error ? e.message : "Unexpected application error",
+      );
+  }
+  clock(seconds: number) {
+    return (
+      Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
+    );
+  }
+}

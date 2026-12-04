@@ -1,0 +1,2001 @@
+[
+  {
+    "gameId": "mock-match-1",
+    "sequence": 1,
+    "scenario": "Draw opening hand",
+    "turn": 1,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1500,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1490,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-0",
+        "label": "Continue: Play a land",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 2,
+    "scenario": "Play a land",
+    "turn": 1,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1497,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1488,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-1",
+        "label": "Continue: Cast a creature",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 3,
+    "scenario": "Cast a creature",
+    "turn": 1,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1494,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1486,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "stack",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [
+      {
+        "id": "s1",
+        "label": "Elvish Visionary",
+        "controller": "you",
+        "kind": "spell",
+        "targets": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "step-2",
+        "label": "Continue: Respond to a spell",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 4,
+    "scenario": "Respond to a spell",
+    "turn": 1,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1491,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1484,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "stack",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [
+      {
+        "id": "s1",
+        "label": "Elvish Visionary",
+        "controller": "you",
+        "kind": "spell",
+        "targets": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "step-3",
+        "label": "Continue: Resolve stack interaction",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 5,
+    "scenario": "Resolve stack interaction",
+    "turn": 1,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1488,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1482,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-4",
+        "label": "Continue: Declare attackers",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 6,
+    "scenario": "Declare attackers",
+    "turn": 2,
+    "phase": "Combat",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1485,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1480,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-5",
+        "label": "Continue: Declare blockers",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 7,
+    "scenario": "Declare blockers",
+    "turn": 2,
+    "phase": "Combat",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1482,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 20,
+        "clockSeconds": 1478,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-6",
+        "label": "Continue: Select targets",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 8,
+    "scenario": "Select targets",
+    "turn": 2,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1479,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 18,
+        "clockSeconds": 1476,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-7",
+        "label": "Continue: Order triggered abilities",
+        "kind": "target",
+        "choices": [
+          {
+            "id": "opponent",
+            "label": "Practice opponent"
+          }
+        ],
+        "minChoices": 1,
+        "maxChoices": 1
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers",
+      "Mock: Select targets"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 9,
+    "scenario": "Order triggered abilities",
+    "turn": 2,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1476,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 18,
+        "clockSeconds": 1474,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [
+      {
+        "id": "t1",
+        "label": "Elvish Visionary — scripted trigger",
+        "controller": "you",
+        "kind": "trigger",
+        "targets": []
+      },
+      {
+        "id": "t2",
+        "label": "Wall of Omens — scripted trigger",
+        "controller": "you",
+        "kind": "trigger",
+        "targets": []
+      }
+    ],
+    "actions": [
+      {
+        "id": "step-8",
+        "label": "Continue: Sideboard between games",
+        "kind": "trigger-order",
+        "choices": [
+          {
+            "id": "t1",
+            "label": "Elvish Visionary — scripted trigger first"
+          },
+          {
+            "id": "t2",
+            "label": "Wall of Omens — scripted trigger first"
+          }
+        ],
+        "minChoices": 1,
+        "maxChoices": 1
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers",
+      "Mock: Select targets",
+      "Mock: Order triggered abilities"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 10,
+    "scenario": "Sideboard between games",
+    "turn": 2,
+    "phase": "Sideboarding",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1473,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 18,
+        "clockSeconds": 1472,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-9",
+        "label": "Continue: Recover missing update",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers",
+      "Mock: Select targets",
+      "Mock: Order triggered abilities",
+      "Mock: Sideboard between games"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 12,
+    "scenario": "Recover missing update",
+    "turn": 2,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1470,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 18,
+        "clockSeconds": 1470,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-10",
+        "label": "Continue: Handle disconnected adapter",
+        "kind": "fixture",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers",
+      "Mock: Select targets",
+      "Mock: Order triggered abilities",
+      "Mock: Sideboard between games",
+      "Mock: Recover missing update"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 13,
+    "scenario": "Handle disconnected adapter",
+    "turn": 2,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": null,
+    "connection": "disconnected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1467,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 18,
+        "clockSeconds": 1468,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [
+      {
+        "id": "step-11",
+        "label": "Reconnect to mock",
+        "kind": "reconnect",
+        "choices": [],
+        "minChoices": 0,
+        "maxChoices": 0
+      }
+    ],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers",
+      "Mock: Select targets",
+      "Mock: Order triggered abilities",
+      "Mock: Sideboard between games",
+      "Mock: Recover missing update",
+      "Mock: Handle disconnected adapter"
+    ]
+  },
+  {
+    "gameId": "mock-match-1",
+    "sequence": 14,
+    "scenario": "Replay complete",
+    "turn": 2,
+    "phase": "Main",
+    "activePlayer": "you",
+    "priorityPlayer": "you",
+    "connection": "connected",
+    "players": [
+      {
+        "id": "you",
+        "name": "You",
+        "life": 20,
+        "clockSeconds": 1464,
+        "counters": {}
+      },
+      {
+        "id": "opponent",
+        "name": "Practice opponent",
+        "life": 18,
+        "clockSeconds": 1466,
+        "counters": {}
+      }
+    ],
+    "cards": [
+      {
+        "id": "c0",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": true
+      },
+      {
+        "id": "c1",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "battlefield",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c2",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c3",
+        "name": "Wall of Omens",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c4",
+        "name": "Forest",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c5",
+        "name": "Elvish Visionary",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "c6",
+        "name": "Lightning Bolt",
+        "owner": "you",
+        "controller": "you",
+        "zone": "hand",
+        "visible": true,
+        "tapped": false
+      },
+      {
+        "id": "hidden-1",
+        "name": null,
+        "owner": "opponent",
+        "controller": "opponent",
+        "zone": "hand",
+        "visible": false
+      }
+    ],
+    "zones": [
+      {
+        "owner": "opponent",
+        "name": "hand",
+        "count": 7
+      },
+      {
+        "owner": "you",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "opponent",
+        "name": "library",
+        "count": 53
+      },
+      {
+        "owner": "you",
+        "name": "graveyard",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "exile",
+        "count": 0
+      },
+      {
+        "owner": "you",
+        "name": "command",
+        "count": 0
+      }
+    ],
+    "stack": [],
+    "actions": [],
+    "log": [
+      "Mock: Draw opening hand",
+      "Mock: Play a land",
+      "Mock: Cast a creature",
+      "Mock: Respond to a spell",
+      "Mock: Resolve stack interaction",
+      "Mock: Declare attackers",
+      "Mock: Declare blockers",
+      "Mock: Select targets",
+      "Mock: Order triggered abilities",
+      "Mock: Sideboard between games",
+      "Mock: Recover missing update",
+      "Mock: Handle disconnected adapter",
+      "Mock: Replay complete"
+    ]
+  }
+]

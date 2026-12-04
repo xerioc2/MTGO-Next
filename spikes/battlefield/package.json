@@ -1,0 +1,12 @@
+{
+  "name": "mtgo-next-battlefield-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "benchmark": "node run.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "8.23.0"
+  }
+}

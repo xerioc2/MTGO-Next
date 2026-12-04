@@ -1,0 +1,62 @@
+using System.Collections.Immutable;
+using MtgoNext.Domain;
+using MtgoNext.XMage;
+using Xunit;
+
+public sealed class XMageProjectionTests
+{
+    private static GameSnapshot State() => new("engine-game", 1, "Server prompt", 1, "Main", "me", "me", "connected",
+        [new("me", "Player", 20, 900, ImmutableDictionary<string, int>.Empty), new("them", "Opponent", 20, 900, ImmutableDictionary<string, int>.Empty)],
+        [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
+
+    [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void OpponentHandIdentityIsRejected()
+    {
+        var state = State();
+        Assert.Throws<InvalidDataException>(() => XMageAdapter.ValidateProjection(state with { Cards = [new("secret", "Lightning Bolt", "them", "them", "hand", true)] }));
+    }
+    [Fact] public void FaceDownIdentityIsRejected()
+    {
+        Assert.Throws<InvalidDataException>(() => XMageAdapter.ValidateProjection(State() with { Cards = [new("secret", "Lightning Bolt", "them", "them", "battlefield", false)] }));
+    }
+    [Fact] public void LibraryObjectsAreRejected()
+    {
+        Assert.Throws<InvalidDataException>(() => XMageAdapter.ValidateProjection(State() with { Cards = [new("secret", null, "me", "me", "library", false)] }));
+    }
+    [Fact] public void MissingStateArraysAreRejected()
+    {
+        Assert.Throws<InvalidDataException>(() => XMageAdapter.ValidateProjection(State() with { Actions = default }));
+    }
+    [Fact] public void HiddenStatisticsAreRejected() => Assert.Throws<InvalidDataException>(() =>
+        XMageAdapter.ValidateProjection(State() with { Cards = [new("hidden", null, "them", "them", "battlefield", false, Power: "5")] }));
+    [Fact] public void VisibleInspectionAndAttachmentsAccepted() => XMageAdapter.ValidateProjection(State() with {
+        Cards=[new("equipment","Basilisk Collar","me","me","battlefield",true,AttachedTo:"creature",ManaCost:"{1}",TypeLine:"Artifact — Equipment",Rules:["Equipped creature has deathtouch and lifelink."],Types:["ARTIFACT"])]
+    });
+    [Theory]
+    [InlineData("cost")][InlineData("type")][InlineData("rules")][InlineData("types")][InlineData("attachment")][InlineData("counters")]
+    public void HiddenInspectionMetadataRejected(string field) {
+        var card=new Card("hidden",null,"them","them","battlefield",false);
+        card=field switch {
+            "cost"=>card with{ManaCost="{3}"}, "type"=>card with{TypeLine="Creature"}, "rules"=>card with{Rules=["Secret"]},
+            "types"=>card with{Types=["CREATURE"]},"attachment"=>card with{AttachedTo="target"},
+            _=>card with{Counters=ImmutableDictionary<string,int>.Empty.Add("private",1)}
+        };
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Cards=[card]}));
+    }
+    private static GameSnapshot AmountState() => State() with {
+        Actions = [new("amount", "Confirm amounts", "xmage", [], 1, 1)],
+        Engine = new(1, "session", "me", new("decision", "amount", "open", 1, 1, 1, false,
+            [new("amount", "Confirm amounts")], [], [new("X", 0, 10)], 0, 10), null)
+    };
+    [Fact] public void BoundedAmountProjectionAccepted() => XMageAdapter.ValidateProjection(AmountState());
+    [Fact] public void ReversedAmountBoundsRejected() {
+        var s=AmountState();
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(s with { Engine=s.Engine! with { Decision=s.Engine.Decision! with { Amounts=[new("X",10,0)] } } }));
+    }
+    [Fact] public void AmountCardinalityMismatchRejected() => Assert.Throws<InvalidDataException>(()=>
+        XMageAdapter.ValidateProjection(AmountState() with {Actions=[new("amount","Confirm","xmage",[],0,0)]}));
+    [Fact] public void MissingAmountBoundsRejected() {
+        var s=AmountState();
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(s with {Engine=s.Engine! with {Decision=s.Engine.Decision! with {Amounts=null}}}));
+    }
+}

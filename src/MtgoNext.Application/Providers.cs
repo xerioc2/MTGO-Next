@@ -1,0 +1,27 @@
+using System.Collections.Immutable;
+using MtgoNext.Domain;
+namespace MtgoNext.Application;
+
+public interface IGameStateProvider { GameSnapshot Snapshot { get; } }
+public interface IGameActionProvider { Task<CommandResult> DispatchAsync(GameCommand command, CancellationToken cancellationToken); }
+public interface ICollectionProvider { ImmutableArray<CollectionCard> Collection { get; } }
+public interface IDeckProvider { Deck ReadDeck(); Deck SaveDeck(Deck deck); }
+public interface ISessionProvider { SessionStatus Status { get; } }
+// Optional event-driven engines can supply full snapshots without changing mock providers.
+public interface IEngineStateStream
+{
+    Task<GameSnapshot> ReadAsync(CancellationToken cancellationToken);
+    IAsyncEnumerable<GameSnapshot> WatchAsync(CancellationToken cancellationToken);
+}
+// Complete snapshots can bridge gaps; deltas may only follow their immediate predecessor.
+public sealed class StateCursor
+{
+    public GameSnapshot? Current { get; private set; }
+    public bool NeedsSnapshot { get; private set; }
+    public bool Apply(GameSnapshot next, bool fullSnapshot)
+    {
+        if (Current is not null && next.GameId == Current.GameId && next.Sequence <= Current.Sequence) return false;
+        if (!fullSnapshot && (Current is null || next.GameId != Current.GameId || next.Sequence != Current.Sequence + 1)) { NeedsSnapshot = true; return false; }
+        Current = next; NeedsSnapshot = false; return true;
+    }
+}

@@ -1,0 +1,459 @@
+<div class="shell" [style.--card-scale]="scale()/100">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="MTGO Next home"
+      ><span class="sigil">N</span
+      ><span>MTGO <b>NEXT</b><small>THE PRACTICE STUDIO</small></span></a
+    >
+    <div class="workspace-label">WORKSPACE <span>01</span></div>
+    <nav aria-label="Main navigation">
+      @for(item of tabs;track item){<button
+        [class.active]="tab()===item"
+        (click)="tab.set(item)"
+      >
+        <span
+          >{{item==='Match'?'◈':item==='Collection'?'▦':item==='Deckbuilder'?'▤':'◇'}}</span
+        >{{item}}</button
+      >}
+    </nav>
+    <div class="sidebar-foot">
+      <span class="status-dot"></span> {{engine()==='xmage'?'LOCAL XMAGE ENGINE':'LOCAL MOCK ADAPTER'}}
+      <p>Independent thinking.<br />Precise play.</p>
+      <small>Milestone 1 · Collection & decks</small>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <div class="breadcrumb">WORKSPACE <span>/</span> {{tab()}}</div>
+      <div class="header-actions">
+        <span
+          class="connection"
+          [class.offline]="!connected()||state()?.connection==='disconnected'"
+          >● {{connected() ? (state()?.connection==='disconnected'?'Adapter
+          disconnected':(engine()==='xmage'?'XMage connected':'Mock
+          connected')):'Service offline'}}</span
+        ><button (click)="changeTheme()" aria-label="Toggle color theme">
+          ◐
+        </button>
+        <div class="avatar">P</div>
+      </div>
+    </header>
+    @if(error()){
+    <div role="alert" class="alert">
+      {{error()}} <button (click)="synchronize()">Synchronize</button>
+    </div>
+    } @if(notice()){
+    <div role="status" class="notice">
+      {{notice()}}
+      <button aria-label="Dismiss notification" (click)="notice.set('')">
+        ×
+      </button>
+    </div>
+    }
+    <section class="content">
+      @if(tab()==='Overview'){
+      <div class="eyebrow">YOUR NEXT CHAPTER</div>
+      <div class="page-title">
+        <div>
+          <h1>A clearer view of the game.</h1>
+          <p>
+            A modern workspace for your collection, your decks, and every
+            decision.
+          </p>
+        </div>
+        <span class="pill">DEMO ENVIRONMENT</span>
+      </div>
+      <article class="hero">
+        <div>
+          <div class="eyebrow">PRACTICE, WITH PRECISION</div>
+          <h2>Every choice.<br />In your hands.</h2>
+          <p>
+            Explore a deliberate match interface with explicit priority,<br />visible
+            stack interactions, and a deterministic replay.
+          </p>
+          <button class="primary" (click)="tab.set('Match')">
+            Open practice match <span>↗</span>
+          </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="abstract-card back">◇</div>
+          <div class="abstract-card front">
+            <span>ELVISH VISIONARY</span>
+            <div>✧</div>
+            <small>PRACTICE CARD</small>
+          </div>
+        </div>
+      </article>
+      <div class="stats">
+        <article>
+          <small>YOUR COLLECTION</small
+          ><strong>{{cards().length}} <span>unique cards</span></strong>
+          <p>Real card names. Mock ownership.</p>
+        </article>
+        <article>
+          <small>WORKSHOP</small
+          ><strong>{{total()}} <span>cards in draft</span></strong>
+          <p>Build something of your own.</p>
+        </article>
+        <article>
+          <small>INTEGRATION MODE</small
+          ><strong>100% <span>local</span></strong>
+          <p>No account or MTGO installation.</p>
+        </article>
+      </div>
+      <div class="section-title">
+        <h2>Pick up where you left off</h2>
+        <span>YOUR WORKSPACE</span>
+      </div>
+      <div class="quick-grid">
+        <button (click)="tab.set('Deckbuilder')">
+          <span class="tile-icon">▤</span>
+          <h3>The deck workshop</h3>
+          <p>Browse, add, and refine your mock deck.</p>
+          <span>Open deckbuilder ↗</span></button
+        ><button (click)="tab.set('Match')">
+          <span class="tile-icon">◈</span>
+          <h3>A table for practice</h3>
+          <p>{{state()?.scenario ?? 'Waiting for local service'}}</p>
+          <span>Continue replay ↗</span>
+        </button>
+      </div>
+      <p class="disclosure">
+        RESEARCH BUILD · Scripted interactions demonstrate the UI. No Magic
+        rules engine or live MTGO integration is included.
+      </p>
+      } @if(tab()==='Collection'||tab()==='Deckbuilder'){
+      <div class="eyebrow">THE WORKSHOP</div>
+      <div class="page-title">
+        <div>
+          <h1>
+            {{tab()==='Collection'?'Your collection.':'Build your next idea.'}}
+          </h1>
+          <p>
+            Real card names · mock inventory · no format legality validation
+          </p>
+        </div>
+        <label
+          >Search cards
+          <input
+            type="search"
+            [ngModel]="search()"
+            (ngModelChange)="search.set($event)"
+            placeholder="Find a card…"
+        /></label>
+      </div>
+      <div class="catalog-toolbar" aria-label="Collection filters">
+        <label
+          >Color<select
+            [ngModel]="colorFilter()"
+            (ngModelChange)="colorFilter.set($event);page.set(0)"
+          >
+            @for(color of
+            ['All','White','Blue','Black','Red','Green','Colorless'];track
+            color){
+            <option [value]="color">{{color}}</option>
+            }
+          </select></label
+        >
+        <label
+          >Type<select
+            [ngModel]="typeFilter()"
+            (ngModelChange)="typeFilter.set($event);page.set(0)"
+          >
+            @for(type of
+            ['All','Land','Creature','Instant','Sorcery','Enchantment','Artifact'];track
+            type){
+            <option [value]="type">{{type}}</option>
+            }
+          </select></label
+        >
+        <label
+          >Sort<select
+            [ngModel]="sort()"
+            (ngModelChange)="sort.set($event);page.set(0)"
+          >
+            <option value="name">Name A–Z</option>
+            <option value="quantity">Most owned</option>
+          </select></label
+        >
+        <p role="status">{{filtered().length}} cards · mock collection</p>
+      </div>
+      <div class="workshop">
+        <div>
+          <div class="collection-grid">
+            @for(card of pagedCards();track card.id){
+            <article class="collection-card">
+              <div class="card-art" [attr.data-color]="card.color">
+                {{card.color==='Green'?'❧':card.color==='Red'?'✧':'◇'}}
+              </div>
+              <div>
+                <small>{{card.type}} · {{card.color}}</small>
+                <h3>{{card.name}}</h3>
+                <p>{{card.quantity}} owned (mock)</p>
+                <button (click)="add(card)">+ Add to draft</button>
+              </div>
+            </article>
+            }@empty{
+            <p>No cards match your search.</p>
+            }
+          </div>
+          <div class="pagination" aria-label="Collection pages">
+            <button
+              [disabled]="currentPage()===0"
+              (click)="page.set(currentPage()-1)"
+            >
+              Previous
+            </button>
+            <span>Page {{currentPage()+1}} of {{pages()}}</span>
+            <button
+              [disabled]="currentPage()+1>=pages()"
+              (click)="page.set(currentPage()+1)"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+        <aside class="deck-panel">
+          <small>LOCAL DRAFT</small>
+          <label class="deck-name"
+            >Deck name<input
+              maxlength="80"
+              [ngModel]="deck().name"
+              (ngModelChange)="renameDeck($event)"
+          /></label>
+          <p>{{mainCount()}} mainboard · {{sideCount()}} sideboard</p>
+          <p role="status">{{dirty()?'Unsaved changes':'Saved locally'}}</p>
+          @for(entry of deck().entries;track $index){
+          <div class="deck-row">
+            <span
+              >{{entry.quantity}} × {{cardName(entry.cardId)}}<small
+                >{{entry.sideboard?'Sideboard':'Mainboard'}}</small
+              ></span
+            ><button
+              (click)="sideboard($index)"
+              aria-label="Move between mainboard and sideboard"
+            >
+              ⇄</button
+            ><button (click)="remove($index)" aria-label="Remove one copy">
+              −
+            </button>
+          </div>
+          }@empty{
+          <p class="empty">
+            Your draft starts here.<br />Add a few cards from the collection.
+          </p>
+          }<button
+            class="primary"
+            [disabled]="saving()||!deck().name.trim()"
+            (click)="save()"
+          >
+            {{saving()?'Saving…':'Save deck locally'}}
+          </button>
+          <details class="deck-transfer">
+            <summary>Import / export deck</summary>
+            <p>
+              One card per line, for example <code>4 Lightning Bolt</code>. Use
+              a <code>Sideboard</code> heading or <code>SB:</code> prefix.
+              Import replaces the editor draft; save when ready.
+            </p>
+            <label
+              >Deck text<textarea
+                rows="9"
+                maxlength="100000"
+                [ngModel]="deckText()"
+                (ngModelChange)="deckText.set($event)"
+                placeholder="4 Lightning Bolt&#10;20 Mountain&#10;&#10;Sideboard&#10;2 Shock"
+              ></textarea>
+            </label>
+            <div class="transfer-actions">
+              <button (click)="importText()">Import text</button
+              ><button (click)="exportText()">Export text</button
+              ><button (click)="downloadDeck()">Download .txt</button>
+            </div>
+          </details>
+        </aside>
+      </div>
+      } @if(tab()==='Match'){
+      <div class="page-title">
+        <div>
+          <div class="eyebrow">
+            {{engine()==='xmage'?'XMAGE / LIVE LOCAL ENGINE SPIKE':'PRACTICE
+            TABLE / SCRIPTED REPLAY'}}
+          </div>
+          <h1>{{decisionPrompt()}}</h1>
+        </div>
+        <div class="header-actions">
+          <label
+            >Gameplay source<select
+              [ngModel]="engine()"
+              [disabled]="initializing()||busy()||switchingEngine()"
+              (ngModelChange)="selectEngine($event)"
+            >
+              <option value="mock">Mock replay</option>
+              <option value="xmage">XMage local spike</option>
+            </select></label
+          ><button (click)="synchronize()">↻ Full snapshot</button>
+        </div>
+      </div>
+      @if(engine()==='xmage'){
+      <p class="disclosure">
+        Independent XMage server · only your player-visible state · the test
+        opponent follows an isolated test policy. Unsupported decisions pause the
+        spike. This is not MTGO integration.
+      </p>
+      } @if(state();as s){
+      <div class="match-meta">
+        <span>Turn {{s.turn}} · {{s.phase==='null'?'Pregame':s.phase}}</span
+        ><span>Active: {{playerName(s.activePlayer)}}</span><span>Priority: {{playerName(s.priorityPlayer)}}</span
+        ><span>Snapshot #{{s.sequence}}</span>
+      </div>
+      <div class="match-layout battlefield-stage">
+        <svg class="relation-overlay" aria-hidden="true" [attr.viewBox]="'0 0 '+relationSize().width+' '+relationSize().height" preserveAspectRatio="none">
+          @for(line of relations();track $index){<path [attr.d]="line.path" [attr.class]="line.kind" />}
+        </svg>
+        <div class="table">
+          <div class="opponent-zone">
+            <span>Opponent hand · {{s.zones[0].count}} hidden cards</span>
+          </div>
+          @for(side of boardPlayers();track side.player.id){
+            <section class="battlefield" [class.own-battlefield]="side.player.id===s.players[0].id" [attr.aria-label]="side.player.id===s.players[0].id?'Your battlefield':'Opponent battlefield'">
+              <div class="player-strip" [attr.data-object-id]="side.player.id" [class.has-priority]="side.player.id===s.priorityPlayer">
+                <span>{{side.player.id===s.players[0].id?'You':side.player.name}} @if(side.player.id===s.activePlayer){<small>ACTIVE</small>} @if(side.player.id===s.priorityPlayer){<small>PRIORITY</small>}</span>
+                <b>{{side.player.life}} LIFE</b><span>{{clock(side.player.clockSeconds)}}</span>
+              </div>
+              @if(offeredObject(side.player.id)){<button class="player-target" [disabled]="busy()||!connected()" (click)="selectObject(side.player.id)">Select {{side.player.name}}</button>}
+              @for(group of side.groups;track group.name){@if(group.cards.length){
+                <div class="permanent-lane"><small>{{group.name}} · {{group.cards.length}}</small><div class="card-row">
+                  @for(card of group.cards;track card.id){
+                    <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [selected]="selectedObject(card.id)" [pinned]="pinnedId()===card.id" [attacking]="isAttacking(card.id)" [blocking]="isBlocking(card.id)" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
+                  }
+                </div></div>
+              }}
+              @if(side.groups[0].cards.length+side.groups[1].cards.length+side.groups[2].cards.length===0){<p class="empty">No permanents.</p>}
+            </section>
+          }
+          <div class="hand-heading"><small>YOUR HAND · {{hand().length}}</small><span>Hover or focus to inspect · click to pin · Escape to close</span></div>
+          <div class="card-row hand">
+            @for(card of hand();track card.id){
+              <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [pinned]="pinnedId()===card.id" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
+            }
+          </div>
+          <div class="zones">
+            @for(zone of s.zones.slice(1);track $index){<span
+              >{{playerName(zone.owner)}} / {{zone.name}} <b>{{zone.count}}</b></span
+            >}
+          </div>
+          @if(engine()==='xmage'){
+            <details class="public-zones"><summary>Public graveyards and exile</summary>
+              @for(card of s.cards;track card.id){@if(card.zone==='graveyard'||card.zone==='exile'){<p>{{card.zone}} · {{card.visible?card.name:'Face-down card'}}</p>}}
+            </details>
+          }
+        </div>
+        <aside class="match-controls">
+          <section class="decision-controls" data-line-origin aria-label="Game decisions">
+            <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
+            <h2 class="decision-heading" role="status">{{decisionPrompt()}}</h2>
+            @if(s.engine?.decision;as decision){
+              <p>{{decision.category}} · {{decision.status}}</p>
+              @if(decision.status!=='open'){<p>Waiting for the engine or opponent. No automatic replay.</p>}
+              @if(decision.category==='target'){
+                <p class="target-progress">{{decision.optional?'You may finish this selection.':'A selection is required by this prompt.'}} {{decision.selectedObjects?.length??0}} selected in this target group.</p>
+                @for(id of decision.selectedObjects??[];track id){<span class="selected-chip">{{objectName(id)}} @if(canRemoveSelection(id)){<button [disabled]="busy()||!connected()" [attr.aria-label]="'Remove target '+objectName(id)" (click)="removeSelection(id)">Remove</button>}</span>}
+              }
+              @for(input of decision.amounts??[];track $index){
+                <label>{{input.label}} ({{input.min}}–{{input.max}})
+                  <input type="number" [attr.aria-label]="'Amount '+($index+1)" [disabled]="busy()||!connected()||decision.status!=='open'" step="1" [min]="input.min" [max]="input.max" [ngModel]="choices()['amount:'+$index]??''" (ngModelChange)="choose('amount:'+$index,''+$event)" />
+                </label>
+              }
+              @if(decision.amounts?.length){<p>Total permitted: {{decision.totalMin}}–{{decision.totalMax}}</p>}
+            }
+            @for(action of s.actions;track action.id){@if(action.id==='boolean:false'){
+              <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{action.label}}</button>
+            }}
+            <div class="engine-action-list">
+              @for(action of s.actions;track action.id){@if(action.id!=='boolean:false'){
+                @if(action.choices.length){<label>{{action.kind}}<select [ngModel]="choices()[action.id]??''" (ngModelChange)="choose(action.id,$event)">
+                  <option value="">Select a choice</option>@for(choice of action.choices;track choice.id){<option [value]="choice.id">{{choice.label}}</option>}
+                </select></label>}
+                <button class="primary" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()||(action.id==='amount'?!amountReady():action.minChoices>0&&!choices()[action.id])" (click)="dispatch(action)">{{action.label}}</button>
+              }}@empty{<p>{{engine()==='xmage'?'Waiting for a server decision.':'Replay complete.'}}</p>}
+            </div>
+          </section>
+          @if(inspected();as card){
+            <section class="card-inspector" aria-label="Card inspection">
+              <div class="inspection-heading"><small>{{pinnedId()?'PINNED CARD':'CARD PREVIEW'}}</small><button (click)="closeInspection()" aria-label="Close card inspection">×</button></div>
+              <h2>{{card.name}}</h2><p class="inspection-cost">{{card.manaCost}}</p><p>{{card.typeLine??card.zone}}</p>
+              @for(rule of card.rules??[];track $index){<p class="rules-text">{{rule}}</p>}
+              @if(!card.rules?.length){<p class="empty">No rules text supplied by this provider.</p>}
+              @if(card.power!=null){<p class="inspection-stats">{{card.power}} / {{card.toughness}} · {{card.damage??0}} marked damage</p>}
+              @for(counter of counterEntries(card);track counter[0]){<p>{{counter[1]}} {{counter[0]}} counters</p>}
+              @if(card.attachedTo){<p>Attached to {{objectName(card.attachedTo)}}</p>}
+              @for(attachment of attachments(card.id);track attachment.id){<p>Attachment: {{attachment.name}}</p>}
+              <small>{{card.zone}} · {{card.tapped?'Tapped':'Untapped'}} · {{playerName(card.controller)}}</small>
+              @if(!pinnedId()){<button (click)="pinCard(card.id)">Pin {{card.name}}</button>}
+            </section>
+          }
+          <section class="stack-panel">
+            <details open><summary>Stack · {{s.stack.length}}</summary>
+              @for(item of s.stack;track item.id){<div class="stack-item" [attr.data-object-id]="item.id">
+                <b>{{item.label}}</b><small>Engine order {{$index+1}} · {{item.kind}}</small>
+                @for(target of item.targets??[];track $index){<small>→ {{objectName(target)}}</small>}
+              </div>}@empty{<p class="empty">The stack is empty.</p>}
+              @for(label of stackExits();track $index){<p class="stack-exit">Left the stack: {{label}}. See the authoritative board and log for the result.</p>}
+            </details>
+          </section>
+          @if(s.combat?.length){<section class="combat-panel" aria-label="Combat assignments"><h2>Combat</h2>
+            @for(group of s.combat??[];track $index){<p>@for(id of group.attackers;track id){<strong>{{objectName(id)}} </strong>} → {{objectName(group.defender)}}</p>
+              @for(id of group.blockers;track id){<p class="blocker-label">Blocked by {{objectName(id)}}</p>}
+            }
+          </section>}
+          <section class="game-log"><details><summary>Game log · {{s.log.length}}</summary>@for(line of s.log;track $index){<p>{{line}}</p>}</details></section>
+        </aside>
+      </div>
+      } } @if(tab()==='Settings'){
+      <div class="eyebrow">MAKE IT YOURS</div>
+      <h1>Your workspace preferences.</h1>
+      <div class="settings">
+        <h2>Appearance</h2>
+        <button (click)="changeTheme()">Theme: {{theme()}}</button
+        ><label
+          >Card scale · {{scale()}}%<input
+            type="range"
+            min="75"
+            max="125"
+            [value]="scale()"
+            (input)="setScale($any($event.target).value)"
+        /></label>
+        <p>
+          Preferences are stored in this browser. Saved decks persist locally
+          between service restarts.
+        </p>
+        <h2>Diagnostics</h2>
+        <p>
+          Service stream: {{connected()?'connected':'offline'}} · snapshot
+          {{state()?.sequence??'unavailable'}}
+        </p>
+        <p>
+          Backend logs use structured JSON on standard output. Browser
+          performance tools can inspect rendering and heap usage.
+        </p>
+      </div>
+      } @if(tab()==='Events'||tab()==='Trading'){
+      <div class="eyebrow">FUTURE WORKSPACE</div>
+      <h1>{{tab()}}</h1>
+      <div class="settings">
+        <h2>Integration research pending.</h2>
+        <p>
+          This module requires verified, authorized service capabilities. It is
+          scheduled after the mock gameplay foundation.
+        </p>
+        <button (click)="tab.set('Match')">Explore the practice table ↗</button>
+      </div>
+      }
+    </section>
+    <footer>
+      <span>MTGO NEXT / RESEARCH & DEVELOPMENT</span
+      ><span>{{engine()==='xmage'?'XMage local spike':'Mock mode'}} · Original placeholder assets</span>
+    </footer>
+  </main>
+</div>

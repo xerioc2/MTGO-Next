@@ -1,0 +1,253 @@
+{
+  "verifiedAt": "2026-12-03T22:29:00.778Z",
+  "gameId": "b7f1c7cc-fa7e-4899-9bd2-320a717f26b3",
+  "transport": "http://127.0.0.1:5274/api/xmage",
+  "browser": "158.0.8127.89",
+  "browserErrors": [],
+  "runtime": {
+    "version": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "B6F5D182AAFD40E531E05647A15245456FF9E7E3D5EF684CD946AF397150F191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "runtimeGitRevision": "Not supplied/verified; binary archive is pinned separately"
+  },
+  "commands": [
+    {
+      "sequence": 3,
+      "decision": "GAME_TARGET: Select a starting player",
+      "response": "Select next_p_e6abf8"
+    },
+    {
+      "sequence": 7,
+      "decision": "GAME_ASK: Mulligan down to 6 cards?",
+      "response": "No / keep hand"
+    },
+    {
+      "sequence": 16,
+      "decision": "GAME_SELECT: Play spells and abilities",
+      "response": "Play / activate Mountain"
+    },
+    {
+      "sequence": 20,
+      "decision": "GAME_SELECT: Play spells and abilities",
+      "response": "Play / activate Raging Goblin"
+    },
+    {
+      "sequence": 22,
+      "decision": "GAME_PLAY_MANA: Pay {R}Raging Goblin [e48]",
+      "response": "Play / activate Mountain"
+    },
+    {
+      "sequence": 25,
+      "decision": "GAME_SELECT: Play instants and activated abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 31,
+      "decision": "GAME_SELECT: Play spells and abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 35,
+      "decision": "GAME_SELECT: Select attackers",
+      "response": "Confirm selection"
+    },
+    {
+      "sequence": 39,
+      "decision": "GAME_SELECT: Play instants and activated abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 44,
+      "decision": "GAME_SELECT: Play spells and abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 54,
+      "decision": "GAME_SELECT: Play instants and activated abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 60,
+      "decision": "GAME_SELECT: Play instants and activated abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 65,
+      "decision": "GAME_SELECT: Play instants and activated abilities",
+      "response": "Pass priority"
+    },
+    {
+      "sequence": 76,
+      "decision": "GAME_SELECT: Play spells and abilities",
+      "response": "Play / activate Lightning Bolt"
+    },
+    {
+      "sequence": 78,
+      "decision": "GAME_TARGET: Select any target",
+      "response": "Target Raging Goblin"
+    },
+    {
+      "sequence": 80,
+      "decision": "GAME_PLAY_MANA: Pay {R}Lightning Bolt [ee8]",
+      "response": "Play / activate Mountain"
+    },
+    {
+      "sequence": 83,
+      "decision": "GAME_SELECT: Play instants and activated abilities",
+      "response": "Pass priority"
+    }
+  ],
+  "checkpoints": {
+    "openingHand": {
+      "sequence": 7,
+      "turn": 1,
+      "phase": "null",
+      "ownHandCount": 7,
+      "battlefield": [],
+      "ownGraveyard": [],
+      "stack": []
+    },
+    "land": {
+      "sequence": 20,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "ownHandCount": 6,
+      "battlefield": [
+        {
+          "id": "0a2db16a-f4b4-4498-b006-ddc857989743",
+          "name": "Mountain",
+          "tapped": false
+        }
+      ],
+      "ownGraveyard": [],
+      "stack": []
+    },
+    "creatureStack": {
+      "sequence": 22,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "ownHandCount": 5,
+      "battlefield": [
+        {
+          "id": "0a2db16a-f4b4-4498-b006-ddc857989743",
+          "name": "Mountain",
+          "tapped": false
+        }
+      ],
+      "ownGraveyard": [],
+      "stack": [
+        {
+          "id": "d0976c0d-4dcb-4034-b262-fed0e0337abc",
+          "label": "Raging Goblin",
+          "controller": "",
+          "kind": "engine",
+          "targets": []
+        }
+      ]
+    },
+    "creatureResolved": {
+      "sequence": 31,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "ownHandCount": 5,
+      "battlefield": [
+        {
+          "id": "0a2db16a-f4b4-4498-b006-ddc857989743",
+          "name": "Mountain",
+          "tapped": true
+        },
+        {
+          "id": "e48456a3-be2d-4eda-933a-ff9669528a0f",
+          "name": "Raging Goblin",
+          "tapped": false
+        }
+      ],
+      "ownGraveyard": [],
+      "stack": []
+    },
+    "targetedInstant": {
+      "sequence": 80,
+      "turn": 3,
+      "phase": "Precombat Main",
+      "ownHandCount": 5,
+      "battlefield": [
+        {
+          "id": "0a2db16a-f4b4-4498-b006-ddc857989743",
+          "name": "Mountain",
+          "tapped": false
+        },
+        {
+          "id": "e48456a3-be2d-4eda-933a-ff9669528a0f",
+          "name": "Raging Goblin",
+          "tapped": false
+        }
+      ],
+      "ownGraveyard": [],
+      "stack": [
+        {
+          "id": "58c0c9d2-954d-4900-b2cb-c40dc0017408",
+          "label": "Lightning Bolt",
+          "controller": "",
+          "kind": "engine",
+          "targets": [
+            "e48456a3-be2d-4eda-933a-ff9669528a0f"
+          ]
+        }
+      ]
+    },
+    "resolved": {
+      "sequence": 91,
+      "turn": 3,
+      "phase": "Precombat Main",
+      "ownHandCount": 5,
+      "battlefield": [
+        {
+          "id": "0a2db16a-f4b4-4498-b006-ddc857989743",
+          "name": "Mountain",
+          "tapped": true
+        }
+      ],
+      "ownGraveyard": [
+        "Lightning Bolt",
+        "Raging Goblin"
+      ],
+      "stack": []
+    }
+  },
+  "publicEngineLog": [
+    "GAME next_p_e6abf8 chooses that they take the first turn",
+    "GAME next_h_e6abf8 draws seven cards",
+    "GAME next_p_e6abf8 keeps hand",
+    "GAME next_h_e6abf8 keeps hand",
+    "GAME TURN 1 for next_p_e6abf8 (20 - 20)",
+    "GAME next_p_e6abf8 skips Draw step",
+    "GAME next_p_e6abf8 puts Mountain [0a2] from hand onto the Battlefield",
+    "GAME next_p_e6abf8 plays Mountain [0a2]",
+    "GAME next_p_e6abf8 casts Raging Goblin [e48] from hand",
+    "GAME next_p_e6abf8 puts Raging Goblin [e48] from stack onto the Battlefield",
+    "GAME next_p_e6abf8 skips attack",
+    "GAME TURN 2 for next_h_e6abf8 (20 - 20)",
+    "GAME next_h_e6abf8 draws a card",
+    "GAME next_h_e6abf8 skips attack",
+    "GAME next_h_e6abf8 discards down to 7 hand cards",
+    "GAME next_h_e6abf8 discards Mountain [97e]",
+    "GAME TURN 3 for next_p_e6abf8 (20 - 20)",
+    "GAME next_p_e6abf8 draws a card",
+    "GAME next_p_e6abf8 casts Lightning Bolt [ee8] targeting Raging Goblin [e48] from hand",
+    "GAME Lightning Bolt [ee8] deals 3 damage to Raging Goblin [e48]",
+    "GAME next_p_e6abf8 puts Lightning Bolt [ee8] from stack into their graveyard",
+    "GAME Raging Goblin [e48] died"
+  ],
+  "lifecycle": {
+    "verifiedAt": "2026-12-03T22:31:57.010Z",
+    "gameId": "b7f1c7cc-fa7e-4899-9bd2-320a717f26b3",
+    "staleRejected": true,
+    "fabricatedRejected": true,
+    "foreignOriginRejected": true,
+    "sseCancelled": true,
+    "orderlyBridgeExit": true,
+    "unavailableStatus": 503,
+    "mockPreserved": true
+  }
+}

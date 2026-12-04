@@ -1,0 +1,71 @@
+# Optional XMage architecture
+
+Current M2.1 contracts/security/recovery are specified in [XMageDecisionProtocol.md](XMageDecisionProtocol.md), [XMageBridgeSecurity.md](XMageBridgeSecurity.md) and [M21XMage.md](M21XMage.md).
+
+The XMage spike preserves Angular 21, .NET 10, the mock provider and REST/SSE. It adds no MTGO connection and does not replace collection/deck services. M1.2 catalog/library work remains separate and unfinished.
+
+```text
+Angular Match source selector (mock by default)
+  ├─ existing /api/state, /commands, /events → ReplayAdapter
+  └─ /api/xmage/state, /commands, /events
+       → .NET XMageAdapter → loopback HTTP/JSON → HeadlessBridge
+            → Mage.Common SessionImpl → local JBoss bisocket → XMage server
+```
+
+## Implemented interfaces
+
+The existing `IGameStateProvider`, `IGameActionProvider` and `ISessionProvider` remain independent of Java. The optional `IEngineStateStream` adds asynchronous initial snapshot and full-snapshot enumeration:
+
+```csharp
+public interface IEngineStateStream
+{
+    Task<GameSnapshot> ReadAsync(CancellationToken cancellationToken);
+    IAsyncEnumerable<GameSnapshot> WatchAsync(CancellationToken cancellationToken);
+}
+```
+
+`XMageAdapter` implements these interfaces, validates bridge projections and caches the latest snapshot. The host retains an explicitly separate `/api/xmage` route group so the spike never changes the behavior of existing mock endpoints. No runtime is launched implicitly by a browser request. The bridge URI is fixed to `http://127.0.0.1:5280/` for the spike.
+
+## JSON boundary
+
+The Java process serializes only freshly constructed maps containing approved scalar/array fields. It does not serialize a `Game`, `GameView`, `Player`, arbitrary Java class or callback object with Gson. Java-serialized protocol objects never reach .NET or the browser.
+
+| XMage source | MTGO Next projection |
+| --- | --- |
+| Player-specific `GameView` | Existing full immutable `GameSnapshot`, own player first |
+| Player IDs/names/life/clock | `Players`; counters currently omitted/empty |
+| `getMyHand()` | Visible own-hand instances |
+| Opponent `handCount`, both `libraryCount` | Counts only; no opponent-hand or library card objects |
+| Public player battlefield/graveyard | Explicit card projection; face-down/hide-info identities redacted |
+| Turn/step, active/priority players | Turn/phase and identity references |
+| Public stack | Labels and target UUIDs; controller/costs not fully mapped yet |
+| `getCanPlayObjects()` during `GAME_SELECT` | Allowlisted UUID responses; no local legality inference |
+| `GAME_ASK` | Callback's Boolean response options |
+| `GAME_TARGET` target IDs | Only UUIDs listed in that callback |
+| `GAME_PLAY_MANA` | Upstream playable-object UUIDs or Boolean cancel; engine validates payment |
+| `GAME_CHOOSE_ABILITY` | UUIDs and labels from `AbilityPickerView.getChoices()` |
+| Viewer game chat | Public `GAME` log text from this game's chat only |
+
+This is a deliberately narrow duel projection. Owner/controller distinction for control-changing effects, attachments, counters, exile/command objects, authorized reveals, advanced mana choices and combat graphs require richer mapping before general gameplay. It must not be advertised as a complete engine contract. [M2 validation](M2XMage.md) certifies only basic Mountain payment, Raging Goblin and targeted Lightning Bolt resolution.
+
+## Decisions and sequencing
+
+Each peer processes callbacks under a lock with independent view/query watermarks and bounded recent event deduplication. Late public chat is not dropped by a global watermark. The bridge generates its own increasing projection sequence. Commands must match protocol version, per-launch session, viewer player, game, decision UUID and current sequence, use an allowlisted response identifier and have an empty choice array in v1. The receipt cache is bounded to 256 IDs; repeating an ID returns its original receipt, while changing its payload or reusing a consumed ticket under a new ID is rejected.
+
+Submission clears the decision buttons and publishes an in-flight projection. Acceptance means **queued for upstream submission**, not that an action resolved. A subsequent XMage callback is authoritative for the resulting game state. HTTP receipt snapshots do not fabricate card moves, life changes, clocks or priority.
+
+The bridge owns one normal human viewer session and a separate human harness session. The harness keeps its opening hand, chooses itself when asked for a starting player, passes/finishes `GAME_SELECT` prompts and chooses an engine-offered discard in cleanup. It does not play cards or run any rules. Its view is never serialized. The M2 smoke driver selects the viewer as starting player when offered, keeps seven, and chooses only engine-offered responses for land, creature, mana and targeted instant. Shuffling/turn selection remain engine-controlled.
+
+## Transport and lifecycle
+
+The Java HTTP listener binds `127.0.0.1:5280`. Server remoting primary and secondary listeners bind `127.0.0.1:17181` and `17182`; these bindings were verified with the OS socket table. Java SSE uses bounded one-slot per-subscriber queues, at most eight stream admission slots, a fixed HTTP executor and heartbeat comments. Superseded snapshots are dropped; there is no unbounded event history. The log is capped at 80 lines.
+
+.NET reads full bridge snapshots, rejects forbidden hand/library projections, forwards normalized events and returns a clear 503 if the optional bridge cannot be reached. HTTP reads/commands have a five-second timeout; stream lifetime uses request cancellation. On source changes, Angular closes the old stream and ignores callbacks from it, resets ordering for the new source and leaves collection/deck state alone. A failed source switch preserves the current mock state.
+
+The local endpoints are a development-only control surface. M2.1 requires a per-launch credential on every Java endpoint, rejects browser Origin headers, checks Host/routes/methods and limits connections/body sizes/time. The browser goes through .NET's engine-route policy and never sees the token. This is not complete hostile-machine isolation: the .NET development API and upstream anonymous remoting still need deployment-specific authentication/isolation. Supervision, dependency review and binary negotiation remain before packaging. Do not expose Java remoting to remote peers.
+
+The local JSON-only `POST /shutdown` endpoint (not forwarded by .NET) exits through the JVM shutdown hook. It quits both game sessions, leaves game chat, disconnects, and closes HTTP and response executors. Startup failures also trigger cleanup. Forced process termination may skip the hook, leaving server games waiting until the server restarts/timeouts. Unique user names prevent restoration of old games but do not free force-abandoned game threads. No reliable server-session recovery or restart supervision has been implemented. M2's lifecycle smoke verifies orderly bridge exit and continued mock availability.
+
+## Why a separate Java bridge
+
+It uses XMage's actual Java contracts and existing card implementations, pins version coupling to one process boundary, and lets the frontend remain accessible web UI. Direct .NET protocol emulation would couple our application to Java serialization and private callback details. A fork adding a JSON server API could eventually remove one hop but would create a larger upstream-maintenance burden; no such fork is needed for the spike.

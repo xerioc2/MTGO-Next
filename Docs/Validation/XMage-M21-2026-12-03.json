@@ -1,0 +1,279 @@
+{
+  "recordedAt": "2026-12-03T23:20:28.575Z",
+  "runtime": {
+    "version": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "B6F5D182AAFD40E531E05647A15245456FF9E7E3D5EF684CD946AF397150F191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false
+  },
+  "validation": {
+    "backendTests": 31,
+    "frontendTests": 26,
+    "releaseBuild": "passed, zero warnings/errors",
+    "angularBuild": "passed, 193.99 kB",
+    "javaProjectionChecks": "passed",
+    "javaProtocolChecks": "passed; synthetic transport contexts, not gameplay"
+  },
+  "gameplay": {
+    "verifiedAt": "2026-12-03T23:19:29.863Z",
+    "gameId": "9896d560-a62d-48da-9b8f-d267f524ac9a",
+    "sessionId": "c6fe6f66-e34e-497f-a060-193a7439d33a",
+    "commands": 17,
+    "categories": [
+      "target",
+      "question",
+      "priority",
+      "mana",
+      "attackers"
+    ],
+    "players": [
+      {
+        "id": "fa44f230-bbf7-4283-bf9d-cb7996e257d6",
+        "life": 20
+      },
+      {
+        "id": "857b07bb-9769-4953-8498-5ed7aad2b4c5",
+        "life": 20
+      }
+    ],
+    "battlefield": [
+      {
+        "name": "Mountain",
+        "owner": "fa44f230-bbf7-4283-bf9d-cb7996e257d6",
+        "tapped": true
+      }
+    ],
+    "graveyard": [
+      {
+        "name": "Lightning Bolt",
+        "owner": "fa44f230-bbf7-4283-bf9d-cb7996e257d6"
+      },
+      {
+        "name": "Raging Goblin",
+        "owner": "fa44f230-bbf7-4283-bf9d-cb7996e257d6"
+      },
+      {
+        "name": "Lightning Bolt",
+        "owner": "857b07bb-9769-4953-8498-5ed7aad2b4c5"
+      }
+    ],
+    "finalRevision": 112,
+    "submission": {
+      "commandId": "8e4c3b9c-22e7-48db-ac62-597319499acb",
+      "decisionId": "19c85b91-b6c9-4c7b-8ef4-9d8a30c221ae",
+      "status": "callbackObserved",
+      "engineAcceptance": "unconfirmed",
+      "observedRevision": 106
+    },
+    "browser": "158.0.8127.89",
+    "pageErrors": [],
+    "targetCandidates": 3,
+    "stackResponsePriorityObserved": true
+  },
+  "triggers": {
+    "verifiedAt": "2026-12-03T23:13:01.082Z",
+    "gameId": "7699d436-064d-4973-9696-6901a24a8e8f",
+    "sessionId": "bfe1f4ea-2a7b-4127-a098-b106839533e8",
+    "commands": 41,
+    "categories": [
+      "target",
+      "question",
+      "priority",
+      "mana",
+      "triggerOrder",
+      "attackers"
+    ],
+    "players": [
+      {
+        "id": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "life": 25
+      },
+      {
+        "id": "cbc21126-c67f-4c34-a4cb-ae63c7d89f6c",
+        "life": 20
+      }
+    ],
+    "battlefield": [
+      {
+        "name": "Plains",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": true
+      },
+      {
+        "name": "Soul Warden",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": false
+      },
+      {
+        "name": "Plains",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": false
+      },
+      {
+        "name": "Soul's Attendant",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": false
+      },
+      {
+        "name": "Soul's Attendant",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": false
+      },
+      {
+        "name": "Plains",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": false
+      },
+      {
+        "name": "Soul Warden",
+        "owner": "5d86851e-f88d-43de-aa95-9766c562e898",
+        "tapped": false
+      }
+    ],
+    "graveyard": [
+      {
+        "name": "Plains",
+        "owner": "cbc21126-c67f-4c34-a4cb-ae63c7d89f6c"
+      },
+      {
+        "name": "Soul Warden",
+        "owner": "cbc21126-c67f-4c34-a4cb-ae63c7d89f6c"
+      }
+    ],
+    "finalRevision": 256,
+    "submission": {
+      "commandId": "5707146b-6c80-4b4c-a7d1-d5b034b40267",
+      "decisionId": "ab32cea6-e865-4691-98c0-a802b0cc6b58",
+      "status": "callbackObserved",
+      "engineAcceptance": "unconfirmed",
+      "observedRevision": 252
+    },
+    "optionalDeclined": 1,
+    "optionalAccepted": 2,
+    "completedDecisionReplaysRejected": 41
+  },
+  "combat": {
+    "verifiedAt": "2026-12-03T23:14:06.604Z",
+    "gameId": "66922f19-929a-479a-ae71-4d7a5c9d6965",
+    "sessionId": "434a2bf9-189f-44b0-8d09-469afcc0face",
+    "commands": 31,
+    "categories": [
+      "question",
+      "priority",
+      "mana",
+      "attackers",
+      "blockers"
+    ],
+    "players": [
+      {
+        "id": "35b1fa03-901c-4ca8-9261-c6ee966f91d7",
+        "life": 18
+      },
+      {
+        "id": "8cf5e0be-fdfb-43eb-b8c6-430068fff26f",
+        "life": 20
+      }
+    ],
+    "battlefield": [
+      {
+        "name": "Mountain",
+        "owner": "35b1fa03-901c-4ca8-9261-c6ee966f91d7",
+        "tapped": false
+      },
+      {
+        "name": "Mountain",
+        "owner": "35b1fa03-901c-4ca8-9261-c6ee966f91d7",
+        "tapped": false
+      },
+      {
+        "name": "Mountain",
+        "owner": "8cf5e0be-fdfb-43eb-b8c6-430068fff26f",
+        "tapped": false
+      }
+    ],
+    "graveyard": [
+      {
+        "name": "Raging Goblin",
+        "owner": "35b1fa03-901c-4ca8-9261-c6ee966f91d7"
+      },
+      {
+        "name": "Raging Goblin",
+        "owner": "8cf5e0be-fdfb-43eb-b8c6-430068fff26f"
+      }
+    ],
+    "finalRevision": 217,
+    "submission": {
+      "commandId": "109e8e7a-8c97-4efc-82ca-e27236fd013e",
+      "decisionId": "ac55e2f2-b82c-4789-b960-cacbeab6f7af",
+      "status": "callbackObserved",
+      "engineAcceptance": "unconfirmed",
+      "observedRevision": 213
+    },
+    "zeroBlockers": true,
+    "selectedBlocker": true,
+    "completedDecisionReplaysRejected": 31
+  },
+  "security": {
+    "verifiedAt": "2026-12-03T23:19:25.772Z",
+    "gameId": "9896d560-a62d-48da-9b8f-d267f524ac9a",
+    "sessionId": "c6fe6f66-e34e-497f-a060-193a7439d33a",
+    "rejected": {
+      "stale": true,
+      "wrongPlayer": true,
+      "wrongSession": true,
+      "wrongDecision": true,
+      "wrongGame": true,
+      "unsupportedVersion": true,
+      "inventedChoice": true,
+      "missingContext": true
+    },
+    "unauthenticatedRoutes": 4,
+    "wrongCredentialsRejected": true,
+    "bridgeOriginRejected": true,
+    "hostRejected": true,
+    "apiOriginRejected": true,
+    "oversizedRejected": true,
+    "tokenAbsentFromPayload": true,
+    "viewReconnectsWithoutReplay": 2
+  },
+  "browserRecovery": {
+    "verifiedAt": "2026-12-03T23:19:34.372Z",
+    "browser": "158.0.8127.89",
+    "sessionId": "c6fe6f66-e34e-497f-a060-193a7439d33a",
+    "interrupted": true,
+    "recovered": true,
+    "decisionPreserved": true,
+    "postRequests": 0,
+    "pageErrors": []
+  },
+  "engineDisconnect": {
+    "verifiedAt": "2026-12-03T23:07:10.937Z",
+    "gameId": "f10a334e-2953-4adc-aa80-8c26e4f28704",
+    "connection": "disconnected",
+    "actions": 0,
+    "decision": "disconnected",
+    "commandRejected": true,
+    "mockAvailable": true,
+    "restorationTested": false
+  },
+  "lifecycle": {
+    "verifiedAt": "2026-12-03T23:20:28.523Z",
+    "gameId": "9896d560-a62d-48da-9b8f-d267f524ac9a",
+    "unauthorizedBridgeRequestsRejected": true,
+    "staleRejected": true,
+    "fabricatedRejected": true,
+    "foreignOriginRejected": true,
+    "sseCancelled": true,
+    "orderlyBridgeExit": true,
+    "unavailableStatus": 503,
+    "mockPreserved": true
+  },
+  "limits": [
+    "Separate actual game runs, not one continuous session",
+    "Binary archive pin is distinct from inspected source commit",
+    "Engine acceptance unconfirmed; later authoritative views establish state",
+    "No native session restoration",
+    "No production/shared-machine security claim"
+  ]
+}

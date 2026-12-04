@@ -1,0 +1,78 @@
+export interface Card {
+  id: string;
+  name: string | null;
+  owner: string;
+  controller: string;
+  zone: string;
+  visible: boolean;
+  tapped: boolean;
+  power?: string | null;
+  toughness?: string | null;
+  damage?: number;
+  attachedTo?: string | null;
+  counters?: Record<string,number> | null;
+  manaCost?: string | null;
+  typeLine?: string | null;
+  rules?: string[] | null;
+  types?: string[] | null;
+}
+export interface Action {
+  id: string;
+  label: string;
+  kind: string;
+  choices: { id: string; label: string }[];
+  minChoices: number;
+  maxChoices: number;
+}
+export interface Snapshot {
+  engine?: EngineContext | null;
+  gameId: string;
+  sequence: number;
+  scenario: string;
+  turn: number;
+  phase: string;
+  activePlayer: string;
+  priorityPlayer: string | null;
+  connection: string;
+  players: { id: string; name: string; life: number; clockSeconds: number }[];
+  cards: Card[];
+  zones: { owner: string; name: string; count: number }[];
+  stack: { id: string; label: string; kind: string; targets?: string[] }[];
+  combat?: { attackers: string[]; blockers: string[]; defender: string; blocked: boolean }[] | null;
+  actions: Action[];
+  log: string[];
+}
+export interface EngineContext {
+  protocolVersion: number;
+  sessionId: string;
+  playerId: string;
+  decision: { id: string; category: string; status: string; revision: number; minSelections: number; maxSelections: number; optional: boolean; choices: {id:string;label:string}[]; selectableObjects: string[]; selectedObjects?: string[]; amounts?: {label:string;min:number;max:number}[]; totalMin?:number; totalMax?:number } | null;
+  submission: { commandId: string; decisionId: string; status: string; engineAcceptance: string; observedRevision?: number | null } | null;
+}
+export function decisionContext(state: Snapshot) {
+  const e = state.engine;
+  if (!e || e.protocolVersion !== 1 || !e.decision || e.decision.status !== 'open' || e.decision.revision !== state.sequence || e.playerId !== state.players[0]?.id) throw Error('No current authorized engine decision. Synchronize.');
+  return { protocolVersion: e.protocolVersion, sessionId: e.sessionId, playerId: e.playerId, decisionId: e.decision.id };
+}
+export interface CollectionCard {
+  id: string;
+  name: string;
+  type: string;
+  color: string;
+  quantity: number;
+}
+export interface Deck {
+  name: string;
+  entries: { cardId: string; quantity: number; sideboard: boolean }[];
+}
+export function acceptSnapshot(
+  current: Snapshot | null,
+  next: Snapshot,
+): boolean {
+  return (
+    !current ||
+    (!!next.engine && next.engine.sessionId !== current.engine?.sessionId) ||
+    current.gameId !== next.gameId ||
+    next.sequence > current.sequence
+  );
+}
