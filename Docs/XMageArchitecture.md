@@ -1,5 +1,7 @@
 # Optional XMage architecture
 
+For the current M2.5 local playable alpha, see [match/deck/sideboard contracts](M25MatchLifecycle.md), [launch and verified gameplay](M25PlayableAlpha.md) and [recovery research](M25SessionReliability.md). The original spike boundary below is preserved; the optional match lane now uses the retained SQLite deck library without replacing the application backend.
+
 Current M2.1 contracts/security/recovery are specified in [XMageDecisionProtocol.md](XMageDecisionProtocol.md), [XMageBridgeSecurity.md](XMageBridgeSecurity.md) and [M21XMage.md](M21XMage.md).
 
 The XMage spike preserves Angular 21, .NET 10, the mock provider and REST/SSE. It adds no MTGO connection and does not replace collection/deck services. M1.2 catalog/library work remains separate and unfinished.

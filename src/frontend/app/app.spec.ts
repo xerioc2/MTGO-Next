@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./app";
-import { Snapshot } from "./models";
+import { Snapshot,MatchInfo } from "./models";
 
 const snapshot: Snapshot = {
   gameId: "test",
@@ -52,6 +52,7 @@ class MockEvents {
 
 describe("application interaction contract", () => {
   beforeEach(() => {
+    localStorage.removeItem('mtgo-game-source');
     MockEvents.instances = [];
     vi.stubGlobal("EventSource", MockEvents);
     vi.stubGlobal(
@@ -340,5 +341,36 @@ describe("application interaction contract", () => {
     const base={owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false};
     app.apply({...snapshot,sequence:2,cards:[{...base,id:'c',name:'Creature',counters:{'+1/+1':2}},{...base,id:'e',name:'Basilisk Collar',attachedTo:'c'}]});app.pinCard('c');f.detectChanges();
     const text=f.nativeElement.querySelector('.card-inspector').textContent;expect(text).toContain('2 +1/+1 counters');expect(text).toContain('Attachment: Basilisk Collar');
+  });
+  const alphaMatch=():MatchInfo=>({enabled:true,sessionId:'engine-session',revision:1,status:'playing',formats:['Modern'],opponents:['practice'],tableId:'table',gameNumber:1,gameIds:['test'],result:null,lastGameResult:null,deckId:'deck',deckRevision:1,error:null,scores:[],games:[],sideboard:[{id:'sb0',name:'Mountain',set:'M10',number:'244',main:24,side:7}],startCommandId:'start'});
+  it('keeps temporary sideboarding separate from saved library entries',async()=>{
+    const app=(await setup()).componentInstance,m=alphaMatch(),f=engineFrame();app.engine.set('xmage');
+    app.apply({...f,engine:{...f.engine!,match:{...m,status:'sideboarding'},decision:{...f.engine!.decision!,category:'sideboard'}}});
+    expect(app.sideboardMain()['sb0']).toBe(24);app.sideboardValue('sb0',23);expect(app.sideboardReady()).toBe(true);expect(app.match()?.sideboard[0].main).toBe(24);
+    app.sideboardValue('sb0',32);expect(app.sideboardReady()).toBe(false);app.sideboardValue('sb0',23.5);expect(app.sideboardReady()).toBe(false);
+  });
+  it('does not allow a delayed game snapshot to replace the following game',async()=>{
+    const app=(await setup()).componentInstance,f=engineFrame();app.apply({...f,engine:{...f.engine!,match:alphaMatch()}});
+    app.apply({...f,gameId:'g2',sequence:3,engine:{...f.engine!,match:{...alphaMatch(),revision:2,gameNumber:2,gameIds:['test','g2']}}});
+    app.apply({...f,sequence:4,engine:{...f.engine!,match:alphaMatch()}});expect(app.state()?.gameId).toBe('g2');
+  });
+  it('requires explicit confirmation before sending a concession',async()=>{
+    const app=(await setup()).componentInstance;app.match.set(alphaMatch());const before=vi.mocked(fetch).mock.calls.length;
+    await app.controlMatch('concede');expect(vi.mocked(fetch).mock.calls.length).toBe(before);
+  });
+  it('opens an authenticated idle lobby without inventing a battlefield',async()=>{
+    const app=(await setup()).componentInstance;
+    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:503,json:async()=>({error:'Waiting'})} as Response)
+      .mockResolvedValueOnce({ok:true,json:async()=>({...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]})} as Response)
+      .mockResolvedValueOnce({ok:true,json:async()=>({decks:[],activeId:null})} as Response);
+    await app.selectEngine('xmage');expect(app.engine()).toBe('xmage');expect(app.state()).toBeNull();expect(app.matchAvailable()).toBe(true);expect(app.connected()).toBe(false);
+  });
+  it('keeps a new native game that arrives before its start acknowledgment',async()=>{
+    const app=(await setup()).componentInstance,f=engineFrame();app.engine.set('xmage');app.apply({...f,engine:{...f.engine!,match:alphaMatch()}});
+    app.library.set([{id:'deck',name:'Saved',format:'Modern',description:'',favorite:false,entries:[],revision:1,updatedAt:''}]);app.selectedDeck.set('deck');
+    let release!:(response:Response)=>void;vi.mocked(fetch).mockImplementationOnce(()=>new Promise(resolve=>release=resolve));const pending=app.controlMatch('start');
+    const body=JSON.parse(vi.mocked(fetch).mock.calls.at(-1)![1]!.body as string);const next={...f,gameId:'new-native-game',sequence:3,engine:{...f.engine!,match:{...alphaMatch(),tableId:'new-table',gameIds:['new-native-game'],revision:3,startCommandId:body.id}}};
+    app.apply(next);release({ok:true,json:async()=>({accepted:true,status:{...next.engine.match,status:'starting',revision:2}})} as Response);await pending;
+    expect(app.state()?.gameId).toBe('new-native-game');expect(app.match()?.status).toBe('playing');app.apply({...next,sequence:4});expect(app.state()?.sequence).toBe(4);
   });
 });

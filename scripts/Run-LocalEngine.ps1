@@ -1,4 +1,4 @@
-param([string]$SpikeRoot=(Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'),[ValidateSet('default','smoke','triggers','combat','advanced','mana','stack','effects','m24-first','m24-first-double','m24-combo','m24-trample','m24-prevent','m24-targets','m24-target-partial','m24-target-all','m24-repeat','m24-revise','m24-replace-exile','m24-replace-library')][string]$Scenario='default',[switch]$UseExistingServer,[switch]$TestControl)
+param([string]$SpikeRoot=(Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'),[ValidateSet('play','default','smoke','triggers','combat','advanced','mana','stack','effects','m24-first','m24-first-double','m24-combo','m24-trample','m24-prevent','m24-targets','m24-target-partial','m24-target-all','m24-repeat','m24-revise','m24-replace-exile','m24-replace-library')][string]$Scenario='play',[switch]$UseExistingServer,[switch]$TestControl)
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 Add-Type -Path (Join-Path $PSScriptRoot 'OwnedProcessJob.cs')
@@ -51,4 +51,9 @@ try{
     }
     $bridgeJob.Dispose()
     $serverJob.Dispose()
+    # A killed owned wrapper cannot run its credential-file finally block.
+    # Remove only this supervisor's generation; never delete a replacement bridge's bootstrap.
+    if($sessionId -and (Test-Path -LiteralPath $credentialPath)){
+        try{if((Get-Content -LiteralPath $credentialPath -Raw|ConvertFrom-Json).sessionId -eq $sessionId){Remove-Item -LiteralPath $credentialPath}}catch{}
+    }
 }

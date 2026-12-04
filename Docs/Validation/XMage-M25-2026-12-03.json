@@ -1,0 +1,1122 @@
+{
+  "recordedAt": "2026-12-04T04:55:24.811Z",
+  "clientDate": "2026-12-03 America/Chicago",
+  "checkpoint": {
+    "archive": ".local/checkpoints/M24-20261204-034912.zip",
+    "files": 146,
+    "sha256": "646D4C13B211DDC1BEDB7EFCC114B0F076288D57E672BEE840970071E30EFF7D",
+    "pushed": false
+  },
+  "runtime": {
+    "version": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false,
+    "archiveSha256": "B6F5D182AAFD40E531E05647A15245456FF9E7E3D5EF684CD946AF397150F191"
+  },
+  "validation": {
+    "backendTests": 66,
+    "frontendTests": 39,
+    "releaseBuild": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "angularBuild": {
+      "initialKB": 235.34
+    },
+    "javaChecks": [
+      "ProjectionChecks",
+      "ProtocolChecks",
+      "AmountChecks",
+      "SerializationChecks",
+      "MatchChecks",
+      "RemotingChecks",
+      "RestoreChecks",
+      "CrashRestoreChecks"
+    ],
+    "nativeRestore": {
+      "preservedSession": true,
+      "abruptOwnedClientProcess": true,
+      "bothSeatsSameGame": true,
+      "pendingDecisionReceived": true,
+      "gameplayReplays": 0,
+      "restoreSecrets": "private pipe/memory only",
+      "productionEnabled": false
+    },
+    "matches": [
+      {
+        "mode": "three",
+        "publicBridgeGeneration": "40f7d86a-5012-430d-a60c-8d5484d0bfa6",
+        "started": "2026-12-04T04:48:19.853Z",
+        "finished": "2026-12-04T04:48:42.168Z",
+        "automation": "Chrome browser; Angular controls; authenticated .NET; headless Java; real XMage",
+        "games": 3,
+        "gameIds": [
+          "ab2c0ea7-79d3-4028-bd97-0f53723ad630",
+          "532aa06c-bdb2-4167-903c-05ee50281af5",
+          "d7a6d416-44de-4e02-b2f9-f508d0cdad42"
+        ],
+        "result": "next_h_893c31 [1-2], next_p_893c31 [2-1]",
+        "scores": [
+          {
+            "playerId": "f6f886fb-2bee-4ae4-afa5-89c6abf018d1",
+            "name": "next_h_893c31",
+            "wins": 1
+          },
+          {
+            "playerId": "45c68302-1e7f-4aa5-8f13-2d6363d61e25",
+            "name": "next_p_893c31",
+            "wins": 2
+          }
+        ],
+        "gameResults": [
+          {
+            "gameId": "ab2c0ea7-79d3-4028-bd97-0f53723ad630",
+            "result": "Player next_h_893c31 is the winner"
+          },
+          {
+            "gameId": "532aa06c-bdb2-4167-903c-05ee50281af5",
+            "result": "Player next_p_893c31 is the winner"
+          },
+          {
+            "gameId": "d7a6d416-44de-4e02-b2f9-f508d0cdad42",
+            "result": "Player next_p_893c31 is the winner"
+          }
+        ],
+        "commands": 181,
+        "phases": [
+          "null",
+          "Precombat Main",
+          "Declare Attackers",
+          "Declare Blockers",
+          "Combat Damage",
+          "Postcombat Main",
+          "End Turn"
+        ],
+        "categories": [
+          "sideboard",
+          "target",
+          "question",
+          "priority",
+          "mana",
+          "attackers"
+        ],
+        "londonBottomPrompts": 0,
+        "sideboardSubmissions": 2,
+        "sideboards": [
+          {
+            "afterGame": 1,
+            "rows": [
+              {
+                "id": "sb0",
+                "name": "Raging Goblin",
+                "set": "M10",
+                "number": "153",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb1",
+                "name": "Goblin Piker",
+                "set": "M10",
+                "number": "140",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb2",
+                "name": "Hill Giant",
+                "set": "10E",
+                "number": "212",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb3",
+                "name": "Lightning Bolt",
+                "set": "M10",
+                "number": "146",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb4",
+                "name": "Shock",
+                "set": "10E",
+                "number": "232",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb5",
+                "name": "Lava Axe",
+                "set": "M10",
+                "number": "145",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb6",
+                "name": "Volcanic Hammer",
+                "set": "7ED",
+                "number": "226",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb7",
+                "name": "Incinerate",
+                "set": "10E",
+                "number": "213",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb8",
+                "name": "Spark Elemental",
+                "set": "10E",
+                "number": "237*",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb9",
+                "name": "Mountain",
+                "set": "M10",
+                "number": "242",
+                "main": 24,
+                "side": 7
+              },
+              {
+                "id": "sb10",
+                "name": "Shatter",
+                "set": "M10",
+                "number": "155",
+                "main": 0,
+                "side": 4
+              },
+              {
+                "id": "sb11",
+                "name": "Goblin Balloon Brigade",
+                "set": "2ED",
+                "number": "154",
+                "main": 0,
+                "side": 4
+              }
+            ]
+          },
+          {
+            "afterGame": 2,
+            "rows": [
+              {
+                "id": "sb0",
+                "name": "Raging Goblin",
+                "set": "M10",
+                "number": "153",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb1",
+                "name": "Goblin Piker",
+                "set": "M10",
+                "number": "140",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb2",
+                "name": "Hill Giant",
+                "set": "10E",
+                "number": "212",
+                "main": 3,
+                "side": 1
+              },
+              {
+                "id": "sb3",
+                "name": "Lightning Bolt",
+                "set": "M10",
+                "number": "146",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb4",
+                "name": "Shock",
+                "set": "10E",
+                "number": "232",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb5",
+                "name": "Lava Axe",
+                "set": "M10",
+                "number": "145",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb6",
+                "name": "Volcanic Hammer",
+                "set": "7ED",
+                "number": "226",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb7",
+                "name": "Incinerate",
+                "set": "10E",
+                "number": "213",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb8",
+                "name": "Spark Elemental",
+                "set": "10E",
+                "number": "237*",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb9",
+                "name": "Mountain",
+                "set": "M10",
+                "number": "242",
+                "main": 24,
+                "side": 7
+              },
+              {
+                "id": "sb10",
+                "name": "Goblin Balloon Brigade",
+                "set": "2ED",
+                "number": "154",
+                "main": 1,
+                "side": 3
+              },
+              {
+                "id": "sb11",
+                "name": "Shatter",
+                "set": "M10",
+                "number": "155",
+                "main": 0,
+                "side": 4
+              }
+            ]
+          }
+        ],
+        "maxBattlefield": 9,
+        "maxRetainedLog": 625,
+        "logTruncationObserved": false,
+        "recovery": {
+          "browserRefresh": true,
+          "temporaryOffline": true,
+          "replayed": 0,
+          "gameId": "532aa06c-bdb2-4167-903c-05ee50281af5"
+        },
+        "errors": [],
+        "eventCount": 1137,
+        "durationSeconds": 22.32,
+        "eventsPerSecond": 50.95,
+        "browserSamples": {
+          "frameCount": 4822,
+          "rafFps": 229.61,
+          "p95FrameMs": 4.3,
+          "maxFrameMs": 172.9,
+          "p95PointerToNextRafMs": 2.4,
+          "inputSamples": 185,
+          "sampledPeakJsHeapMiB": 29.81
+        }
+      },
+      {
+        "mode": "sweep",
+        "publicBridgeGeneration": "40f7d86a-5012-430d-a60c-8d5484d0bfa6",
+        "started": "2026-12-04T04:48:42.799Z",
+        "finished": "2026-12-04T04:48:59.041Z",
+        "automation": "Chrome browser; Angular controls; authenticated .NET; headless Java; real XMage",
+        "games": 2,
+        "gameIds": [
+          "10304586-76e9-4d1b-a7d6-886f25ed0188",
+          "f4736bbe-d336-4bf6-baa1-4af30be72b32"
+        ],
+        "result": "next_p_893c31 [2-0], next_h_893c31 [0-2]",
+        "scores": [
+          {
+            "playerId": "1baa538f-9a1b-4fd0-a1dc-741f02d6eab9",
+            "name": "next_p_893c31",
+            "wins": 2
+          },
+          {
+            "playerId": "f00d07e1-e1d1-420c-a673-7c2ad9c4b997",
+            "name": "next_h_893c31",
+            "wins": 0
+          }
+        ],
+        "gameResults": [
+          {
+            "gameId": "10304586-76e9-4d1b-a7d6-886f25ed0188",
+            "result": "Player next_p_893c31 is the winner"
+          },
+          {
+            "gameId": "f4736bbe-d336-4bf6-baa1-4af30be72b32",
+            "result": "Player next_p_893c31 is the winner"
+          }
+        ],
+        "commands": 177,
+        "phases": [
+          "null",
+          "Precombat Main",
+          "Declare Attackers",
+          "Postcombat Main",
+          "Declare Blockers",
+          "Combat Damage",
+          "End Turn"
+        ],
+        "categories": [
+          "question",
+          "target",
+          "priority",
+          "mana",
+          "attackers",
+          "sideboard"
+        ],
+        "londonBottomPrompts": 1,
+        "sideboardSubmissions": 1,
+        "sideboards": [
+          {
+            "afterGame": 1,
+            "rows": [
+              {
+                "id": "sb0",
+                "name": "Raging Goblin",
+                "set": "M10",
+                "number": "153",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb1",
+                "name": "Goblin Piker",
+                "set": "M10",
+                "number": "140",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb2",
+                "name": "Hill Giant",
+                "set": "10E",
+                "number": "212",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb3",
+                "name": "Lightning Bolt",
+                "set": "M10",
+                "number": "146",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb4",
+                "name": "Shock",
+                "set": "10E",
+                "number": "232",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb5",
+                "name": "Lava Axe",
+                "set": "M10",
+                "number": "145",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb6",
+                "name": "Volcanic Hammer",
+                "set": "7ED",
+                "number": "226",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb7",
+                "name": "Incinerate",
+                "set": "10E",
+                "number": "213",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb8",
+                "name": "Spark Elemental",
+                "set": "10E",
+                "number": "237*",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb9",
+                "name": "Mountain",
+                "set": "M10",
+                "number": "242",
+                "main": 24,
+                "side": 7
+              },
+              {
+                "id": "sb10",
+                "name": "Shatter",
+                "set": "M10",
+                "number": "155",
+                "main": 0,
+                "side": 4
+              },
+              {
+                "id": "sb11",
+                "name": "Goblin Balloon Brigade",
+                "set": "2ED",
+                "number": "154",
+                "main": 0,
+                "side": 4
+              }
+            ]
+          }
+        ],
+        "maxBattlefield": 7,
+        "maxRetainedLog": 587,
+        "logTruncationObserved": false,
+        "recovery": {
+          "browserRefresh": true,
+          "temporaryOffline": true,
+          "replayed": 0,
+          "gameId": "f4736bbe-d336-4bf6-baa1-4af30be72b32"
+        },
+        "errors": [],
+        "eventCount": 1093,
+        "durationSeconds": 16.24,
+        "eventsPerSecond": 67.29,
+        "browserSamples": {
+          "frameCount": 3381,
+          "rafFps": 226.15,
+          "p95FrameMs": 4.3,
+          "maxFrameMs": 178.6,
+          "p95PointerToNextRafMs": 2.4,
+          "inputSamples": 179,
+          "sampledPeakJsHeapMiB": 35.93
+        }
+      },
+      {
+        "mode": "computer",
+        "publicBridgeGeneration": "40f7d86a-5012-430d-a60c-8d5484d0bfa6",
+        "started": "2026-12-04T04:48:59.630Z",
+        "finished": "2026-12-04T04:49:20.886Z",
+        "automation": "Chrome browser; Angular controls; authenticated .NET; headless Java; real XMage",
+        "games": 2,
+        "gameIds": [
+          "88196dd9-408e-477c-bc3c-9392638e9b41",
+          "aceef313-c2d2-46c4-b582-affba7c65002"
+        ],
+        "result": "XMage computer [2-0], next_p_893c31 [0-2]",
+        "scores": [
+          {
+            "playerId": "f8ae7f83-b919-4f86-a506-78211f23dbc1",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "fdb12417-966d-4347-a5bd-2be870a93dfd",
+            "name": "next_p_893c31",
+            "wins": 0
+          }
+        ],
+        "gameResults": [
+          {
+            "gameId": "88196dd9-408e-477c-bc3c-9392638e9b41",
+            "result": "Player XMage computer is the winner"
+          },
+          {
+            "gameId": "aceef313-c2d2-46c4-b582-affba7c65002",
+            "result": "Player XMage computer is the winner"
+          }
+        ],
+        "commands": 237,
+        "phases": [
+          "null",
+          "Precombat Main",
+          "Declare Attackers",
+          "Postcombat Main",
+          "Declare Blockers",
+          "Combat Damage",
+          "End Turn"
+        ],
+        "categories": [
+          "target",
+          "question",
+          "priority",
+          "mana",
+          "attackers",
+          "sideboard"
+        ],
+        "londonBottomPrompts": 0,
+        "sideboardSubmissions": 1,
+        "sideboards": [
+          {
+            "afterGame": 1,
+            "rows": [
+              {
+                "id": "sb0",
+                "name": "Raging Goblin",
+                "set": "M10",
+                "number": "153",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb1",
+                "name": "Goblin Piker",
+                "set": "M10",
+                "number": "140",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb2",
+                "name": "Hill Giant",
+                "set": "10E",
+                "number": "212",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb3",
+                "name": "Lightning Bolt",
+                "set": "M10",
+                "number": "146",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb4",
+                "name": "Shock",
+                "set": "10E",
+                "number": "232",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb5",
+                "name": "Lava Axe",
+                "set": "M10",
+                "number": "145",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb6",
+                "name": "Volcanic Hammer",
+                "set": "7ED",
+                "number": "226",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb7",
+                "name": "Incinerate",
+                "set": "10E",
+                "number": "213",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb8",
+                "name": "Spark Elemental",
+                "set": "10E",
+                "number": "237*",
+                "main": 4,
+                "side": 0
+              },
+              {
+                "id": "sb9",
+                "name": "Mountain",
+                "set": "M10",
+                "number": "242",
+                "main": 24,
+                "side": 7
+              },
+              {
+                "id": "sb10",
+                "name": "Shatter",
+                "set": "M10",
+                "number": "155",
+                "main": 0,
+                "side": 4
+              },
+              {
+                "id": "sb11",
+                "name": "Goblin Balloon Brigade",
+                "set": "2ED",
+                "number": "154",
+                "main": 0,
+                "side": 4
+              }
+            ]
+          }
+        ],
+        "maxBattlefield": 18,
+        "maxRetainedLog": 885,
+        "logTruncationObserved": false,
+        "recovery": {
+          "browserRefresh": true,
+          "temporaryOffline": true,
+          "replayed": 0,
+          "gameId": "aceef313-c2d2-46c4-b582-affba7c65002"
+        },
+        "errors": [],
+        "eventCount": 1716,
+        "durationSeconds": 21.26,
+        "eventsPerSecond": 80.73,
+        "browserSamples": {
+          "frameCount": 4588,
+          "rafFps": 230.11,
+          "p95FrameMs": 4.3,
+          "maxFrameMs": 177.2,
+          "p95PointerToNextRafMs": 2.4,
+          "inputSamples": 239,
+          "sampledPeakJsHeapMiB": 29.12
+        }
+      },
+      {
+        "mode": "stress",
+        "publicBridgeGeneration": "47716ef8-d1ce-455e-bde2-6b9e27531bbd",
+        "started": "2026-12-04T04:50:46.681Z",
+        "finished": "2026-12-04T04:51:22.171Z",
+        "automation": "Chrome browser; Angular controls; authenticated .NET; headless Java; real XMage",
+        "games": 2,
+        "gameIds": [
+          "fd430aef-32f7-41bc-8c8e-185ae5a383a4",
+          "9060ae54-bcc9-469c-9ea7-3c959908dcc6"
+        ],
+        "result": "next_p_17de36 [0-2], next_h_17de36 [2-0]",
+        "scores": [
+          {
+            "playerId": "5e715729-8220-4686-a24d-8e5fe839b19a",
+            "name": "next_p_17de36",
+            "wins": 0
+          },
+          {
+            "playerId": "1c9d391f-01a2-4dad-aa00-473e06168f57",
+            "name": "next_h_17de36",
+            "wins": 2
+          }
+        ],
+        "gameResults": [
+          {
+            "gameId": "fd430aef-32f7-41bc-8c8e-185ae5a383a4",
+            "result": "Player next_h_17de36 is the winner"
+          },
+          {
+            "gameId": "9060ae54-bcc9-469c-9ea7-3c959908dcc6",
+            "result": "Player next_h_17de36 is the winner"
+          }
+        ],
+        "commands": 250,
+        "phases": [
+          "null",
+          "Precombat Main",
+          "Declare Attackers",
+          "Postcombat Main"
+        ],
+        "categories": [
+          "target",
+          "question",
+          "priority",
+          "sideboard"
+        ],
+        "londonBottomPrompts": 0,
+        "sideboardSubmissions": 1,
+        "sideboards": [
+          {
+            "afterGame": 1,
+            "rows": [
+              {
+                "id": "sb0",
+                "name": "Mountain",
+                "set": "M10",
+                "number": "242",
+                "main": 60,
+                "side": 0
+              }
+            ]
+          }
+        ],
+        "maxBattlefield": 36,
+        "maxRetainedLog": 1001,
+        "logTruncationObserved": true,
+        "recovery": null,
+        "errors": [],
+        "eventCount": 1946,
+        "durationSeconds": 35.49,
+        "eventsPerSecond": 54.83,
+        "browserSamples": {
+          "frameCount": 5000,
+          "rafFps": 235.78,
+          "p95FrameMs": 4.3,
+          "maxFrameMs": 137.6,
+          "p95PointerToNextRafMs": 2.3,
+          "inputSamples": 258,
+          "sampledPeakJsHeapMiB": 31.25
+        }
+      }
+    ],
+    "totalGames": 9,
+    "totalUiDecisions": 845,
+    "nativeDeckRejections": {
+      "verifiedAt": "2026-12-04T04:49:47.164Z",
+      "cases": [
+        {
+          "name": "Too few cards",
+          "list": "20 Mountain",
+          "nativeError": "You (next_p_893c31) have an invalid deck for the selected Constructed - Modern Format. \n\nDeck: Must contain at least 60 cards: has only 20 cards\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "noGameStarted": true,
+          "repeatIdentical": true,
+          "changedIdPayloadRejected": true,
+          "savedDeckUnchanged": true
+        },
+        {
+          "name": "Too many copies",
+          "list": "55 Mountain\n5 Lightning Bolt",
+          "nativeError": "You (next_p_893c31) have an invalid deck for the selected Constructed - Modern Format. \n\nLightning Bolt: Too many: 5\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "noGameStarted": true,
+          "repeatIdentical": true,
+          "changedIdPayloadRejected": true,
+          "savedDeckUnchanged": true
+        },
+        {
+          "name": "Too large sideboard",
+          "list": "60 Mountain\nSideboard\n16 Mountain",
+          "nativeError": "You (next_p_893c31) have an invalid deck for the selected Constructed - Modern Format. \n\nSideboard: Must contain no more than 15 cards : has 16 cards\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "noGameStarted": true,
+          "repeatIdentical": true,
+          "changedIdPayloadRejected": true,
+          "savedDeckUnchanged": true
+        }
+      ],
+      "unknownImportRejected": true,
+      "staleSavedRevisionRejected": true,
+      "saved": {
+        "id": "5b2b36e5-3e4f-48e6-9f27-392b0c37ce49",
+        "name": "Modern red starter",
+        "format": "Modern",
+        "description": "Local practice deck; original placeholder artwork. XMage validates format and implementation at start.",
+        "favorite": false,
+        "entries": [
+          {
+            "cardId": "m25-red-0",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-1",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-2",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-3",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-4",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-5",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-6",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-7",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-red-8",
+            "quantity": 4,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-mountain",
+            "quantity": 24,
+            "sideboard": false
+          },
+          {
+            "cardId": "m25-side-shatter",
+            "quantity": 4,
+            "sideboard": true
+          },
+          {
+            "cardId": "m25-side-goblin",
+            "quantity": 4,
+            "sideboard": true
+          },
+          {
+            "cardId": "m25-mountain",
+            "quantity": 7,
+            "sideboard": true
+          }
+        ],
+        "revision": 1,
+        "updatedAt": "2026-12-04T04:09:42.5445519+00:00"
+      }
+    },
+    "interruptions": {
+      "sideboard": {
+        "verifiedAt": "2026-12-04T04:34:08.901Z",
+        "nativeError": "Invalid deck for the selected Constructed - Modern format. \n\nDeck: Must contain at least 60 cards: has only 59 cards\nSideboard: Must contain no more than 15 cards : has 16 cards\n\n\nAdd enough cards and try again!",
+        "reopenedWithNewDecision": true,
+        "validResubmitStartedGame2": true,
+        "explicitLeaveFinished": true
+      },
+      "backend": {
+        "verifiedAt": "2026-12-04T04:35:57.112Z",
+        "gameId": "7f820759-f286-426f-8196-8748b46a4bc9",
+        "oldCookieRejected": true,
+        "repaired": true,
+        "sameEngineGame": true,
+        "lostReceiptWithoutRetry": true,
+        "gameplayPostsAfterRestart": 0
+      },
+      "bridge": {
+        "verifiedAt": "2026-12-04T04:47:58.581Z",
+        "hardBridgeLoss": true,
+        "staleActionsDisabled": true,
+        "noReplay": true,
+        "mockAvailable": true,
+        "nativeRestorationAutomaticallyAttempted": false
+      },
+      "server": {
+        "verifiedAt": "2026-12-04T04:51:56.754Z",
+        "actualServerLoss": true,
+        "staleActionsDisabled": true,
+        "oldCommandRejected": true,
+        "noAutomaticReplay": true,
+        "mockAvailable": true,
+        "matchState": "disconnected"
+      }
+    },
+    "authentication": {
+      "verifiedAt": "2026-12-04T04:49:47.987Z",
+      "unauthorizedRoutes": 13,
+      "csrfRejected": true,
+      "originRejected": true,
+      "hostRejected": true,
+      "oversizedRejected": true,
+      "singleUseGrant": true,
+      "httpOnly": true,
+      "refreshAuthenticated": true,
+      "gameplayReplayCount": 0,
+      "errors": []
+    },
+    "negativeDecisions": {
+      "verifiedAt": "2026-12-04T04:34:50.274Z",
+      "gameId": "7f820759-f286-426f-8196-8748b46a4bc9",
+      "sessionId": "4b0a3718-e0b9-4ac9-be49-cdbb020e0c76",
+      "rejected": {
+        "stale": true,
+        "wrongPlayer": true,
+        "wrongSession": true,
+        "wrongDecision": true,
+        "wrongGame": true,
+        "unsupportedVersion": true,
+        "inventedChoice": true,
+        "missingContext": true
+      },
+      "unauthenticatedRoutes": 4,
+      "wrongCredentialsRejected": true,
+      "bridgeOriginRejected": true,
+      "hostRejected": true,
+      "apiOriginRejected": true,
+      "oversizedRejected": true,
+      "tokenAbsentFromPayload": true,
+      "viewReconnectsWithoutReplay": 2
+    },
+    "mockSmoke": true,
+    "m24Regressions": [
+      {
+        "name": "first",
+        "passed": true,
+        "commands": 33,
+        "verifiedAt": "2026-12-04T04:39:54.007Z"
+      },
+      {
+        "name": "first-double",
+        "passed": true,
+        "commands": 62,
+        "verifiedAt": "2026-12-04T04:40:15.370Z"
+      },
+      {
+        "name": "combo",
+        "passed": true,
+        "commands": 61,
+        "verifiedAt": "2026-12-04T04:40:41.132Z"
+      },
+      {
+        "name": "trample",
+        "passed": true,
+        "commands": 34,
+        "verifiedAt": "2026-12-04T04:40:59.193Z"
+      },
+      {
+        "name": "prevent",
+        "passed": true,
+        "commands": 37,
+        "verifiedAt": "2026-12-04T04:41:17.539Z"
+      },
+      {
+        "name": "targets",
+        "passed": true,
+        "commands": 39,
+        "verifiedAt": "2026-12-04T04:41:34.828Z"
+      },
+      {
+        "name": "target-partial",
+        "passed": true,
+        "commands": 43,
+        "verifiedAt": "2026-12-04T04:41:52.798Z"
+      },
+      {
+        "name": "target-all",
+        "passed": true,
+        "commands": 48,
+        "verifiedAt": "2026-12-04T04:42:10.902Z"
+      },
+      {
+        "name": "repeat",
+        "passed": true,
+        "commands": 41,
+        "verifiedAt": "2026-12-04T04:42:28.859Z"
+      },
+      {
+        "name": "revise",
+        "passed": true,
+        "commands": 47,
+        "verifiedAt": "2026-12-04T04:42:47.124Z"
+      },
+      {
+        "name": "replace-exile",
+        "passed": true,
+        "commands": 48,
+        "verifiedAt": "2026-12-04T04:43:05.987Z"
+      },
+      {
+        "name": "replace-library",
+        "passed": true,
+        "commands": 48,
+        "verifiedAt": "2026-12-04T04:43:24.508Z"
+      }
+    ]
+  },
+  "measurements": {
+    "processMemory": {
+      "scope": "Stable-process segment from earlier consecutive-match cycle; excludes later process-restart samples",
+      "samples": 35,
+      "first": "2026-12-04T04:26:40.3561093Z",
+      "last": "2026-12-04T04:33:28.2806927Z",
+      "roles": [
+        {
+          "role": "api",
+          "privateMiB": {
+            "min": 50.46,
+            "max": 72.21,
+            "first": 72.21,
+            "last": 56.69
+          },
+          "threads": {
+            "first": 58,
+            "last": 50
+          },
+          "handles": {
+            "first": 577,
+            "last": 557
+          }
+        },
+        {
+          "role": "bridge",
+          "privateMiB": {
+            "min": 1567.49,
+            "max": 1611.36,
+            "first": 1602.56,
+            "last": 1581.75
+          },
+          "threads": {
+            "first": 126,
+            "last": 107
+          },
+          "handles": {
+            "first": 978,
+            "last": 928
+          }
+        },
+        {
+          "role": "engine",
+          "privateMiB": {
+            "min": 1364.86,
+            "max": 1434.6,
+            "first": 1375.54,
+            "last": 1365.48
+          },
+          "threads": {
+            "first": 87,
+            "last": 73
+          },
+          "handles": {
+            "first": 778,
+            "last": 723
+          }
+        }
+      ]
+    },
+    "postMatchJcmdSample": {
+      "bridge": {
+        "usedHeapKiB": 66827,
+        "metaspaceUsedKiB": 265263
+      },
+      "engine": {
+        "usedHeapKiB": 604752,
+        "metaspaceUsedKiB": 282119
+      },
+      "scope": "One observed post-match sample from the earlier stable run; no forced GC"
+    },
+    "caveats": [
+      "Headless rAF/pointer scheduling is not physical input/display latency",
+      "Sampled JS heap is not total browser memory",
+      "Received/coalesced SSE events are not native callback counts",
+      "Short repeated-match run is not a multi-hour leak-free soak",
+      "Native finished-table metadata retention not fully profiled"
+    ]
+  },
+  "limitations": [
+    "Application-level native bridge crash restoration not enabled",
+    "Engine termination loses active match",
+    "Local-only Modern alpha; no public multiplayer or official MTGO",
+    "Broader M1.2 catalog/library editor unfinished",
+    "Uncommon decisions, large-scale boards and accessibility require further coverage",
+    "Between-game quit is not exposed; supervisor can close the session"
+  ]
+}

@@ -8,13 +8,29 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IDisposable
+public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IDisposable
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private GameSnapshot? snapshot;
     private bool transportHealthy;
     private readonly object gate = new();
     private readonly HashSet<string> retiredSessions = [];
+    private readonly HashSet<string> issuedMatchStarts = [];
+    public async Task<MatchInfo> ReadMatchAsync(CancellationToken ct){
+        var credential=credentials();using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        using var request=Request(HttpMethod.Get,"match",credential);using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
+        var info=await response.Content.ReadFromJsonAsync<MatchInfo>(Json,timeout.Token)??throw new InvalidDataException("Missing match status");
+        if(info.Enabled&&info.SessionId!=credential.SessionId)throw new InvalidDataException("Wrong match session");return info;
+    }
+    public async Task<MatchControlResult> ControlMatchAsync(MatchControl control,EngineDeckEntry[] deck,CancellationToken ct){
+        var credential=credentials();if(control.Id==Guid.Empty||control.ProtocolVersion!=1||control.SessionId!=credential.SessionId)return new(false,"Invalid match session",null);
+        using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        if(control.Operation=="start")lock(gate){issuedMatchStarts.Add(control.Id.ToString());if(issuedMatchStarts.Count>256)issuedMatchStarts.Remove(issuedMatchStarts.First());}
+        using var request=Request(HttpMethod.Post,"match",credential);
+        request.Content=JsonContent.Create(new{control.Id,control.ProtocolVersion,control.SessionId,control.ExpectedRevision,control.Operation,control.DeckId,control.DeckRevision,control.Opponent,control.TableId,control.GameId,control.PlayerId,deck},options:Json);
+        using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<MatchControlResult>(Json,timeout.Token)??throw new InvalidDataException("Missing match receipt");
+    }
     public GameSnapshot Snapshot => snapshot ?? throw new InvalidOperationException("XMage has not delivered a snapshot.");
     public SessionStatus Status => new("XMage local spike", transportHealthy && snapshot?.Connection == "connected", "Independent XMage rules engine; no MTGO services.");
 
@@ -78,7 +94,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         {
             if (engine.ProtocolVersion != 1 || engine.PlayerId != viewer || string.IsNullOrWhiteSpace(engine.SessionId)) throw new InvalidDataException("Invalid engine ownership/version.");
             if (engine.Decision is { } decision && (decision.Revision != state.Sequence || decision.MinSelections != 1 || decision.MaxSelections != 1 || decision.Choices.IsDefault || decision.SelectableObjects.IsDefault ||
-                decision.Category is not ("priority" or "target" or "question" or "mana" or "ability" or "choice" or "amount" or "triggerOrder" or "attackers" or "blockers" or "unsupported") ||
+                decision.Category is not ("priority" or "target" or "question" or "mana" or "ability" or "choice" or "amount" or "sideboard" or "triggerOrder" or "attackers" or "blockers" or "unsupported") ||
                 decision.Status is not ("open" or "submitted" or "completed" or "unsupported" or "disconnected" or "failed" or "unknown") ||
                 !state.Actions.Select(a => a.Id).Order().SequenceEqual(decision.Choices.Select(c => c.Id).Order()) ||
                 (decision.Status != "open" && state.Actions.Length > 0))) throw new InvalidDataException("Invalid decision projection.");
@@ -89,6 +105,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
                  state.Actions.Any(a => a.Id == "amount" && (a.MinChoices != amounts.Length || a.MaxChoices != amounts.Length))))
                 throw new InvalidDataException("Invalid engine amount constraints.");
             if (engine.Decision is { Category: "amount", Amounts: null }) throw new InvalidDataException("Missing amount constraints.");
+            if(engine.Match is { } match && (!match.Enabled||match.SessionId!=engine.SessionId||match.GameIds.IsDefaultOrEmpty||match.GameNumber!=match.GameIds.Length||!match.GameIds.Contains(state.GameId)||string.IsNullOrWhiteSpace(match.TableId)||string.IsNullOrWhiteSpace(match.StartCommandId)||match.Sideboard.IsDefault||match.Scores.IsDefault))throw new InvalidDataException("Invalid match projection");
             if (engine.Submission is { } submission && (submission.EngineAcceptance != "unconfirmed" || submission.Status is not ("queued" or "sent" or "failed" or "callbackObserved" or "unknown"))) throw new InvalidDataException("Invalid submission lifecycle.");
         }
     }
@@ -111,7 +128,12 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         {
             var previous = snapshot;
             if (retiredSessions.Contains(sessionId)) throw new InvalidDataException("Retired bridge session.");
-            if (previous?.Engine?.SessionId == sessionId && previous.GameId != state.GameId) throw new InvalidDataException("Unexpected game change in a single-game bridge session.");
+            if (previous?.Engine?.SessionId == sessionId && previous.GameId != state.GameId){
+                var nextMatch=state.Engine?.Match;var oldMatch=previous.Engine?.Match;
+                bool sameMatch=nextMatch is not null&&oldMatch is not null&&nextMatch.TableId==oldMatch.TableId&&nextMatch.GameNumber==oldMatch.GameNumber+1&&nextMatch.StartCommandId==oldMatch.StartCommandId&&nextMatch.GameIds.Take(oldMatch.GameIds.Length).SequenceEqual(oldMatch.GameIds);
+                bool newMatch=nextMatch is not null&&nextMatch.GameNumber==1&&issuedMatchStarts.Contains(nextMatch.StartCommandId!);
+                if(state.Sequence<=previous.Sequence||(!sameMatch&&!newMatch))throw new InvalidDataException("Unexpected game/match change; synchronize.");
+            }
             if (previous?.Engine?.SessionId != sessionId)
             {
                 if (previous?.Engine is { } old) retiredSessions.Add(old.SessionId);

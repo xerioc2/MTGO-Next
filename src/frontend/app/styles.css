@@ -1009,6 +1009,22 @@ mtgo-game-card { display: block; flex-shrink: 0; }
 .battlefield-stage .game-log { height: auto; max-height: 260px; resize: none; }
 .battlefield-stage .game-log details:not([open]) { overflow: hidden; }
 summary { cursor: pointer; font-size: 13px; }
+.match-lifecycle { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.match-status, .match-setup, .concede-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.match-status h2 { margin: 0; font-size: 18px; }
+.match-status button { margin-left: auto; }
+.match-setup { margin-top: 14px; }
+.match-setup label { flex: 1; min-width: 180px; }
+.match-lifecycle label { display: flex; flex-direction: column; gap: 6px; }
+.match-lifecycle p { font-size: 13px; }
+.match-lifecycle details { margin: 12px 0; }
+.match-lifecycle textarea { width: 100%; min-height: 110px; }
+.match-lifecycle .concede-controls label { flex-direction: row; align-items: center; }
+.match-result { font-size: 18px !important; color: var(--accent); }
+.sideboard-editor { max-height: 42dvh; overflow-y: auto; margin: 10px 0; padding-right: 6px; }
+.sideboard-editor label { display: grid; grid-template-columns: minmax(0, 1fr) 65px; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
+.sideboard-editor small { grid-column: 1 / -1; }
+.sideboard-editor input { width: 65px; }
 button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #c5e6ef; outline-offset: 3px; }
 @keyframes card-arrival { from { opacity: .45; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
 @keyframes damage-arrival { from { scale: 1.15; } to { scale: 1; } }

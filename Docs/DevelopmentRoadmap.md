@@ -1,5 +1,7 @@
 # Development roadmap
 
+M2.5 establishes complete local Modern best-of-three play with saved decks, London mulligans, native computer/practice seats, temporary sideboarding, actual results and consecutive matches. [Alpha runbook](M25PlayableAlpha.md), [match contracts](M25MatchLifecycle.md) and [session research](M25SessionReliability.md) supersede earlier proposals to expand only short fixtures. The broader M1.2 catalog UI remains unfinished. Recommended M2.6: durable, generation-bound native session restoration based on the verified upstream probe; stronger decision/visibility diagnostics and card coverage; longer/higher-density/accessibility testing; and a complete library editor. Keep DOM rendering, manual priority, mock mode and local-only transport. Public multiplayer or official MTGO access is not authorized by this roadmap.
+
 M2.4 closes the selected keyword-combat, resolved multi-target and competing-replacement gaps through actual browser/engine fixtures and improves the existing DOM battlefield. See [validated gameplay](M24GameplayAndUX.md), [rules coverage](M24RulesCoverage.md) and [design/measurements](M24BattlefieldDesign.md). Recommended next work is deeper object ownership/visibility and uncommon decision coverage, longer-session/resource/accessibility validation, and competitive stop/yield semantics only where verified by the engine. Native restoration, public multiplayer/M3 deployment and a renderer rewrite are not part of this milestone.
 
 Battlefield UX research: see [HEX study and measured renderer comparison](BattlefieldUXResearch.md). DOM remains the working default. A later renderer-neutral scene boundary and optional Canvas/Pixi prototype must preserve authoritative snapshots and explicit XMage decisions. High-density stress results are promising; there is no approval or implementation of a frontend rewrite.
@@ -22,7 +24,7 @@ M0 uses a local browser host. Native packaging is intentionally deferred, not im
 
 M1 increment implemented: 24 real card names with mock ownership, combined search/color/type filters, sorting, bounded paging, local single-deck persistence, editable names, main/sideboard management, text import/export and validation feedback. See ADR 0002. M1 remains open for virtualized large catalogs, a multi-deck library and browser accessibility/performance checks.
 
-Next session: add a multi-deck library and measured collection virtualization, then expand separate fixture branches and typed gameplay decision contracts. Research authorization before adding any SDK package.
+The earlier M1 next-step proposal is partly addressed by the M2.5 gameplay library. Collection virtualization and a full library editor remain separate unfinished work. Research authorization before adding any SDK package.
 
 ## M2.3 and next milestone
 

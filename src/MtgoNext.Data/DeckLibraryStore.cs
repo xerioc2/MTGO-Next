@@ -38,9 +38,11 @@ public sealed partial class LocalStore
         return new(decks.ToArray(), Guid.TryParse(active.ExecuteScalar() as string, out var id) ? id : null);
     }
 
-    public LibraryDeck Create(string name)
+    public LibraryDeck Create(string name) => CreateWithEntries(name, "", "", []);
+
+    public LibraryDeck CreateWithEntries(string name, string format, string description, DeckEntry[] entries)
     {
-        var deck = new LibraryDeck(Guid.NewGuid(), name, "", "", false, [], 1, DateTimeOffset.UtcNow.ToString("O"));
+        var deck = new LibraryDeck(Guid.NewGuid(), name, format, description, false, entries, 1, DateTimeOffset.UtcNow.ToString("O"));
         Validate(deck);
         using var db = Open(); using var tx = db.BeginTransaction(); InsertDeck(db, deck);
         using var active = Command(db, "INSERT INTO settings VALUES('active_deck',$id) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("$id", deck.Id.ToString())); active.ExecuteNonQuery();

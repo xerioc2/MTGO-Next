@@ -48,6 +48,17 @@ public sealed class XMageTransportTests
         await Assert.ThrowsAsync<HttpRequestException>(() => adapter.ReadAsync(default));
         Assert.False(adapter.Status.Connected);
     }
+    private sealed class BrokenStream : MemoryStream
+    {
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer,CancellationToken ct=default)=>ValueTask.FromException<int>(new IOException("Owned transport interrupted"));
+    }
+    [Fact] public async Task InterruptedSseStreamNeverYieldsInventedOrCachedState()
+    {
+        using var adapter=Adapter(new Handler((_,_)=>Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK){Content=new StreamContent(new BrokenStream())})));
+        var received=0;
+        await Assert.ThrowsAsync<IOException>(async()=>{await foreach(var state in adapter.WatchAsync(default))received++;});
+        Assert.Equal(0,received);Assert.Throws<InvalidOperationException>(()=>adapter.Snapshot);
+    }
     [Fact] public async Task ReadNeverReturnsReorderedOlderSnapshot()
     {
         long sequence=9;

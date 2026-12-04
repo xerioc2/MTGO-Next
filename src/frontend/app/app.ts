@@ -16,6 +16,7 @@ import {
   Deck,
   Action,
   Card,
+  MatchInfo,LibraryDeck,DeckLibrary,DeckDetails,
   acceptSnapshot,
   decisionContext,
 } from "./models";
@@ -70,6 +71,16 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly switchingEngine = signal(false);
   readonly busy = signal(false);
   readonly initializing = signal(true);
+  readonly match=signal<MatchInfo|null>(null);
+  readonly library=signal<LibraryDeck[]>([]);
+  readonly selectedDeck=signal('');readonly deckDetails=signal<DeckDetails|null>(null);
+  readonly matchOpponent=signal('computer');readonly matchBusy=signal(false);readonly concedeConfirmed=signal(false);
+  readonly libraryText=signal('');readonly libraryName=signal('Imported deck');
+  readonly sideboardMain=signal<Record<string,number|undefined>>({});
+  readonly matchAvailable=signal(false);
+  private matchTimer?:ReturnType<typeof setInterval>;
+  private matchPolling=false;
+  private readonly retiredEngineGames=new Set<string>();
   readonly choices = signal<Record<string, string | undefined>>({});
   readonly hoverId=signal<string|null>(null);
   readonly pinnedId=signal<string|null>(null);
@@ -160,6 +171,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     } finally {
       this.initializing.set(false);
     }
+    if(localStorage.getItem('mtgo-game-source')==='xmage') {this.tab.set('Match');await this.selectEngine('xmage');}
   }
   private enginePath(path: string) {
     return (this.engine() === "xmage" ? "/xmage" : "") + path;
@@ -196,13 +208,17 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     if (this.initializing() || this.busy() || this.switchingEngine()) return;
     this.switchingEngine.set(true);
     try {
-      const state = await this.request<Snapshot>(
-        (mode === "xmage" ? "/xmage" : "") + "/state",
-      );
+      let state:Snapshot|null=null,lobby:MatchInfo|null=null;
+      try{state=await this.request<Snapshot>((mode==='xmage'?'/xmage':'')+'/state');}
+      catch(error){if(mode!=='xmage'||(error instanceof Error&&error.message.startsWith('Local session expired')))throw error;lobby=await this.request<MatchInfo>('/xmage/match');if(!lobby.enabled)throw error;}
+      if(state?.engine?.match?.enabled)lobby=state.engine.match;
       this.events?.close();
       this.engine.set(mode);
+      localStorage.setItem('mtgo-game-source',mode);
       this.state.set(null);
-      this.apply(state);
+      this.match.set(lobby);this.matchAvailable.set(!!lobby?.enabled);if(this.matchTimer)clearInterval(this.matchTimer);
+      if(lobby?.enabled){await this.loadLibrary();if(!lobby.opponents.includes(this.matchOpponent()))this.matchOpponent.set(lobby.opponents[0]);this.matchTimer=setInterval(()=>void this.refreshMatch(),1500);}
+      if(state)this.apply(state);
       this.connected.set(false);
       this.error.set("");
       this.openEvents();
@@ -213,6 +229,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }
   }
   ngOnDestroy() {
+    if(this.matchTimer)clearInterval(this.matchTimer);
     document.removeEventListener('scroll',this.onScroll,true);this.stageObserver?.disconnect();cancelAnimationFrame(this.geometryFrame);
     this.events?.close();
     this.abort.abort();
@@ -220,6 +237,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   apply(next: Snapshot) {
     const current = this.state();
     const session = next.engine?.sessionId;
+    if(session&&this.retiredEngineGames.has(session+'/'+next.gameId))return;
     if (session && this.retiredEngineSessions.has(session)) return;
     if (acceptSnapshot(this.state(), next)) {
       if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.stackExits.set([]);}
@@ -228,6 +246,13 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         if(removed.length)this.stackExits.set(removed.slice(0,3));
       }
       if (current?.engine && next.engine && current.engine.sessionId !== session) this.retiredEngineSessions.add(current.engine.sessionId);
+      if(current?.engine&&next.engine&&current.engine.sessionId===session&&current.gameId!==next.gameId)this.retiredEngineGames.add(session+'/'+current.gameId);
+      if(next.engine?.match){
+        if(!this.match()||next.engine.match.revision>=this.match()!.revision)this.match.set(next.engine.match);
+        if(current?.gameId!==next.gameId)this.concedeConfirmed.set(false);
+        if(next.engine.decision?.category==='sideboard'&&current?.engine?.decision?.id!==next.engine.decision.id)
+          this.sideboardMain.set(Object.fromEntries(next.engine.match.sideboard.map(r=>[r.id,r.main])));
+      }
       this.state.set(next);
       this.geometryDirty=true;
       if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) this.choices.set({});
@@ -274,7 +299,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         gameId: state.gameId,
         expectedSequence: state.sequence,
         actionId: action.id,
-        choices: action.id === 'amount' ? (state.engine?.decision?.amounts??[]).map((_,i)=>this.choices()['amount:'+i]??'') : selected ? [selected] : [],
+        choices: action.id==='sideboard'?(state.engine?.match?.sideboard??[]).map(r=>r.id+':'+this.sideboardMain()[r.id]):action.id === 'amount' ? (state.engine?.decision?.amounts??[]).map((_,i)=>this.choices()['amount:'+i]??'') : selected ? [selected] : [],
         ...(this.engine() === 'xmage' ? { engine: decisionContext(state) } : {}),
       });
       this.apply(result.snapshot);
@@ -352,6 +377,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     const size={width:Math.max(1,Math.round(bounds.width)),height:Math.max(1,Math.round(bounds.height))};if(JSON.stringify(size)!==JSON.stringify(this.relationSize()))this.relationSize.set(size);
   }
   async synchronize() {
+    if(this.engine()==='xmage'&&this.match()?.enabled&&this.match()?.gameNumber===0){await this.refreshMatch();return;}
     try {
       const fresh=await this.request<Snapshot>(this.enginePath("/state"));
       this.apply(fresh);
@@ -360,6 +386,51 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     } catch (e) {
       this.fail(e);
     }
+  }
+  async loadLibrary(){
+    const library=await this.request<DeckLibrary>('/decks');this.library.set(library.decks);
+    if(!library.decks.some(d=>d.id===this.selectedDeck()))this.selectedDeck.set(library.activeId??library.decks[0]?.id??'');
+    if(this.selectedDeck())await this.selectSavedDeck(this.selectedDeck());
+  }
+  async selectSavedDeck(id:string){this.selectedDeck.set(id);this.deckDetails.set(await this.request<DeckDetails>('/decks/'+id));}
+  async refreshMatch(){
+    if(this.engine()!=='xmage'||!this.match()?.enabled||this.matchPolling)return;this.matchPolling=true;
+    try{const info=await this.request<MatchInfo>('/xmage/match');if(info.sessionId!==this.match()?.sessionId){this.connected.set(false);this.matchAvailable.set(false);this.notice.set('Engine bridge changed. Select XMage again to bind the new session.');return;}if(info.revision>=this.match()!.revision)this.match.set(info);this.matchAvailable.set(!['disconnected','unknown'].includes(info.status));}
+    catch(e){this.connected.set(false);this.matchAvailable.set(false);this.fail(e);}finally{this.matchPolling=false;}
+  }
+  async controlMatch(operation:'start'|'concede'|'terminate'){
+    const m=this.match(),deck=this.library().find(d=>d.id===this.selectedDeck());if(!m||this.matchBusy()||(operation==='start'&&!deck))return;
+    if(operation!=='start'&&!this.concedeConfirmed())return;
+    this.matchBusy.set(true);this.error.set('');
+    const id=crypto.randomUUID(),previous=this.state();
+    try{
+      const response=await this.request<{accepted:boolean;error:string|null;status:MatchInfo|null}>('/xmage/match',{
+        id,protocolVersion:1,sessionId:m.sessionId,expectedRevision:m.revision,operation,
+        deckId:operation==='start'?deck!.id:null,deckRevision:operation==='start'?deck!.revision:null,opponent:this.matchOpponent(),
+        tableId:operation==='start'?null:m.tableId,gameId:operation==='start'?null:this.state()?.gameId??null,playerId:operation==='start'?null:this.state()?.engine?.playerId??null
+      });
+      if(!response.accepted){this.error.set(response.error??'Match command rejected');await this.refreshMatch();return;}
+      if(response.status&&response.status.revision>=(this.match()?.revision??-1))this.match.set(response.status);
+      this.concedeConfirmed.set(false);if(operation==='start'){
+        if(previous?.engine)this.retiredEngineGames.add(previous.engine.sessionId+'/'+previous.gameId);
+        // A native callback may arrive before the queued HTTP acknowledgment. Keep that new game.
+        if(this.state()?.engine?.match?.startCommandId!==id){this.state.set(null);this.closeInspection();}
+      }
+      this.notice.set('Match request queued. Waiting for XMage; no automatic replay.');
+    }catch(e){this.connected.set(false);this.notice.set('Match request outcome uncertain. Refresh status; do not retry automatically.');this.fail(e);}
+    finally{this.matchBusy.set(false);}
+  }
+  sideboardValue(id:string,value:number){this.sideboardMain.update(v=>({...v,[id]:value}));}
+  sideboardReady(){return this.match()?.sideboard.every(r=>{const n=this.sideboardMain()[r.id];return n!==undefined&&Number.isInteger(n)&&n>=0&&n<=r.main+r.side;})??false;}
+  async importLibraryDeck(){
+    if(this.matchBusy())return;this.matchBusy.set(true);
+    try{const deck=await this.request<LibraryDeck>('/decks/import',{name:this.libraryName(),text:this.libraryText()});this.selectedDeck.set(deck.id);await this.loadLibrary();this.notice.set('Saved a new library deck. Existing decks were preserved.');}
+    catch(e){this.fail(e);}finally{this.matchBusy.set(false);}
+  }
+  async saveDraftToLibrary(){
+    if(this.matchBusy())return;this.matchBusy.set(true);
+    try{const deck=await this.request<LibraryDeck>('/decks/from-draft',this.deck());this.selectedDeck.set(deck.id);await this.loadLibrary();this.notice.set('Saved a library copy. Original editor draft was preserved.');}
+    catch(e){this.fail(e);}finally{this.matchBusy.set(false);}
   }
   add(card: CollectionCard) {
     const deck = this.deck();

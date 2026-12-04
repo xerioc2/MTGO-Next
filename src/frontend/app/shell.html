@@ -18,7 +18,7 @@
     <div class="sidebar-foot">
       <span class="status-dot"></span> {{engine()==='xmage'?'LOCAL XMAGE ENGINE':'LOCAL MOCK ADAPTER'}}
       <p>Independent thinking.<br />Precise play.</p>
-      <small>Milestone 1 · Collection & decks</small>
+      <small>M2.5 · Local playable alpha</small>
     </div>
   </aside>
   <main>
@@ -27,8 +27,8 @@
       <div class="header-actions">
         <span
           class="connection"
-          [class.offline]="!connected()||state()?.connection==='disconnected'"
-          >● {{connected() ? (state()?.connection==='disconnected'?'Adapter
+          [class.offline]="(!connected()&&!matchAvailable())||state()?.connection==='disconnected'"
+          >● {{engine()==='xmage'&&matchAvailable()&&!state()?'XMage ready':connected() ? (state()?.connection==='disconnected'?'Adapter
           disconnected':(engine()==='xmage'?'XMage connected':'Mock
           connected')):'Service offline'}}</span
         ><button (click)="changeTheme()" aria-label="Toggle color theme">
@@ -295,11 +295,38 @@
           ><button (click)="synchronize()">↻ Full snapshot</button>
         </div>
       </div>
+      @if(engine()==='xmage'&&match()?.enabled){
+        <section class="match-lifecycle" aria-label="Local match">
+          <div class="match-status"><h2>Best of three · Modern</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
+          @if(match()?.error){<p class="error" role="alert">{{match()?.error}}</p>}
+          @if(match()?.lastGameResult){<p class="game-result">{{match()?.lastGameResult}}</p>}
+          @if(match()?.result){<p class="match-result" role="status">{{match()?.result}}</p>}
+          @if(match()?.scores?.length){<p>@for(score of match()?.scores??[];track score.playerId){<span>{{playerName(score.playerId)}}: {{score.wins}} wins · </span>}</p>}
+          <details [open]="['idle','failed','finished'].includes(match()?.status??'')"><summary>Deck library and new match</summary>
+            <div class="match-setup">
+              <label>Saved deck<select aria-label="Saved deck" [ngModel]="selectedDeck()" (ngModelChange)="selectSavedDeck($event)" [disabled]="matchBusy()">@for(deck of library();track deck.id){<option [value]="deck.id">{{deck.name}} · {{deck.entries.length}} entries</option>}</select></label>
+              <label>Local opponent<select aria-label="Local opponent" [ngModel]="matchOpponent()" (ngModelChange)="matchOpponent.set($event)" [disabled]="matchBusy()">@for(kind of match()?.opponents??[];track kind){<option [value]="kind">{{kind==='computer'?'XMage computer':'Practice opponent (keeps hand, passes)'}}</option>}</select></label>
+              <button class="primary" [disabled]="matchBusy()||!matchAvailable()||!selectedDeck()||!['idle','failed','finished'].includes(match()?.status??'')" (click)="controlMatch('start')">Validate deck and start match</button>
+            </div>
+            <p>The engine validates construction and printings. Starting or sideboarding never overwrites the saved deck.</p>
+            @if(deckDetails();as details){<details><summary>{{details.deck.name}} · saved revision {{details.deck.revision}}</summary>@for(card of details.cards;track $index){<p>{{card.quantity}} × {{card.name}} · {{card.sideboard?'Sideboard':'Mainboard'}} · {{card.setCode}} {{card.collectorNumber}}</p>}</details>}
+            <details><summary>Save or import a library deck</summary><button [disabled]="matchBusy()" (click)="saveDraftToLibrary()">Save current editor draft as a new deck</button>
+              <label>Library deck name<input maxlength="80" [ngModel]="libraryName()" (ngModelChange)="libraryName.set($event)" /></label>
+              <label>Deck list<textarea maxlength="50000" [ngModel]="libraryText()" (ngModelChange)="libraryText.set($event)" placeholder="24 Mountain&#10;4 Lightning Bolt&#10;Sideboard&#10;4 Shatter"></textarea></label>
+              <button [disabled]="matchBusy()||!libraryText()" (click)="importLibraryDeck()">Import as a new saved deck</button>
+            </details>
+          </details>
+          @if(match()?.status==='playing'){
+            <div class="concede-controls"><label><input type="checkbox" [ngModel]="concedeConfirmed()" (ngModelChange)="concedeConfirmed.set($event)" /> Confirm concession</label>
+              <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('concede')">Concede this game</button>
+              <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('terminate')">Leave this match</button>
+            </div>
+          }
+        </section>
+      }
       @if(engine()==='xmage'){
       <p class="disclosure">
-        Independent XMage server · only your player-visible state · the test
-        opponent follows an isolated test policy. Unsupported decisions pause the
-        spike. This is not MTGO integration.
+        Independent local XMage engine · only your player-visible state. Opponent behavior is identified in match setup. Unsupported decisions pause play. No official MTGO connection.
       </p>
       } @if(state();as s){
       <div class="match-meta">
@@ -366,6 +393,14 @@
                 </label>
               }
               @if(decision.amounts?.length){<p>Total permitted: {{decision.totalMin}}–{{decision.totalMax}}</p>}
+              @if(decision.category==='sideboard'){
+                <div class="sideboard-editor" aria-label="Sideboard editor"><p>Temporary configuration for the next game. Saved deck is preserved.</p>
+                  @for(row of s.engine?.match?.sideboard??[];track row.id){<label>{{row.name}} · pool {{row.main+row.side}}
+                    <input type="number" [attr.aria-label]="'Mainboard '+row.name" min="0" [max]="row.main+row.side" step="1" [ngModel]="sideboardMain()[row.id]" (ngModelChange)="sideboardValue(row.id,$event)" [disabled]="busy()||decision.status!=='open'" />
+                    <small>Sideboard: {{row.main+row.side-(sideboardMain()[row.id]??row.main)}}</small></label>
+                  }
+                </div>
+              }
             }
             @for(action of s.actions;track action.id){@if(action.id==='boolean:false'){
               <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{action.label}}</button>
@@ -375,7 +410,7 @@
                 @if(action.choices.length){<label>{{action.kind}}<select [ngModel]="choices()[action.id]??''" (ngModelChange)="choose(action.id,$event)">
                   <option value="">Select a choice</option>@for(choice of action.choices;track choice.id){<option [value]="choice.id">{{choice.label}}</option>}
                 </select></label>}
-                <button class="primary" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()||(action.id==='amount'?!amountReady():action.minChoices>0&&!choices()[action.id])" (click)="dispatch(action)">{{action.label}}</button>
+                <button class="primary" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()||(action.id==='sideboard'?!sideboardReady():action.id==='amount'?!amountReady():action.minChoices>0&&!choices()[action.id])" (click)="dispatch(action)">{{action.label}}</button>
               }}@empty{<p>{{engine()==='xmage'?'Waiting for a server decision.':'Replay complete.'}}</p>}
             </div>
           </section>

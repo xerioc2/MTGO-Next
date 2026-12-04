@@ -1,4 +1,4 @@
-param([string]$SpikeRoot = (Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'), [ValidateSet('default','smoke','triggers','combat','advanced','mana','stack','effects','m24-first','m24-first-double','m24-combo','m24-trample','m24-prevent','m24-targets','m24-target-partial','m24-target-all','m24-repeat','m24-revise','m24-replace-exile','m24-replace-library')][string]$Scenario = 'default')
+param([string]$SpikeRoot = (Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'), [ValidateSet('play','default','smoke','triggers','combat','advanced','mana','stack','effects','m24-first','m24-first-double','m24-combo','m24-trample','m24-prevent','m24-targets','m24-target-partial','m24-target-all','m24-repeat','m24-revise','m24-replace-exile','m24-replace-library')][string]$Scenario = 'play')
 $ErrorActionPreference = 'Stop'
 foreach ($name in @('JAVA_TOOL_OPTIONS','_JAVA_OPTIONS','JDK_JAVA_OPTIONS')) { if ([Environment]::GetEnvironmentVariable($name)) { throw 'Inherited JVM option injection is not supported by the isolated launcher.' } }
 $workspace = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -15,7 +15,7 @@ try {
     $probe = New-Object Net.Sockets.TcpClient
     try { $probe.Connect('127.0.0.1',5280); $occupied=$true } catch [Net.Sockets.SocketException] { $occupied=$false } finally { $probe.Dispose() }
     if ($occupied) { throw 'The bridge port is already occupied; refusing to rotate an active credential.' }
-    & javac '-encoding' 'UTF-8' '-classpath' $libs '-d' $classes (Join-Path $PSScriptRoot 'bridge/RulesFixtures.java') (Join-Path $PSScriptRoot 'bridge/AmountAnswer.java') (Join-Path $PSScriptRoot 'bridge/HeadlessBridge.java') (Join-Path $PSScriptRoot 'bridge/DecisionProtocol.java') (Join-Path $PSScriptRoot 'bridge/BridgeAccess.java') (Join-Path $PSScriptRoot 'bridge/CallbackOrder.java') (Join-Path $PSScriptRoot 'bridge/RemotingPolicy.java')
+    & javac '-encoding' 'UTF-8' '-classpath' $libs '-d' $classes (Join-Path $PSScriptRoot 'bridge/MatchLane.java') (Join-Path $PSScriptRoot 'bridge/RulesFixtures.java') (Join-Path $PSScriptRoot 'bridge/AmountAnswer.java') (Join-Path $PSScriptRoot 'bridge/HeadlessBridge.java') (Join-Path $PSScriptRoot 'bridge/DecisionProtocol.java') (Join-Path $PSScriptRoot 'bridge/BridgeAccess.java') (Join-Path $PSScriptRoot 'bridge/CallbackOrder.java') (Join-Path $PSScriptRoot 'bridge/RemotingPolicy.java')
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $privatePath = Split-Path $credentialPath
     New-Item -ItemType Directory -Force $privatePath | Out-Null

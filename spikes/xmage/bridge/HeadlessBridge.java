@@ -1,5 +1,6 @@
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -26,6 +27,7 @@ public final class HeadlessBridge {
     private static final Gson JSON = new Gson();
     private static final AtomicLong SEQUENCE = new AtomicLong();
     private static final List<String> LOG = new ArrayList<>();
+    private static long logOmitted;
     private static final Map<String, Reply> ALLOWED = new LinkedHashMap<>();
     private static final Map<String, String> RECEIPTS = new LinkedHashMap<>();
     private static final Map<String, String> RECEIPT_PAYLOADS = new HashMap<>();
@@ -41,9 +43,14 @@ public final class HeadlessBridge {
     private static final ScheduledExecutorService WATCHDOG=Executors.newSingleThreadScheduledExecutor();
     private static final ScheduledExecutorService HEARTBEATS=Executors.newScheduledThreadPool(2);
     private static long submittedAt;
+    private static long matchSubmittedAt;
     private static final DecisionProtocol PROTOCOL = new DecisionProtocol(Optional.ofNullable(System.getenv("MTGONEXT_BRIDGE_SESSION")).orElseGet(()->UUID.randomUUID().toString()));
     private static final Semaphore STREAM_SLOTS = new Semaphore(8);
     private static final String SCENARIO=Optional.ofNullable(System.getenv("MTGONEXT_BRIDGE_SCENARIO")).orElse("default");
+    private static final boolean PLAYABLE=SCENARIO.equals("play");
+    private static final MatchLane MATCH=new MatchLane();
+    private static final ScheduledExecutorService MATCH_POLL=Executors.newSingleThreadScheduledExecutor();
+    private static final Map<String,String> CONTROL_RECEIPTS=new LinkedHashMap<>(),CONTROL_PAYLOADS=new LinkedHashMap<>();
 
     private record Reply(String kind, Object value, UUID gameId) {}
     private static Map<String,Object> map(Object... values) {
@@ -53,7 +60,7 @@ public final class HeadlessBridge {
     }
     private static synchronized void log(String line) {
         System.out.println("BRIDGE " + line);
-        LOG.add(line); if(LOG.size()>80) LOG.remove(0);
+        LOG.add(line); if(LOG.size()>(PLAYABLE?1000:80)){LOG.remove(0);logOmitted++;}
     }
 
     private static final class Peer implements MageClient {
@@ -66,6 +73,7 @@ public final class HeadlessBridge {
         volatile GameView view;
         volatile String prompt = "Connecting";
         volatile boolean lost;
+        DeckCardLists matchDeck;
         boolean counterSubmitted;
         boolean live(){return !lost && session.isConnected();}
         private final CallbackOrder order = new CallbackOrder();
@@ -84,7 +92,7 @@ public final class HeadlessBridge {
         public MageVersion getVersion(){ return new MageVersion(MageClient.class); }
         public void connected(String message){lost=false;log("SESSION " + name + " connected");}
         public void disconnected(boolean ask, boolean keep){
-            synchronized(HeadlessBridge.class){lost=true;prompt="Disconnected";ALLOWED.clear();PROTOCOL.invalidate("disconnected");inFlight=false;if(harness&&viewer!=null)viewer.prompt="Test opponent disconnected; restart the local bridge";publish();}
+            synchronized(HeadlessBridge.class){lost=true;prompt="Disconnected";ALLOWED.clear();PROTOCOL.invalidate("disconnected");inFlight=false;if(PLAYABLE)MATCH.state("disconnected");if(harness&&viewer!=null)viewer.prompt="Test opponent disconnected; restart the local bridge";publish();}
         }
         public void showMessage(String message){log(harness?"MESSAGE Test opponent session notice":"MESSAGE " + name + " " + message);}
         public void showError(String message){log("ERROR " + name + " session operation failed");}
@@ -96,13 +104,36 @@ public final class HeadlessBridge {
                 if(!order.event(callback.getMessageId()))return;
                 callback.decompressData();
                 Object data=callback.getData(); String method=callback.getMethod().name();
+                if(PLAYABLE&&!harness&&method.equals("SHOW_USERMESSAGE")&&data instanceof List<?> notice&&notice.size()==2&&Set.of("Join Table","Submit deck").contains(String.valueOf(notice.get(0)))){
+                    String detail=plain(String.valueOf(notice.get(1)));String secret=session.getSessionId();if(secret!=null&&!secret.isEmpty())detail=detail.replace(secret,"[session]");MATCH.error=detail.substring(0,Math.min(detail.length(),4000));publish();return;
+                }
+                if(PLAYABLE&&!harness&&method.equals("END_GAME_INFO")&&data instanceof GameEndView end&&end.getMatchView()!=null&&Objects.equals(MATCH.tableId,end.getMatchView().getTableId())){
+                    MATCH.lastGameResult=plain(end.getGameInfo());MATCH.scores=end.getPlayers().stream().map(p->(Object)map("playerId",p.getPlayerId(),"name",p.getName(),"wins",p.getWins())).toList();
+                    if(end.getMatchView().getEndTime()!=null){MATCH.result=end.getMatchView().getResult();MATCH.controlPending=false;MATCH.state("finished");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;prompt="Match complete: "+MATCH.result;}
+                    publish();return;
+                }
+                if(PLAYABLE&&method.equals("SIDEBOARD")&&data instanceof TableClientMessage side){
+                    if(!Objects.equals(MATCH.tableId,side.getCurrentTableId()))return;
+                    if(harness){RESPONSES.execute(()->session.submitDeck(side.getCurrentTableId(),matchDeck.copy()));return;}
+                    if(side.getFlag()){ALLOWED.clear();PROTOCOL.invalidate("unsupported");MATCH.error="Limited construction is outside the constructed alpha";publish();return;}
+                    MATCH.sideboard(side.getDeck());ALLOWED.clear();LABELS.clear();inFlight=false;
+                    PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"sideboard",false);
+                    allow("sideboard","Confirm sideboard",new Reply("deck",MATCH.tableId,gameId));prompt="Sideboard before the next game";publish();return;
+                }
                 if(method.equals("START_GAME")) {
                     TableClientMessage start=(TableClientMessage)data;
-                    if(gameId!=null&&!gameId.equals(start.getGameId()))throw new IllegalStateException("Unexpected second game in this bridge session");
+                    if(PLAYABLE&&!Objects.equals(MATCH.tableId,start.getCurrentTableId()))return;
+                    if(!PLAYABLE&&gameId!=null&&!gameId.equals(start.getGameId()))throw new IllegalStateException("Unexpected second game in this bridge session");
+                    UUID oldChat=chatId;
+                    if(PLAYABLE&&!harness&&!MATCH.gameIds.contains(start.getGameId().toString())){
+                        MATCH.gameIds.add(start.getGameId().toString());MATCH.controlPending=false;MATCH.scores=List.of();MATCH.state("playing");ALLOWED.clear();LABELS.clear();PROTOCOL.decisionId=null;PROTOCOL.status="closed";inFlight=false;view=null;
+                    }
                     gameId=start.getGameId();playerId=start.getPlayerId();
+                    final UUID joining=gameId;
                     RESPONSES.execute(()->{
-                        if(!session.joinGame(gameId)){log("ERROR joinGame failed " + name);return;}
-                        if(!harness)session.getGameChatId(gameId).ifPresent(id->{chatId=id;session.joinChat(id);});
+                        if(oldChat!=null)session.leaveChat(oldChat);
+                        if(!session.joinGame(joining)){log("ERROR joinGame failed " + name);return;}
+                        if(!harness)session.getGameChatId(joining).ifPresent(id->{chatId=id;session.joinChat(id);});
                     });
                     log("START_GAME " + name + " " + gameId);return;
                 }
@@ -275,7 +306,11 @@ public final class HeadlessBridge {
                                     allow("uuid:"+id,labelFor(id,view),new Reply("uuid",id,gameId));
                         }
                         log("PROMPT " + prompt + " allowed="+ALLOWED.size());
-                    } else if(method.equals("GAME_OVER")) {prompt="Game over";ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;}
+                    } else if(method.equals("GAME_OVER")) {
+                        String ending=data instanceof GameClientMessage m?plain(m.getMessage()):"Game over";
+                        if(PLAYABLE){MATCH.controlPending=false;MATCH.lastGameResult=ending;if(MATCH.games.stream().noneMatch(g->((Map<?,?>)g).get("gameId").equals(gameId.toString())))MATCH.games.add(map("gameId",gameId.toString(),"result",ending));}
+                        if(!PLAYABLE||!MATCH.status.equals("sideboarding")){prompt=ending;ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;if(PLAYABLE&&!MATCH.status.equals("finished"))MATCH.state("gameOver");}
+                    }
                     else if(unsupported){
                         prompt="Unsupported engine decision: "+method;ALLOWED.clear();PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"unsupported",false);PROTOCOL.invalidate("unsupported");LABELS.clear();inFlight=false;log(prompt);
                     }
@@ -345,7 +380,7 @@ public final class HeadlessBridge {
         long revision=SEQUENCE.incrementAndGet();
         currentJson=JSON.toJson(map("gameId",viewer.gameId.toString(),"sequence",revision,"scenario",viewer.prompt,
             "turn",v.getTurn(),"phase",String.valueOf(v.getStep()),"activePlayer",String.valueOf(v.getActivePlayerId()),"priorityPlayer",priority,
-            "connection",viewer.live()&&opponent.live()?"connected":"disconnected","players",players,"cards",cards,"zones",zones,"stack",stack,"actions",actions,"log",new ArrayList<>(LOG),"combat",v.getCombat().stream().map(g->map("attackers",g.getAttackers().keySet(),"blockers",g.getBlockers().keySet(),"defender",g.getDefenderId(),"blocked",g.isBlocked())).toList(),"engine",PROTOCOL.context(revision,choices,objects)));
+            "connection",viewer.live()&&opponent.live()?"connected":"disconnected","players",players,"cards",cards,"zones",zones,"stack",stack,"actions",actions,"log",visibleLog(),"combat",v.getCombat().stream().map(g->map("attackers",g.getAttackers().keySet(),"blockers",g.getBlockers().keySet(),"defender",g.getDefenderId(),"blocked",g.isBlocked())).toList(),"engine",engineContext(revision,choices,objects)));
         for(ArrayBlockingQueue<String> q:STREAMS){q.poll();q.offer(currentJson);}
     }
 
@@ -361,6 +396,65 @@ public final class HeadlessBridge {
         });
     }
     private static synchronized String state(){return currentJson;}
+    private static List<String> visibleLog(){var lines=new ArrayList<String>();if(PLAYABLE&&logOmitted>0)lines.add("Adapter: "+logOmitted+" earlier log entries omitted (bounded history).");lines.addAll(LOG);return lines;}
+    private static Map<String,Object> engineContext(long revision,List<Object> choices,List<String> objects){
+        var context=PROTOCOL.context(revision,choices,objects);if(PLAYABLE)context.put("match",MATCH.projection(PROTOCOL.sessionId,viewer.view));return context;
+    }
+    private static synchronized String matchControl(JsonObject input){
+        Set<String> fields=Set.of("id","protocolVersion","sessionId","expectedRevision","operation","deckId","deckRevision","opponent","tableId","gameId","playerId","deck");
+        if(!input.keySet().equals(fields))throw new IllegalArgumentException("Invalid fields");
+        String id=input.get("id").getAsString(),payload=input.toString();if(UUID.fromString(id).equals(new UUID(0,0)))throw new IllegalArgumentException("Empty command ID");
+        if(CONTROL_RECEIPTS.containsKey(id))return Objects.equals(CONTROL_PAYLOADS.get(id),payload)?CONTROL_RECEIPTS.get(id):JSON.toJson(map("accepted",false,"error","Command ID payload changed"));
+        if(!PLAYABLE||input.get("protocolVersion").getAsBigDecimal().intValueExact()!=1||!PROTOCOL.sessionId.equals(input.get("sessionId").getAsString())||input.get("expectedRevision").getAsBigDecimal().longValueExact()!=MATCH.revision)
+            return JSON.toJson(map("accepted",false,"error","Stale or invalid match context"));
+        String operation=input.get("operation").getAsString();
+        if(operation.equals("start")){
+            if(!Set.of("idle","finished","failed").contains(MATCH.status)||!MATCH.supportsModern||!viewer.live()||!opponent.live())return JSON.toJson(map("accepted",false,"error","Match cannot start in its current state"));
+            UUID.fromString(input.get("deckId").getAsString());String kind=input.get("opponent").getAsString();if(!MATCH.opponents.contains(kind))throw new IllegalArgumentException("Unsupported opponent");
+            if(!input.get("tableId").isJsonNull()||!input.get("gameId").isJsonNull()||!input.get("playerId").isJsonNull())throw new IllegalArgumentException("Start context must not bind an old game");
+            MATCH.reset();LOG.clear();logOmitted=0;MATCH.controlPending=true;matchSubmittedAt=System.nanoTime();MATCH.startCommandId=id;MATCH.deckId=input.get("deckId").getAsString();MATCH.deckRevision=input.get("deckRevision").getAsBigDecimal().longValueExact();MATCH.opponentKind=kind;
+            JsonArray entries=input.getAsJsonArray("deck").deepCopy();
+            ALLOWED.clear();LABELS.clear();inFlight=false;PROTOCOL.decisionId=null;PROTOCOL.status="closed";PROTOCOL.commandId=null;currentJson=null;
+            for(Peer peer:new Peer[]{viewer,opponent}){peer.view=null;peer.gameId=null;peer.playerId=null;}
+            RESPONSES.execute(()->startPlayable(entries,kind));
+        }else{
+            if(MATCH.controlPending||MATCH.tableId==null||viewer.gameId==null||viewer.playerId==null||!MATCH.tableId.toString().equals(input.get("tableId").getAsString())||!viewer.gameId.toString().equals(input.get("gameId").getAsString())||!viewer.playerId.toString().equals(input.get("playerId").getAsString())||!MATCH.status.equals("playing"))return JSON.toJson(map("accepted",false,"error","Wrong match/player/game or inactive game"));
+            if(!Set.of("concede","terminate").contains(operation))throw new IllegalArgumentException("Unknown match operation");
+            UUID game=viewer.gameId;MATCH.revision++;MATCH.controlPending=true;matchSubmittedAt=System.nanoTime();ALLOWED.clear();PROTOCOL.invalidate("completed");publish();
+            RESPONSES.execute(()->{
+                boolean ok=operation.equals("concede")?viewer.session.sendPlayerAction(PlayerAction.CONCEDE,game,null):viewer.session.quitMatch(game);
+                if(!ok)synchronized(HeadlessBridge.class){MATCH.error="Submission outcome uncertain. Synchronize; do not retry automatically.";MATCH.state("unknown");publish();}
+            });
+        }
+        String receipt=JSON.toJson(map("accepted",true,"error",null,"status",MATCH.projection(PROTOCOL.sessionId,viewer.view)));
+        CONTROL_RECEIPTS.put(id,receipt);CONTROL_PAYLOADS.put(id,payload);if(CONTROL_RECEIPTS.size()>128){String old=CONTROL_RECEIPTS.keySet().iterator().next();CONTROL_RECEIPTS.remove(old);CONTROL_PAYLOADS.remove(old);}return receipt;
+    }
+    private static void startPlayable(JsonArray entries,String kind){
+        try{
+            var deck=MatchLane.resolve(entries);
+            opponent.matchDeck=deck.copy();
+            MatchOptions options=new MatchOptions("MTGO Next playable alpha","Two Player Duel",true);
+            options.setDeckType("Constructed - Modern");options.setLimited(false);options.setWinsNeeded(2);options.setRange(RangeOfInfluence.ALL);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);options.setMatchTimeLimit(MatchTimeLimit.MIN__60);options.setMullgianType(mage.game.mulligan.MulliganType.LONDON);
+            var type=kind.equals("computer")?mage.players.PlayerType.COMPUTER_MAD:mage.players.PlayerType.HUMAN;
+            options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);options.getPlayerTypes().add(type);
+            TableView table=viewer.session.createTable(MATCH.roomId,options);if(table==null)throw new IllegalStateException("XMage did not create the table");
+            synchronized(HeadlessBridge.class){MATCH.tableId=table.getTableId();MATCH.deck=deck;MATCH.revision++;}
+            if(!viewer.session.joinTable(MATCH.roomId,table.getTableId(),viewer.name,mage.players.PlayerType.HUMAN,1,deck,""))throw new IllegalStateException("XMage rejected the deck for Modern. Check card legality, mainboard and sideboard quantities.");
+            var peer=kind.equals("computer")?viewer:opponent;
+            if(!peer.session.joinTable(MATCH.roomId,table.getTableId(),kind.equals("computer")?"XMage computer":opponent.name,type,1,deck.copy(),""))throw new IllegalStateException("XMage could not seat the opponent with this deck");
+            if(!viewer.session.startMatch(MATCH.roomId,table.getTableId()))throw new IllegalStateException("XMage did not start the match");
+        }catch(Exception error){
+            UUID table; synchronized(HeadlessBridge.class){table=MATCH.tableId;MATCH.controlPending=false;if(MATCH.error==null)MATCH.error=error instanceof IllegalArgumentException||error instanceof IllegalStateException?error.getMessage():"Local XMage match startup failed";MATCH.state("failed");}
+            if(table!=null)viewer.session.removeTable(MATCH.roomId,table);
+        }
+    }
+    private static void pollMatch(){
+        UUID table; synchronized(HeadlessBridge.class){table=MATCH.tableId;if(table==null||Set.of("failed","finished").contains(MATCH.status))return;}
+        try{
+            MatchView finished=viewer.session.getFinishedMatches(MATCH.roomId).stream().filter(m->m.getTableId().equals(table)).findFirst().orElse(null);
+            synchronized(HeadlessBridge.class){if(!Objects.equals(table,MATCH.tableId))return;if(finished!=null&&finished.getEndTime()!=null){MATCH.result=finished.getResult();MATCH.controlPending=false;MATCH.state("finished");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;viewer.prompt="Match complete: "+MATCH.result;publish();}}
+        }catch(Exception failure){/* Native peer-loss callback owns disconnect state. No replay. */}
+    }
     private static synchronized String command(JsonObject input){
         if(currentJson==null)return JSON.toJson(map("accepted",false,"error","Game not ready","snapshot",null));
         if(!input.keySet().equals(Set.of("id","gameId","expectedSequence","actionId","choices","engine")))throw new IllegalArgumentException("Invalid command fields");
@@ -384,6 +478,10 @@ public final class HeadlessBridge {
             try{answer=PROTOCOL.amount.parse(input.getAsJsonArray("choices"));}
             catch(IllegalArgumentException invalid){return JSON.toJson(map("accepted",false,"error","Invalid engine amount response","snapshot",JsonParser.parseString(currentJson)));}
         }
+        if(reply.kind.equals("deck")){
+            try{answer=MATCH.sideboardAnswer(input.getAsJsonArray("choices"));}
+            catch(IllegalArgumentException invalid){return JSON.toJson(map("accepted",false,"error",invalid.getMessage(),"snapshot",JsonParser.parseString(currentJson)));}
+        }
         final Reply dispatch=new Reply(reply.kind,answer,reply.gameId);
         // Receipt acknowledges submission, never resolution. Only a later server callback establishes the resulting state.
         inFlight=true;submittedAt=System.nanoTime();PROTOCOL.submitted(receipt);ALLOWED.clear();publish();
@@ -396,9 +494,10 @@ public final class HeadlessBridge {
                 case "integer" -> viewer.session.sendPlayerInteger(dispatch.gameId,(Integer)dispatch.value);
                 case "string" -> viewer.session.sendPlayerString(dispatch.gameId,(String)dispatch.value);
                 case "mana" -> viewer.session.sendPlayerManaType(dispatch.gameId,viewer.playerId,(ManaType)dispatch.value);
+                case "deck" -> viewer.session.submitDeck((UUID)reply.value,(DeckCardLists)dispatch.value);
                 default -> viewer.session.sendPlayerUUID(dispatch.gameId,(UUID)dispatch.value);
             };
-            synchronized(HeadlessBridge.class){PROTOCOL.sent(receipt,sent);if(!sent){viewer.prompt="Submission failed; synchronize; do not retry automatically";inFlight=false;}publish();}
+            synchronized(HeadlessBridge.class){PROTOCOL.sent(receipt,sent);if(!sent){viewer.prompt="Submission failed; synchronize; do not retry automatically";inFlight=false;if(dispatch.kind.equals("deck")&&MATCH.status.equals("sideboarding")){PROTOCOL.open(viewer.gameId.toString(),viewer.playerId.toString(),PROTOCOL.callbackId,"sideboard",false);ALLOWED.clear();allow("sideboard","Confirm sideboard",new Reply("deck",MATCH.tableId,viewer.gameId));}}else if(dispatch.kind.equals("deck")){MATCH.error=null;MATCH.deck=(DeckCardLists)dispatch.value;if(MATCH.status.equals("sideboarding"))MATCH.state("waitingForNextGame");}publish();}
         });return result;
     }
     private static DeckCardLists deck(boolean harness){
@@ -415,7 +514,7 @@ public final class HeadlessBridge {
     }
     private static void cleanup(){
         if(server!=null)server.stop(0);HTTP.shutdownNow();
-        RESPONSES.shutdownNow();WATCHDOG.shutdownNow();HEARTBEATS.shutdownNow();
+        RESPONSES.shutdownNow();WATCHDOG.shutdownNow();HEARTBEATS.shutdownNow();MATCH_POLL.shutdownNow();
         Thread remote=new Thread(()->{
             for(Peer peer:new Peer[]{viewer,opponent})if(peer!=null){
                 if(peer.gameId!=null && peer.live())peer.session.quitMatch(peer.gameId);
@@ -441,6 +540,10 @@ public final class HeadlessBridge {
         viewer=new Peer("next_p_"+runId,false);opponent=new Peer("next_h_"+runId,true);
         viewer.connect();opponent.connect();
         UUID room=viewer.session.getMainRoomId();
+        MATCH.roomId=room;
+        MATCH.supportsModern=Arrays.asList(viewer.session.getDeckTypes()).contains("Constructed - Modern");
+        if(Arrays.asList(viewer.session.getPlayerTypes()).contains(mage.players.PlayerType.COMPUTER_MAD))MATCH.opponents=List.of("computer","practice");
+        if(!PLAYABLE){
         MatchOptions options=new MatchOptions("MTGO Next isolated bridge spike","Two Player Duel",true);
         options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);
         options.setDeckType(SCENARIO.equals("default")?"Constructed - Freeform":"Constructed - Freeform Unlimited");options.setLimited(false);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);
@@ -454,6 +557,7 @@ public final class HeadlessBridge {
         if(!viewer.session.joinTable(room,table.getTableId(),viewer.name,mage.players.PlayerType.HUMAN,1,deck(false),""))throw new IllegalStateException("Viewer join failed");
         if(!opponent.session.joinTable(room,table.getTableId(),opponent.name,mage.players.PlayerType.HUMAN,1,deck(true),""))throw new IllegalStateException("Harness join failed");
         if(!viewer.session.startMatch(room,table.getTableId()))throw new IllegalStateException("startMatch failed");
+        }
         server=HttpServer.create(new InetSocketAddress("127.0.0.1",5280),8);
         context("/",e->{json(e,404,"{}");});
         context("/shutdown",e->{
@@ -461,6 +565,11 @@ public final class HeadlessBridge {
             json(e,200,"{\"stopping\":true}");new Thread(()->System.exit(0),"local-bridge-shutdown").start();
         });
         context("/state",e->{String state=state();json(e,state==null?503:200,state==null?"{\"error\":\"Waiting for engine\"}":state);});
+        context("/match",e->{
+            if(e.getRequestMethod().equals("GET")){synchronized(HeadlessBridge.class){json(e,200,JSON.toJson(PLAYABLE?MATCH.projection(PROTOCOL.sessionId,viewer.view):map("enabled",false)));}return;}
+            try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,matchControl(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}
+            catch(Exception error){json(e,400,JSON.toJson(map("accepted",false,"error","Invalid match request")));}
+        });
         context("/commands",e->{
             if(state()==null){json(e,503,"{\"error\":\"Game not ready\"}");return;}
             // No CORS and only JSON mutation. This spike is a local development service, not an account API.
@@ -481,10 +590,14 @@ public final class HeadlessBridge {
         });
         server.setExecutor(HTTP);server.start();
         WATCHDOG.scheduleAtFixedRate(()->{synchronized(HeadlessBridge.class){
+            if(PLAYABLE&&MATCH.controlPending&&!MATCH.status.equals("unknown")&&System.nanoTime()-matchSubmittedAt>TimeUnit.SECONDS.toNanos(30)){
+                MATCH.error="Match confirmation timed out. Outcome uncertain; refresh status. No automatic retry.";MATCH.state("unknown");ALLOWED.clear();PROTOCOL.invalidate("unknown");publish();
+            }
             if(inFlight&&System.nanoTime()-submittedAt>TimeUnit.SECONDS.toNanos(15)&&Set.of("queued","sent").contains(PROTOCOL.submissionStatus)){
                 PROTOCOL.timeout();ALLOWED.clear();inFlight=false;viewer.prompt="Engine confirmation timed out; synchronize. Do not automatically retry.";publish();
             }
         }},1,1,TimeUnit.SECONDS);
         log("HTTP_READY http://127.0.0.1:5280; only the viewer perspective is exposed");
+        if(PLAYABLE)MATCH_POLL.scheduleWithFixedDelay(HeadlessBridge::pollMatch,1,1,TimeUnit.SECONDS);
     }
 }

@@ -27,7 +27,8 @@ final class DecisionProtocol {
         if(!Objects.equals(gameId,input.get("gameId").getAsString()) || !Objects.equals(decisionId,e.get("decisionId").getAsString()))return "Wrong game or decision";
         if(!status.equals("open"))return "Decision already submitted or inactive";
         if(input.get("expectedSequence").getAsLong()!=revision)return "Stale state revision";
-        if(((amount==null || !input.get("actionId").getAsString().equals("amount")) && input.getAsJsonArray("choices").size()!=0) || !allowed.contains(input.get("actionId").getAsString()))return "Unavailable decision response";
+        boolean payload=(amount!=null&&input.get("actionId").getAsString().equals("amount")) || (category.equals("sideboard")&&input.get("actionId").getAsString().equals("sideboard"));
+        if((!payload && input.getAsJsonArray("choices").size()!=0) || !allowed.contains(input.get("actionId").getAsString()))return "Unavailable decision response";
         return null;
     }
     void submitted(String id){commandId=id;submittedDecision=decisionId;status="submitted";submissionStatus="queued";observedRevision=null;}

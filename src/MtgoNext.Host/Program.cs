@@ -2,6 +2,7 @@ using System.Threading.Channels;
 using MtgoNext.Domain;
 using MtgoNext.Mock;
 using MtgoNext.XMage;
+using MtgoNext.Data;
 using MtgoNext.Host.Security;
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://127.0.0.1:5274");
@@ -11,6 +12,12 @@ builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(new ReplayAdapter(Path.Combine(AppContext.BaseDirectory, "fixtures", "match.json"),
     builder.Configuration["DeckPath"] ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "../../.local/deck.json"))));
 builder.Services.AddSingleton<SnapshotBus>();
+builder.Services.AddSingleton(services=>{
+    var path=builder.Configuration["LibraryPath"]??Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/library.sqlite"));
+    var store=new LocalStore(path);store.Seed(MockCatalog.Cards);
+    store.MigrateLegacy(builder.Configuration["DeckPath"]??Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/deck.json")));
+    store.SeedPlayableDecks();return store;
+});
 var bridgeCredentialPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "../../.local/xmage-private/credentials.json"));
 builder.Services.AddSingleton(new XMageAdapter(new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5280/"), Timeout = Timeout.InfiniteTimeSpan }, () => BridgeCredentials.Load(bridgeCredentialPath)));
 var app = builder.Build();
@@ -58,7 +65,7 @@ app.Use(async (context, next) =>
 {
     try { await next(context); }
     catch (Exception error) when (context.Request.Path.StartsWithSegments("/api/xmage") &&
-        error is HttpRequestException or InvalidDataException or System.Text.Json.JsonException or OperationCanceledException)
+        error is HttpRequestException or IOException or System.Text.Json.JsonException or OperationCanceledException)
     {
         app.Logger.LogWarning("Local XMage bridge unavailable or invalid ({ErrorType})",error.GetType().Name);
         if (!context.Response.HasStarted && !context.RequestAborted.IsCancellationRequested)
@@ -78,6 +85,36 @@ app.MapGet("/api/state", (ReplayAdapter a) => a.Snapshot);
 app.MapGet("/api/session", (ReplayAdapter a) => a.Status);
 app.MapGet("/api/collection", (ReplayAdapter a) => a.Collection);
 app.MapGet("/api/deck", (ReplayAdapter a) => a.ReadDeck());
+app.MapGet("/api/decks",(LocalStore store)=>store.ReadLibrary());
+app.MapGet("/api/decks/{id:guid}",(Guid id,LocalStore store)=>{
+    var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==id);if(deck is null)return Results.NotFound();
+    return Results.Ok(new{deck,cards=deck.Entries.Select(e=>{var c=store.Get(e.CardId)!;return new{e.CardId,c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard};})});
+});
+app.MapPost("/api/decks/import",(DeckImport input,LocalStore store)=>{
+    try{var entries=DeckText.Parse(input.Text,store);return Results.Ok(store.CreateWithEntries(input.Name,"Modern","Imported list",entries));}
+    catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
+});
+app.MapPost("/api/decks/from-draft",(Deck input,LocalStore store)=>{
+    try{if(input.Entries.IsDefault)throw new ArgumentException("Missing deck entries");var draft=new LibraryDeck(Guid.NewGuid(),input.Name,"Modern","Copied from the current editor; original draft preserved.",false,input.Entries.ToArray(),1,DateTimeOffset.UtcNow.ToString("O"));
+        // Validate all referenced identities before creating a saved deck.
+        if(draft.Entries.Any(e=>e.Quantity<1||store.Get(e.CardId) is null))throw new ArgumentException("Unknown card or quantity");
+        return Results.Ok(store.CreateWithEntries(draft.Name,draft.Format,draft.Description,draft.Entries));
+    }catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
+});
+app.MapPost("/api/decks/{id:guid}",(Guid id,LibraryDeck deck,LocalStore store)=>{
+    if(id!=deck.Id)return Results.BadRequest(new{error="Deck ID mismatch"});
+    try{return Results.Ok(store.Save(deck));}catch(MtgoNext.Application.RevisionConflictException error){return Results.Conflict(new{error=error.Message});}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
+});
+app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
+app.MapPost("/api/xmage/match",async(MatchControl control,LocalStore store,XMageAdapter adapter,CancellationToken ct)=>{
+    EngineDeckEntry[] entries=[];
+    if(control.Operation=="start"){
+        var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==control.DeckId);
+        if(deck is null||deck.Revision!=control.DeckRevision)return Results.Conflict(new{error="Saved deck changed or is unavailable. Reload the library."});
+        entries=deck.Entries.Select(e=>{var c=store.Get(e.CardId)??throw new InvalidDataException("Saved printing missing");return new EngineDeckEntry(c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard);}).ToArray();
+    }
+    return Results.Ok(await adapter.ControlMatchAsync(control,entries,ct));
+});
 app.MapGet("/api/xmage/state", (XMageAdapter adapter, CancellationToken ct) => adapter.ReadAsync(ct));
 app.MapPost("/api/xmage/commands", (GameCommand command, XMageAdapter adapter, CancellationToken ct) => adapter.DispatchAsync(command, ct));
 app.MapGet("/api/xmage/events", async (HttpContext context, XMageAdapter adapter) =>

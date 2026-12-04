@@ -95,6 +95,7 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
         var predicate = string.Join(" AND ", where);
         // One read transaction keeps count and page consistent during catalog refresh.
         using var tx = db.BeginTransaction(deferred: true);
+        count.Transaction = tx;
         count.CommandText = "SELECT COUNT(*) FROM cards c WHERE " + predicate;
         using var registration = cancellationToken.Register(count.Cancel);
         var total = Convert.ToInt32(count.ExecuteScalar());

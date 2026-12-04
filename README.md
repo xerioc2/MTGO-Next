@@ -1,5 +1,7 @@
 # MTGO Next
 
+The optional **M2.5 playable alpha** now supports complete local best-of-three Modern matches through XMage, saved deck selection, London mulligans, temporary sideboarding and authoritative results. Angular DOM rendering and the separate mock collection/deck/replay remain. See the [alpha launch/play instructions](Docs/M25PlayableAlpha.md), [match lifecycle](Docs/M25MatchLifecycle.md), [recovery limits](Docs/M25SessionReliability.md) and [validation](Docs/Progress.md). `scripts/Run-LocalEngine.ps1` defaults to the idle `play` lobby; select XMage in Match and explicitly start a saved deck. No official MTGO or public-server connection is made.
+
 M2.2 authenticates the entire API, hardens local XMage launch settings and adds owned-process supervision. Read [transport findings and validation](Docs/M22TransportSecurity.md), [session lifecycle](Docs/XMageSessionLifecycle.md) and [desktop security design](Docs/DesktopSecurityDesign.md). After starting backend/frontend, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Open-Client.ps1` to pair the browser. Opening the shell URL alone does not authenticate a new browser session.
 
 M2.1 now adds authenticated bridge HTTP, versioned player decisions, stale/duplicate ownership checks, real trigger/combat scenarios and tested view recovery. See [current validation and startup profiles](Docs/M21XMage.md). Session restoration and production/shared-machine security remain unfinished.
@@ -51,4 +53,4 @@ Read [feasibility](Docs/FeasibilityStudy.md), [architecture](Docs/Architecture.m
 
 Layout: `src/MtgoNext.Domain`, `Application`, `Mock`, `Sdk` and `Host`; `src/frontend` Angular application; `fixtures/match.json`; `tests/MtgoNext.Tests`; `Docs/Decisions`.
 
-No project-wide distribution license has been chosen by the owner. No SDK code is included. Card names refer to real Magic cards; ownership and match scenarios are mock data, and CSS artwork remains original placeholders. No official card artwork or rules text is bundled. MTGO and Magic trademarks belong to their respective owners; this research application is unaffiliated.
+No project-wide distribution license has been chosen by the owner. No SDK code is included. Card names refer to real Magic cards; collection ownership and replay fixtures are mock data. Optional XMage gameplay and rules text come from the separately prepared local engine. CSS artwork remains original placeholders; no official card artwork is bundled. MTGO and Magic trademarks belong to their respective owners; this research application is unaffiliated.
