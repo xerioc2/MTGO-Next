@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync,appendFileSync,readFileSync,existsSync,statSync,renameSync} from 'node:fs';
 import {join,resolve,sep} from 'node:path';
 import {captureStall} from './m27-watchdog.mjs';
+import {activateOfferedAction} from './ui-activation.mjs';
 import {pairPage,closeBrowser} from '../../scripts/local-client.mjs';
 import {chromium} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
 const option=(name,fallback)=>process.argv.find(a=>a.startsWith('--'+name+'='))?.split('=').slice(1).join('=')??fallback;
@@ -15,7 +16,7 @@ writeFileSync('.local/xmage-evidence/'+label+'-soak-current.json',JSON.stringify
 const api='http://127.0.0.1:5274/api',browser=await chromium.launch({channel:'chrome',headless:true}),page=await browser.newPage({viewport:{width:1600,height:1050}});
 const summary={started:new Date().toISOString(),durationTargetSeconds:duration,minimumGames,delayMs:pause,decks:kinds,opponent,games:0,matches:[],acceptedDecisions:0,definiteRejections:0,metrics:0,pageErrors:[],unsupported:[],maxBattlefield:0,maximumLog:0,refreshes:0,offlineRecoveries:0,automaticGameplayReplays:0};
 let failed,latest,metricsBusy=false,stopping=false,metricTimer,seqPosts=0,expectedSession,measurementStarted=label!=='m27';let started=Date.now();const delay=ms=>new Promise(r=>setTimeout(r,ms));
-Object.assign(summary,{label,churn,configuration:{duration,minimumGames,pause,kinds,opponent,nativeShuffleSeed:null,seedAvailability:'No verified native seed contract; normal upstream shuffling',traceRoot},failures:0,waitingForDecisionMs:0,transportErrors:0,reconnects:0,revisionGaps:0,watchdog:null});
+Object.assign(summary,{label,churn,configuration:{duration,minimumGames,pause,kinds,opponent,nativeShuffleSeed:null,seedAvailability:'No verified native seed contract; normal upstream shuffling',traceRoot,inputMethod:label==='m27'?'atomic_dom_activation':'pointer'},failures:0,waitingForDecisionMs:0,transportErrors:0,reconnects:0,revisionGaps:0,watchdog:null,deferredActivations:0,waitingForControlsMs:0});
 const get=async path=>{const r=await fetch(api+path,{signal:AbortSignal.timeout(7000)});return r.ok?r.json():null;};
 const append=(name,value)=>appendFileSync(join(root,name+'.ndjson'),JSON.stringify(value)+'\n');
 function appendTrace(row){const p=join(root,'frontend-trace.ndjson');if(existsSync(p)&&statSync(p).size>=8*1024*1024)for(let i=3;i>=1;i--){const from=i===1?p:p+'.'+(i-1);if(existsSync(from))renameSync(from,p+'.'+i);}appendFileSync(p,JSON.stringify(row)+'\n');}
@@ -23,7 +24,7 @@ const save=()=>writeFileSync(join(root,'summary.json'),JSON.stringify({...summar
 page.on('pageerror',e=>summary.pageErrors.push(e.message));page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/api/xmage/commands'))seqPosts++;});
 await page.addInitScript(()=>{
  if(location.origin==='http://localhost:4200')localStorage.setItem('mtgo-decision-trace','1');
- const stats=()=>({frames:[],frameCount:0,frameSum:0,frameMax:0,events:0,inputLatencies:[],domLatencies:[],uncorrelated:0,transportErrors:0,reconnects:0,revisionGaps:0}),state=window.__m26={stats:stats(),pending:new Map(),pointer:0,render:null,renderScheduled:false,lastSequence:null,lastSession:null};
+ const stats=()=>({frames:[],frameCount:0,frameSum:0,frameMax:0,events:0,inputLatencies:[],domLatencies:[],uncorrelated:0,transportErrors:0,reconnects:0,revisionGaps:0}),state=window.__m26={stats:stats(),pending:new Map(),pointer:0,render:null,renderScheduled:false,lastSequence:null,lastSession:null,lastDecision:null};
  const observeRender=()=>{const pending=state.render;state.renderScheduled=false;if(!pending)return;const el=document.querySelector('.match-meta'),sequence=Number(el?.textContent.match(/Snapshot #(\d+)/)?.[1]);if(el?.dataset.sessionId===pending.session&&sequence>=pending.sequence){state.stats.domLatencies.push(performance.now()-pending.at);state.render=null;}else if(performance.now()-pending.at<2000){state.renderScheduled=true;requestAnimationFrame(observeRender);}else state.render=null;};
  let previous=performance.now();function frame(t){const delta=t-previous;previous=t;const s=state.stats;s.frameCount++;s.frameSum+=delta;s.frameMax=Math.max(s.frameMax,delta);s.frames.push(delta);if(s.frames.length>1000)s.frames.shift();requestAnimationFrame(frame);}requestAnimationFrame(frame);
  document.addEventListener('pointerdown',()=>{state.pointer=performance.now();});
@@ -32,7 +33,7 @@ await page.addInitScript(()=>{
   return originalFetch.apply(this,arguments);
  };
  const Native=window.EventSource;window.EventSource=class extends Native{constructor(...args){super(...args);let opens=0;if(String(args[0]).includes('/xmage/events')){this.addEventListener('open',()=>{if(opens++)state.stats.reconnects++;});this.addEventListener('error',()=>state.stats.transportErrors++);this.addEventListener('message',event=>{
-  state.stats.events++;try{const s=JSON.parse(event.data),e=s.engine,submission=e?.submission;if(state.lastSession===e?.sessionId&&state.lastSequence!==null&&s.sequence>state.lastSequence+1)state.stats.revisionGaps+=s.sequence-state.lastSequence-1;state.lastSession=e?.sessionId;state.lastSequence=s.sequence;state.render??={at:performance.now(),session:e?.sessionId,sequence:s.sequence};if(!state.renderScheduled){state.renderScheduled=true;requestAnimationFrame(observeRender);}for(const [id,pending]of state.pending){
+  state.stats.events++;try{const s=JSON.parse(event.data),e=s.engine,submission=e?.submission;if(state.lastSession===e?.sessionId&&state.lastSequence!==null&&s.sequence>state.lastSequence+1)state.stats.revisionGaps+=s.sequence-state.lastSequence-1;state.lastSession=e?.sessionId;state.lastSequence=s.sequence;state.lastDecision=e?.decision?.id;state.render??={at:performance.now(),session:e?.sessionId,sequence:s.sequence};if(!state.renderScheduled){state.renderScheduled=true;requestAnimationFrame(observeRender);}for(const [id,pending]of state.pending){
    if(pending.session!==e?.sessionId||performance.now()-pending.at>30000){state.pending.delete(id);state.stats.uncorrelated++;continue;}
    if(submission?.commandId===id&&((e.decision?.status==='open'&&e.decision.id!==submission.decisionId)||['sideboarding','finished'].includes(e.match?.status))){state.stats.inputLatencies.push(performance.now()-pending.at);state.pending.delete(id);}
   }}catch{}
@@ -88,19 +89,28 @@ function strategy(s){
 }
 async function send(s){
  if(pause)await delay(pause);const current=await ready();if(current.finished||current.matchDecision)return current;s=current;
- const {action,values}=strategy(s);await page.waitForFunction(context=>{const el=document.querySelector('.match-meta');return el?.dataset.sessionId===context.session&&Number(el.textContent.match(/Snapshot #(\d+)/)?.[1])>=context.sequence;},{session:s.engine.sessionId,sequence:s.sequence});
+ const {action,values}=strategy(s),controlsStarted=Date.now();await page.waitForFunction(context=>{const el=document.querySelector('.match-meta');return el?.dataset.sessionId===context.session&&Number(el.textContent.match(/Snapshot #(\d+)/)?.[1])>=context.sequence;},{session:s.engine.sessionId,sequence:s.sequence});
  await page.waitForFunction(()=>document.querySelector('.decision-controls')?.getAttribute('aria-busy')==='false');
  if(action.id==='amount')for(let i=0;i<values.length;i++)await page.getByLabel('Amount '+(i+1),{exact:true}).fill(values[i]);
  const response=page.waitForResponse(r=>r.url().endsWith('/api/xmage/commands')&&r.request().method()==='POST');response.catch(()=>{});
- await page.locator('button[data-action-id="'+action.id+'"]').first().click();const r=await response,receipt=await r.json();
- append('commands',{at:new Date().toISOString(),game:s.gameId,turn:s.turn,phase:s.phase,category:s.engine.decision.category,prompt:s.scenario,response:action.label,values,accepted:receipt.accepted,error:receipt.error});
+ if(label==='m27'){
+  let activation;for(let attempt=0;attempt<100;attempt++){
+   activation=await activateOfferedAction(page,{actionId:action.id,session:s.engine.sessionId,game:s.gameId,decision:s.engine.decision.id,sequence:s.sequence});
+   if(activation.started)break;
+   summary.deferredActivations++;await delay(60);
+  }
+  assert.ok(activation?.started,'No gameplay request started: controls or decision changed before activation');
+ }else await page.locator('button[data-action-id="'+action.id+'"]').first().click();
+ const controlsWaitMs=Date.now()-controlsStarted;summary.waitingForControlsMs+=controlsWaitMs;
+ const r=await response,receipt=await r.json();
+ append('commands',{at:new Date().toISOString(),game:s.gameId,turn:s.turn,phase:s.phase,category:s.engine.decision.category,prompt:s.scenario,response:action.label,values,accepted:receipt.accepted,error:receipt.error,controlsWaitMs});
  if(!receipt.accepted){summary.definiteRejections++;if(/stale|revision/i.test(receipt.error??''))return ready();throw Error(receipt.error??'Native command rejected');}
  summary.acceptedDecisions++;return ready({session:s.engine.sessionId,decision:s.engine.decision.id});
 }
 async function open(){await pairPage(page);await page.locator('nav button').filter({hasText:'Match'}).click();await page.getByLabel('Gameplay source').selectOption('xmage');}
 try{
  await open();metricTimer=setInterval(()=>void metrics('interval'),10000);await metrics('start');
- expectedSession=(await get('/xmage/match')).sessionId;summary.publicGeneration=expectedSession;
+ const initialMatch=await get('/xmage/match');assert.ok(initialMatch?.enabled,'Local XMage lobby is not ready; start the bridge before measurement');expectedSession=initialMatch.sessionId;summary.publicGeneration=expectedSession;
  const existing=await get('/xmage/match');if(!['idle','failed','finished'].includes(existing.status)){assert.equal(option('finish-existing','false'),'true','Explicit --finish-existing=true required for an owned leftover test match');await page.getByLabel('Confirm concession',{exact:true}).check();await page.getByRole('button',{name:'Leave this match',exact:true}).click();for(let i=0;i<150&&(await get('/xmage/match')).status!=='finished';i++)await delay(80);}
  while((Date.now()-started)/1000<duration||summary.games<minimumGames){
   const kind=kinds[summary.matches.length%kinds.length],name=kind==='blue'?'Modern blue control starter':kind==='mill'?'Modern mill starter':'Modern red starter';
