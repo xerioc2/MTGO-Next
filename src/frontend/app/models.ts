@@ -44,6 +44,7 @@ export interface Snapshot {
   log: string[];
 }
 export interface EngineContext {
+  notice?: string | null;
   match?: MatchInfo | null;
   protocolVersion: number;
   sessionId: string;
@@ -60,7 +61,7 @@ export interface MatchInfo {
  viewerPlayerId?:string|null;sideboardDecisionId?:string|null;
  canRecover?:boolean;
  format?:string;
- playerCount?:number;gameType?:string;
+ playerCount?:number;gameType?:string;eventId?:string;
 }
 export interface LibraryDeck { id:string;name:string;format:string;description:string;favorite:boolean;entries:{cardId:string;quantity:number;sideboard:boolean;role?:string|null}[];revision:number;updatedAt:string; }
 export interface DeckLibrary {decks:LibraryDeck[];activeId:string|null;}

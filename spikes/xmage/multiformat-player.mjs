@@ -16,7 +16,7 @@ const modes=process.argv.slice(2);const cases=[
 const report={started:new Date().toISOString(),archiveSha256:pkg.sha256,version:JSON.parse(fs.readFileSync('src/desktop/package.json','utf8')).version,runs:[],catalogChecks:[],errors:[],screenshots:[]};let desktop,page,last,posts=0,commands=0;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function get(route){const response=await page.request.get('http://localhost:4200/api'+route);if(!response.ok())return null;return response.json();}
-async function shot(label){const file=path.join(root,label+'.png');await page.screenshot({path:file,fullPage:true,timeout:10000});report.screenshots.push(file);}
+async function shot(label){const file=path.join(root,label+'.png');await desktop.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].showInactive());await wait(100);await page.screenshot({path:file,fullPage:true,timeout:10000});await desktop.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].hide());report.screenshots.push(file);}
 async function ready(after=-1){for(let i=0;i<1000;i++){
  const match=await get('/xmage/match');if(match?.status==='failed')throw Error('Native validation/start failure: '+match.error);if(match?.status==='finished')return {finished:match};
  const s=await get('/xmage/state');if(s){last=s;assert.ok(s.cards.filter(c=>c.zone==='hand').every(c=>c.owner===s.engine.playerId));
@@ -24,19 +24,26 @@ async function ready(after=-1){for(let i=0;i<1000;i++){
   if(s.sequence>after&&s.engine?.decision?.status==='open'&&s.actions.length)return s;
  }await wait(50);
 }throw Error('Timed out awaiting a current native decision: '+last?.scenario);}
-async function send(s,a,run,amounts=[]){assert.ok(a,'No engine-offered action selected: '+s.scenario);await page.waitForFunction(([seq,id])=>{const node=document.querySelector('.match-meta');return Number(node?.textContent?.match(/Snapshot #(\d+)/)?.[1])>=seq&&node?.getAttribute('data-game-id')===id;},[s.sequence,s.gameId]);
+async function send(s,a,run,amounts=[]){assert.ok(a,'No engine-offered action selected: '+s.scenario);await page.waitForFunction(([seq,id,decision])=>{const node=document.querySelector('.match-meta'),controls=document.querySelector('.decision-controls');return Number(node?.textContent?.match(/Snapshot #(\d+)/)?.[1])>=seq&&node?.getAttribute('data-game-id')===id&&controls?.getAttribute('data-decision-id')===decision&&controls?.getAttribute('data-decision-status')==='open'&&controls?.getAttribute('aria-busy')==='false';},[s.sequence,s.gameId,s.engine.decision.id]);
  for(let i=0;i<amounts.length;i++)await page.getByLabel('Amount '+(i+1),{exact:true}).fill(String(amounts[i]));
+ const beforePosts=posts;run.pendingGesture={action:a.id,label:a.label,decision:s.engine.decision.id,sequence:s.sequence};
  const receipt=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/xmage/commands'));
- await page.locator('button[data-action-id="'+a.id+'"]').click();const response=await receipt,r=await response.json();assert.equal(r.accepted,true,r.error);
+ // Use the normal keyboard activation of the visible control. Pointer hit testing can
+ // move during stack/target layout updates between mouse-down and mouse-up.
+ const control=page.locator('button[data-action-id="'+a.id+'"]');await control.focus();await control.press('Enter');let response;
+ try{response=await receipt;}catch(error){run.inputFailure={posts:posts-beforePosts,dom:await page.evaluate(()=>({events:window.__qaInputEvents,trace:window.__mtgoDecisionTrace?.(),controls:document.querySelector('.decision-controls')?.outerHTML.slice(0,12000),active:document.activeElement?.outerHTML.slice(0,1000)})),native:await get('/xmage/state')};throw error;}
+ const r=await response.json();assert.equal(r.accepted,true,r.error);run.gameplayInput='focused button / Enter';run.pendingGesture=null;
  run.commands.push({game:s.engine.match.gameNumber,turn:s.turn,phase:s.phase,category:s.engine.decision.category,prompt:s.scenario,action:a.label,hand:s.cards.filter(c=>c.zone==='hand'&&c.owner===s.engine.playerId).map(c=>c.name),stack:s.stack.map(c=>c.label),board:s.cards.filter(c=>c.zone==='battlefield').map(c=>c.name),groups:s.engine.decision.groups?.map(g=>({id:g.id,names:g.cards.map(c=>c.name)}))});commands++;
  if(commands%50===0)console.log(JSON.stringify({type:'progress',format:run.format,commands:run.commands.length,game:s.engine.match.gameNumber,turn:s.turn,category:s.engine.decision.category}));
  return ready(r.snapshot.sequence);
 }
 try{
  desktop=await _electron.launch({executablePath:pkg.executable,args:['--qa-data-root='+root],env,timeout:240000});page=await desktop.firstWindow();
- await desktop.evaluate(({BrowserWindow})=>{const window=BrowserWindow.getAllWindows()[0];window.webContents.setBackgroundThrottling(false);});
+ await desktop.evaluate(({BrowserWindow})=>{const window=BrowserWindow.getAllWindows()[0];window.webContents.setBackgroundThrottling(false);window.hide();});
  page.on('pageerror',error=>report.errors.push(error.message));page.on('request',request=>{if(request.method()==='POST'&&/\/api\/xmage\/(commands|match|sideboard)$/.test(request.url()))posts++;});
  await page.getByLabel('Gameplay source').waitFor({timeout:210000});await page.waitForFunction(()=>document.body.textContent.includes('XMage ready'),{},{timeout:180000});assert.equal(posts,0);
+ await page.evaluate(()=>localStorage.setItem('mtgo-decision-trace','1'));await page.reload();await page.getByLabel('Gameplay source').waitFor();
+ await page.evaluate(()=>{window.__qaInputEvents=[];for(const name of ['pointerdown','pointerup','keydown','click'])document.addEventListener(name,event=>{const button=event.target?.closest?.('button[data-action-id]');if(!button)return;const controls=document.querySelector('.decision-controls');window.__qaInputEvents.push({type:event.type,key:event.key,action:button.dataset.actionId,disabled:button.disabled,decision:controls?.dataset.decisionId,status:controls?.dataset.decisionStatus,busy:controls?.getAttribute('aria-busy'),at:performance.now()});if(window.__qaInputEvents.length>64)window.__qaInputEvents.shift();},true);});
  assert.equal((await get('/xmage/match')).status,'idle');assert.ok((await get('/xmage/match')).formats.length>=6);
  report.shell=await desktop.evaluate(({app,BrowserWindow})=>{const p=BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences();return {packaged:app.isPackaged,version:app.getVersion(),sandbox:p.sandbox,contextIsolation:p.contextIsolation,nodeIntegration:p.nodeIntegration,path:process.env.Path??process.env.PATH};});
  assert.equal(report.shell.packaged,true);assert.equal(report.shell.nodeIntegration,false);assert.ok(report.shell.sandbox&&report.shell.contextIsolation);
@@ -67,7 +74,7 @@ try{
     else if(['choice','triggerOrder'].includes(d.category))a=s.actions[0];
     else if(d.category==='mana')a=s.actions.find(a=>a.id.startsWith('mana:'))??offered(own.find(c=>!c.tapped&&c.types?.includes('LAND')&&offered(c)))??offered(own.find(c=>!c.tapped&&c.types?.includes('ARTIFACT')&&offered(c)))??s.actions.find(a=>a.id==='boolean:true')??pass;
     else if(d.category==='amount'){amounts=d.amounts.map(row=>row.min);if(d.amounts.length===1&&/X|mana|damage/i.test(s.scenario))amounts[0]=Math.max(d.amounts[0].min,Math.min(1,d.amounts[0].max));let remaining=Math.max(0,d.totalMin-amounts.reduce((n,v)=>n+v,0));for(let i=0;i<amounts.length;i++){const add=Math.min(remaining,d.amounts[i].max-amounts[i]);amounts[i]+=add;remaining-=add;}assert.equal(remaining,0);a=s.actions.find(a=>a.id==='amount');}
-    else if(d.category==='target')a=(d.selectedObjects?.length&&pass)?pass:s.actions.find(a=>a.id==='uuid:'+enemy.id)??offered(s.cards.find(c=>c.zone==='battlefield'&&c.controller===enemy.id&&offered(c)))??s.actions.find(a=>a.id.startsWith('uuid:'))??pass;
+    else if(d.category==='target'){const minimum=Number(s.scenario.match(/selected \d+ of \d+, min (\d+)/)?.[1]??1);a=(d.selectedObjects?.length??0)>=minimum&&pass?pass:s.actions.find(a=>a.id==='uuid:'+enemy.id)??offered(s.cards.find(c=>c.zone==='battlefield'&&c.controller===enemy.id&&offered(c)&&!d.selectedObjects?.includes(c.id)))??s.actions.find(a=>a.id.startsWith('uuid:')&&!d.selectedObjects?.includes(a.id.slice(5)))??pass;}
     else if(d.category==='question')a=/mana pool.*Pass anyway\?/i.test(s.scenario)?s.actions.find(a=>a.id==='boolean:true'):pass??s.actions[0];
     else if(d.category==='attackers'){a=s.actions.find(a=>a.id.startsWith('uuid:')&&!attackers.has(a.id));if(a)attackers.add(a.id);a??=pass;}
     else if(d.category==='blockers')a=pass;

@@ -1,0 +1,1512 @@
+{
+  "milestone": "M3.0",
+  "version": "0.6.0-alpha.1",
+  "verifiedAt": "2026-12-05T22:12:06.739Z",
+  "artifact": {
+    "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261205T213615Z-330e62\\MTGO-Next-0.6.0-alpha.1-win-x64-portable.zip",
+    "sha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+    "bytes": 393178656,
+    "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Sealed Extracted\\c34ec947\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "runtimeFiles": 962,
+    "published": false
+  },
+  "native": {
+    "distribution": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "originalJarCount": 86,
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false,
+    "unlimitedConstructionCorrection": {
+      "sourceSha256": "991c0fb98ac87ae70672738283bcd4fe48ed19e88e3f79c7a2d8a728b1250912",
+      "after": "int remaining = futureTimeout == null ? 0 : (int) futureTimeout.getDelay(TimeUnit.SECONDS);",
+      "before": "int remaining = (int) futureTimeout.getDelay(TimeUnit.SECONDS);",
+      "purpose": "Honor native zero construction-time option without null timeout access or automatic human deck construction",
+      "sourcePath": "Mage.Server/src/main/java/mage/server/tournament/TournamentSession.java",
+      "originalJarsModified": false,
+      "patchedSourceSha256": "5df2b0bc73fb2e602f8b21d37a2d1557a2a42fc4d9379d8f5d424adfe591b865",
+      "sourceRevision": "3094d3759325641498c084f912e33b2149e65143"
+    }
+  },
+  "events": [
+    {
+      "started": "2026-12-05T21:55:00.690Z",
+      "finished": "2026-12-05T21:56:29.289Z",
+      "product": "m10-six",
+      "entrants": 2,
+      "rounds": 1,
+      "scheduledRounds": 1,
+      "nativeEventId": "e8c62213-b362-4aa5-9d3f-432817311501",
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-05T21:56:28.073+00:00",
+      "poolCards": 90,
+      "printingGroups": 80,
+      "poolFingerprint": "b02a2b3e746c61f7de546aebb52d29f87de290f2cf3cc61bd9ec819afec89b68",
+      "humanMatches": 1,
+      "humanGames": 2,
+      "allNativeEventMatches": 1,
+      "allNativeEventGames": 2,
+      "decisions": 376,
+      "categories": {
+        "target": 3,
+        "question": 3,
+        "priority": 247,
+        "mana": 65,
+        "blockers": 9,
+        "attackers": 47,
+        "amount": 2
+      },
+      "combatDeselection": {
+        "gameId": "29273a99-40ea-4d8b-8800-677615028bb0",
+        "turn": 9,
+        "action": "Remove attacker: Stormfront Pegasus"
+      },
+      "rejectedDeclarations": [],
+      "sideboards": 1,
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "standings": [
+        {
+          "name": "next_p_1b82c2",
+          "state": "Finished (Winner)",
+          "points": 3,
+          "results": "R1 Sealed computer 1 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "Sealed computer 1",
+          "state": "Finished",
+          "points": 0,
+          "results": "R1 next_p_1b82c2 [0-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "e08c8042-33d8-4217-a410-e3cf40f31410",
+          "gameId": "29273a99-40ea-4d8b-8800-677615028bb0",
+          "tableId": "b12e7f9f-6691-48b5-81d4-0ca349b15c4a",
+          "players": "Sealed computer 1 - next_p_1b82c2",
+          "state": "Finished",
+          "result": "Player next_p_1b82c2 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "e08c8042-33d8-4217-a410-e3cf40f31410",
+          "gameId": "41c6f036-827e-4f4a-9a9d-543d402c2c01",
+          "tableId": "b12e7f9f-6691-48b5-81d4-0ca349b15c4a",
+          "players": "next_p_1b82c2 - Sealed computer 1",
+          "state": "Finished",
+          "result": "Player next_p_1b82c2 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Soul Warden",
+        "Siege Mastodon"
+      ],
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.6.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    },
+    {
+      "started": "2026-12-05T21:41:40.596Z",
+      "finished": "2026-12-05T21:44:15.042Z",
+      "product": "m10-six",
+      "entrants": 4,
+      "rounds": 2,
+      "scheduledRounds": 2,
+      "nativeEventId": "426b5090-e287-4f82-9904-a1a95d7197c9",
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-05T21:44:13.025+00:00",
+      "poolCards": 90,
+      "printingGroups": 70,
+      "poolFingerprint": "96b5283f4be959925606f9d880fb4814251ed91a50fd6401a92c7af5802d89e2",
+      "humanMatches": 2,
+      "humanGames": 5,
+      "allNativeEventMatches": 4,
+      "allNativeEventGames": 9,
+      "decisions": 840,
+      "categories": {
+        "target": 22,
+        "question": 5,
+        "priority": 587,
+        "mana": 118,
+        "ability": 1,
+        "attackers": 88,
+        "blockers": 19
+      },
+      "combatDeselection": {
+        "gameId": "91137204-31cd-4f06-94c4-0de89253f1e1",
+        "turn": 13,
+        "action": "Remove attacker: Siege Mastodon"
+      },
+      "rejectedDeclarations": [],
+      "sideboards": 3,
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "standings": [
+        {
+          "name": "Sealed computer 1",
+          "state": "Finished (Winner)",
+          "points": 6,
+          "results": "R1 next_p_3f4ab6 [2-1] R2 Sealed computer 2 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "Sealed computer 2",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 Sealed computer 3 [2-0] R2 Sealed computer 1 [0-2] ",
+          "quit": true
+        },
+        {
+          "name": "Sealed computer 3",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 Sealed computer 2 [0-2] R2 next_p_3f4ab6 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "next_p_3f4ab6",
+          "state": "Finished",
+          "points": 0,
+          "results": "R1 Sealed computer 1 [1-2] R2 Sealed computer 3 [0-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "84823346-ad69-4b88-afe1-284ad7d4ea14",
+          "gameId": "aa64ca90-8dcd-48ab-9d96-ed04c09c21a7",
+          "tableId": "ad413c11-0bbe-4680-8b4d-4f89d38bd34e",
+          "players": "Sealed computer 3 - Sealed computer 2",
+          "state": "Finished",
+          "result": "Player Sealed computer 2 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "84823346-ad69-4b88-afe1-284ad7d4ea14",
+          "gameId": "4b53b718-1b8a-4a31-b3a9-434466823dcd",
+          "tableId": "ad413c11-0bbe-4680-8b4d-4f89d38bd34e",
+          "players": "Sealed computer 2 - Sealed computer 3",
+          "state": "Finished",
+          "result": "Player Sealed computer 2 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "85e6debb-6d35-4bc7-b29f-be7ecfb5817e",
+          "gameId": "91137204-31cd-4f06-94c4-0de89253f1e1",
+          "tableId": "7be2396d-dbc5-4105-9408-0e7ad7713751",
+          "players": "next_p_3f4ab6 - Sealed computer 1",
+          "state": "Finished",
+          "result": "Player next_p_3f4ab6 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "85e6debb-6d35-4bc7-b29f-be7ecfb5817e",
+          "gameId": "dea9b3aa-ecc3-4cc2-bf04-f9296a0c2692",
+          "tableId": "7be2396d-dbc5-4105-9408-0e7ad7713751",
+          "players": "next_p_3f4ab6 - Sealed computer 1",
+          "state": "Finished",
+          "result": "Player Sealed computer 1 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "85e6debb-6d35-4bc7-b29f-be7ecfb5817e",
+          "gameId": "744cc448-943c-4246-bd48-83994afdf5c8",
+          "tableId": "7be2396d-dbc5-4105-9408-0e7ad7713751",
+          "players": "next_p_3f4ab6 - Sealed computer 1",
+          "state": "Finished",
+          "result": "Player Sealed computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "b9b62bc7-011b-4efa-b862-ce8b247813dc",
+          "gameId": "7b72d29c-332e-4ab4-8a8f-71f2bce2620e",
+          "tableId": "84799448-c74c-4640-aa8c-2539984482ee",
+          "players": "Sealed computer 2 - Sealed computer 1",
+          "state": "Finished",
+          "result": "Player Sealed computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "b9b62bc7-011b-4efa-b862-ce8b247813dc",
+          "gameId": "d10f107d-591c-49d4-9303-e6af3ca0d327",
+          "tableId": "84799448-c74c-4640-aa8c-2539984482ee",
+          "players": "Sealed computer 1 - Sealed computer 2",
+          "state": "Finished",
+          "result": "Player Sealed computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "a4e472a1-546c-44e5-b169-38152d31ecf3",
+          "gameId": "1cc61b6a-206c-4172-a7e4-f0e779efe23a",
+          "tableId": "cbf1d6ff-8a3b-4500-8a6d-a8bf5864dd21",
+          "players": "Sealed computer 3 - next_p_3f4ab6",
+          "state": "Finished",
+          "result": "Player Sealed computer 3 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "a4e472a1-546c-44e5-b169-38152d31ecf3",
+          "gameId": "dacbb13b-df28-4e3a-a00f-1c18740e7dcd",
+          "tableId": "cbf1d6ff-8a3b-4500-8a6d-a8bf5864dd21",
+          "players": "next_p_3f4ab6 - Sealed computer 3",
+          "state": "Finished",
+          "result": "Player Sealed computer 3 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Soul Warden",
+        "Howling Banshee",
+        "Gravedigger",
+        "Griffin Sentinel",
+        "Mesa Enchantress",
+        "Serra Angel",
+        "White Knight",
+        "Gorgon Flail",
+        "Illusionary Servant",
+        "Ajani Goldmane",
+        "Horned Turtle",
+        "Hive Mind"
+      ],
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.6.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    },
+    {
+      "started": "2026-12-05T21:44:19.308Z",
+      "finished": "2026-12-05T21:45:56.217Z",
+      "product": "m15-six",
+      "entrants": 2,
+      "rounds": 1,
+      "scheduledRounds": 1,
+      "nativeEventId": "d6f9a09d-a774-4488-98b1-822a1b965b17",
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-05T21:45:54.98+00:00",
+      "poolCards": 90,
+      "printingGroups": 79,
+      "poolFingerprint": "e6d516fad1fad48b8f04e2a309923dd704bd0dea0b3c8c8cd6150a1f42907d81",
+      "humanMatches": 1,
+      "humanGames": 2,
+      "allNativeEventMatches": 1,
+      "allNativeEventGames": 2,
+      "decisions": 311,
+      "categories": {
+        "target": 2,
+        "question": 3,
+        "priority": 215,
+        "mana": 56,
+        "attackers": 29,
+        "blockers": 6
+      },
+      "combatDeselection": {
+        "gameId": "e4e916f5-0115-43c8-bd2a-905df52b6e2a",
+        "turn": 7,
+        "action": "Remove attacker: Squid Token"
+      },
+      "rejectedDeclarations": [],
+      "sideboards": 1,
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "standings": [
+        {
+          "name": "Sealed computer 1",
+          "state": "Finished (Winner)",
+          "points": 3,
+          "results": "R1 next_p_91d0b7 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "next_p_91d0b7",
+          "state": "Finished",
+          "points": 0,
+          "results": "R1 Sealed computer 1 [0-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "70f35aa3-9de6-4afc-a1b2-261ec28f1b96",
+          "gameId": "e4e916f5-0115-43c8-bd2a-905df52b6e2a",
+          "tableId": "521cde3f-90b2-4e89-831c-148bfc10d6a7",
+          "players": "Sealed computer 1 - next_p_91d0b7",
+          "state": "Finished",
+          "result": "Player Sealed computer 1 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "70f35aa3-9de6-4afc-a1b2-261ec28f1b96",
+          "gameId": "74e292d2-c45e-4b8f-92db-d4c1e4fa2de1",
+          "tableId": "521cde3f-90b2-4e89-831c-148bfc10d6a7",
+          "players": "next_p_91d0b7 - Sealed computer 1",
+          "state": "Finished",
+          "result": "Player Sealed computer 1 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Gargoyle Sentinel",
+        "Netcaster Spider",
+        "Burning Anger",
+        "Staff of the Death Magus",
+        "Torch Fiend",
+        "Goblin Kaboomist",
+        "Land Mine",
+        "Kird Chieftain"
+      ],
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.6.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    }
+  ],
+  "totals": {
+    "completeEvents": 3,
+    "humanMatches": 4,
+    "humanGames": 9,
+    "nativeEventMatches": 6,
+    "nativeEventGames": 13,
+    "gameplayDecisions": 1527
+  },
+  "eventRecovery": {
+    "started": "2026-12-05T21:38:50.724Z",
+    "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+    "completeEvent": false,
+    "checks": [
+      "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+      "Actual protected event API rejects a stale-generation allocation",
+      "Explicit desktop event restoration preserves the living native game/table/player and engine without replaying a submitted action",
+      "A fresh offered game decision works after event-aware restoration",
+      "Acknowledged owned-event closure reports terminated rather than an invented completed event"
+    ],
+    "errors": [],
+    "beforeConstruction": {
+      "event": "b5ac3a61-2e51-45e3-89d3-9b5c7ae1e32e",
+      "table": "10f276b2-c5df-4196-bd4b-4808bce964e8",
+      "player": "8ea731a6-6e2e-48a6-a311-96c0b743ef19",
+      "session": "28d500f6-a87d-4954-b6a3-eceb9b2b4925",
+      "pool": "4a0d10ef154dcb69aaf3b505991da6eea65424d431e649a4c80172a703ccbf37",
+      "main": 1,
+      "basic": 17,
+      "posts": 0
+    },
+    "beforeGame": {
+      "event": "b5ac3a61-2e51-45e3-89d3-9b5c7ae1e32e",
+      "session": "9632aca4-9c24-43f5-ba18-0bed38db3899",
+      "game": "c2a676f9-b881-4e4b-b1f7-12e4053b3d21",
+      "table": "a55b85b7-eeb4-4749-9ddb-957693f109b8",
+      "player": "8ea731a6-6e2e-48a6-a311-96c0b743ef19",
+      "posts": 6
+    },
+    "passed": true,
+    "finished": "2026-12-05T21:40:43.129Z"
+  },
+  "constructedRegression": {
+    "passed": true,
+    "matches": 6,
+    "games": 13,
+    "decisions": 1438,
+    "formats": [
+      {
+        "format": "Standard",
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 183,
+        "input": "focused button / Enter",
+        "result": "XMage computer 1 [2-0], next_p_1c39bd [0-2]",
+        "categories": {
+          "question": 4,
+          "priority": 136,
+          "mana": 20,
+          "attackers": 14,
+          "target": 5,
+          "blockers": 3,
+          "sideboard": 1
+        }
+      },
+      {
+        "format": "Pioneer",
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 176,
+        "input": "focused button / Enter",
+        "result": "next_p_1c39bd [0-2], XMage computer 1 [2-0]",
+        "categories": {
+          "target": 7,
+          "question": 2,
+          "priority": 137,
+          "mana": 19,
+          "sideboard": 1,
+          "blockers": 3,
+          "ability": 1,
+          "attackers": 6
+        }
+      },
+      {
+        "format": "Modern",
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 272,
+        "input": "focused button / Enter",
+        "result": "XMage computer 1 [2-1], next_p_1c39bd [1-2]",
+        "categories": {
+          "target": 25,
+          "question": 4,
+          "priority": 190,
+          "mana": 27,
+          "attackers": 22,
+          "sideboard": 2,
+          "amount": 2
+        }
+      },
+      {
+        "format": "Legacy",
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 353,
+        "input": "focused button / Enter",
+        "result": "next_p_1c39bd [2-0], XMage computer 1 [0-2]",
+        "categories": {
+          "target": 13,
+          "question": 8,
+          "priority": 234,
+          "mana": 35,
+          "attackers": 54,
+          "blockers": 7,
+          "pile": 1,
+          "sideboard": 1
+        }
+      },
+      {
+        "format": "Vintage",
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 276,
+        "input": "focused button / Enter",
+        "result": "XMage computer 1 [2-0], next_p_1c39bd [0-2]",
+        "categories": {
+          "target": 13,
+          "question": 2,
+          "priority": 204,
+          "ability": 4,
+          "mana": 23,
+          "attackers": 24,
+          "blockers": 2,
+          "sideboard": 1,
+          "amount": 3
+        }
+      },
+      {
+        "format": "Pauper",
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 178,
+        "input": "focused button / Enter",
+        "result": "XMage computer 1 [2-0], next_p_1c39bd [0-2]",
+        "categories": {
+          "question": 6,
+          "priority": 146,
+          "mana": 14,
+          "target": 8,
+          "attackers": 2,
+          "blockers": 1,
+          "sideboard": 1
+        }
+      }
+    ]
+  },
+  "commanderRegression": {
+    "passed": true,
+    "runs": [
+      {
+        "players": 2,
+        "completeGame": true,
+        "decisions": 106,
+        "result": "XMage computer 1 [1-0], next_p_d35b3a [0-1]"
+      },
+      {
+        "players": 4,
+        "completeGame": true,
+        "decisions": 246,
+        "result": "next_p_d35b3a [1-0], XMage computer 1 [0-1], XMage computer 3 [0-1], XMage computer 2 [0-1]"
+      }
+    ]
+  },
+  "lifecycle": {
+    "started": "2026-12-05T22:08:27.980Z",
+    "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+    "checks": [
+      "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+      "35-second idle-lobby regression: no false stream error and no game POSTs",
+      "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+      "Native test controls return 404 even with owned backend authorization; tracing disabled",
+      "New windows and off-origin renderer requests blocked",
+      "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+      "Normal window close releases all five fixed ports and removes its own native credential",
+      "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+    ],
+    "errors": [],
+    "screenshots": "Gameplay screenshots recorded separately; hidden lifecycle window is not captured",
+    "passed": true,
+    "finished": "2026-12-05T22:09:58.704Z"
+  },
+  "commanderRecovery": {
+    "started": "2026-12-05T21:52:21.901Z",
+    "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+    "format": "Commander",
+    "checks": [
+      "Imported Commander deck starts and plays an engine-offered land through Player Mode",
+      "Same native engine/table/game/player restored with a fresh session and the selected native format; zero replay submissions",
+      "Intentional stale-session and other-seat command attempts are rejected by the actual protected API before native gameplay; no uncertain action is replayed",
+      "A fresh engine-offered decision works through the restored desktop session",
+      "Four-seat 1440x900 desktop has compact command chips, working inspection, native-order panels and opponent collapse without horizontal page overflow"
+    ],
+    "errors": [],
+    "processProof": {
+      "coordinator": "MtgoNext.Desktop.Runtime.exe",
+      "bridgeMarker": true,
+      "bridgeName": "java.exe",
+      "coordinatorParent": 29760,
+      "expectedMain": 29760
+    },
+    "viewport": {
+      "width": 1424,
+      "height": 835,
+      "scrollWidth": 1409,
+      "scrollHeight": 2243,
+      "playerPanels": 4,
+      "commandZones": 4,
+      "commandChipHeights": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "order": [
+        "XMage computer 3",
+        "XMage computer 2",
+        "next_p_e99b03",
+        "XMage computer 1"
+      ]
+    },
+    "screenshot": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\four-player-recovery-desktop.png",
+    "viewportScreenshot": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\four-player-recovery-viewport.png",
+    "before": {
+      "game": "af0678c6-3704-45f5-8bbf-a798afe79366",
+      "table": "05180639-b89f-4bd8-b11f-6856001067c8",
+      "player": "77c9b0bd-1a98-44b9-9356-f512afbd2423",
+      "session": "dbc89c31-2e95-474c-84b3-bfa103a84539"
+    },
+    "recovered": {
+      "table": "05180639-b89f-4bd8-b11f-6856001067c8",
+      "format": "Commander",
+      "status": "playing"
+    },
+    "passed": true,
+    "finished": "2026-12-05T21:53:31.170Z"
+  },
+  "upgrade": {
+    "started": "2026-12-05T21:53:31.395Z",
+    "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+    "checks": [
+      "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+      "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+      "Preserved mock replay works through the actual portable UI"
+    ],
+    "errors": [],
+    "decksPreserved": 3,
+    "gameplayPosts": 0,
+    "passed": true,
+    "inventoryRowsPreserved": 58,
+    "rawDeckRecordsPreserved": 3,
+    "finished": "2026-12-05T21:54:03.382Z"
+  },
+  "normalLaunch": {
+    "started": "2026-12-05T21:54:03.428Z",
+    "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+    "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Sealed Extracted\\c34ec947\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ],
+    "ready": {
+      "at": "2026-12-05T21:54:30.656Z",
+      "stage": "ready"
+    },
+    "mainPid": 77172,
+    "qaFlags": false,
+    "debuggingFlags": false,
+    "developerToolsInPath": false,
+    "passed": true,
+    "finished": "2026-12-05T21:54:36.028Z"
+  },
+  "validation": {
+    "dotnetTests": 92,
+    "frontendTests": 67,
+    "nativeCheckPrograms": [
+      "ProjectionChecks",
+      "ProtocolChecks",
+      "NativeDecisionChecks",
+      "AmountChecks",
+      "SerializationChecks",
+      "FramePolicyChecks",
+      "MatchChecks",
+      "RecoveryChecks",
+      "SelectionChecks",
+      "TraceChecks",
+      "CommanderChecks",
+      "LimitedChecks"
+    ],
+    "angularInitialBytes": 318579,
+    "serialRunner": {
+      "started": "2026-12-05T22:05:32.013Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "steps": [
+        {
+          "name": "sealed-recovery",
+          "started": "2026-12-05T21:38:50.513Z",
+          "finished": "2026-12-05T21:40:47.151Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-38-50-723Z\\report.json",
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-38-50-723Z"
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "sealed-m10-two",
+          "started": "2026-12-05T21:55:00.477Z",
+          "finished": "2026-12-05T21:56:33.330Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "sealed-m10-four",
+          "started": "2026-12-05T21:41:40.379Z",
+          "finished": "2026-12-05T21:44:19.098Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "sealed-m15-two",
+          "started": "2026-12-05T21:44:19.099Z",
+          "finished": "2026-12-05T21:46:00.250Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "constructed",
+          "started": "2026-12-05T22:05:32.028Z",
+          "finished": "2026-12-05T22:08:27.722Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T22-05-32-236Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T22-05-32-236Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "commander",
+          "started": "2026-12-05T21:49:55.052Z",
+          "finished": "2026-12-05T21:52:21.472Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T22:08:27.734Z",
+          "finished": "2026-12-05T22:09:58.741Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T22-05-32-236Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T22-05-32-236Z\\lifecycle-2026-12-05T22-08-27-980Z.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "commander-recovery",
+          "started": "2026-12-05T21:52:21.690Z",
+          "finished": "2026-12-05T21:53:31.183Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\recovery-2026-12-05T21-52-21-901Z.json"
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T21:53:31.183Z",
+          "finished": "2026-12-05T21:54:03.393Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\delivery-preserve\\2026-12-05T20-43-44-840Z\\upgrade-result.json"
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        },
+        {
+          "name": "ordinary-launch",
+          "started": "2026-12-05T21:54:03.393Z",
+          "finished": "2026-12-05T21:54:36.038Z",
+          "exitCode": 0,
+          "evidence": {
+            "started": "2026-12-05T21:54:03.428Z",
+            "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+            "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Sealed Extracted\\c34ec947\\MTGO Next-win32-x64\\MTGO Next.exe",
+            "checks": [
+              "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+              "All five service ports are ready and bound exclusively to loopback",
+              "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+            ],
+            "ready": {
+              "at": "2026-12-05T21:54:30.656Z",
+              "stage": "ready"
+            },
+            "mainPid": 77172,
+            "qaFlags": false,
+            "debuggingFlags": false,
+            "developerToolsInPath": false,
+            "passed": true,
+            "finished": "2026-12-05T21:54:36.028Z"
+          },
+          "reusedFrom": "2026-12-05T21:55:00.475Z"
+        }
+      ],
+      "finished": "2026-12-05T22:09:58.743Z",
+      "passed": true
+    }
+  },
+  "independentAttempts": [
+    {
+      "started": "2026-12-05T20:47:18.904Z",
+      "archiveSha256": "5fbe38dc60851c3fa8e8d3c8bed9fef8e1ba05b7647d521da04d99f4c183d349",
+      "product": "m10-six",
+      "entrants": 2,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 383,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T20:51:59.582Z",
+      "archiveSha256": "5fbe38dc60851c3fa8e8d3c8bed9fef8e1ba05b7647d521da04d99f4c183d349",
+      "product": "m10-six",
+      "entrants": 4,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 525,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T20:56:50.060Z",
+      "archiveSha256": "5fbe38dc60851c3fa8e8d3c8bed9fef8e1ba05b7647d521da04d99f4c183d349",
+      "product": "m15-six",
+      "entrants": 2,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 290,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T21:18:43.649Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "product": "m10-six",
+      "entrants": 2,
+      "passed": false,
+      "completeEvent": false,
+      "decisions": 2600,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: A native event must actually complete\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/sealed-player.mjs:54:22"
+    },
+    {
+      "started": "2026-12-05T21:21:33.467Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "product": "m10-six",
+      "entrants": 4,
+      "passed": false,
+      "completeEvent": false,
+      "decisions": 2600,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: A native event must actually complete\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/sealed-player.mjs:54:22"
+    },
+    {
+      "started": "2026-12-05T21:24:17.248Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "product": "m15-six",
+      "entrants": 2,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 446,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T21:40:47.365Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "product": "m10-six",
+      "entrants": 2,
+      "passed": false,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists"
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /40|at least|minimum/i. Input:\n\n'XMage rejected the Limited deck. Check the native construction requirements.'\n\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/sealed-player.mjs:31:121"
+    },
+    {
+      "started": "2026-12-05T21:41:40.596Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "product": "m10-six",
+      "entrants": 4,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 840,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T21:44:19.308Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "product": "m15-six",
+      "entrants": 2,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 311,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T21:55:00.690Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "product": "m10-six",
+      "entrants": 2,
+      "passed": true,
+      "completeEvent": true,
+      "decisions": 376,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T20:04:05.011Z",
+      "archiveSha256": null,
+      "product": null,
+      "entrants": null,
+      "passed": true,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [
+        "Native Sealed event produces an owned 90-card pool",
+        "Pool over-allocation rejected before native submission",
+        "Other-seat allocation rejected",
+        "Native Limited validator rejects the empty deck",
+        "Explicit event save, basic-land addition and native-valid submission start a tournament submatch"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T21:00:28.874Z",
+      "archiveSha256": "5fbe38dc60851c3fa8e8d3c8bed9fef8e1ba05b7647d521da04d99f4c183d349",
+      "product": null,
+      "entrants": null,
+      "passed": false,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [],
+      "error": "Error: Native event did not restore: undefined undefined\n    at current (file:///C:/Users/xerio/mtgo2.0/spikes/xmage/sealed-recovery.mjs:9:217)\n    at async file:///C:/Users/xerio/mtgo2.0/spikes/xmage/sealed-recovery.mjs:21:2"
+    },
+    {
+      "started": "2026-12-05T21:10:04.993Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "product": null,
+      "entrants": null,
+      "passed": false,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [
+        "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+        "Actual protected event API rejects a stale-generation allocation"
+      ],
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Full snapshot', exact: true })\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\sealed-recovery.mjs:26:332"
+    },
+    {
+      "started": "2026-12-05T21:12:56.551Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "product": null,
+      "entrants": null,
+      "passed": false,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [
+        "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+        "Actual protected event API rejects a stale-generation allocation",
+        "Explicit desktop event restoration preserves the living native game/table/player and engine without replaying a submitted action",
+        "A fresh offered game decision works after event-aware restoration"
+      ],
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- undefined\n\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/sealed-recovery.mjs:28:228"
+    },
+    {
+      "started": "2026-12-05T21:16:58.857Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "product": null,
+      "entrants": null,
+      "passed": true,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [
+        "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+        "Actual protected event API rejects a stale-generation allocation",
+        "Explicit desktop event restoration preserves the living native game/table/player and engine without replaying a submitted action",
+        "A fresh offered game decision works after event-aware restoration",
+        "Acknowledged owned-event closure reports terminated rather than an invented completed event"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T21:38:50.724Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "product": null,
+      "entrants": null,
+      "passed": true,
+      "completeEvent": false,
+      "decisions": 0,
+      "checks": [
+        "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+        "Actual protected event API rejects a stale-generation allocation",
+        "Explicit desktop event restoration preserves the living native game/table/player and engine without replaying a submitted action",
+        "A fresh offered game decision works after event-aware restoration",
+        "Acknowledged owned-event closure reports terminated rather than an invented completed event"
+      ],
+      "error": null
+    }
+  ],
+  "limits": [
+    "Partial Sealed Swiss support; M10/M15 native six-booster products, local two/four entrants, one human and native computers",
+    "M15 four-entrant Cartesian combination not independently certified unless separately recorded",
+    "Exact paper booster collation, arbitrary sets, Sealed Elimination, Draft, Cube and remote human registration unavailable/unverified",
+    "Native match sideboarding retains deadline and engine auto-completion/submission at expiry; initial construction is unlimited via the pinned correction",
+    "Cold app/engine closure and current desktop API-process failure cannot resume the event from cached pools",
+    "Separate X-mana callback and user-request dialogs retain prior coverage limits; no every-card certification",
+    "Original placeholders; future artwork cache, playmats, compact Commander/animation/panel/reduced-motion roadmap retained",
+    "Intermittent automated input receipt waits occurred with pointer and keyboard activation; exact cause unproven; final background-isolated constructed checks and pointer-driven Sealed checks passed",
+    "Unsigned local build; no clean-Windows-VM, signing, public-redistribution or human-usability certification",
+    "No multi-hour soak, official MTGO connection, push or public publication"
+  ],
+  "independentRunnerAttempts": [
+    {
+      "started": "2026-12-05T21:16:58.631Z",
+      "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+      "steps": [
+        {
+          "name": "sealed-recovery",
+          "started": "2026-12-05T21:16:58.632Z",
+          "finished": "2026-12-05T21:18:43.434Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-16-58-856Z\\report.json",
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-16-58-856Z"
+          }
+        },
+        {
+          "name": "sealed-m10-two",
+          "started": "2026-12-05T21:18:43.434Z",
+          "finished": "2026-12-05T21:21:33.245Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-18-43-648Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-18-43-648Z\\report.json",
+            "passed": false
+          }
+        },
+        {
+          "name": "sealed-m10-four",
+          "started": "2026-12-05T21:21:33.246Z",
+          "finished": "2026-12-05T21:24:17.031Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-21-33-467Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-21-33-467Z\\report.json",
+            "passed": false
+          }
+        },
+        {
+          "name": "sealed-m15-two",
+          "started": "2026-12-05T21:24:17.032Z",
+          "finished": "2026-12-05T21:26:02.280Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-24-17-247Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-24-17-247Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "constructed",
+          "started": "2026-12-05T21:26:02.281Z",
+          "finished": "2026-12-05T21:28:19.152Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T21-26-02-496Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T21-26-02-496Z\\report.json",
+            "passed": false
+          }
+        },
+        {
+          "name": "commander",
+          "started": "2026-12-05T21:28:19.153Z",
+          "finished": "2026-12-05T21:30:35.631Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-28-19-375Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-28-19-375Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T21:30:35.631Z",
+          "finished": "2026-12-05T21:30:35.859Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T19-05-51-598Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T19-05-51-598Z\\lifecycle-2026-12-05T19-15-55-919Z.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "commander-recovery",
+          "started": "2026-12-05T21:30:35.859Z",
+          "finished": "2026-12-05T21:31:56.265Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-28-19-375Z\\recovery-2026-12-05T21-30-36-110Z.json"
+          }
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T21:31:56.265Z",
+          "finished": "2026-12-05T21:32:28.865Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\delivery-preserve\\2026-12-05T20-43-44-840Z\\upgrade-result.json"
+          }
+        },
+        {
+          "name": "ordinary-launch",
+          "started": "2026-12-05T21:32:28.865Z",
+          "finished": "2026-12-05T21:33:04.229Z",
+          "exitCode": 0,
+          "evidence": {
+            "started": "2026-12-05T21:32:28.903Z",
+            "archiveSha256": "83710c3d8fe53d9711ecb0df8de83348a1913b99966a145ff634cf1a6381e73a",
+            "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Sealed Extracted\\2939f3fd\\MTGO Next-win32-x64\\MTGO Next.exe",
+            "checks": [
+              "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+              "All five service ports are ready and bound exclusively to loopback",
+              "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+            ],
+            "ready": {
+              "at": "2026-12-05T21:32:58.476Z",
+              "stage": "ready"
+            },
+            "mainPid": 53324,
+            "qaFlags": false,
+            "debuggingFlags": false,
+            "developerToolsInPath": false,
+            "passed": true,
+            "finished": "2026-12-05T21:33:04.221Z"
+          }
+        }
+      ],
+      "finished": "2026-12-05T21:33:04.230Z",
+      "passed": false
+    },
+    {
+      "started": "2026-12-05T21:38:50.511Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "steps": [
+        {
+          "name": "sealed-recovery",
+          "started": "2026-12-05T21:38:50.513Z",
+          "finished": "2026-12-05T21:40:47.151Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-38-50-723Z\\report.json",
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-38-50-723Z"
+          }
+        },
+        {
+          "name": "sealed-m10-two",
+          "started": "2026-12-05T21:40:47.152Z",
+          "finished": "2026-12-05T21:41:40.379Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-40-47-364Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-40-47-364Z\\report.json",
+            "passed": false
+          }
+        },
+        {
+          "name": "sealed-m10-four",
+          "started": "2026-12-05T21:41:40.379Z",
+          "finished": "2026-12-05T21:44:19.098Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "sealed-m15-two",
+          "started": "2026-12-05T21:44:19.099Z",
+          "finished": "2026-12-05T21:46:00.250Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "constructed",
+          "started": "2026-12-05T21:46:00.251Z",
+          "finished": "2026-12-05T21:49:55.051Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T21-46-00-459Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T21-46-00-459Z\\report.json",
+            "passed": false
+          }
+        },
+        {
+          "name": "commander",
+          "started": "2026-12-05T21:49:55.052Z",
+          "finished": "2026-12-05T21:52:21.472Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T21:52:21.472Z",
+          "finished": "2026-12-05T21:52:21.689Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T19-05-51-598Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T19-05-51-598Z\\lifecycle-2026-12-05T19-15-55-919Z.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "commander-recovery",
+          "started": "2026-12-05T21:52:21.690Z",
+          "finished": "2026-12-05T21:53:31.183Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\recovery-2026-12-05T21-52-21-901Z.json"
+          }
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T21:53:31.183Z",
+          "finished": "2026-12-05T21:54:03.393Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\delivery-preserve\\2026-12-05T20-43-44-840Z\\upgrade-result.json"
+          }
+        },
+        {
+          "name": "ordinary-launch",
+          "started": "2026-12-05T21:54:03.393Z",
+          "finished": "2026-12-05T21:54:36.038Z",
+          "exitCode": 0,
+          "evidence": {
+            "started": "2026-12-05T21:54:03.428Z",
+            "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+            "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Sealed Extracted\\c34ec947\\MTGO Next-win32-x64\\MTGO Next.exe",
+            "checks": [
+              "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+              "All five service ports are ready and bound exclusively to loopback",
+              "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+            ],
+            "ready": {
+              "at": "2026-12-05T21:54:30.656Z",
+              "stage": "ready"
+            },
+            "mainPid": 77172,
+            "qaFlags": false,
+            "debuggingFlags": false,
+            "developerToolsInPath": false,
+            "passed": true,
+            "finished": "2026-12-05T21:54:36.028Z"
+          }
+        }
+      ],
+      "finished": "2026-12-05T21:54:36.038Z",
+      "passed": false
+    },
+    {
+      "started": "2026-12-05T21:55:00.475Z",
+      "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+      "steps": [
+        {
+          "name": "sealed-recovery",
+          "started": "2026-12-05T21:38:50.513Z",
+          "finished": "2026-12-05T21:40:47.151Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-38-50-723Z\\report.json",
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-05T21-38-50-723Z"
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        },
+        {
+          "name": "sealed-m10-two",
+          "started": "2026-12-05T21:55:00.477Z",
+          "finished": "2026-12-05T21:56:33.330Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-55-00-689Z\\report.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "sealed-m10-four",
+          "started": "2026-12-05T21:41:40.379Z",
+          "finished": "2026-12-05T21:44:19.098Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-41-40-595Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        },
+        {
+          "name": "sealed-m15-two",
+          "started": "2026-12-05T21:44:19.099Z",
+          "finished": "2026-12-05T21:46:00.250Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-05T21-44-19-307Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        },
+        {
+          "name": "constructed",
+          "started": "2026-12-05T21:56:33.341Z",
+          "finished": "2026-12-05T21:59:54.604Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T21-56-33-550Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T21-56-33-550Z\\report.json",
+            "passed": false
+          }
+        },
+        {
+          "name": "commander",
+          "started": "2026-12-05T21:49:55.052Z",
+          "finished": "2026-12-05T21:52:21.472Z",
+          "exitCode": 0,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\report.json",
+            "passed": true
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T21:59:54.618Z",
+          "finished": "2026-12-05T21:59:54.873Z",
+          "exitCode": 1,
+          "evidence": {
+            "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T19-05-51-598Z",
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-05T19-05-51-598Z\\lifecycle-2026-12-05T19-15-55-919Z.json",
+            "passed": true
+          }
+        },
+        {
+          "name": "commander-recovery",
+          "started": "2026-12-05T21:52:21.690Z",
+          "finished": "2026-12-05T21:53:31.183Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T21-49-55-260Z\\recovery-2026-12-05T21-52-21-901Z.json"
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T21:53:31.183Z",
+          "finished": "2026-12-05T21:54:03.393Z",
+          "exitCode": 0,
+          "evidence": {
+            "passed": true,
+            "result": "C:\\Users\\xerio\\mtgo2.0\\.local\\delivery-preserve\\2026-12-05T20-43-44-840Z\\upgrade-result.json"
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        },
+        {
+          "name": "ordinary-launch",
+          "started": "2026-12-05T21:54:03.393Z",
+          "finished": "2026-12-05T21:54:36.038Z",
+          "exitCode": 0,
+          "evidence": {
+            "started": "2026-12-05T21:54:03.428Z",
+            "archiveSha256": "31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd",
+            "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Sealed Extracted\\c34ec947\\MTGO Next-win32-x64\\MTGO Next.exe",
+            "checks": [
+              "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+              "All five service ports are ready and bound exclusively to loopback",
+              "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+            ],
+            "ready": {
+              "at": "2026-12-05T21:54:30.656Z",
+              "stage": "ready"
+            },
+            "mainPid": 77172,
+            "qaFlags": false,
+            "debuggingFlags": false,
+            "developerToolsInPath": false,
+            "passed": true,
+            "finished": "2026-12-05T21:54:36.028Z"
+          },
+          "reusedFrom": "2026-12-05T21:38:50.511Z"
+        }
+      ],
+      "finished": "2026-12-05T21:59:54.875Z",
+      "passed": false
+    }
+  ]
+}

@@ -24,12 +24,13 @@ import {
 import {GameCard} from './game-card';
 import {DecisionGroups} from './decision-groups';
 import {EngineLibrary} from './engine-library';
+import {LimitedEventComponent} from './limited-event';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,GameCard,DecisionGroups,EngineLibrary],
+  imports: [FormsModule,GameCard,DecisionGroups,EngineLibrary,LimitedEventComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
@@ -47,7 +48,11 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   ];
   readonly tab = signal("Overview");
   readonly libraryOpened=signal(false);
-  navigate(tab:string){this.tab.set(tab);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
+  readonly limitedOpened=signal(false);
+  readonly limitedStatus=signal('idle');
+  navigate(tab:string){this.tab.set(tab);if(tab==='Events')this.limitedOpened.set(true);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
+  async enableLimited(){await this.selectEngine('xmage');this.navigate('Events');}
+  async openLimitedGame(){this.navigate('Match');await this.refreshMatch();await this.synchronize();}
   async librarySaved(id:string){this.selectedDeck.set(id);await this.loadLibrary();}
   readonly state = signal<Snapshot | null>(null);
   readonly cards = signal<CollectionCard[]>([]);
@@ -302,6 +307,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       if (current?.engine && next.engine && current.engine.sessionId !== session) this.retiredEngineSessions.add(current.engine.sessionId);
       if(current?.engine&&next.engine&&current.engine.sessionId===session&&current.gameId!==next.gameId)this.retiredEngineGames.add(session+'/'+current.gameId);
       if(next.engine?.match){
+        if(next.engine.match.format==='Limited'&&next.engine.match.status==='sideboarding'&&(current?.engine?.match?.status!=='sideboarding'||current.engine.sessionId!==session))this.navigate('Events');
         if(!this.match()||next.engine.match.revision>=this.match()!.revision)this.match.set(next.engine.match);
         if(current?.gameId!==next.gameId)this.concedeConfirmed.set(false);
         if(next.engine.decision?.category==='sideboard'&&current?.engine?.decision?.id!==next.engine.decision.id)
@@ -456,7 +462,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     if(this.engine()!=='xmage'||!this.match()?.enabled||this.matchPolling)return;this.matchPolling=true;
     try{const info=await this.request<MatchInfo>('/xmage/match'),previous=this.match();if(info.sessionId!==previous?.sessionId){
       this.connected.set(false);this.matchAvailable.set(false);
-      if(info.recovery&&info.recovery.fromSessionId===previous?.sessionId&&info.tableId===previous?.tableId){
+      if(info.recovery&&info.recovery.fromSessionId===previous?.sessionId&&(info.tableId===previous?.tableId||(info.format==='Limited'&&info.eventId&&info.eventId===previous?.eventId))){
         if(info.recovery.stage==='restored'){await this.selectEngine('xmage');this.notice.set(info.recovery.hadUncertainSubmission?'Session restored. An earlier submission had an uncertain outcome; only the current engine decision is available.':'Session restored. Current engine state and decisions are ready.');}
         else this.notice.set(info.recovery.error??'Restoring the original match. Earlier controls are disabled.');
       }else this.notice.set('Engine bridge changed. Select XMage again to bind the new session.');return;

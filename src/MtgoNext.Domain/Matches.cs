@@ -7,7 +7,7 @@ public record MatchInfo(bool Enabled,string SessionId,long Revision,string Statu
  ImmutableArray<string> Opponents,string? TableId,int GameNumber,ImmutableArray<string> GameIds,string? Result,
  string? LastGameResult,Guid? DeckId,long DeckRevision,string? Error,ImmutableArray<MatchScore> Scores,
  ImmutableArray<MatchGameResult> Games,ImmutableArray<SideboardRow> Sideboard,string? StartCommandId=null,bool ControlPending=false,
- RecoveryInfo? Recovery=null,string? ViewerPlayerId=null,string? SideboardDecisionId=null,bool CanRecover=false,string Format="Modern",int PlayerCount=2,string GameType="Two Player Duel");
+ RecoveryInfo? Recovery=null,string? ViewerPlayerId=null,string? SideboardDecisionId=null,bool CanRecover=false,string Format="Modern",int PlayerCount=2,string GameType="Two Player Duel",string? EventId=null);
 public record RecoveryInfo(string Stage,string? FromSessionId,bool HadUncertainSubmission,string? Error);
 public record EngineRecoveryRequest(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,string DecisionId,long ExpectedSequence);
 public record EngineRecoveryResult(bool Accepted,string? Error);

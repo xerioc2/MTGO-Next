@@ -208,6 +208,12 @@ describe("application interaction contract", () => {
     expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toBe("/api/xmage/commands");
     expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)?.[1]?.body)).engine).toEqual({protocolVersion:1,sessionId:'session',playerId:'you',decisionId:'decision'});
   });
+  it("shows engine feedback as text beside the manual decisions", async () => {
+    const f=await setup(),app=f.componentInstance;app.engine.set('xmage');app.tab.set('Match');
+    app.state.set({...snapshot,engine:{protocolVersion:1,sessionId:'session',playerId:'you',decision:null,submission:null,notice:'Cannot attack alone <img src=x onerror=alert(1)>'}});
+    f.detectChanges();const message=f.nativeElement.querySelector('[aria-label="Engine message"]');
+    expect(message.textContent).toContain('Cannot attack alone');expect(message.querySelector('img')).toBeNull();
+  });
   it("merges a moved sideboard entry with its existing mainboard entry", async () => {
     const f = await setup();
     const app = f.componentInstance;

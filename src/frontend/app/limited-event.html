@@ -1,0 +1,58 @@
+<div class="eyebrow">PLAY / LIMITED</div><h1>Sealed events</h1>
+<p class="limited-intro">Open native boosters, build from your own pool, and play a real event against XMage computers. Your pool is separate from saved decks and inventory.</p>
+@if(error()){<p class="limited-error" role="alert">{{error()}}</p>}@if(event()?.error){<p class="limited-error" role="alert">{{event()?.error}}</p>}@if(note()){<p class="limited-note" role="status">{{note()}}</p>}
+@if(event();as s){
+ <section class="event-overview" aria-label="Sealed event status">
+  <div><h2>{{s.eventId?'Current Sealed event':'Start a local Sealed event'}}</h2><p><b>{{s.status}}</b> @if(s.nativeState){· {{s.nativeState}}} @if(s.eventId){· {{s.playerCount}} entrants · {{s.roundCount}} scheduled rounds}</p></div>
+  <button (click)="refresh()" [disabled]="busy()">Refresh event</button>
+  @if(!active()){
+   <div class="event-start">
+    <label>Sealed product<select aria-label="Sealed product" [ngModel]="configuration()" (ngModelChange)="configuration.set($event)" [disabled]="busy()">@for(config of s.configurations;track config.id){<option [value]="config.id">{{config.name}}</option>}</select></label>
+    <label>Sealed opponents<select aria-label="Sealed opponents" [ngModel]="players()" (ngModelChange)="players.set(+$event)" [disabled]="busy()">@for(count of selectedConfiguration()?.playerCounts??[];track count){<option [ngValue]="count">{{count-1}} native {{count===2?'computer':'computers'}} · {{count===2?1:2}} rounds</option>}</select></label>
+    <button class="primary" (click)="command('start')" [disabled]="busy()||!connected()||!configuration()||!s.configurations.length">Start Sealed event</button>
+   </div>
+   @if(selectedConfiguration();as config){<p>{{config.boosters}} boosters per entrant · Native Limited minimum: {{config.minimumDeckSize}} cards. {{config.collation}}.</p>}
+  }@else{
+   @if(s.status==='playing'){<button class="primary" (click)="play.emit()">Open current Sealed game</button>}
+   <p>Keep MTGO Next open to retain this event. Closing the application stops its local engine; a saved pool cannot resume that tournament.</p>
+   @if(s.phase&&s.decisionId){<p>{{s.phase==='sideboard'?'Sideboard for the next game':'Construct your deck'}} · {{s.timeRemaining===0?'No construction timer':s.timeRemaining+' seconds reported by the native server'}}</p>}
+   <div class="event-close"><label><input type="checkbox" aria-label="Confirm ending Sealed event" [ngModel]="closeConfirmed()" (ngModelChange)="closeConfirmed.set($event)" /> End this event</label><button (click)="command('close')" [disabled]="!closeConfirmed()||busy()||s.pending||!connected()">Close Sealed event</button><button (click)="command('recover')" [disabled]="busy()||s.pending||!connected()||!s.eventId">Restore event session</button></div>
+  }
+  @if(s.recovery==='restored'){<p role="status">Event session restored from the living engine. Earlier controls are no longer valid; no player action was replayed.</p>}
+ </section>
+ @if(s.pool.length){
+  <div class="limited-editor" [attr.data-event-id]="s.eventId" [attr.data-pool-fingerprint]="s.poolFingerprint">
+   <section class="pool-browser" aria-label="Your Sealed pool">
+    <h2>Your pool · {{total()}} cards</h2>
+    <div class="pool-filters">
+     <label>Search pool<input aria-label="Search Sealed pool" [ngModel]="query()" (ngModelChange)="query.set($event)" /></label>
+     <label>Color<select aria-label="Sealed pool color" [ngModel]="color()" (ngModelChange)="color.set($event)"><option value="">All colors</option><option value="W">White</option><option value="U">Blue</option><option value="B">Black</option><option value="R">Red</option><option value="G">Green</option><option value="C">Colorless</option></select></label>
+     <label>Type<select aria-label="Sealed pool type" [ngModel]="type()" (ngModelChange)="type.set($event)"><option value="">All types</option>@for(value of ['creature','instant','sorcery','artifact','enchantment','planeswalker','land'];track value){<option [value]="value">{{value}}</option>}</select></label>
+     <label>Rarity<select aria-label="Sealed pool rarity" [ngModel]="rarity()" (ngModelChange)="rarity.set($event)"><option value="">All rarities</option>@for(value of ['common','uncommon','rare','mythic','land'];track value){<option [value]="value">{{value}}</option>}</select></label>
+     <label>Mana value<select aria-label="Sealed pool mana value" [ngModel]="mana()" (ngModelChange)="mana.set($event)"><option value="">Any</option>@for(value of ['0','1','2','3','4','5','6','7+'];track value){<option [value]="value">{{value}}</option>}</select></label>
+     <label>Sort<select aria-label="Sealed pool sort" [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="mana">Mana value</option><option value="name">Name</option><option value="rarity">Rarity</option></select></label>
+    </div>
+    <p>{{filtered().length}} printings shown · Click a card to inspect its native rules.</p>
+    <div class="pool-grid">@for(card of filtered();track card.id){
+     <article class="pool-card" [attr.data-pool-card-id]="card.id" [class.in-deck]="main()[card.id]>0">
+      <button class="pool-inspect" (click)="inspected.set(card)" [attr.aria-label]="'Inspect pool card '+card.name"><small>{{card.manaCost||'—'}} · {{card.rarity}}</small><strong>{{card.name}}</strong><span>{{card.typeLine}}</span><small>{{card.set}} {{card.number}} · {{card.quantity}} in pool</small></button>
+      <div class="allocation-controls"><button (click)="quantity(card,(main()[card.id])-1)" [disabled]="!editable()||!(main()[card.id]>0)" [attr.aria-label]="'Remove '+card.name+' from Limited deck'">−</button><label>Main<input type="number" [min]="0" [max]="card.quantity" [ngModel]="main()[card.id]" (ngModelChange)="quantity(card,$event)" [disabled]="!editable()" [attr.aria-label]="'Limited main quantity '+card.id" /></label><button (click)="quantity(card,(main()[card.id])+1)" [disabled]="!editable()||(main()[card.id])>=card.quantity" [attr.aria-label]="'Add '+card.name+' to Limited deck'">+</button></div>
+      <small>Sideboard {{card.quantity-(main()[card.id])}}</small>
+     </article>
+    }</div>
+   </section>
+   <aside class="limited-deck" aria-label="Limited deck construction">
+    <h2>{{s.phase==='sideboard'?'Sideboard deck':'Your event deck'}}</h2><p class="deck-totals"><b>{{mainCount()}} main</b> · {{sideCount()}} sideboard</p><p>Native minimum {{minimum()}}. XMage validates the submitted deck.</p>
+    <h3>Basic lands</h3><p>Add ordinary basic lands from these native printings.</p><div class="basic-lands">@for(card of s.basics;track card.id){<label>{{card.name}}<input type="number" min="0" max="250" [ngModel]="extra()[card.id]" (ngModelChange)="land(card,$event)" [disabled]="!editable()" [attr.aria-label]="'Added basic '+card.name" /><small>{{card.set}} {{card.number}}</small></label>}</div>
+    <h3>Mana curve · spells</h3><div class="mana-curve">@for(bar of curve();track bar.label){<div><b>{{bar.count}}</b><span [style.height.px]="5+bar.count*5"></span><small>{{bar.label}}</small></div>}</div>
+    <p class="color-stats">@for(value of colorCounts();track value.color){<span>{{value.color}} {{value.count}}</span>}</p>
+    <details><summary>Mainboard cards · {{mainCount()}}</summary>@for(card of mainCards();track card.id){<p><button (click)="inspected.set(card)">{{main()[card.id]}} × {{card.name}}</button></p>}@for(card of s.basics;track card.id){@if(extra()[card.id]>0){<p>{{extra()[card.id]}} × {{card.name}} · added basic</p>}}</details>
+    <details><summary>Sideboard · {{sideCount()}}</summary>@for(card of s.pool;track card.id){@if(card.quantity-(main()[card.id])>0){<p><button (click)="inspected.set(card)">{{card.quantity-(main()[card.id])}} × {{card.name}}</button></p>}}</details>
+    @if(inspected();as card){<section class="pool-inspector" aria-label="Sealed card inspection"><button class="close-inspector" (click)="inspected.set(null)" aria-label="Close Sealed card inspection">×</button><h3>{{card.name}}</h3><p>{{card.manaCost}} · Mana value {{card.manaValue}}</p><p>{{card.typeLine}}</p>@if(card.power!=null){<p>{{card.power}} / {{card.toughness}}</p>}@for(rule of card.rules;track $index){<p>{{rule}}</p>}<small>{{card.set}} {{card.number}} · {{card.rarity}}</small></section>}
+    <div class="limited-actions"><button (click)="command('save')" [disabled]="!editable()">Save event deck progress</button><button class="primary" (click)="command('submit')" [disabled]="!editable()">{{s.phase==='sideboard'?'Validate and confirm Limited sideboard':'Validate and submit Sealed deck'}}</button><small>{{s.pending?'Waiting for XMage':dirty()?'Unsaved event edits':s.submission}}</small></div>
+   </aside>
+  </div>
+ }
+ @if(s.standings.length){<section class="sealed-standings" aria-label="Native Sealed standings"><h2>{{s.endedAt?'Event complete':'Event standings'}}</h2><p>Standings and round results are reported by XMage.</p><table><thead><tr><th>Player</th><th>Points</th><th>State</th><th>Native results</th></tr></thead><tbody>@for(player of s.standings;track player.name){<tr><td>{{player.name}}</td><td>{{player.points}}</td><td>{{player.state}}</td><td>{{player.results}}</td></tr>}</tbody></table>@if(s.games.length){<h3>Native round games</h3>@for(game of s.games;track game.gameId){<p>Round {{game.round}} · {{game.players}} · {{game.state}} · {{game.result}}</p>}}</section>}
+} @else {<p>Connecting to the local event service…</p>}
+<p class="limited-future">Booster Draft and Cube workflows remain planned. This build uses original placeholder artwork.</p>

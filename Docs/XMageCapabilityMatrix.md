@@ -1,6 +1,6 @@
 # XMage native capability matrix
 
-The 0.5.0 portable alpha adds partially supported local two/four-seat Commander alongside two-player Standard, Pioneer, Modern, Legacy, Vintage and Pauper. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; these seven validators have player setup paths. Commander has actual two/four-seat game results; the six constructed formats retain separate complete-match evidence. Other rows remain unavailable, not implicitly enabled by engine support.
+The 0.6.0 portable alpha adds native Sealed Swiss events and an event-scoped Limited editor alongside local two/four-seat Commander and two-player Standard, Pioneer, Modern, Legacy, Vintage and Pauper. All workflows remain partially supported. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; seven saved-deck validators and the Limited event validator have player workflows. Commander has actual two/four-seat game results; the six constructed formats retain separate complete-match evidence. Sealed Swiss has separate complete-event evidence in [SealedValidation](SealedValidation.md); other tournament types remain unavailable.
 
 Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackMethod.java), [ClientCallbackType](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackType.java), [CallbackClientImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/mage/client/remote/CallbackClientImpl.java), [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java). Binary APIs were compiled against pinned 1.4.63-V2 / 2026-11-17 17:59; the distribution's Git SHA remains unknown. The separately inspected source revision is not misrepresented as a verified binary SHA.
 
@@ -8,10 +8,10 @@ Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3
 
 - **Implemented and desktop-validated flow:** extract/launch, select/import a supported deck, native computer opponent, opening hand/mulligan, land/creature/instant, mana, targets, manual priority, combat selections, temporary sideboard and authoritative full-match result. External QA clicks current UI controls; no player automation is shipped.
 - **Partial decision support:** ten generic native decision families have normalized DTOs and validated native responses. Existing modal/trigger/search/replacement/numeric fixtures cover additional variants but do not certify arbitrary cards through Player Mode. The final desktop sweep exercised question, priority, mana, target, amount, ability, choice, triggerOrder, pile, attackers, blockers and sideboard categories. The separately implemented X-mana callback remains unobserved.
-- **Unavailable:** user-request dialogs, remote-human multiplayer, other seat-count/Commander-variant setup, limited pack/pool/build flows, tournaments, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
+- **Unavailable:** user-request dialogs, remote-human multiplayer, other seat-count/Commander-variant setup, Draft/Cube pack/pool flows and other tournament types, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
 - **Catalog and certification:** 94,360 printings / 32,832 implemented native classes across 595 sets are searchable/importable through the desktop library, with original placeholder art. This is metadata coverage, not every-card gameplay certification. Existing sample inventory and saved IDs are preserved. Native validation remains authoritative; unknown printings and unsupported variants are explained. See [library and contracts](MultiFormatAlpha.md).
 
-The complete public machine inventory is [stored beside this report](Validation/XMage-Capabilities-M29-2026-12-05.json). A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
+The current public machine inventory is [stored beside this report](Validation/XMage-Capabilities-M30-2026-12-05.json); the earlier M2.9 inventory remains historical evidence. A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
 
 ## Callback-by-callback audit
 
@@ -23,13 +23,13 @@ The registry classifies all native DIALOG methods using their native type. Ten h
 | SHOW_USERMESSAGE | MESSAGE | partial | Join Table / Submit deck validation notices only; other notices are not a complete notification system. |
 | SERVER_MESSAGE | MESSAGE | unavailable | Server-wide announcements have no client workflow. |
 | JOINED_TABLE | TABLE_CHANGE | unavailable | Table creation/join uses verified session return values; no lobby/table browser. |
-| START_TOURNAMENT | TABLE_CHANGE | unavailable | No tournament setup or navigation. |
-| TOURNAMENT_INIT | TABLE_CHANGE | unavailable | No tournament model; upstream client marks this unused. |
-| TOURNAMENT_UPDATE | UPDATE | unavailable | No tournament model; upstream client marks this unused. |
+| START_TOURNAMENT | TABLE_CHANGE | partial | Owned Sealed root/player binding, native join and event navigation. |
+| TOURNAMENT_INIT | TABLE_CHANGE | partial | Native Sealed event view; callback and read-only polling retain public standings. |
+| TOURNAMENT_UPDATE | UPDATE | partial | Owned tournament view plus native round/result polling; no opponent pools. |
 | TOURNAMENT_OVER | TABLE_CHANGE | unavailable | No tournament completion workflow; upstream client marks this unused. |
 | START_DRAFT | TABLE_CHANGE | unavailable | No draft entry workflow. |
-| SIDEBOARD | TABLE_CHANGE | partial | Constructed pool-conserving editor and submitDeck; limited construction flag pauses. |
-| CONSTRUCT | TABLE_CHANGE | unavailable | No limited pool construction workflow. |
+| SIDEBOARD | TABLE_CHANGE | partial | Existing constructed editor and event-scoped Limited editor with pool/basic conservation and native submitDeck. |
+| CONSTRUCT | TABLE_CHANGE | partial | Human-only native Sealed pool, metadata, manual allocation/basic additions and native validation/submission. |
 | DRAFT_OVER | TABLE_CHANGE | unavailable | No draft completion workflow. |
 | DRAFT_INIT | TABLE_CHANGE | unavailable | No pack projection. |
 | DRAFT_PICK | TABLE_CHANGE | unavailable | No authoritative pick UI/response contract implemented. |
@@ -43,7 +43,7 @@ The registry classifies all native DIALOG methods using their native type. Ten h
 | START_GAME | TABLE_CHANGE | partial | Verifies owned table/player, joins game/chat and preserves a newer restored same-game query. |
 | GAME_INIT | TABLE_CHANGE | partial | Player-specific GameView whitelist; hidden opponent identities excluded. |
 | GAME_UPDATE_AND_INFORM | UPDATE | partial | Player-specific view and bounded sanitized public game feedback. |
-| GAME_INFORM_PERSONAL | MESSAGE | unavailable | Candidate view can update; personal notification content has no complete dedicated handler. |
+| GAME_INFORM_PERSONAL | MESSAGE | partial | Current-game viewer feedback is sanitized, bounded and shown beside the manual controls and in the log. Foreign-game notices are rejected; all message varieties are not individually certified. |
 | GAME_ERROR | MESSAGE | unavailable | Clears controls and reports unsupported/error; raw engine objects are never exposed. |
 | GAME_UPDATE | UPDATE | partial | Full immutable player-specific projection; monotonic view/revision filtering. |
 | GAME_TARGET | DIALOG | partial | Engine-supplied targets, options/card lists and explicit optional/finish/remove controls; UUID/boolean responses. |
@@ -51,7 +51,7 @@ The registry classifies all native DIALOG methods using their native type. Ten h
 | GAME_CHOOSE_PILE | DIALOG | partial | Two native CardsView groups; explicit first/second boolean response. Four Fact or Fiction pile choices exercised in the final packaged Legacy match. |
 | GAME_CHOOSE_CHOICE | DIALOG | partial | Bounded native string choices, including supported modal/multi-choice encodings. |
 | GAME_ASK | DIALOG | partial | Native yes/no offered responses, including mulligan. |
-| GAME_SELECT | DIALOG | partial | Native playable UUIDs and boolean finish/pass, plus native attacker/blocker lists; some category labels still depend on prompt wording. |
+| GAME_SELECT | DIALOG | partial | Native playable UUIDs and boolean finish/pass, native attacker/blocker lists and own declared combat UUIDs for deselection/reassignment. The engine validates all gestures; some category labels still depend on prompt wording. |
 | GAME_PLAY_MANA | DIALOG | partial | Native playable objects, displayed native mana pool and explicit ManaType responses; no independent cost solver. |
 | GAME_PLAY_XMANA | DIALOG | partial | Native mana/object gestures and explicit boolean confirm/cancel are implemented from the verified client contract. Not observed in the final gameplay sweep; X-amount tests do not certify this callback. |
 | GAME_GET_AMOUNT | DIALOG | partial | Native scalar minimum/maximum; validated integer response. |
@@ -62,6 +62,12 @@ The registry classifies all native DIALOG methods using their native type. Ten h
 | REPLAY_INIT | TABLE_CHANGE | unavailable | No replay state lane. |
 | REPLAY_UPDATE | UPDATE | unavailable | No replay view lane. |
 | REPLAY_DONE | TABLE_CHANGE | unavailable | No replay completion workflow. |
+
+## Sealed evidence tiers
+
+M3.0 offers Sealed Swiss using six native M10 or M15 boosters, two entrants/one round or four entrants/two rounds, one manual human and native computers with independent pools/decks. [Executed Sealed results](SealedValidation.md) distinguish complete events from submatches, initialization and intentionally interrupted recovery tests. Elimination, Cube Sealed, Draft, arbitrary products and remote human registration remain unavailable. Native collation is not certified as exact paper product collation.
+
+Initial construction uses a documented, pinned-source one-line null guard for native unlimited time; the original jars and serialization protections remain unchanged. Match sideboarding retains its native deadline. Cold engine/app closure cannot restore an event from a pool cache.
 
 ## Commander evidence tiers
 

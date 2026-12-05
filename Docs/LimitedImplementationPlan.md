@@ -1,6 +1,6 @@
-# Limited: next implementation milestone
+# Limited development plan
 
-Limited remains unavailable in the desktop. This is an implementation plan, not a completed Draft/Sealed/Cube feature. Keep the existing renderer, .NET backend, protected local bridge and manual human decisions. Build one native sealed event to completion before broadening to a draft pod.
+M3.0 implements the native Sealed Swiss event path through the existing portable desktop, including an event-scoped editor and native computers. Actual completed products, entrant counts, matches, games and recovery phases are recorded in [SealedValidation](SealedValidation.md); [integration](SealedIntegration.md) and [architecture](LimitedArchitecture.md) describe the verified boundary. Sealed remains partial, and a selectable native format is not complete coverage. Draft and Cube remain unavailable.
 
 ## Verified pinned interfaces
 
@@ -12,8 +12,8 @@ Binary inspection of the unchanged 1.4.63-V2 runtime verifies `SessionImpl.creat
 
 | Slice | Implementation | Required actual desktop evidence |
 | --- | --- | --- |
-| Sealed event | Add an event provider/context separate from live game snapshots. Create the native sealed tournament, seat a human and supported native computers, receive the owned pool and native construction callback. | Server generates a real pool; only authorized pool cards appear; save/build/submit a native-valid deck; play a complete resulting match. |
-| Limited construction | Extend the existing editor with a match/event-local pool and main/side allocation. Reuse card search/inspection and explicit quantities, with native pool-instance IDs and bounded catalog references. | Pool conservation, native legality rejection, basic-land handling, explicit submit, saved constructed decks unchanged. |
+| Sealed event | Preserve M3.0's separate event provider, native root/subtable bindings, six-booster configurations and native computers; expand each product or event type independently. | Complete native event and standings, including all configured rounds; a pool or one standalone match alone is insufficient. |
+| Limited construction | Reuse the event editor's private printing groups, explicit allocation/basic controls and native validation. Add new native pool policies only after verifying their contracts. | Pool conservation, rejected excess copies, native legality errors, basic-printing identity, explicit save/submit, saved constructed decks unchanged. |
 | Booster draft pod | Create a native draft tournament and join its draft session. Implement `START_DRAFT`, `DRAFT_INIT`, `DRAFT_UPDATE`, `DRAFT_PICK`, `DRAFT_OVER` and subsequent `CONSTRUCT`. | A legal pack pick through a visible control, native passing and subsequent pack, all rounds/picks, pool construction, complete native match. |
 | Cube | Use installed cube metadata and native cube limited options. Add explicit cube selection; defer arbitrary cube upload until its exact native contract/validation is verified. | Known installed cube produces native packs, completes a draft/build/game; names alone never imply support. |
 | Rounds/tournaments | Implement `START_TOURNAMENT`, init/update/over views, pairings, round transitions and owned event closure. | Native results advance an actual event; no fabricated standings, pairings or winners. |
@@ -30,6 +30,12 @@ Use local-only networking initially. Add bounded reconnect/recovery only against
 
 ## Acceptance and limits
 
-The next milestone should deliver **one complete real Sealed event workflow**, plus a short verified draft-pick prototype if feasible. Expand to a complete native draft pod and cube configuration only after sealed construction/event transitions work in the packaged client. Use short unit, native and desktop tests; no multi-hour soak is needed during this feature work.
+The next milestone should deliver **one complete native Booster Draft pod and resulting event**. First verify installed draft tournament types, supported sets/seats and actual computer pick/construction support. Register the human and native computers, project only the current authorized pack, make a visible explicit pick, observe native passing and subsequent packs, finish all picks, reuse the Limited editor, and play through native event completion. An opening pick is an intermediate tier, not a completed Draft feature.
 
-Before implementation, inspect the pinned [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java), [TournamentOptions](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage/src/main/java/mage/game/tournament/TournamentOptions.java), native limited options/controllers and callback payload implementations. Record binary/source compatibility separately; the distribution's exact Git revision remains unknown. No full Limited subsystem was implemented during M2.9.
+Keep native draft IDs, native offered card UUIDs, booster/card position and one-use pick revision separate from game IDs and catalog printing IDs. Verify the auxiliary UUID-set semantics of `sendCardPick` against the pinned client before exposing burn/multiple-pick variants. Native timeout/autopick behavior must be explicit; no client strategy chooses for the human. Validate reconnecting to the same living pod without regeneration or pick replay.
+
+Then implement an installed **Cube Draft** configuration using actual native cube options and the same pod/construction/event controls. Cube Sealed can reuse the event editor after separately verifying cube generation and ownership. Do not infer cube size, pack contents, duplicate policy, passing direction or standings from a cube's displayed name. Defer arbitrary cube upload until its exact native validation contract is verified.
+
+Preserve M3.0 Sealed, six constructed formats and Commander, along with the original callback serialization correction and secure owned process lifecycle. Use short unit/native/desktop tests; no multi-hour soak is needed. Keep the owner's future artwork/cache/playmat/compact battlefield/animation/adjustable panel/reduced-motion and competitive-priority requirements on the roadmap.
+
+Continue inspecting the pinned [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java), [TournamentOptions](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage/src/main/java/mage/game/tournament/TournamentOptions.java), draft options/controllers and callback payloads against actual installed binary signatures. The distribution's exact Git SHA remains unknown. Historical M2.9 planned Limited without implementing it; M3.0's actual Sealed evidence supersedes that availability statement.

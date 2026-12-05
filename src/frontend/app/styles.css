@@ -947,6 +947,7 @@ label {
 .game-card.selected-target { box-shadow: 0 0 0 4px #e6b463; }
 .game-card button { font-size: .65rem; padding: .3rem; }
 .decision-heading { text-transform: capitalize; font-weight: 600; }
+.engine-notice { padding: .7rem; border: 1px solid var(--accent); white-space: pre-wrap; }
 
 /* Live battlefield: semantic DOM and engine state stay independent of these transitions. */
 .battlefield-stage { position: relative; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; }

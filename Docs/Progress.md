@@ -1,5 +1,22 @@
 # Progress and validation
 
+## M3.0 native Sealed - December 5, 2026 (partial Limited scope)
+
+Built and validated **0.6.0-alpha.1 Windows x64 portable**, 393,178,656 bytes, SHA-256 `31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd`, at `C:\Users\xerio\mtgo2.0\.local\portable\20261205T213615Z-330e62\MTGO-Next-0.6.0-alpha.1-win-x64-portable.zip`. Angular DOM, .NET 10, the optional local Java adapter, mock mode, Commander/saved roles, native catalog, ownership/authentication/hidden-information boundaries and the bounded serialization correction remain.
+
+Added native Sealed Swiss event creation, explicit six-booster product/opponent selection, private event-scoped pool metadata, filters/inspection, manual main/side allocation and basic additions, curve/color statistics, saved proposals, native deck validation, native computer construction from independent pools, tournament submatch/round handoff, Limited sideboarding, native standings/end-time results and event-aware living-engine recovery. No Magic rules, booster, pairing or scoring engine was implemented in Angular/.NET; Player Mode does not run an automated human strategy.
+
+The exact final artifact completed **3 Sealed events: 4 human matches / 9 human games / 1527 explicit gameplay decisions**. All native event pairings accounted for 6 matches / 13 games; other-computer games remain distinct. The M10 four-entrant event crossed two Swiss rounds. M10 and M15 two-entrant products were independently completed. Deliberate recovery interruption/closure was not called event completion.
+
+**92 .NET tests, 67 frontend tests and 12 native programs passed**, plus event recovery, eight security/lifecycle checks, Commander bridge restoration, default-profile upgrade/mock/library checks and ordinary no-QA-argument launch/closure. Six constructed formats completed 13 games / 1438 decisions; two/four-seat Commander also completed. Exact stored content for 3 saved decks and 58 inventory rows was preserved.
+
+Native investigation verified the required empty tournament password option and a zero-time construction null dereference. One pinned-source expression guard enables unlimited manual initial construction without modifying original jars or rules. A first recovery attempt used an overlong probe username; the corrected name respects the configured limit. Independent failed candidate/QA attempts are retained with their artifact hashes, including selector/date-assertion and validator-callback timing failures. Sealed testing also repaired native combat deselection and personal feedback; no card-specific attack rules were added. No uncertain action was automatically replayed.
+
+Known limits: only recorded local Sealed Swiss products/seats, one human/native computers; no exact paper-collation or every-card certification, Draft/Cube, arbitrary products, remote humans, cold-engine/API-process event resume, signing/clean-VM/public redistribution or human usability acceptance. Native sideboarding deadlines and engine auto-submission at expiry remain; the client shows reported time without a countdown. Earlier automated input receipt waits remain unexplained; the final isolated checks passed with bounded diagnostics. Existing request-dialog/separate-X-mana gaps remain. No multi-hour soak, official MTGO integration, push or public release occurred.
+
+[Sealed validation](SealedValidation.md), [native integration](SealedIntegration.md), [Limited architecture](LimitedArchitecture.md), [capability tiers](XMageCapabilityMatrix.md) and [AI experiment](AIExperiment.md) contain the evidence and limits. Next: a complete native Booster Draft pod/event, followed by installed Cube Draft; preserve the explicit future visual roadmap and precise manual priority.
+
+
 ## M2.9 Commander and multiplayer - December 5, 2026 (partial format/card scope)
 
 Built **0.5.0-alpha.1 Windows x64 portable**, 393,133,879 bytes, SHA-256 `3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac`. The exact ZIP is `C:\Users\xerio\mtgo2.0\.local\portable\20261205T190137Z-72fd85\MTGO-Next-0.5.0-alpha.1-win-x64-portable.zip`. The .NET 10 backend, Angular DOM renderer, optional Java/XMage adapter, mock mode, pinned runtime and bounded serialization correction remain. Nothing was pushed or publicly published; no multi-hour soak was started.

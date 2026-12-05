@@ -27,6 +27,12 @@ public final class ProjectionChecks {
         var captured=new java.io.ByteArrayOutputStream();var previous=System.out;
         try(var output=new java.io.PrintStream(captured, true,java.nio.charset.StandardCharsets.UTF_8)){System.setOut(output);peer.showMessage("NATIVE_SESSION_SENTINEL");peer.showError("NATIVE_SESSION_SENTINEL");}finally{System.setOut(previous);}
         if(captured.toString(java.nio.charset.StandardCharsets.UTF_8).contains("NATIVE_SESSION_SENTINEL"))throw new AssertionError("Raw native notice leaked into bridge diagnostics");
+        var gameField=peerClass.getDeclaredField("gameId");gameField.setAccessible(true);var game=java.util.UUID.randomUUID();gameField.set(peer,game);
+        var noticeField=HeadlessBridge.class.getDeclaredField("nativeNotice");noticeField.setAccessible(true);
+        peer.onCallback(new mage.interfaces.callback.ClientCallback(mage.interfaces.callback.ClientCallbackMethod.GAME_INFORM_PERSONAL,java.util.UUID.randomUUID(),new mage.view.GameClientMessage(null,null,"Foreign game private message")));
+        if(noticeField.get(null)!=null)throw new AssertionError("Foreign game personal message exposed");
+        var personal=new mage.interfaces.callback.ClientCallback(mage.interfaces.callback.ClientCallbackMethod.GAME_INFORM_PERSONAL,game,new mage.view.GameClientMessage(null,null,"<b>Native explanation</b>"));personal.setMessageId(1);peer.onCallback(personal);
+        if(!"Native explanation".equals(noticeField.get(null)))throw new AssertionError("Authorized native feedback was not normalized");
         System.out.println("PASS Java boundary: face-down identity redaction, explicit field whitelist and integer JSON.");
     }
 }

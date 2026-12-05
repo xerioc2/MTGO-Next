@@ -21,7 +21,15 @@ The [0.4.0 multi-format portable alpha](MultiFormatAlpha.md) now provides the in
 
 The [M2.9 Commander slice](CommanderIntegration.md) adds explicit special deck roles, native two/four-seat games, command-zone interaction, multiplayer panels, player elimination and owned-table closure. [Executed results and partial limits](CommanderValidation.md) distinguish complete native games from startup or initialized variants. The six-format regression, security and recovery gates remain required.
 
-Next implement one complete local native **Sealed event**: owned pool projection, construction, native validation, registration/round transition and a real match. Then add native draft picks/passing, complete draft pods and installed cube selection according to the [Limited implementation plan](LimitedImplementationPlan.md). In parallel feature work, improve Commander mulligan settings, role labels in secondary views, damage/face presentation, alternate commander variants and configurable computer decks. Remote human networking needs a separate secure session/server design. Keep manual priority, short targeted checks, the bounded serialization correction and Angular DOM. Do not start multi-hour endurance during early feature work.
+M3.0 now provides native Sealed Swiss setup, owned generated pools, a Limited editor, native computers and tournament submatch/round handoff. [Executed Sealed validation](SealedValidation.md) records complete-event products/counts and recovery limits independently. Keep all format labels partial and preserve the constructed/Commander regression gates.
+
+Retain the bounded input/request diagnostics for intermittent automated command-receipt waits seen in earlier Modern/Pauper checks. Final isolated checks passed, but the cause remains unproven; keyboard activation alone did not establish a fix. Investigate a fresh occurrence with its recorded context rather than replaying an uncertain command or starting an endurance run.
+
+Next deliver one complete native **Booster Draft pod and resulting event**, followed by an installed Cube Draft configuration under the [Limited plan](LimitedImplementationPlan.md). Preserve event ownership, private packs/pools, explicit human picks and construction, authoritative standings, and no uncertain-action replay. Cold engine closure cannot be repaired from cached pools. Improve Commander mulligan settings, damage/face presentation, alternate variants and computer-deck selection alongside feature work. Remote humans require a separate secure session/server design.
+
+## Future visual requirements
+
+The visual roadmap remains explicit future work: Scryfall artwork downloading and caching with attribution/rights handling; customizable playmats; compact immersive battlefields and four-player Commander without excessive vertical scrolling; smooth card movement, tapping and targeting; adjustable card sizes/panels; reduced-motion support; and precise competitive manual-priority controls. Authoritative state remains independent of animation. These requirements do not delay the native Sealed workflow or authorize a renderer rewrite.
 
 ## Preserved milestone history
 

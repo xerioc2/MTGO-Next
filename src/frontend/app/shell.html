@@ -49,6 +49,7 @@
     }
     <section class="content">
       @if(engine()==='xmage'&&libraryOpened()){<mtgo-engine-library [hidden]="tab()!=='Collection'&&tab()!=='Deckbuilder'" [mode]="tab()" (saved)="librarySaved($event)" />}
+      @if(engine()==='xmage'&&limitedOpened()){<mtgo-limited-event [hidden]="tab()!=='Events'" (status)="limitedStatus.set($event)" (play)="openLimitedGame()" />}
       @if(tab()==='Overview'){
       <div class="eyebrow">YOUR NEXT CHAPTER</div>
       <div class="page-title">
@@ -296,12 +297,13 @@
       </div>
       @if(engine()==='xmage'&&match()?.enabled){
         <section class="match-lifecycle" aria-label="Local match">
+          <p><button (click)="navigate('Events')">{{match()?.format==='Limited'?'Return to Sealed event':'Play Sealed / Limited'}}</button></p>
           <div class="match-status"><h2>{{match()?.format==='Commander'?'Commander · '+(match()?.playerCount??2)+' players':'Best of three · '+(match()?.format??'Modern')}}</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
           <details><summary (click)="loadCapabilities()">Formats and supported features</summary>
             @if(engineCapabilities();as capabilities){
               <p>Constructed formats use the engine's own deck validation and rules. Availability describes the client workflow; complete per-format validation and known gaps are recorded in the coverage report. Unsupported decisions pause safely.</p>
               <table><thead><tr><th>Format</th><th>Client availability</th></tr></thead><tbody>@for(format of capabilities.formats;track format.name){<tr><td>{{format.name}}</td><td>{{format.availability==='partial'?'Partially supported':'Unavailable'}}</td></tr>}</tbody></table>
-              <p>{{capabilities.callbackCount}} native callback types audited. Multiplayer setup, tournaments, draft and sealed construction remain unavailable in this build.</p>
+              <p>{{capabilities.callbackCount}} native callback types audited. Local Commander and Sealed have separate player workflows. Draft, Cube and remote-human events remain unavailable.</p>
               <details><summary>Native decision coverage</summary><table><thead><tr><th>Callback</th><th>Coverage</th></tr></thead><tbody>@for(callback of capabilities.callbacks;track callback.method){<tr><td>{{callback.method}}</td><td>{{callback.availability==='partial'?'Supported subset':'Unavailable'}}</td></tr>}</tbody></table></details>
             }@else{<p>Loading engine capabilities...</p>}
           </details>
@@ -330,11 +332,11 @@
           @if(['playing','eliminated','gameOver'].includes(match()?.status??'')){
             <div class="concede-controls"><label><input type="checkbox" [ngModel]="concedeConfirmed()" (ngModelChange)="concedeConfirmed.set($event)" /> Confirm concession</label>
               <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending||match()?.status!=='playing'" (click)="controlMatch('concede')">Concede this game</button>
-              <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('terminate')">Leave this match</button>
+              @if(match()?.format!=='Limited'){<button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('terminate')">Leave this match</button>}
             </div>
           }
         </section>
-        @if(!state()&&match()?.status==='sideboarding'){
+        @if(!state()&&match()?.status==='sideboarding'&&match()?.format!=='Limited'){
           <section class="match-lifecycle" aria-label="Recovered sideboard"><h2>Sideboard before the next game</h2><p>Current cards supplied by the engine. The saved deck is preserved.</p>
             <div class="sideboard-editor">@for(row of match()?.sideboard??[];track row.id){<label>{{row.name}} · pool {{row.main+row.side}}
               <input type="number" [attr.aria-label]="'Mainboard '+row.name" min="0" [max]="row.main+row.side" step="1" [ngModel]="sideboardMain()[row.id]" (ngModelChange)="sideboardValue(row.id,$event)" [disabled]="matchBusy()||!match()?.sideboardDecisionId" /><small>Sideboard: {{row.main+row.side-(sideboardMain()[row.id]??row.main)}}</small></label>}
@@ -402,9 +404,10 @@
           }
         </div>
         <aside class="match-controls">
-          <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()">
+          <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()" [attr.data-decision-id]="s.engine?.decision?.id" [attr.data-decision-status]="s.engine?.decision?.status">
             <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
             <h2 class="decision-heading" role="status">{{decisionPrompt()}}</h2>
+            @if(s.engine?.notice){<p class="engine-notice" role="status" aria-label="Engine message">{{s.engine?.notice}}</p>}
             @if(s.engine?.decision?.groups?.length){<mtgo-decision-groups [groups]="s.engine?.decision?.groups??[]" [disabled]="busy()||!connected()" (choose)="chooseGroup($event)" (preview)="hoverCard($event)" (pin)="pinCard($event)" />}
             @if(decisionCards().length){<div class="decision-cards" aria-label="Cards offered by the engine">@for(card of decisionCards();track card.id){
               <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [pinned]="pinnedId()===card.id" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
@@ -502,7 +505,9 @@
           performance tools can inspect rendering and heap usage.
         </p>
       </div>
-      } @if(tab()==='Events'||tab()==='Trading'){
+      } @if(tab()==='Events'&&engine()!=='xmage'){
+      <div class="eyebrow">PLAY / LIMITED</div><h1>Sealed events</h1><p>Enter Player Mode to open native boosters and play a local Sealed tournament.</p><button class="primary" (click)="enableLimited()">Open Sealed in Player Mode</button>
+      } @if(tab()==='Trading'){
       <div class="eyebrow">FUTURE WORKSPACE</div>
       <h1>{{tab()}}</h1>
       <div class="settings">

@@ -21,7 +21,7 @@ public record DecisionCardGroup(string Id,string Label,ImmutableArray<Card> Card
 public record GameCommand(Guid Id, string GameId, long ExpectedSequence, string ActionId, ImmutableArray<string> Choices,
  EngineCommandContext? Engine = null);
 public record EngineCommandContext(int ProtocolVersion, string SessionId, string PlayerId, string DecisionId);
-public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null);
+public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null,string? Notice=null);
 public record GameDecision(string Id, string Category, string Status, long Revision, int MinSelections, int MaxSelections,
  bool Optional, ImmutableArray<Choice> Choices, ImmutableArray<string> SelectableObjects,
  ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null,ImmutableArray<DecisionCardGroup>? Groups=null);

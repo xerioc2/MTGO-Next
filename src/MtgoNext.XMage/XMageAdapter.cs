@@ -8,7 +8,7 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, IDisposable
+public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, ILimitedEventProvider, IDisposable
 {
     public void Trace(string stage,GameSnapshot state,string status,string? commandId=null){if(trace?.Enabled==true&&state.Engine is { } e)trace.Write(new(DateTimeOffset.UtcNow,stage,e.SessionId,state.GameId,e.PlayerId,e.Decision?.Id,state.Sequence,commandId,status,state.Actions.Length));}
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -177,9 +177,11 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
             }
             if (previous?.Engine?.SessionId != sessionId)
             {
-                if(previous?.Engine is {Match:{ } oldMatch} oldEngine&&state.Engine is {Match:{Recovery:{Stage:"restored"} recovery} newMatch}&&
-                    (recovery.FromSessionId!=oldEngine.SessionId||oldEngine.PlayerId!=state.Engine.PlayerId||oldMatch.TableId!=newMatch.TableId||!newMatch.GameIds.Take(oldMatch.GameIds.Length).SequenceEqual(oldMatch.GameIds)))
-                    throw new InvalidDataException("Restored match/player lineage does not match the current owner.");
+                if(previous?.Engine is {Match:{ } oldMatch} oldEngine&&state.Engine is {Match:{Recovery:{Stage:"restored"} recovery} newMatch}){
+                    bool sameEvent=oldMatch.Format=="Limited"&&newMatch.Format=="Limited"&&oldMatch.EventId is not null&&oldMatch.EventId==newMatch.EventId&&oldMatch.StartCommandId==newMatch.StartCommandId;
+                    if(recovery.FromSessionId!=oldEngine.SessionId||oldEngine.PlayerId!=state.Engine.PlayerId||(!sameEvent&&(oldMatch.TableId!=newMatch.TableId||!newMatch.GameIds.Take(oldMatch.GameIds.Length).SequenceEqual(oldMatch.GameIds))))
+                        throw new InvalidDataException("Restored match/event/player lineage does not match the current owner.");
+                }
                 if (previous?.Engine is { } old) retiredSessions.Add(old.SessionId);
                 snapshot = state;
             }

@@ -1,4 +1,4 @@
-MTGO Next 0.5.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.6.0-alpha.1 - Windows x64 portable local alpha
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.
@@ -24,7 +24,16 @@ Commander adds explicit Commander/Background/Companion deck regions and local
 two/four-seat workflows against XMage computers. Import lists with role headers,
 or assign roles in Deckbuilder; ordinary sideboards are never silently treated
 as commanders. Native validation decides legal commanders/pairs/color identity.
-Draft, sealed, cube, tournaments and remote human matchmaking remain unavailable.
+Open Events, or choose "Play Sealed / Limited" from Match, to enter a local
+Sealed Swiss event. Select a native six-booster configuration and computers.
+Build manually from your own generated pool; add basic lands, inspect/filter
+cards, save event progress and choose "Validate and submit Sealed deck".
+XMage validates the deck, constructs its computers' independent pools/decks,
+creates round matches and supplies standings/results. Use the Limited editor
+again for sideboarding. A complete match is distinct from a complete event.
+Keep the application open: saved pool edits cannot restore a stopped engine.
+Native sideboarding has its own server time limit; submit before it expires.
+Draft, cube and remote human matchmaking remain unavailable.
 See "Formats and supported features" and the documented per-workflow evidence.
 
 Saved decks and private session data live in %APPDATA%\MTGO Next, independently

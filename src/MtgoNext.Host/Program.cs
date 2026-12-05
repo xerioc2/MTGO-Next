@@ -139,6 +139,8 @@ app.MapPost("/api/decks/{id:guid}/delete",(Guid id,DeckDelete input,LocalStore s
     try{store.Delete(id,input.Revision);return Results.Ok(new{deleted=true});}catch(RevisionConflictException error){return Results.Conflict(new{error=error.Message});}
 });
 app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
+app.MapGet("/api/xmage/limited",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadEventAsync(ct));
+app.MapPost("/api/xmage/limited",(LimitedCommand command,XMageAdapter adapter,CancellationToken ct)=>adapter.ControlEventAsync(command,ct));
 app.MapGet("/api/xmage/capabilities",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadCapabilitiesAsync(ct));
 app.MapPost("/api/xmage/sideboard",(MatchDecision decision,XMageAdapter adapter,CancellationToken ct)=>adapter.SubmitMatchDecisionAsync(decision,ct));
 app.MapPost("/api/xmage/recover",(EngineRecoveryRequest request,XMageAdapter adapter,CancellationToken ct)=>adapter.RequestRecoveryAsync(request,ct));

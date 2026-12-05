@@ -39,6 +39,7 @@ public final class HeadlessBridge {
     private static Peer viewer;
     private static Peer opponent;
     private static String currentJson;
+    private static String nativeNotice;
     private static boolean inFlight;
     private static HttpServer server;
     private static BridgeAccess ACCESS;
@@ -52,6 +53,10 @@ public final class HeadlessBridge {
     private static final String SCENARIO=Optional.ofNullable(System.getenv("MTGONEXT_BRIDGE_SCENARIO")).orElse("default");
     private static final boolean PLAYABLE=SCENARIO.equals("play");
     private static final MatchLane MATCH=new MatchLane();
+    private static final LimitedLane LIMITED=new LimitedLane();
+    private static List<Object> limitedConfigurations=List.of();
+    private static final Map<String,String> LIMITED_RECEIPTS=new LinkedHashMap<>(),LIMITED_PAYLOADS=new LinkedHashMap<>();
+    private static long limitedSubmittedAt;
     private static final ScheduledExecutorService MATCH_POLL=Executors.newSingleThreadScheduledExecutor();
     private static final Map<String,String> CONTROL_RECEIPTS=new LinkedHashMap<>(),CONTROL_PAYLOADS=new LinkedHashMap<>();
     private static final boolean RESTORE="restore".equals(System.getenv("MTGONEXT_RECOVERY_MODE"));
@@ -142,6 +147,7 @@ public final class HeadlessBridge {
                 if(!order.event(callback.getMessageId())){duplicateCallbacks++;if(!harness)trace("native.callback_filtered","duplicate",callback.getMessageId(),0);return;}
                 callback.decompressData();
                 Object data=callback.getData(); String method=callback.getMethod().name();
+                if(PLAYABLE&&!harness&&limitedCallback(callback,method,data))return;
                 if(PLAYABLE&&!harness&&method.equals("SHOW_USERMESSAGE")&&data instanceof List<?> notice&&notice.size()==2&&Set.of("Join Table","Submit deck").contains(String.valueOf(notice.get(0)))){
                     String detail=plain(String.valueOf(notice.get(1)));String secret=session.getSessionId();if(secret!=null&&!secret.isEmpty())detail=detail.replace(secret,"[session]");MATCH.error=detail.substring(0,Math.min(detail.length(),4000));publish();return;
                 }
@@ -160,6 +166,10 @@ public final class HeadlessBridge {
                 }
                 if(method.equals("START_GAME")) {
                     TableClientMessage start=(TableClientMessage)data;
+                    if(PLAYABLE&&!harness&&LIMITED.active()&&LIMITED.owned(start)&&Objects.equals(LIMITED.playerId,start.getPlayerId())){
+                        if(!Objects.equals(MATCH.tableId,start.getCurrentTableId())){MATCH.reset();MATCH.roomId=LIMITED.roomId;MATCH.tableId=start.getCurrentTableId();MATCH.format="Limited";MATCH.playerCount=2;MATCH.gameType="Two Player Duel";MATCH.startCommandId=LIMITED.startCommandId;MATCH.deckId=null;MATCH.deckRevision=0;MATCH.opponentKind="computer";MATCH.deck=LIMITED.submittedDeck;}
+                        LIMITED.status="playing";LIMITED.decisionId=null;LIMITED.pending=false;LIMITED.authority=true;LIMITED.revision++;
+                    }
                     if(PLAYABLE&&!Objects.equals(MATCH.tableId,start.getCurrentTableId()))return;
                     if(!PLAYABLE&&gameId!=null&&!gameId.equals(start.getGameId()))throw new IllegalStateException("Unexpected second game in this bridge session");
                     UUID oldChat=chatId;
@@ -175,7 +185,7 @@ public final class HeadlessBridge {
                         }
                         if(!MATCH.gameIds.contains(start.getGameId().toString()))MATCH.gameIds.add(start.getGameId().toString());MATCH.controlPending=false;MATCH.scores=List.of();MATCH.state("playing");ALLOWED.clear();LABELS.clear();PROTOCOL.decisionId=null;PROTOCOL.status="closed";inFlight=false;view=null;
                     }
-                    gameId=start.getGameId();playerId=start.getPlayerId();
+                    gameId=start.getGameId();playerId=start.getPlayerId();if(!harness)nativeNotice=null;
                     saveRecovery(true);
                     final UUID joining=gameId;
                     RESPONSES.execute(()->{
@@ -195,6 +205,10 @@ public final class HeadlessBridge {
                     log("GAME " + message.getMessage().replaceAll("<[^>]*>",""));
                 if(!harness && method.equals("GAME_UPDATE_AND_INFORM") && data instanceof GameClientMessage message)
                     log("ENGINE " + message.getMessage().replaceAll("<[^>]*>",""));
+                if(!harness && method.equals("GAME_INFORM_PERSONAL") && Objects.equals(gameId,callback.getObjectId()) && data instanceof GameClientMessage message){
+                    String notice=plain(message.getMessage());nativeNotice=notice==null?null:notice.substring(0,Math.min(2048,notice.length()));
+                    if(nativeNotice!=null)log("ENGINE NOTICE " + nativeNotice);
+                }
                 if(method.equals("GAME_INIT")) gameId=callback.getObjectId();
                 boolean decision=NativeDecisionRegistry.supported(callback.getMethod());
                 if(!harness&&PLAYABLE&&MATCH.status.equals("terminated")){ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;return;}
@@ -366,6 +380,9 @@ public final class HeadlessBridge {
                                 Object offered=message.getOptions()==null?null:message.getOptions().get(key);
                                 if(offered instanceof Collection<?> ids)for(Object object:ids)if(object instanceof UUID id)
                                     allow("uuid:"+id,labelFor(id,view),new Reply("uuid",id,gameId));
+                                var declared=DecisionSelections.combatSelected(view,category.equals("attackers"));
+                                PROTOCOL.selected=declared.stream().map(UUID::toString).toList();
+                                for(UUID id:declared)allow("remove:"+id,(category.equals("attackers")?"Remove attacker: ":"Change block assignment: ")+labelFor(id,view).replace("Play / activate ",""),new Reply("uuid",id,gameId));
                             } else if(view!=null && view.getCanPlayObjects()!=null)
                                 for(UUID id:view.getCanPlayObjects().getObjects().keySet())
                                     allow("uuid:"+id,labelFor(id,view),new Reply("uuid",id,gameId));
@@ -499,8 +516,83 @@ public final class HeadlessBridge {
         var memory=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();var gc=java.lang.management.ManagementFactory.getGarbageCollectorMXBeans();
         return map("uptimeMs",java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime(),"heapUsedBytes",memory.getUsed(),"heapCommittedBytes",memory.getCommitted(),"gcCollections",gc.stream().mapToLong(g->Math.max(0,g.getCollectionCount())).sum(),"gcMilliseconds",gc.stream().mapToLong(g->Math.max(0,g.getCollectionTime())).sum(),"threads",java.lang.management.ManagementFactory.getThreadMXBean().getThreadCount(),"callbacks",callbackCount,"duplicateCallbacks",duplicateCallbacks,"projections",publishedCount,"coalescedProjections",coalescedCount,"subscriptions",STREAMS.size(),"queueDepth",STREAMS.stream().mapToInt(ArrayBlockingQueue::size).sum(),"pendingCommands",(inFlight?1:0)+(MATCH.controlPending?1:0),"commandQueueDepth",RESPONSES.getQueue().size(),"receipts",RECEIPTS.size(),"receiptCharacters",RECEIPTS.values().stream().mapToLong(String::length).sum(),"matchReceipts",CONTROL_RECEIPTS.size(),"retainedLog",LOG.size(),"recoveryStage",recoveryStage,"runtimeVersion",viewer==null?null:viewer.session.getVersionInfo(),"decisionTracing",TRACE.enabled(),"traceWritten",TRACE.diagnostics().get("written"),"traceErrors",TRACE.diagnostics().get("writeErrors"),"pendingCallbackHandlers",Math.max(0,CALLBACK_ENTRIES.get()-CALLBACK_EXITS.get()));
     }
+    private static Map<String,Object> limitedProjection(){return LIMITED.projection(PROTOCOL.sessionId,limitedConfigurations);}
+    private static boolean limitedCallback(ClientCallback callback,String method,Object data){
+        if(!LIMITED.active())return false;
+        if(method.equals("START_TOURNAMENT")&&data instanceof TableClientMessage message&&Objects.equals(LIMITED.tableId,message.getCurrentTableId())){
+            if(LIMITED.tournamentId!=null&&!LIMITED.tournamentId.equals(callback.getObjectId()))throw new IllegalStateException("Foreign restored tournament");
+            if(LIMITED.playerId!=null&&!LIMITED.playerId.equals(message.getPlayerId()))throw new IllegalStateException("Foreign tournament seat");
+            LIMITED.tournamentId=callback.getObjectId();LIMITED.playerId=message.getPlayerId();LIMITED.revision++;saveRecovery(true);
+            RESPONSES.execute(()->viewer.session.joinTournament(LIMITED.tournamentId));return true;
+        }
+        if((method.equals("TOURNAMENT_INIT")||method.equals("TOURNAMENT_UPDATE"))&&data instanceof TournamentView value&&Objects.equals(LIMITED.tournamentId,callback.getObjectId())){LIMITED.observe(value);saveRecovery(false);return true;}
+        if(method.equals("CONSTRUCT")&&data instanceof TableClientMessage message&&Objects.equals(LIMITED.tableId,message.getCurrentTableId())){
+            LIMITED.capture(message,"construction");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;finishRecovery();saveRecovery(true);return true;
+        }
+        if(method.equals("SIDEBOARD")&&data instanceof TableClientMessage message&&message.getFlag()&&LIMITED.owned(message)&&Objects.equals(MATCH.tableId,message.getCurrentTableId())){
+            LIMITED.capture(message,"sideboard");MATCH.state("sideboarding");viewer.prompt="Sideboard your Limited deck in Sealed events";ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;finishRecovery();saveRecovery(true);publish();return true;
+        }
+        if(method.equals("SHOW_USERMESSAGE")&&data instanceof List<?> notice&&notice.size()==2&&Set.of("Join Table","Submit deck").contains(String.valueOf(notice.get(0)))){
+            String detail=plain(String.valueOf(notice.get(1)));String secret=viewer.session.getSessionId();if(secret!=null&&!secret.isBlank())detail=detail.replace(secret,"[session]");LIMITED.error=detail.substring(0,Math.min(4000,detail.length()));LIMITED.revision++;return true;
+        }
+        return false;
+    }
+    private static String limitedReceipt(boolean accepted,String error){return JSON.toJson(map("accepted",accepted,"error",error,"state",limitedProjection()));}
+    private static synchronized String limitedControl(JsonObject input){
+        if(!input.keySet().equals(Set.of("id","protocolVersion","sessionId","expectedRevision","operation","eventId","playerId","decisionId","decisionTableId","configuration","playerCount","cards")))throw new IllegalArgumentException("Invalid event fields");
+        String id=input.get("id").getAsString(),payload=input.toString();if(UUID.fromString(id).equals(new UUID(0,0)))throw new IllegalArgumentException("Command ID required");
+        if(LIMITED_RECEIPTS.containsKey(id))return Objects.equals(LIMITED_PAYLOADS.get(id),payload)?LIMITED_RECEIPTS.get(id):limitedReceipt(false,"Command ID payload changed");
+        if(!PLAYABLE||input.get("protocolVersion").getAsBigDecimal().intValueExact()!=1||!PROTOCOL.sessionId.equals(input.get("sessionId").getAsString()))return limitedReceipt(false,"Expired event session");
+        String operation=input.get("operation").getAsString();
+        if(operation.equals("start")){
+            if(input.get("expectedRevision").getAsBigDecimal().longValueExact()!=LIMITED.revision||LIMITED.active()||!MATCH.canStart()||!viewer.live())return limitedReceipt(false,"Finish or close the current event/match before starting Sealed");
+            if(!input.get("eventId").isJsonNull()||!input.get("playerId").isJsonNull()||!input.get("decisionId").isJsonNull()||!input.get("decisionTableId").isJsonNull()||!input.getAsJsonArray("cards").isEmpty())throw new IllegalArgumentException("New event must not reuse a previous seat or decision");
+            String config=input.get("configuration").getAsString();int players=input.get("playerCount").getAsBigDecimal().intValueExact();LimitedLane.options(config,players);
+            if(limitedConfigurations.stream().noneMatch(c->Objects.equals(((Map<?,?>)c).get("id"),config)))return limitedReceipt(false,"This native Sealed configuration is unavailable");
+            LIMITED.reset(config,players,id);LIMITED.roomId=MATCH.roomId;limitedSubmittedAt=System.nanoTime();
+            MATCH.tableId=null;MATCH.deck=null;MATCH.deckId=null;MATCH.deckRevision=0;MATCH.gameIds.clear();MATCH.games.clear();MATCH.scores=List.of();MATCH.sideRows.clear();MATCH.result=null;MATCH.lastGameResult=null;MATCH.controlPending=false;MATCH.format="Limited";MATCH.startCommandId=id;MATCH.state("idle");
+            ALLOWED.clear();LABELS.clear();inFlight=false;PROTOCOL.invalidate("completed");currentJson=null;for(Peer peer:new Peer[]{viewer,opponent}){peer.view=null;peer.gameId=null;peer.playerId=null;}
+            RESPONSES.execute(HeadlessBridge::startLimited);
+        }else{
+            if(LIMITED.tournamentId==null||!LIMITED.tournamentId.toString().equals(Objects.toString(uuid(input,"eventId"),""))||!Objects.equals(LIMITED.playerId,uuid(input,"playerId")))return limitedReceipt(false,"Wrong event or owned player");
+            if(operation.equals("close")||operation.equals("recover")){
+                if(input.get("expectedRevision").getAsBigDecimal().longValueExact()!=LIMITED.revision||LIMITED.pending)return limitedReceipt(false,"Stale or pending event control");
+                if(operation.equals("recover")){
+                    if(!LIMITED.active()||vault==null)return limitedReceipt(false,"No living event recovery context");saveRecovery(true);preserveForRecovery=true;LIMITED.status="restoring";LIMITED.decisionId=null;ALLOWED.clear();PROTOCOL.invalidate("disconnected");
+                }else{
+                    UUID event=LIMITED.tournamentId,table=LIMITED.tableId;LIMITED.pending=true;limitedSubmittedAt=System.nanoTime();LIMITED.revision++;
+                    RESPONSES.execute(()->{boolean owner=viewer.session.isTableOwner(LIMITED.roomId,table);boolean removed=owner&&viewer.session.removeTable(LIMITED.roomId,table);synchronized(HeadlessBridge.class){if(!Objects.equals(event,LIMITED.tournamentId))return;LIMITED.pending=false;if(removed){LIMITED.status="terminated";LIMITED.decisionId=null;LIMITED.nativeResult=null;MATCH.state("terminated");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;}else LIMITED.error="Native owned-event closure was not acknowledged";LIMITED.revision++;saveRecovery(true);publish();}});
+                }
+            }else if(operation.equals("save")||operation.equals("submit")){
+                if(LIMITED.pending||!LIMITED.authority||LIMITED.decisionId==null||!LIMITED.decisionId.equals(input.get("decisionId").getAsString())||!Objects.equals(LIMITED.decisionTable,uuid(input,"decisionTableId"))||LIMITED.decisionRevision!=input.get("expectedRevision").getAsBigDecimal().longValueExact())return limitedReceipt(false,"The native construction/sideboard decision changed; synchronize first");
+                var answer=LIMITED.answer(input.getAsJsonArray("cards"));LIMITED.error=null;LIMITED.decisionRevision=++LIMITED.revision;
+                if(operation.equals("save")){LIMITED.submission="saved";saveRecovery(true);}
+                else{
+                    UUID event=LIMITED.tournamentId,table=LIMITED.decisionTable;String decision=LIMITED.decisionId;LIMITED.pending=true;LIMITED.submission="queued";LIMITED.submittedDeck=answer;limitedSubmittedAt=System.nanoTime();saveRecovery(true);
+                    RESPONSES.execute(()->{boolean sent=viewer.session.submitDeck(table,answer);synchronized(HeadlessBridge.class){if(!Objects.equals(event,LIMITED.tournamentId))return;LIMITED.pending=false;LIMITED.submission=sent?"confirmed":"rejected";
+                        if(Objects.equals(decision,LIMITED.decisionId)){if(sent){LIMITED.decisionId=null;LIMITED.status="waitingForRound";if(Objects.equals(MATCH.tableId,table)){MATCH.deck=answer;MATCH.state("waitingForNextGame");}}else{if(LIMITED.error==null)LIMITED.error="XMage rejected the Limited deck. Check the native construction requirements.";LIMITED.decisionId=UUID.randomUUID().toString();LIMITED.decisionRevision=++LIMITED.revision;}}
+                        LIMITED.revision++;saveRecovery(true);publish();}});
+                }
+            }else throw new IllegalArgumentException("Unknown event operation");
+        }
+        String receipt=limitedReceipt(true,null);LIMITED_RECEIPTS.put(id,receipt);LIMITED_PAYLOADS.put(id,payload);if(LIMITED_RECEIPTS.size()>128){String old=LIMITED_RECEIPTS.keySet().iterator().next();LIMITED_RECEIPTS.remove(old);LIMITED_PAYLOADS.remove(old);}return receipt;
+    }
+    private static void startLimited(){
+        UUID table=null;try{
+            var options=LimitedLane.options(LIMITED.configuration,LIMITED.playerCount);var created=viewer.session.createTournamentTable(LIMITED.roomId,options);if(created==null)throw new IllegalStateException("Native Sealed table creation failed");table=created.getTableId();
+            synchronized(HeadlessBridge.class){LIMITED.tableId=table;LIMITED.revision++;}
+            if(!viewer.session.joinTournamentTable(LIMITED.roomId,table,viewer.name,mage.players.PlayerType.HUMAN,1,new DeckCardLists(),""))throw new IllegalStateException("Native Sealed human registration failed");
+            for(int seat=1;seat<LIMITED.playerCount;seat++)if(!viewer.session.joinTournamentTable(LIMITED.roomId,table,"Sealed computer "+seat,mage.players.PlayerType.COMPUTER_MAD,1,new DeckCardLists(),""))throw new IllegalStateException("Native Sealed computer registration failed");
+            if(!viewer.session.startTournament(LIMITED.roomId,table))throw new IllegalStateException("Native Sealed event start failed");
+        }catch(Exception failure){synchronized(HeadlessBridge.class){LIMITED.pending=false;LIMITED.status="failed";LIMITED.error="XMage could not create this Sealed event. No pool or match was generated by the client.";LIMITED.revision++;}if(table!=null)viewer.session.removeTable(LIMITED.roomId,table);}
+    }
+    private static void pollLimited(){
+        UUID event; synchronized(HeadlessBridge.class){event=LIMITED.tournamentId;if(event==null||!LIMITED.active()||!viewer.live())return;}
+        try{var view=viewer.session.getTournament(event);synchronized(HeadlessBridge.class){if(Objects.equals(event,LIMITED.tournamentId)&&view!=null){LIMITED.observe(view);saveRecovery(false);}}}catch(Exception unavailable){/* Read-only polling never recreates an event or resubmits a deck. */}
+    }
     private static Map<String,Object> matchProjection(){
         var result=MATCH.projection(PROTOCOL.sessionId,viewer==null?null:viewer.view);
+        if(MATCH.format.equals("Limited")&&LIMITED.tournamentId!=null)result.put("eventId",LIMITED.tournamentId.toString());
         result.put("recovery",map("stage",recoveryStage,"fromSessionId",recoveryFrom,"hadUncertainSubmission",recoveryUncertain,"error",recoveryError));
         result.put("canRecover",canRecover());result.put("viewerPlayerId",viewer==null?null:viewer.playerId);
         result.put("sideboardDecisionId",MATCH.status.equals("sideboarding")&&PROTOCOL.status.equals("open")?PROTOCOL.decisionId:null);return result;
@@ -520,6 +612,12 @@ public final class HeadlessBridge {
     private static UUID uuid(JsonObject value,String key){return value.has(key)&&!value.get(key).isJsonNull()?UUID.fromString(value.get(key).getAsString()):null;}
     private static synchronized void saveRecovery(boolean force){
         if(vault==null||!PLAYABLE||!recoveryWritable)return;
+        if(LIMITED.active()){
+            if(LIMITED.tournamentId==null||LIMITED.playerId==null){if(vault.exists())vault.clear();return;}
+            if(!viewer.live()||!opponent.live()||(!force&&System.nanoTime()-recoverySavedAt<TimeUnit.SECONDS.toNanos(1)))return;
+            var data=JSON.toJsonTree(map("version",viewer.getVersion().toString(),"generation",PROTOCOL.sessionId,"room",LIMITED.roomId,"limited",LIMITED.record(),"match",MATCH.projection(PROTOCOL.sessionId,null),"viewer",peerRecord(viewer),"opponent",peerRecord(opponent),"deck",deckRecord(MATCH.deck),"uncertain",LIMITED.pending||inFlight||Set.of("queued","sent","unknown").contains(Objects.toString(PROTOCOL.submissionStatus,"")))).getAsJsonObject();
+            vault.save(data);recoverySavedAt=System.nanoTime();return;
+        }
         if(Set.of("idle","finished","failed","terminated").contains(MATCH.status)){if(vault.exists())vault.clear();return;}
         if(MATCH.tableId==null||viewer.gameId==null||viewer.playerId==null||!viewer.live()||!opponent.live())return;
         if(!force&&System.nanoTime()-recoverySavedAt<TimeUnit.SECONDS.toNanos(1))return;
@@ -528,12 +626,13 @@ public final class HeadlessBridge {
     }
     private static void finishRecovery(){
         if(!RESTORE||!recoveryWritable||restorationVerified||!recoveryStage.equals("restoring"))return;
-        if((viewer.view!=null&&PROTOCOL.decisionId!=null)||(MATCH.status.equals("sideboarding")&&PROTOCOL.decisionId!=null)){
-            restorationVerified=true;recoveryStage="restored";MATCH.revision++;log("RECOVERY verified authoritative native decision; no gameplay replay");saveRecovery(true);
+        if((viewer.view!=null&&PROTOCOL.decisionId!=null)||(MATCH.status.equals("sideboarding")&&PROTOCOL.decisionId!=null)||(LIMITED.authority&&LIMITED.decisionId!=null)){
+            restorationVerified=true;recoveryStage="restored";if(LIMITED.active())LIMITED.recovery="restored";MATCH.revision++;log("RECOVERY verified authoritative native decision; no gameplay replay");saveRecovery(true);
         }
     }
     private static void restoreNative()throws Exception{
         if(vault==null)throw new IllegalStateException("Protected restoration is not configured");var data=vault.load();
+        if(data.has("limited")){restoreLimitedNative(data);return;}
         recoveryStage="restoring";recoveryStartedAt=System.nanoTime();recoveryFrom=data.get("generation").getAsString();recoveryUncertain=data.get("uncertain").getAsBoolean();
         // An anonymous, disposable probe checks the server-instance room before either saved identity is attached.
         var probeClient=new MageClient(){public MageVersion getVersion(){return new MageVersion(MageClient.class);}public void connected(String s){}public void disconnected(boolean a,boolean b){}public void showMessage(String s){}public void showError(String s){}public void onNewConnection(){}public void onCallback(ClientCallback c){}};
@@ -561,9 +660,27 @@ public final class HeadlessBridge {
     private static Peer restoredPeer(JsonObject value,boolean harness){
         var p=new Peer(value.get("name").getAsString(),harness);p.gameId=uuid(value,"game");p.playerId=uuid(value,"player");p.matchDeck=value.getAsJsonArray("deck").isEmpty()?null:MatchLane.resolve(value.getAsJsonArray("deck"));p.session.setRestoreSessionId(value.get("restore").getAsString());return p;
     }
+    private static void restoreLimitedNative(JsonObject data)throws Exception{
+        LIMITED.restore(data.getAsJsonObject("limited"));recoveryStage="restoring";recoveryStartedAt=System.nanoTime();recoveryFrom=data.get("generation").getAsString();recoveryUncertain=data.get("uncertain").getAsBoolean();
+        var probeClient=new MageClient(){public MageVersion getVersion(){return new MageVersion(MageClient.class);}public void connected(String s){}public void disconnected(boolean a,boolean b){}public void showMessage(String s){}public void showError(String s){}public void onNewConnection(){}public void onCallback(ClientCallback c){}};
+        var probe=new SessionImpl(probeClient);var connection=new Connection("&numberOfCallRetries=1&timeout=5000");connection.setHost("127.0.0.1");connection.setPort(17181);connection.setProxyType(Connection.ProxyType.NONE);connection.setUsername("evtck_"+UUID.randomUUID().toString().substring(0,6));connection.setPassword("");
+        try{
+            if(!probe.connectStart(connection))throw new IllegalStateException("Original native engine is unavailable");RemotingPolicy.singleAttempt(probe);
+            if(!LIMITED.roomId.equals(probe.getMainRoomId())||!data.get("version").getAsString().equals(probeClient.getVersion().toString()))throw new IllegalStateException("Original engine instance is gone; a saved pool is not a restorable event");
+            var table=probe.getTable(LIMITED.roomId,LIMITED.tableId).orElseThrow(()->new IllegalStateException("Original native tournament table is gone"));
+            String owner=data.getAsJsonObject("viewer").get("name").getAsString();if(table.getSeats().stream().noneMatch(s->owner.equals(s.getPlayerName())&&LIMITED.playerId.equals(s.getPlayerId())))throw new IllegalStateException("Original native event seat is gone");
+        }finally{probe.connectStop(false,false);}
+        var m=data.getAsJsonObject("match");MATCH.roomId=LIMITED.roomId;MATCH.format="Limited";MATCH.playerCount=2;MATCH.gameType="Two Player Duel";MATCH.startCommandId=LIMITED.startCommandId;MATCH.opponentKind="computer";MATCH.tableId=uuid(m,"tableId");MATCH.deckId=null;MATCH.deckRevision=0;MATCH.revision=m.get("revision").getAsLong()+1;MATCH.status=MATCH.tableId==null?"idle":"restoring";
+        for(var g:m.getAsJsonArray("gameIds"))MATCH.gameIds.add(g.getAsString());if(!data.getAsJsonArray("deck").isEmpty())MATCH.deck=MatchLane.resolve(data.getAsJsonArray("deck"));LIMITED.submittedDeck=MATCH.deck;
+        if(m.has("lastGameResult"))MATCH.lastGameResult=m.get("lastGameResult").getAsString();for(var entry:m.getAsJsonArray("games")){var history=entry.getAsJsonObject();MATCH.games.add(map("gameId",history.get("gameId").getAsString(),"result",plain(history.get("result").getAsString())));}
+        viewer=restoredPeer(data.getAsJsonObject("viewer"),false);opponent=restoredPeer(data.getAsJsonObject("opponent"),true);viewer.connect();opponent.connect();
+        var table=viewer.session.getTable(LIMITED.roomId,LIMITED.tableId).orElseThrow(()->new IllegalStateException("Native tournament disappeared during restoration"));
+        if(!viewer.session.isTableOwner(LIMITED.roomId,LIMITED.tableId)||table.getSeats().stream().noneMatch(s->viewer.name.equals(s.getPlayerName())&&LIMITED.playerId.equals(s.getPlayerId())))throw new IllegalStateException("Restored event ownership was not verified");
+        recoveryWritable=true;finishRecovery();saveRecovery(true);publish();
+    }
     private static List<String> visibleLog(){var lines=new ArrayList<String>();if(PLAYABLE&&logOmitted>0)lines.add("Adapter: "+logOmitted+" earlier log entries omitted (bounded history).");lines.addAll(LOG);return lines;}
     private static Map<String,Object> engineContext(long revision,List<Object> choices,List<String> objects){
-        var context=PROTOCOL.context(revision,choices,objects);if(PLAYABLE)context.put("match",matchProjection());return context;
+        var context=PROTOCOL.context(revision,choices,objects);context.put("notice",nativeNotice);if(PLAYABLE)context.put("match",matchProjection());return context;
     }
     private static synchronized String matchControl(JsonObject input){
         Set<String> fields=Set.of("id","protocolVersion","sessionId","expectedRevision","operation","deckId","deckRevision","opponent","tableId","gameId","playerId","deck");
@@ -574,7 +691,7 @@ public final class HeadlessBridge {
             return JSON.toJson(map("accepted",false,"error","Stale or invalid match context"));
         String operation=input.get("operation").getAsString();
         if(operation.equals("start")){
-            if(!MATCH.canStart()||MATCH.formats.isEmpty()||!viewer.live()||!opponent.live())return JSON.toJson(map("accepted",false,"error","Match cannot start in its current state"));
+            if(LIMITED.active()||!MATCH.canStart()||MATCH.formats.isEmpty()||!viewer.live()||!opponent.live())return JSON.toJson(map("accepted",false,"error","Match cannot start in its current state; close any active Limited event first"));
             String format=input.has("format")?input.get("format").getAsString():"Modern";if(!MATCH.formats.contains(format))throw new IllegalArgumentException("Format workflow unavailable");MATCH.format=format;
             int count=input.has("playerCount")?input.get("playerCount").getAsBigDecimal().intValueExact():2;
             String gameType=ConstructedFormats.gameType(format,count);
@@ -588,6 +705,7 @@ public final class HeadlessBridge {
             for(Peer peer:new Peer[]{viewer,opponent}){peer.view=null;peer.gameId=null;peer.playerId=null;}
             RESPONSES.execute(()->startPlayable(entries,kind));
         }else{
+            if(MATCH.format.equals("Limited")&&operation.equals("terminate"))return JSON.toJson(map("accepted",false,"error","Use the owned Sealed event controls to close a tournament"));
             if(MATCH.controlPending||MATCH.tableId==null||viewer.gameId==null||viewer.playerId==null||!MATCH.tableId.toString().equals(input.get("tableId").getAsString())||!viewer.gameId.toString().equals(input.get("gameId").getAsString())||!viewer.playerId.toString().equals(input.get("playerId").getAsString())||!(operation.equals("terminate")?Set.of("playing","eliminated","gameOver").contains(MATCH.status):MATCH.status.equals("playing")))return JSON.toJson(map("accepted",false,"error","Wrong match/player/game or inactive game"));
             if(!Set.of("concede","terminate").contains(operation))throw new IllegalArgumentException("Unknown match operation");
             UUID game=viewer.gameId,ownedTable=MATCH.tableId;MATCH.revision++;MATCH.controlPending=true;matchSubmittedAt=System.nanoTime();ALLOWED.clear();PROTOCOL.invalidate("completed");publish();
@@ -674,7 +792,7 @@ public final class HeadlessBridge {
         final Reply dispatch=new Reply(reply.kind,answer,reply.gameId);
         TRACE.record("bridge.submission_received",PROTOCOL.sessionId,viewer.gameId,viewer.playerId,PROTOCOL.decisionId,SEQUENCE.get(),receipt,PROTOCOL.callbackId,"validated",ALLOWED.size());
         // Receipt acknowledges submission, never resolution. Only a later server callback establishes the resulting state.
-        inFlight=true;submittedAt=System.nanoTime();PROTOCOL.submitted(receipt);ALLOWED.clear();saveRecovery(true);publish();
+        inFlight=true;nativeNotice=null;submittedAt=System.nanoTime();PROTOCOL.submitted(receipt);ALLOWED.clear();saveRecovery(true);publish();
         String result=JSON.toJson(map("accepted",true,"error",null,"snapshot",JsonParser.parseString(currentJson)));
         RECEIPTS.put(receipt,result);RECEIPT_PAYLOADS.put(receipt,payload);
         if(RECEIPTS.size()>256){String oldest=RECEIPTS.keySet().iterator().next();RECEIPTS.remove(oldest);RECEIPT_PAYLOADS.remove(oldest);}
@@ -743,6 +861,7 @@ public final class HeadlessBridge {
         UUID room=viewer.session.getMainRoomId();
         MATCH.roomId=room;
         MATCH.formats=ConstructedFormats.offered(viewer.session.getDeckTypes());MATCH.supportsModern=MATCH.formats.contains("Modern");
+        if(PLAYABLE)limitedConfigurations=LimitedLane.configurations(viewer.session);
         if(Arrays.asList(viewer.session.getPlayerTypes()).contains(mage.players.PlayerType.COMPUTER_MAD))MATCH.opponents=playerMode?List.of("computer"):List.of("computer","practice");
         else if(playerMode)MATCH.opponents=List.of();
         if(!PLAYABLE){
@@ -788,6 +907,13 @@ public final class HeadlessBridge {
             if(preserveForRecovery)new Thread(()->{try{Thread.sleep(200);}catch(InterruptedException ignored){}System.exit(0);},"owned-recovery-restart").start();
         }});
         context("/sideboard",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,matchDecision(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"accepted\":false,\"error\":\"Invalid sideboard response\"}");}});
+        context("/limited",e->{
+            if(e.getRequestMethod().equals("GET")){synchronized(HeadlessBridge.class){json(e,200,JSON.toJson(limitedProjection()));}return;}
+            try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,limitedControl(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}
+            catch(IllegalArgumentException invalid){json(e,400,JSON.toJson(map("accepted",false,"error",plain(invalid.getMessage()))));}
+            catch(Exception failure){json(e,400,"{\"accepted\":false,\"error\":\"Invalid or unavailable event context\"}");}
+            finally{if(preserveForRecovery)new Thread(()->{try{Thread.sleep(200);}catch(InterruptedException ignored){}System.exit(0);},"owned-event-recovery").start();}
+        });
         context("/match",e->{
             if(e.getRequestMethod().equals("GET")){synchronized(HeadlessBridge.class){json(e,200,JSON.toJson(PLAYABLE?matchProjection():map("enabled",false)));}return;}
             try{byte[] body=e.getRequestBody().readNBytes(131073);if(body.length>131072){json(e,413,"{}");return;}json(e,200,matchControl(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}
@@ -819,11 +945,14 @@ public final class HeadlessBridge {
             if(PLAYABLE&&MATCH.controlPending&&!MATCH.status.equals("unknown")&&System.nanoTime()-matchSubmittedAt>TimeUnit.SECONDS.toNanos(30)){
                 MATCH.error="Match confirmation timed out. Outcome uncertain; refresh status. No automatic retry.";MATCH.state("unknown");ALLOWED.clear();PROTOCOL.invalidate("unknown");publish();
             }
+            if(PLAYABLE&&LIMITED.pending&&System.nanoTime()-limitedSubmittedAt>TimeUnit.SECONDS.toNanos(30)){
+                LIMITED.pending=false;LIMITED.submission="unknown";LIMITED.error="Native event confirmation is uncertain. Synchronize or restore the owned session; do not resubmit automatically.";LIMITED.decisionId=null;LIMITED.revision++;
+            }
             if(inFlight&&System.nanoTime()-submittedAt>TimeUnit.SECONDS.toNanos(15)&&Set.of("queued","sent","callbackObserved").contains(PROTOCOL.submissionStatus)){
                 trace("bridge.watchdog","native_decision_missing",PROTOCOL.callbackId,RESPONSES.getQueue().size());PROTOCOL.timeout();ALLOWED.clear();inFlight=false;viewer.prompt="Engine confirmation timed out; synchronize. Do not automatically retry.";publish();
             }
         }},1,1,TimeUnit.SECONDS);
         log("HTTP_READY http://127.0.0.1:5280; only the viewer perspective is exposed");
-        if(PLAYABLE)MATCH_POLL.scheduleWithFixedDelay(HeadlessBridge::pollMatch,1,1,TimeUnit.SECONDS);
+        if(PLAYABLE)MATCH_POLL.scheduleWithFixedDelay(()->{pollMatch();pollLimited();},1,1,TimeUnit.SECONDS);
     }
 }
