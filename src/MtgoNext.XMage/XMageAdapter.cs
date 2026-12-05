@@ -49,7 +49,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
         if(control.Operation=="start")lock(gate){issuedMatchStarts.Add(control.Id.ToString());if(issuedMatchStarts.Count>256)issuedMatchStarts.Remove(issuedMatchStarts.First());}
         using var request=Request(HttpMethod.Post,"match",credential);
-        request.Content=JsonContent.Create(new{control.Id,control.ProtocolVersion,control.SessionId,control.ExpectedRevision,control.Operation,control.DeckId,control.DeckRevision,control.Opponent,control.TableId,control.GameId,control.PlayerId,deck},options:Json);
+        request.Content=JsonContent.Create(new{control.Id,control.ProtocolVersion,control.SessionId,control.ExpectedRevision,control.Operation,control.DeckId,control.DeckRevision,control.Opponent,control.TableId,control.GameId,control.PlayerId,control.Format,deck},options:Json);
         using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<MatchControlResult>(Json,timeout.Token)??throw new InvalidDataException("Missing match receipt");
     }
@@ -118,7 +118,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         {
             if (engine.ProtocolVersion != 1 || engine.PlayerId != viewer || string.IsNullOrWhiteSpace(engine.SessionId)) throw new InvalidDataException("Invalid engine ownership/version.");
             if (engine.Decision is { } decision && (decision.Revision != state.Sequence || decision.MinSelections != 1 || decision.MaxSelections != 1 || decision.Choices.IsDefault || decision.SelectableObjects.IsDefault ||
-                decision.Category is not ("priority" or "target" or "question" or "mana" or "ability" or "choice" or "amount" or "sideboard" or "triggerOrder" or "attackers" or "blockers" or "unsupported") ||
+                decision.Category is not ("priority" or "target" or "question" or "mana" or "ability" or "choice" or "amount" or "sideboard" or "triggerOrder" or "attackers" or "blockers" or "pile" or "unsupported") ||
                 decision.Status is not ("open" or "submitted" or "completed" or "unsupported" or "disconnected" or "failed" or "unknown") ||
                 !state.Actions.Select(a => a.Id).Order().SequenceEqual(decision.Choices.Select(c => c.Id).Order()) ||
                 (decision.Status != "open" && state.Actions.Length > 0))) throw new InvalidDataException("Invalid decision projection.");
@@ -135,6 +135,12 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
                     (!engine.Decision.SelectableObjects.Contains(c.Id)&&!(engine.Decision.SelectedObjects?.Contains(c.Id)??false))))throw new InvalidDataException("Unprovided decision card projection");
                 ValidateProjection(state with{Cards=candidates,Actions=[],Engine=null});
             }
+            if(engine.Decision?.Groups is { } groups){
+                if(groups.IsDefault||groups.Length>2||(groups.Length>0&&engine.Decision.Category!="pile")||
+                    groups.Select(g=>g.Id).Distinct().Count()!=groups.Length||groups.Any(g=>g.Id is not ("pile:1" or "pile:2")||g.Cards.IsDefault||g.Cards.Length>1000||g.Cards.Any(c=>c.Zone!="choice"||c.Owner!=""||c.Controller!="")))throw new InvalidDataException("Invalid native card groups");
+                foreach(var group in groups)ValidateProjection(state with{Cards=group.Cards,Actions=[],Engine=null});
+            }
+            if(engine.Decision is {Category:"pile",Status:"open"} pile&&(pile.Groups is not {Length:2}||!state.Actions.Select(a=>a.Id).Order().SequenceEqual(new[]{"pile:1","pile:2"})))throw new InvalidDataException("Incomplete pile decision");
             if (engine.Submission is { } submission && (submission.EngineAcceptance != "unconfirmed" || submission.Status is not ("queued" or "sent" or "failed" or "callbackObserved" or "unknown"))) throw new InvalidDataException("Invalid submission lifecycle.");
         }
     }

@@ -47,7 +47,7 @@ export interface EngineContext {
   protocolVersion: number;
   sessionId: string;
   playerId: string;
-  decision: { id: string; category: string; status: string; revision: number; minSelections: number; maxSelections: number; optional: boolean; choices: {id:string;label:string}[]; selectableObjects: string[]; selectedObjects?: string[]; candidates?:Card[]; amounts?: {label:string;min:number;max:number}[]; totalMin?:number; totalMax?:number } | null;
+  decision: { id: string; category: string; status: string; revision: number; minSelections: number; maxSelections: number; optional: boolean; choices: {id:string;label:string}[]; selectableObjects: string[]; selectedObjects?: string[]; candidates?:Card[]; groups?:{id:string;label:string;cards:Card[]}[]; amounts?: {label:string;min:number;max:number}[]; totalMin?:number; totalMax?:number } | null;
   submission: { commandId: string; decisionId: string; status: string; engineAcceptance: string; observedRevision?: number | null } | null;
 }
 export interface MatchInfo {
@@ -58,6 +58,7 @@ export interface MatchInfo {
  recovery?:{stage:string;fromSessionId:string|null;hadUncertainSubmission:boolean;error:string|null}|null;
  viewerPlayerId?:string|null;sideboardDecisionId?:string|null;
  canRecover?:boolean;
+ format?:string;
 }
 export interface LibraryDeck { id:string;name:string;format:string;description:string;favorite:boolean;entries:{cardId:string;quantity:number;sideboard:boolean}[];revision:number;updatedAt:string; }
 export interface DeckLibrary {decks:LibraryDeck[];activeId:string|null;}

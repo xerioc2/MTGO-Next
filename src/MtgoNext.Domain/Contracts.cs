@@ -16,13 +16,14 @@ public record GameSnapshot(string GameId, long Sequence, string Scenario, int Tu
  EngineContext? Engine = null, ImmutableArray<CombatGroup>? Combat = null);
 public record CombatGroup(ImmutableArray<string> Attackers, ImmutableArray<string> Blockers, string Defender, bool Blocked);
 public record AmountInput(string Label, int Min, int Max);
+public record DecisionCardGroup(string Id,string Label,ImmutableArray<Card> Cards);
 public record GameCommand(Guid Id, string GameId, long ExpectedSequence, string ActionId, ImmutableArray<string> Choices,
  EngineCommandContext? Engine = null);
 public record EngineCommandContext(int ProtocolVersion, string SessionId, string PlayerId, string DecisionId);
 public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null);
 public record GameDecision(string Id, string Category, string Status, long Revision, int MinSelections, int MaxSelections,
  bool Optional, ImmutableArray<Choice> Choices, ImmutableArray<string> SelectableObjects,
- ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null);
+ ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null,ImmutableArray<DecisionCardGroup>? Groups=null);
 public record EngineSubmission(string CommandId, string DecisionId, string Status, string EngineAcceptance, long? ObservedRevision);
 public record CommandResult(bool Accepted, string? Error, GameSnapshot Snapshot);
 public record CollectionCard(string Id, string Name, string Type, string Color, int Quantity);

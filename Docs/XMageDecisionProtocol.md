@@ -1,5 +1,7 @@
 # XMage decision protocol v1
 
+The [0.4.0 alpha](MultiFormatAlpha.md) adds optional `groups` to a decision: at most two `{id,label,cards}` groups for the native `pile` category, with exact `pile:1` / `pile:2` offered actions and whitelisted `choice`-zone cards. Hidden identities remain redacted, and groups are cleared when the decision closes. These actions map to the native first/second-pile boolean response; individual pile cards do not become legal actions. The separate native `GAME_PLAY_XMANA` uses the existing mana/boolean envelope, including explicit confirm true and cancel false. Announcing X with `GAME_GET_AMOUNT` is separately tracked. `MatchInfo.format` and `MatchControl.format` are additive fields defaulting to Modern for older clients/recovery metadata. Protocol version and command ownership/revision/idempotency checks are unchanged.
+
 M2.4 adds verified current-target removal actions and visible inspection metadata without changing the command envelope or version. [Rules coverage](M24RulesCoverage.md) supersedes earlier unsupported/uncertified notes for the specifically tested combat, multi-target and replacement scenarios.
 
 M2.2 preserves this schema while adding [authenticated application transport](M22TransportSecurity.md) and [native heartbeat/owned lifecycle management](XMageSessionLifecycle.md). Both effective native invokers now enforce one attempt; late failures cannot undo terminal decision status. A browser's expired backend cookie requires re-pairing and never triggers command replay.

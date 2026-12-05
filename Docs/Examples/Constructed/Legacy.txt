@@ -1,0 +1,12 @@
+24 Island
+4 Delver of Secrets
+4 Cloudfin Raptor
+4 Faerie Miscreant
+4 Phantom Warrior
+4 Fact or Fiction
+4 Ponder
+4 Brainstorm
+4 Preordain
+4 Unsummon
+Sideboard
+15 Island

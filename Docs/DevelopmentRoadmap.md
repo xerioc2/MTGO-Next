@@ -17,7 +17,9 @@ The next acceptance target is a local portable Windows distribution: extract, la
 
 A fixture pass is evidence for that fixture. Feature completion requires availability and successful use in the distributed player application. The [capability matrix](XMageCapabilityMatrix.md) now tracks every native callback and advertised format/workflow, preventing unsupported entries being presented as playable.
 
-The first [portable local alpha](DesktopDelivery.md) has been built and tested through an extracted desktop EXE: supported deck import, manual player controls, actual native computer matches and authoritative match results, with no developer-tool PATH. This meets the initial launch/import/play slice; it does not complete the overall client. Generalized decisions are partial, catalog/import remains limited, and other constructed, multiplayer/commander, limited and tournament workflows remain unavailable. Continue broad feature work from this actual application, keeping short targeted desktop regressions and the existing security/recovery protections.
+The [0.4.0 multi-format portable alpha](MultiFormatAlpha.md) now provides the installed native card catalog, a persistent deck editor/import/export flow and six independently exercised constructed formats. The final ZIP completed 13 games across Standard, Pioneer, Modern, Legacy, Vintage and Pauper through actual player controls, including native pile and alternative-cost interactions. Every format remains partial; see the [evidence tiers](XMageCapabilityMatrix.md#constructed-evidence-tiers).
+
+Next feature priorities are commander/companion deck roles and two-player Commander setup, broader native decision/card variants (including a real separate X-mana prompt), then multiplayer seat/view workflows and native limited event/pool/pick construction. Improve card-face presentation and condense match setup while preserving manual priority. Keep short targeted desktop/native regressions, existing saved identities/security/recovery and the Angular DOM renderer. Do not resume infrastructure expansion or multi-hour endurance during early feature work.
 
 ## Preserved milestone history
 

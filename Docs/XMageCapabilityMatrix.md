@@ -1,21 +1,21 @@
 # XMage native capability matrix
 
-The portable alpha exposes a supported subset of two-player Modern play. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; only Modern has a player setup path. Other rows are unavailable, not implicitly enabled by engine support.
+The 0.4.0 portable alpha exposes partially supported two-player Standard, Pioneer, Modern, Legacy, Vintage and Pauper workflows. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; these six have player setup paths and independently completed representative matches. Other rows remain unavailable, not implicitly enabled by engine support.
 
 Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackMethod.java), [ClientCallbackType](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackType.java), [CallbackClientImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/mage/client/remote/CallbackClientImpl.java), [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java). Binary APIs were compiled against pinned 1.4.63-V2 / 2026-11-17 17:59; the distribution's Git SHA remains unknown. The separately inspected source revision is not misrepresented as a verified binary SHA.
 
 ## Availability and evidence
 
 - **Implemented and desktop-validated flow:** extract/launch, select/import a supported deck, native computer opponent, opening hand/mulligan, land/creature/instant, mana, targets, manual priority, combat selections, temporary sideboard and authoritative full-match result. External QA clicks current UI controls; no player automation is shipped.
-- **Partial decision support:** eight generic native decision families have normalized DTOs and validated native responses. Existing modal/trigger/search/replacement/numeric fixtures cover additional variants but do not certify arbitrary cards through Player Mode. The current desktop scenario exercised question, priority, mana, target, amount, attackers, blockers and sideboard categories.
-- **Unavailable:** pile selection, the separate X-mana callback, user-request dialogs, multiplayer setup, commander setup, limited pack/pool/build flows, tournaments, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
-- **Catalog limitation:** import accepts recognized local catalog names/printings; it is not an arbitrary complete XMage card importer. The existing Collection/editor is a sample local inventory, not an official account collection. No comprehensive per-card certification exists; cards outside the import catalog are unavailable and supported names can still reach an unsupported decision variant.
+- **Partial decision support:** ten generic native decision families have normalized DTOs and validated native responses. Existing modal/trigger/search/replacement/numeric fixtures cover additional variants but do not certify arbitrary cards through Player Mode. The final desktop sweep exercised question, priority, mana, target, amount, ability, choice, triggerOrder, pile, attackers, blockers and sideboard categories. The separately implemented X-mana callback remains unobserved.
+- **Unavailable:** user-request dialogs, multiplayer setup, commander setup, limited pack/pool/build flows, tournaments, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
+- **Catalog and certification:** 94,360 printings / 32,832 implemented native classes across 595 sets are searchable/importable through the desktop library, with original placeholder art. This is metadata coverage, not every-card gameplay certification. Existing sample inventory and saved IDs are preserved. Native validation remains authoritative; unknown printings and unsupported variants are explained. See [library and contracts](MultiFormatAlpha.md).
 
-The complete public machine inventory is [stored beside this report](Validation/XMage-Capabilities-2026-12-04.json). A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
+The complete public machine inventory is [stored beside this report](Validation/XMage-Capabilities-2026-12-05.json). A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
 
 ## Callback-by-callback audit
 
-The registry classifies all native DIALOG methods using their native type. Eight have generic response decoders; the three remaining dialog methods pause. GAME_ERROR and unsupported SIDEBOARD paths also clear controls. Informational updates preserve pending decisions. Every reply remains bound to the current server/player/game/decision/revision; metadata is never treated as a legal action.
+The registry classifies all native DIALOG methods using their native type. Ten have generic response decoders; the remaining USER_REQUEST_DIALOG pauses. GAME_ERROR and unsupported SIDEBOARD paths also clear controls. Informational updates preserve pending decisions. Every reply remains bound to the current server/player/game/decision/revision; metadata is never treated as a legal action.
 
 | Native callback | Type | Availability | Contract and limitation |
 | --- | --- | --- | --- |
@@ -48,12 +48,12 @@ The registry classifies all native DIALOG methods using their native type. Eight
 | GAME_UPDATE | UPDATE | partial | Full immutable player-specific projection; monotonic view/revision filtering. |
 | GAME_TARGET | DIALOG | partial | Engine-supplied targets, options/card lists and explicit optional/finish/remove controls; UUID/boolean responses. |
 | GAME_CHOOSE_ABILITY | DIALOG | partial | AbilityPickerView choices become offered UUID responses. |
-| GAME_CHOOSE_PILE | DIALOG | unavailable | Two native CardsView piles are not normalized; pauses instead of inventing a selection. |
+| GAME_CHOOSE_PILE | DIALOG | partial | Two native CardsView groups; explicit first/second boolean response. Four Fact or Fiction pile choices exercised in the final packaged Legacy match. |
 | GAME_CHOOSE_CHOICE | DIALOG | partial | Bounded native string choices, including supported modal/multi-choice encodings. |
 | GAME_ASK | DIALOG | partial | Native yes/no offered responses, including mulligan. |
 | GAME_SELECT | DIALOG | partial | Native playable UUIDs and boolean finish/pass, plus native attacker/blocker lists; some category labels still depend on prompt wording. |
 | GAME_PLAY_MANA | DIALOG | partial | Native playable objects, displayed native mana pool and explicit ManaType responses; no independent cost solver. |
-| GAME_PLAY_XMANA | DIALOG | unavailable | Separate X-mana payment callback is not normalized; pauses. Supported amount callbacks do not establish X-mana completeness. |
+| GAME_PLAY_XMANA | DIALOG | partial | Native mana/object gestures and explicit boolean confirm/cancel are implemented from the verified client contract. Not observed in the final gameplay sweep; X-amount tests do not certify this callback. |
 | GAME_GET_AMOUNT | DIALOG | partial | Native scalar minimum/maximum; validated integer response. |
 | GAME_GET_MULTI_AMOUNT | DIALOG | partial | Native row/total bounds; validated exact string-vector response encoding. |
 | GAME_OVER | TABLE_CHANGE | partial | Native game result closes decisions; match lifecycle can proceed to sideboarding. |
@@ -62,6 +62,21 @@ The registry classifies all native DIALOG methods using their native type. Eight
 | REPLAY_INIT | TABLE_CHANGE | unavailable | No replay state lane. |
 | REPLAY_UPDATE | UPDATE | unavailable | No replay view lane. |
 | REPLAY_DONE | TABLE_CHANGE | unavailable | No replay completion workflow. |
+
+## Constructed evidence tiers
+
+The final 0.4.0 ZIP completed six separate native matches: **13 games / 1,946 explicit decisions / 1952 lifecycle+gameplay POSTs in 203.880 seconds**. External QA operated the actual packaged player controls. These are representative matches, not every-card or human usability acceptance. All rows remain partial. Legality follows the pinned runtime, without live rotation/ban-list updates.
+
+| Format | Listed by XMage | Native deck validation | Match created | Player Mode exercised | Complete match | Decisions | Known limits |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard | Yes | Yes | Yes | Yes | 2 games | 196 | Foundations red example; pinned rotation/ban lists |
+| Pioneer | Yes | Yes | Yes | Yes | 2 games | 269 | Prowess/adventure example; not all variants certified |
+| Modern | Yes | Yes | Yes | Yes | 2 games | 180 | Burn/X-amount example; not every Modern card |
+| Legacy | Yes | Yes | Yes | Yes | 2 games | 376 | Blue piles/draw example; no every-card coverage |
+| Vintage | Yes | Yes | Yes | Yes | 3 games | 415 | Restricted artifacts/X example; no every-card coverage |
+| Pauper | Yes | Yes | Yes | Yes | 2 games | 510 | Alternative-cost/burn example; no every-card coverage |
+
+[Exact artifact, per-format cards/decisions and independent failed attempts](Validation/MultiFormat-Alpha-2026-12-05.json). The separate X-mana callback remains unobserved; user-request dialogs, Commander/multiplayer, limited, tournaments and companion setup remain incomplete/unavailable.
 
 ## Every native deck validator
 
@@ -95,7 +110,7 @@ Each unavailable row requires its own setup/deck-role workflow and player-facing
 | Constructed - Frontier | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Constructed - Historic | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Constructed - Historical Type 2 | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
-| Constructed - Legacy | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Legacy | partial | Native deck validation, match creation, Player Mode and one complete representative match verified; see evidence tiers below |
 | Constructed - Modern | partial | Playable two-player matches; unsupported decisions pause explicitly |
 | Constructed - Modern - No Banned List | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Constructed - Old School 93/94 | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
@@ -103,12 +118,12 @@ Each unavailable row requires its own setup/deck-role workflow and player-facing
 | Constructed - Old School 93/94 - EC Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Constructed - Old School 93/94 - EudoGames Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Constructed - Old School 93/94 - Italian Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
-| Constructed - Pauper | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
-| Constructed - Pioneer | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Pauper | partial | Native deck validation, match creation, Player Mode and one complete representative match verified; see evidence tiers below |
+| Constructed - Pioneer | partial | Native deck validation, match creation, Player Mode and one complete representative match verified; see evidence tiers below |
 | Constructed - Premodern | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
-| Constructed - Standard | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Standard | partial | Native deck validation, match creation, Player Mode and one complete representative match verified; see evidence tiers below |
 | Constructed - Super Type 2 | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
-| Constructed - Vintage | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Vintage | partial | Native deck validation, match creation, Player Mode and one complete representative match verified; see evidence tiers below |
 | Limited | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Variant Magic - Brawl | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Variant Magic - Centurion Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |

@@ -19,7 +19,7 @@ final class BridgeAccess {
         if(!e.getRequestMethod().equals(write?"POST":"GET"))return 405;
         if(write&&!"application/json".equalsIgnoreCase(String.valueOf(e.getRequestHeaders().getFirst("Content-Type")).split(";")[0].trim()))return 415;
         if(write&&e.getRequestHeaders().getFirst("Content-Length")!=null){
-            try{if(Long.parseLong(e.getRequestHeaders().getFirst("Content-Length"))>8192)return 413;}catch(NumberFormatException invalid){return 400;}
+            try{if(Long.parseLong(e.getRequestHeaders().getFirst("Content-Length"))>(path.equals("/match")?131072:8192))return 413;}catch(NumberFormatException invalid){return 400;}
         }
         return 0;
     }

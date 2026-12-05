@@ -1,0 +1,880 @@
+{
+  "version": "0.4.0-alpha.1",
+  "verifiedAt": "2026-12-05T06:15:20.190Z",
+  "artifact": {
+    "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261205T055102Z-91b4db\\MTGO-Next-0.4.0-alpha.1-win-x64-portable.zip",
+    "sha256": "745e96da89e5d8230621ae1abc753ddae35160813cdc81be8f130984b034df91",
+    "bytes": 393123466,
+    "runtimeFiles": 962,
+    "extractedExecutable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Multi Format Extracted\\914491a7\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "published": false
+  },
+  "runtime": {
+    "distribution": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false
+  },
+  "catalog": {
+    "pin": "9cea5fb3b6df2f48bca470ca310de22a40d03bf51c658b62cf1be580c1083d6f-b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "printings": 94360,
+    "implementedClasses": 32832,
+    "sets": 595,
+    "skipped": 0,
+    "artwork": "Original placeholders; no third-party image assets"
+  },
+  "shell": {
+    "packaged": true,
+    "version": "0.4.0-alpha.1",
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false,
+    "path": "C:\\WINDOWS\\System32;C:\\WINDOWS"
+  },
+  "gameplay": {
+    "started": "2026-12-05T05:54:33.924Z",
+    "finished": "2026-12-05T05:57:57.804Z",
+    "seconds": 203.88,
+    "matches": 6,
+    "games": 13,
+    "explicitDecisions": 1946,
+    "gameplayAndLifecyclePosts": 1952,
+    "pageErrors": [],
+    "formats": [
+      {
+        "format": "Standard",
+        "availability": "partial",
+        "listedByXmage": true,
+        "nativeDeckValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 196,
+        "result": "next_p_0b27c2 [0-2], XMage computer [2-0]",
+        "decisionCategories": {
+          "question": 5,
+          "priority": 152,
+          "target": 7,
+          "mana": 18,
+          "blockers": 2,
+          "attackers": 8,
+          "ability": 3,
+          "sideboard": 1
+        },
+        "deckText": "24 Mountain\n4 Fanatical Firebrand\n4 Courageous Goblin\n4 Firebrand Archer\n4 Goblin Boarders\n4 Burst Lightning\n4 Boltwave\n4 Goblin Oriflamme\n4 Viashino Pyromancer\n4 Frenzied Goblin\nSideboard\n15 Mountain",
+        "playerVisibleCardNames": [
+          "Boltwave",
+          "Burst Lightning",
+          "Courageous Goblin",
+          "Fanatical Firebrand",
+          "Firebrand Archer",
+          "Frenzied Goblin",
+          "Goblin Boarders",
+          "Goblin Oriflamme",
+          "Mountain",
+          "Viashino Pyromancer"
+        ],
+        "clickedPlayOrActivateNames": [
+          "Boltwave",
+          "Burst Lightning",
+          "Courageous Goblin",
+          "Fanatical Firebrand",
+          "Firebrand Archer",
+          "Frenzied Goblin",
+          "Goblin Boarders",
+          "Goblin Oriflamme",
+          "Mountain"
+        ],
+        "pileSelections": [],
+        "alternativeCostChoices": [],
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0,
+        "limitations": [
+          "Representative deck only; not every-card or every-decision certification",
+          "Pinned native card pool and legality, without live rules/ban-list updates",
+          "Two seats with a native computer mirror deck; no remote human matchmaking"
+        ]
+      },
+      {
+        "format": "Pioneer",
+        "availability": "partial",
+        "listedByXmage": true,
+        "nativeDeckValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 269,
+        "result": "next_p_0b27c2 [0-2], XMage computer [2-0]",
+        "decisionCategories": {
+          "target": 10,
+          "question": 2,
+          "priority": 219,
+          "mana": 21,
+          "attackers": 15,
+          "sideboard": 1,
+          "ability": 1
+        },
+        "deckText": "24 Mountain\n4 Monastery Swiftspear\n4 Soul-Scar Mage\n4 Ghitu Lavarunner\n4 Bonecrusher Giant\n4 Play with Fire\n4 Lightning Strike\n4 Wizard's Lightning\n4 Light Up the Stage\n4 Crash Through\nSideboard\n15 Mountain",
+        "playerVisibleCardNames": [
+          "Bonecrusher Giant",
+          "Crash Through",
+          "Ghitu Lavarunner",
+          "Light Up the Stage",
+          "Monastery Swiftspear",
+          "Mountain",
+          "Play with Fire",
+          "Soul-Scar Mage",
+          "Wizard's Lightning"
+        ],
+        "clickedPlayOrActivateNames": [
+          "Bonecrusher Giant",
+          "Crash Through",
+          "Ghitu Lavarunner",
+          "Light Up the Stage",
+          "Monastery Swiftspear",
+          "Mountain",
+          "Play with Fire",
+          "Soul-Scar Mage",
+          "Wizard's Lightning"
+        ],
+        "pileSelections": [],
+        "alternativeCostChoices": [],
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0,
+        "limitations": [
+          "Representative deck only; not every-card or every-decision certification",
+          "Pinned native card pool and legality, without live rules/ban-list updates",
+          "Two seats with a native computer mirror deck; no remote human matchmaking"
+        ]
+      },
+      {
+        "format": "Modern",
+        "availability": "partial",
+        "listedByXmage": true,
+        "nativeDeckValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 180,
+        "result": "XMage computer [2-0], next_p_0b27c2 [0-2]",
+        "decisionCategories": {
+          "target": 23,
+          "question": 3,
+          "priority": 121,
+          "mana": 24,
+          "attackers": 4,
+          "sideboard": 1,
+          "amount": 4
+        },
+        "deckText": "24 Mountain\n4 Goblin Guide\n4 Monastery Swiftspear\n4 Eidolon of the Great Revel\n4 Lightning Bolt\n4 Lava Spike\n4 Rift Bolt\n4 Skewer the Critics\n4 Searing Blaze\n4 Fireball\nSideboard\n15 Mountain",
+        "playerVisibleCardNames": [
+          "Eidolon of the Great Revel",
+          "Fireball",
+          "Goblin Guide",
+          "Lava Spike",
+          "Lightning Bolt",
+          "Monastery Swiftspear",
+          "Mountain",
+          "Rift Bolt",
+          "Searing Blaze",
+          "Skewer the Critics"
+        ],
+        "clickedPlayOrActivateNames": [
+          "Eidolon of the Great Revel",
+          "Fireball",
+          "Goblin Guide",
+          "Lava Spike",
+          "Lightning Bolt",
+          "Monastery Swiftspear",
+          "Mountain",
+          "Rift Bolt",
+          "Searing Blaze",
+          "Skewer the Critics"
+        ],
+        "pileSelections": [],
+        "alternativeCostChoices": [],
+        "xAmountPrompts": [
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [3cd])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [3cd])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [3cd])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [3cd])"
+        ],
+        "separateXmanaCallbacks": 0,
+        "limitations": [
+          "Representative deck only; not every-card or every-decision certification",
+          "Pinned native card pool and legality, without live rules/ban-list updates",
+          "Two seats with a native computer mirror deck; no remote human matchmaking"
+        ]
+      },
+      {
+        "format": "Legacy",
+        "availability": "partial",
+        "listedByXmage": true,
+        "nativeDeckValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 376,
+        "result": "next_p_0b27c2 [0-2], XMage computer [2-0]",
+        "decisionCategories": {
+          "question": 12,
+          "priority": 247,
+          "mana": 48,
+          "target": 32,
+          "blockers": 9,
+          "attackers": 23,
+          "pile": 4,
+          "sideboard": 1
+        },
+        "deckText": "24 Island\n4 Delver of Secrets\n4 Cloudfin Raptor\n4 Faerie Miscreant\n4 Phantom Warrior\n4 Fact or Fiction\n4 Ponder\n4 Brainstorm\n4 Preordain\n4 Unsummon\nSideboard\n15 Island",
+        "playerVisibleCardNames": [
+          "Brainstorm",
+          "Cloudfin Raptor",
+          "Delver of Secrets",
+          "Fact or Fiction",
+          "Faerie Miscreant",
+          "Insectile Aberration",
+          "Island",
+          "Phantom Warrior",
+          "Ponder",
+          "Preordain",
+          "Unsummon"
+        ],
+        "clickedPlayOrActivateNames": [
+          "Brainstorm",
+          "Cloudfin Raptor",
+          "Delver of Secrets",
+          "Fact or Fiction",
+          "Faerie Miscreant",
+          "Island",
+          "Phantom Warrior",
+          "Ponder",
+          "Preordain",
+          "Unsummon"
+        ],
+        "pileSelections": [
+          {
+            "prompt": "Choose a pile: Choose a pile to put into hand.",
+            "action": "Choose pile 2",
+            "groups": [
+              {
+                "id": "pile:1",
+                "names": []
+              },
+              {
+                "id": "pile:2",
+                "names": [
+                  "Delver of Secrets",
+                  "Island",
+                  "Island",
+                  "Island",
+                  "Island"
+                ]
+              }
+            ]
+          },
+          {
+            "prompt": "Choose a pile: Choose a pile to put into hand.",
+            "action": "Choose pile 2",
+            "groups": [
+              {
+                "id": "pile:1",
+                "names": []
+              },
+              {
+                "id": "pile:2",
+                "names": [
+                  "Faerie Miscreant",
+                  "Island",
+                  "Cloudfin Raptor",
+                  "Island",
+                  "Brainstorm"
+                ]
+              }
+            ]
+          },
+          {
+            "prompt": "Choose a pile: Choose a pile to put into hand.",
+            "action": "Choose pile 2",
+            "groups": [
+              {
+                "id": "pile:1",
+                "names": []
+              },
+              {
+                "id": "pile:2",
+                "names": [
+                  "Island",
+                  "Island",
+                  "Unsummon",
+                  "Faerie Miscreant",
+                  "Island"
+                ]
+              }
+            ]
+          },
+          {
+            "prompt": "Choose a pile: Choose a pile to put into hand.",
+            "action": "Choose pile 2",
+            "groups": [
+              {
+                "id": "pile:1",
+                "names": []
+              },
+              {
+                "id": "pile:2",
+                "names": [
+                  "Preordain",
+                  "Cloudfin Raptor",
+                  "Unsummon",
+                  "Island",
+                  "Island"
+                ]
+              }
+            ]
+          }
+        ],
+        "alternativeCostChoices": [],
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0,
+        "limitations": [
+          "Representative deck only; not every-card or every-decision certification",
+          "Pinned native card pool and legality, without live rules/ban-list updates",
+          "Two seats with a native computer mirror deck; no remote human matchmaking"
+        ]
+      },
+      {
+        "format": "Vintage",
+        "availability": "partial",
+        "listedByXmage": true,
+        "nativeDeckValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 415,
+        "result": "XMage computer [2-1], next_p_0b27c2 [1-2]",
+        "decisionCategories": {
+          "question": 14,
+          "priority": 288,
+          "ability": 12,
+          "target": 19,
+          "mana": 31,
+          "attackers": 43,
+          "amount": 3,
+          "sideboard": 2,
+          "blockers": 3
+        },
+        "deckText": "20 Mountain\n1 Black Lotus\n1 Mox Ruby\n1 Sol Ring\n1 Mana Crypt\n4 Memnite\n4 Ornithopter\n4 Goblin Guide\n4 Monastery Swiftspear\n4 Lightning Bolt\n4 Fireball\n4 Abrade\n4 Guttersnipe\n4 Reckless Impulse\nSideboard\n15 Mountain",
+        "playerVisibleCardNames": [
+          "Abrade",
+          "Fireball",
+          "Goblin Guide",
+          "Guttersnipe",
+          "Lightning Bolt",
+          "Mana Crypt",
+          "Memnite",
+          "Monastery Swiftspear",
+          "Mountain",
+          "Mox Ruby",
+          "Ornithopter",
+          "Reckless Impulse",
+          "Sol Ring"
+        ],
+        "clickedPlayOrActivateNames": [
+          "Abrade",
+          "Fireball",
+          "Goblin Guide",
+          "Lightning Bolt",
+          "Mana Crypt",
+          "Memnite",
+          "Monastery Swiftspear",
+          "Mountain",
+          "Mox Ruby",
+          "Ornithopter",
+          "Reckless Impulse"
+        ],
+        "pileSelections": [],
+        "alternativeCostChoices": [],
+        "xAmountPrompts": [
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [dbd])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [0ca])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [16a])"
+        ],
+        "separateXmanaCallbacks": 0,
+        "limitations": [
+          "Representative deck only; not every-card or every-decision certification",
+          "Pinned native card pool and legality, without live rules/ban-list updates",
+          "Two seats with a native computer mirror deck; no remote human matchmaking"
+        ]
+      },
+      {
+        "format": "Pauper",
+        "availability": "partial",
+        "listedByXmage": true,
+        "nativeDeckValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 510,
+        "result": "next_p_0b27c2 [0-2], XMage computer [2-0]",
+        "decisionCategories": {
+          "target": 165,
+          "question": 7,
+          "priority": 244,
+          "mana": 14,
+          "choice": 53,
+          "attackers": 15,
+          "ability": 8,
+          "triggerOrder": 1,
+          "blockers": 2,
+          "sideboard": 1
+        },
+        "deckText": "24 Mountain\n4 Goblin Bushwhacker\n4 Kessig Flamebreather\n4 Thermo-Alchemist\n4 Lightning Bolt\n4 Chain Lightning\n4 Lava Spike\n4 Fireblast\n4 Faithless Looting\n4 Reckless Impulse\nSideboard\n15 Mountain",
+        "playerVisibleCardNames": [
+          "Chain Lightning",
+          "Faithless Looting",
+          "Fireblast",
+          "Goblin Bushwhacker",
+          "Kessig Flamebreather",
+          "Lava Spike",
+          "Lightning Bolt",
+          "Mountain",
+          "Thermo-Alchemist"
+        ],
+        "clickedPlayOrActivateNames": [
+          "Chain Lightning",
+          "Faithless Looting",
+          "Fireblast",
+          "Goblin Bushwhacker",
+          "Kessig Flamebreather",
+          "Lava Spike",
+          "Mountain",
+          "Thermo-Alchemist"
+        ],
+        "pileSelections": [],
+        "alternativeCostChoices": [
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [837])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [b41])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          },
+          {
+            "prompt": "GAME_CHOOSE_CHOICE: You may choose an alternative cost",
+            "action": "Cast with alternative cost: Sacrifice two Mountains (source: Fireblast [ec1])"
+          }
+        ],
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0,
+        "limitations": [
+          "Representative deck only; not every-card or every-decision certification",
+          "Pinned native card pool and legality, without live rules/ban-list updates",
+          "Two seats with a native computer mirror deck; no remote human matchmaking"
+        ]
+      }
+    ]
+  },
+  "libraryChecks": [
+    "Actual desktop searches native Fireblast and inspects its rules",
+    "New deck, native card addition, quantity/format edit, durable save and qualified export through actual controls"
+  ],
+  "validation": {
+    "dotnetTests": 84,
+    "frontendTests": 60,
+    "nativeCheckPrograms": 10,
+    "angularInitialBytes": 276752,
+    "selfContainedPublishes": [
+      "backend",
+      "supervisor"
+    ],
+    "packaging": "passed",
+    "lifecycle": [
+      "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+      "35-second idle-lobby regression: no false stream error and no game POSTs",
+      "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+      "Native test controls return 404 even with owned backend authorization; tracing disabled",
+      "New windows and off-origin renderer requests blocked",
+      "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+      "Normal window close releases all five fixed ports and removes its own native credential",
+      "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+    ],
+    "recovery": [
+      "Imported Pioneer deck starts and plays an engine-offered land through Player Mode",
+      "Same native engine/table/game/player restored with a fresh session and the selected Pioneer format; zero replay submissions",
+      "A fresh engine-offered decision works through the restored desktop session"
+    ],
+    "upgrade": {
+      "started": "2026-12-05T06:07:13.770Z",
+      "archiveSha256": "745e96da89e5d8230621ae1abc753ddae35160813cdc81be8f130984b034df91",
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI"
+      ],
+      "errors": [],
+      "decksPreserved": 3,
+      "gameplayPosts": 0,
+      "passed": true,
+      "inventoryRowsPreserved": 58,
+      "finished": "2026-12-05T06:07:41.761Z"
+    },
+    "invalidDecks": {
+      "started": "2026-12-05T06:08:34.662Z",
+      "archiveSha256": "745e96da89e5d8230621ae1abc753ddae35160813cdc81be8f130984b034df91",
+      "checks": [
+        "Unknown card import shows a specific explanation and preserves every saved deck",
+        "Actual XMage rejects an incomplete recognized-card deck; the desktop displays its native validation error without changing the saved deck"
+      ],
+      "errors": [],
+      "nativeError": "You (next_p_7e13dd) have an invalid deck for the selected Constructed - Pauper Format. \n\nDeck: Must contain at least 60 cards: has only 4 cards\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+      "passed": true,
+      "finished": "2026-12-05T06:09:13.606Z"
+    },
+    "extraDesktopCheckCount": 16
+  },
+  "earlierIndependentAttempts": [
+    {
+      "started": "2026-12-05T05:42:49.788Z",
+      "passed": false,
+      "archiveSha256": "bac1edb223b81fd4e8cd6d86ca1fbecff11417c06c5e2188d38f0998d6c816a2",
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok((await page.getByLabel('Exported engine deck').inputValue()).includes('Fireblast'))\n",
+      "formats": []
+    },
+    {
+      "started": "2026-12-05T05:43:52.713Z",
+      "passed": true,
+      "archiveSha256": "bac1edb223b81fd4e8cd6d86ca1fbecff11417c06c5e2188d38f0998d6c816a2",
+      "error": null,
+      "formats": [
+        {
+          "format": "Standard",
+          "completeMatch": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T05:45:02.220Z",
+      "passed": false,
+      "archiveSha256": "bac1edb223b81fd4e8cd6d86ca1fbecff11417c06c5e2188d38f0998d6c816a2",
+      "error": "Match exceeded bounded decision budget",
+      "formats": [
+        {
+          "format": "Pioneer",
+          "completeMatch": true,
+          "error": null
+        },
+        {
+          "format": "Modern",
+          "completeMatch": true,
+          "error": null
+        },
+        {
+          "format": "Legacy",
+          "completeMatch": true,
+          "error": null
+        },
+        {
+          "format": "Vintage",
+          "completeMatch": false,
+          "error": "Match exceeded bounded decision budget"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T05:47:57.800Z",
+      "passed": false,
+      "archiveSha256": "bac1edb223b81fd4e8cd6d86ca1fbecff11417c06c5e2188d38f0998d6c816a2",
+      "error": "Match exceeded bounded decision budget",
+      "formats": [
+        {
+          "format": "Vintage",
+          "completeMatch": false,
+          "error": "Match exceeded bounded decision budget"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T05:49:44.258Z",
+      "passed": false,
+      "archiveSha256": "bac1edb223b81fd4e8cd6d86ca1fbecff11417c06c5e2188d38f0998d6c816a2",
+      "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+      "formats": []
+    },
+    {
+      "started": "2026-12-05T05:52:02.099Z",
+      "passed": true,
+      "archiveSha256": "bac1edb223b81fd4e8cd6d86ca1fbecff11417c06c5e2188d38f0998d6c816a2",
+      "error": null,
+      "formats": [
+        {
+          "format": "Vintage",
+          "completeMatch": true,
+          "error": null
+        },
+        {
+          "format": "Pauper",
+          "completeMatch": true,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "recoveryAttempts": [
+    {
+      "started": "2026-12-05T06:02:52.954Z",
+      "passed": false,
+      "checks": [
+        "Imported Pioneer deck starts and plays an engine-offered land through Player Mode",
+        "Same native engine/table/game/player restored with a fresh session and the selected Pioneer format; zero replay submissions",
+        "A fresh engine-offered decision works through the restored desktop session"
+      ],
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "started": "2026-12-05T06:05:40.703Z",
+      "passed": true,
+      "checks": [
+        "Imported Pioneer deck starts and plays an engine-offered land through Player Mode",
+        "Same native engine/table/game/player restored with a fresh session and the selected Pioneer format; zero replay submissions",
+        "A fresh engine-offered decision works through the restored desktop session"
+      ],
+      "error": null
+    },
+    {
+      "started": "2026-12-05T06:01:12.443Z",
+      "passed": false,
+      "checks": [
+        "Imported Pioneer deck starts and plays an engine-offered land through Player Mode"
+      ],
+      "error": "Command failed: C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command $ErrorActionPreference='Stop';$bridgePort=Get-NetTCPConnection -LocalPort 5280 -State Listen;$bridge=Get-CimInstance Win32_Process -Filter ('ProcessId='+$bridgePort.OwningProcess);$owner=Get-CimInstance Win32_Process -Filter ('ProcessId='+$bridge.ParentProcessId);if($bridge.CommandLine -notmatch 'HeadlessBridge' -or $owner.Name -ne 'MtgoNext.Desktop.Runtime.exe' -or $owner.ParentProcessId -ne 68676){throw 'Refusing to stop an unowned bridge'};$engine=Get-NetTCPConnection -LocalPort 17181 -State Listen;@{bridge=$bridge.ProcessId;engine=$engine.OwningProcess}|ConvertTo-Json -Compress;Stop-Process -Id $bridge.ProcessId -Force"
+    }
+  ],
+  "limitations": [
+    "All six formats remain partial despite one representative complete match each",
+    "Separate GAME_PLAY_XMANA handler compiled but not observed; X amount is different",
+    "USER_REQUEST_DIALOG and uncommon native variants remain incomplete",
+    "Commander/multiplayer, companions, Draft/Sealed/Cube and tournament workflows unavailable",
+    "No every-card, human usability, untouched Windows VM, signing or public redistribution certification",
+    "No multi-hour endurance run, official MTGO connection, push or publication"
+  ],
+  "ordinaryLaunch": {
+    "launchedAt": "2026-12-05T06:13:53.222Z",
+    "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Multi Format Extracted\\914491a7\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261205T055102Z-91b4db\\MTGO-Next-0.4.0-alpha.1-win-x64-portable.zip",
+    "sha256": "745e96da89e5d8230621ae1abc753ddae35160813cdc81be8f130984b034df91",
+    "launchPid": 63260,
+    "qaFlags": false,
+    "verifiedReady": true,
+    "verifiedAt": "2026-12-05T06:15:16.6649783Z"
+  }
+}

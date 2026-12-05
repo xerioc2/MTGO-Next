@@ -8,7 +8,7 @@
     <nav aria-label="Main navigation">
       @for(item of tabs;track item){<button
         [class.active]="tab()===item"
-        (click)="tab.set(item)"
+        (click)="navigate(item)"
       >
         <span
           >{{item==='Match'?'◈':item==='Collection'?'▦':item==='Deckbuilder'?'▤':'◇'}}</span
@@ -18,7 +18,7 @@
     <div class="sidebar-foot">
       <span class="status-dot"></span> {{engine()==='xmage'?'LOCAL XMAGE ENGINE':'LOCAL MOCK ADAPTER'}}
       <p>Independent thinking.<br />Precise play.</p>
-      <small>M2.5 · Local playable alpha</small>
+      <small>Local Magic · Player Mode alpha</small>
     </div>
   </aside>
   <main>
@@ -48,6 +48,7 @@
     </div>
     }
     <section class="content">
+      @if(engine()==='xmage'&&libraryOpened()){<mtgo-engine-library [hidden]="tab()!=='Collection'&&tab()!=='Deckbuilder'" [mode]="tab()" (saved)="librarySaved($event)" />}
       @if(tab()==='Overview'){
       <div class="eyebrow">YOUR NEXT CHAPTER</div>
       <div class="page-title">
@@ -120,7 +121,7 @@
         RESEARCH BUILD · Scripted interactions demonstrate the UI. No Magic
         rules engine or live MTGO integration is included.
       </p>
-      } @if(tab()==='Collection'||tab()==='Deckbuilder'){
+      } @if((tab()==='Collection'||tab()==='Deckbuilder')&&engine()!=='xmage'){
       <div class="eyebrow">THE WORKSHOP</div>
       <div class="page-title">
         <div>
@@ -275,7 +276,7 @@
       <div class="page-title">
         <div>
           <div class="eyebrow">
-            {{engine()==='xmage'?'XMAGE / LIVE LOCAL ENGINE SPIKE':'PRACTICE
+            {{engine()==='xmage'?'YOUR TABLE / PLAYER MODE':'PRACTICE
             TABLE / SCRIPTED REPLAY'}}
           </div>
           <h1>{{decisionPrompt()}}</h1>
@@ -295,10 +296,10 @@
       </div>
       @if(engine()==='xmage'&&match()?.enabled){
         <section class="match-lifecycle" aria-label="Local match">
-          <div class="match-status"><h2>Best of three · Modern</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
+          <div class="match-status"><h2>Best of three · {{match()?.format??'Modern'}}</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
           <details><summary (click)="loadCapabilities()">Formats and supported features</summary>
             @if(engineCapabilities();as capabilities){
-              <p>The engine advertises these formats. Modern two-player play is available; unsupported decisions pause safely. Other workflows are shown honestly until validated in this client.</p>
+              <p>Constructed formats use the engine's own deck validation and rules. Availability describes the client workflow; complete per-format validation and known gaps are recorded in the coverage report. Unsupported decisions pause safely.</p>
               <table><thead><tr><th>Format</th><th>Client availability</th></tr></thead><tbody>@for(format of capabilities.formats;track format.name){<tr><td>{{format.name}}</td><td>{{format.availability==='partial'?'Partially supported':'Unavailable'}}</td></tr>}</tbody></table>
               <p>{{capabilities.callbackCount}} native callback types audited. Multiplayer setup, tournaments, draft and sealed construction remain unavailable in this build.</p>
               <details><summary>Native decision coverage</summary><table><thead><tr><th>Callback</th><th>Coverage</th></tr></thead><tbody>@for(callback of capabilities.callbacks;track callback.method){<tr><td>{{callback.method}}</td><td>{{callback.availability==='partial'?'Supported subset':'Unavailable'}}</td></tr>}</tbody></table></details>
@@ -312,6 +313,7 @@
           @if(match()?.scores?.length){<p>@for(score of match()?.scores??[];track score.playerId){<span>{{playerName(score.playerId)}}: {{score.wins}} wins · </span>}</p>}
           <details [open]="['idle','failed','finished'].includes(match()?.status??'')"><summary>Deck library and new match</summary>
             <div class="match-setup">
+              <label>Match format<select aria-label="Match format" [ngModel]="matchFormat()" (ngModelChange)="matchFormat.set($event)" [disabled]="matchBusy()">@for(format of match()?.formats??[];track format){<option [value]="format">{{format}}</option>}</select></label>
               <label>Saved deck<select aria-label="Saved deck" [ngModel]="selectedDeck()" (ngModelChange)="selectSavedDeck($event)" [disabled]="matchBusy()">@for(deck of library();track deck.id){<option [value]="deck.id">{{deck.name}} · {{deck.entries.length}} entries</option>}</select></label>
               <label>Local opponent<select aria-label="Local opponent" [ngModel]="matchOpponent()" (ngModelChange)="matchOpponent.set($event)" [disabled]="matchBusy()">@for(kind of match()?.opponents??[];track kind){<option [value]="kind">{{kind==='computer'?'XMage computer':'Practice opponent (keeps hand, passes)'}}</option>}</select></label>
               <button class="primary" [disabled]="matchBusy()||!matchAvailable()||!selectedDeck()||!['idle','failed','finished'].includes(match()?.status??'')" (click)="controlMatch('start')">Validate deck and start match</button>
@@ -395,6 +397,7 @@
           <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()">
             <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
             <h2 class="decision-heading" role="status">{{decisionPrompt()}}</h2>
+            @if(s.engine?.decision?.groups?.length){<mtgo-decision-groups [groups]="s.engine?.decision?.groups??[]" [disabled]="busy()||!connected()" (choose)="chooseGroup($event)" (preview)="hoverCard($event)" (pin)="pinCard($event)" />}
             @if(decisionCards().length){<div class="decision-cards" aria-label="Cards offered by the engine">@for(card of decisionCards();track card.id){
               <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [pinned]="pinnedId()===card.id" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
             }</div>}
@@ -424,7 +427,7 @@
               <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{action.label}}</button>
             }}
             <div class="engine-action-list">
-              @for(action of s.actions;track action.id){@if(action.id!=='boolean:false'){
+              @for(action of s.actions;track action.id){@if(action.id!=='boolean:false'&&!groupedAction(action.id)){
                 @if(action.choices.length){<label>{{action.kind}}<select [ngModel]="choices()[action.id]??''" (ngModelChange)="choose(action.id,$event)">
                   <option value="">Select a choice</option>@for(choice of action.choices;track choice.id){<option [value]="choice.id">{{choice.label}}</option>}
                 </select></label>}

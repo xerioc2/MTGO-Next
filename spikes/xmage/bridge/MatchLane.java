@@ -11,6 +11,8 @@ final class MatchLane {
     String status="idle",error,result,lastGameResult,deckId,startCommandId,opponentKind="practice";
     long deckRevision;
     boolean supportsModern;
+    List<String> formats=List.of();
+    String format="Modern";
     boolean controlPending;
     List<String> opponents=List.of("practice");
     final List<String> gameIds=new ArrayList<>();
@@ -22,22 +24,22 @@ final class MatchLane {
     void state(String next){if(!status.equals(next)){status=next;revision++;}}
     Map<String,Object> projection(String session,GameView view){
         var scores=new ArrayList<>();if(view!=null)for(var p:view.getPlayers())scores.add(map("playerId",p.getPlayerId(),"name",p.getName(),"wins",p.getWins()));
-        return map("enabled",true,"sessionId",session,"revision",revision,"status",status,"formats",supportsModern?List.of("Modern"):List.of(),"opponents",opponents,"startCommandId",startCommandId,"controlPending",controlPending,
+        return map("enabled",true,"sessionId",session,"revision",revision,"status",status,"formats",formats.isEmpty()&&supportsModern?List.of("Modern"):formats,"format",format,"opponents",opponents,"startCommandId",startCommandId,"controlPending",controlPending,
             "tableId",tableId,"gameNumber",gameIds.size(),"gameIds",new ArrayList<>(gameIds),"result",result,"lastGameResult",lastGameResult,"deckId",deckId,"deckRevision",deckRevision,
             "error",error,"scores",this.scores.isEmpty()?scores:this.scores,"games",new ArrayList<>(games),"sideboard",status.equals("sideboarding")?sideRows.values().stream().map(r->map("id",r.id,"name",r.name,"set",r.set,"number",r.number,"main",r.main,"side",r.side)).toList():List.of());
     }
     void reset(){tableId=null;gameIds.clear();games.clear();scores=List.of();sideRows.clear();result=null;lastGameResult=null;error=null;controlPending=false;state("starting");}
     static DeckCardLists resolve(JsonArray entries){
-        if(entries.size()==0||entries.size()>100)throw new IllegalArgumentException("Deck needs 1–100 printing entries");
+        if(entries.size()==0||entries.size()>512)throw new IllegalArgumentException("Deck needs 1–512 printing entries");
         var deck=new DeckCardLists();deck.setName("MTGO Next saved deck");int total=0;
         for(var entry:entries){
             var e=entry.getAsJsonObject();if(!e.keySet().equals(Set.of("name","set","number","quantity","sideboard")))throw new IllegalArgumentException("Invalid deck fields");
             String name=e.get("name").getAsString(),set=e.get("set").getAsString(),number=e.get("number").getAsString();
-            int qty=e.get("quantity").getAsBigDecimal().intValueExact();if(qty<1||qty>250||name.length()>160)throw new IllegalArgumentException("Invalid card quantity or name");total+=qty;
+            int qty=e.get("quantity").getAsBigDecimal().intValueExact();if(qty<1||qty>1000||name.length()>200)throw new IllegalArgumentException("Invalid card quantity or name");total+=qty;
             var printing=find(name,set,number);var row=new DeckCardInfo(name,printing.getCardNumber(),printing.getSetCode(),qty);
             (e.get("sideboard").getAsBoolean()?deck.getSideboard():deck.getCards()).add(row);
         }
-        if(total>250)throw new IllegalArgumentException("Playable alpha supports up to 250 cards");return deck;
+        if(total>1000)throw new IllegalArgumentException("This client supports up to 1000 cards per submitted deck");return deck;
     }
     static DeckCardInfo find(String name,String set,String number){
         if(!set.isBlank()&&!set.equals("mock")){

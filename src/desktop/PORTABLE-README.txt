@@ -1,24 +1,27 @@
-MTGO Next 0.3.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.4.0-alpha.1 - Windows x64 portable local alpha
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.
 The first launch starts a local XMage rules engine and may take a minute.
 
-In Player Mode, expand "Deck library and new match", choose a saved deck and
-"XMage computer", then choose "Validate deck and start match". To import a
-supported deck, expand "Save or import a library deck", enter a name and list,
-then import and select it. Use quantities and real card names, with a separate
-"Sideboard" section. The bundled catalog is limited; unknown cards are rejected.
+Open Deckbuilder to search the installed XMage card catalog, create/edit a deck,
+or import a .txt/.dck file or pasted list. Plain text, XMage and Arena-style lists
+are supported, including qualified printings and a separate Sideboard section.
+Save your deck, open Match, choose its constructed format and "XMage computer",
+then choose "Validate deck and start match". XMage validates the deck; unknown
+cards, unavailable printings and invalid decks produce explanations.
 
 You make your own decisions. The application does not auto-play your cards or
 pass your priority. Choose the currently offered controls for mulligans, spells,
 mana, targets, combat and sideboarding. Unsupported decisions pause explicitly.
 Only the explicit computer opponent controls its own seat.
 
-This initial build supports a subset of Modern two-player best-of-three matches.
-Other constructed formats, multiplayer setup, Commander, draft, sealed and
-tournaments are unavailable in this alpha. Not all Magic cards or decisions are
-supported. See "Formats and supported features" in the match screen.
+Two-player best-of-three workflows are available for Standard, Pioneer, Modern,
+Legacy, Vintage and Pauper. Legality follows the bundled engine's card pool and
+ban lists, not a live rules update. The catalog includes 94,360 engine printings;
+that count is not a claim that every card/decision has been playtested.
+Multiplayer setup, Commander, draft, sealed, cube and tournaments remain
+unavailable. See "Formats and supported features" in the match screen.
 
 Saved decks and private session data live in %APPDATA%\MTGO Next, independently
 of the extracted folder. Moving/replacing the folder preserves that library.

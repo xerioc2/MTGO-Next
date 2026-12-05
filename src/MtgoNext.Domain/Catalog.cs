@@ -10,11 +10,14 @@ public record CatalogCard(string Id, string? OracleId, string Name, string ManaC
     string Source, int Owned = 0);
 public record CatalogQuery(string Search = "", string Color = "", string Type = "", string Set = "",
     string Rarity = "", string Format = "", bool OwnedOnly = false, string Sort = "name", int Offset = 0, int Limit = 100,
-    string OracleId = "");
+    string OracleId = "",string Source="",bool UniqueNames=false);
 public record CatalogPage(CatalogCard[] Items, int Total, int Offset, int Limit);
 public record CatalogStatus(int Cards, int OwnedCards, string Source, string? UpdatedAt);
 public record LibraryDeck(Guid Id, string Name, string Format, string Description, bool Favorite,
     DeckEntry[] Entries, long Revision, string UpdatedAt);
 public record DeckLibrary(LibraryDeck[] Decks, Guid? ActiveId);
-public record DeckImport(string Text, string Name);
+public record DeckImport(string Text, string Name,string Format="Modern");
 public record CatalogImportResult(int Imported, string UpdatedAt);
+public record CardLookup(string Id);
+public record DeckDelete(long Revision);
+public record DeckCreate(string Name,string Format);

@@ -10,13 +10,14 @@ final class DecisionProtocol {
     AmountAnswer amount;
     List<String> selected=List.of();
     List<Object> candidates=List.of();
+    List<Object> groups=List.of();
     int callbackId;
     String commandId,submittedDecision,submissionStatus,engineAcceptance="unconfirmed";
     Long observedRevision;
     DecisionProtocol(String sessionId){this.sessionId=sessionId;}
     void open(String game,String player,int callback,String kind,boolean maySkip){
         gameId=game;playerId=player;callbackId=callback;category=kind;optional=maySkip;
-        amount=null;selected=List.of();candidates=List.of();decisionId=UUID.randomUUID().toString();status="open";
+        amount=null;selected=List.of();candidates=List.of();groups=List.of();decisionId=UUID.randomUUID().toString();status="open";
     }
     void invalidate(String reason){status=reason;if(Set.of("completed","disconnected","unsupported").contains(reason)&&("queued".equals(submissionStatus)||"sent".equals(submissionStatus)))submissionStatus="unknown";}
     String reject(JsonObject input,long revision,Set<String> allowed){
@@ -41,7 +42,7 @@ final class DecisionProtocol {
     Map<String,Object> context(long revision,List<Object> choices,List<String> objects){
         Map<String,Object> decision=decisionId==null?null:map("id",decisionId,"category",category,"status",status,"revision",revision,
             "minSelections",1,"maxSelections",1,"optional",optional,"choices",status.equals("open")?choices:List.of(),"selectableObjects",status.equals("open")?objects:List.of());
-        if(decision!=null){decision.put("selectedObjects",selected);decision.put("candidates",status.equals("open")?candidates:List.of());if(amount!=null){decision.put("amounts",amount.projection());decision.put("totalMin",amount.min);decision.put("totalMax",amount.max);}}
+        if(decision!=null){decision.put("selectedObjects",selected);decision.put("candidates",status.equals("open")?candidates:List.of());decision.put("groups",status.equals("open")?groups:List.of());if(amount!=null){decision.put("amounts",amount.projection());decision.put("totalMin",amount.min);decision.put("totalMax",amount.max);}}
         return map("protocolVersion",VERSION,"sessionId",sessionId,"playerId",playerId,"decision",decision,
             "submission",commandId==null?null:map("commandId",commandId,"decisionId",submittedDecision,"status",submissionStatus,"engineAcceptance",engineAcceptance,"observedRevision",observedRevision));
     }

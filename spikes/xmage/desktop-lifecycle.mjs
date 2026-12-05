@@ -5,10 +5,12 @@ import path from 'node:path';
 import net from 'node:net';
 import http from 'node:http';
 import {_electron} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
-const packageInfo=JSON.parse(fs.readFileSync('.local/desktop-test-package.json','utf8').replace(/^\uFEFF/,''));
-const previous=JSON.parse(fs.readFileSync('.local/desktop-qa-current.json','utf8'));
+const multiFormat=process.argv.includes('--multi-format');
+const packageInfo=JSON.parse(fs.readFileSync(multiFormat?'.local/multiformat-package.json':'.local/desktop-test-package.json','utf8').replace(/^\uFEFF/,''));
+const previous=JSON.parse(fs.readFileSync(multiFormat?'.local/multiformat-current.json':'.local/desktop-qa-current.json','utf8'));
 assert.equal(previous.passed,true,'A desktop full match must pass first');
 const prior=JSON.parse(fs.readFileSync(previous.result,'utf8')),root=previous.root;
+const imported=multiFormat?{deckId:prior.runs[0].deckId,name:prior.runs[0].name}:{...prior.import,name:'Desktop imported red deck'};
 const env={...process.env};for(const key of Object.keys(env))if(/^(PATH|JAVA_HOME|JDK_HOME|DOTNET_ROOT.*|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|MTGONEXT_.*)$/i.test(key))delete env[key];
 env.Path=path.join(process.env.SystemRoot,'System32')+';'+process.env.SystemRoot;
 const report={started:new Date().toISOString(),archiveSha256:packageInfo.sha256,checks:[],errors:[]};let desktop,page,posts=0;
@@ -25,8 +27,8 @@ async function start(){
 }
 try{
  await portsClosed();await start();
- const library=await get('/decks'),saved=library.decks.find(deck=>deck.id===prior.import.deckId);
- assert.ok(saved,'Imported library deck survives native engine/application restart');assert.equal(saved.name,'Desktop imported red deck');
+ const library=await get('/decks'),saved=library.decks.find(deck=>deck.id===imported.deckId);
+ assert.ok(saved,'Imported library deck survives native engine/application restart');assert.equal(saved.name,imported.name);
  assert.equal((await get('/xmage/match')).status,'idle');assert.equal(posts,0);report.checks.push('Saved imported deck persists; fresh engine stays idle without automatic game creation/replay');
  const started=Date.now();while(Date.now()-started<35000){assert.ok(await page.getByText('XMage ready',{exact:false}).count(),'Idle lobby remains ready beyond old SSE timeout');assert.equal((await get('/xmage/match')).status,'idle');await wait(1000);}
  report.checks.push('35-second idle-lobby regression: no false stream error and no game POSTs');
@@ -38,6 +40,11 @@ try{
  const traversal=await page.request.get('http://localhost:4200/..%5cbackend%5cMtgoNext.Host.runtimeconfig.json');assert.equal(traversal.status(),404);
  const privateAccess=await page.request.get('http://localhost:4200/app-private/access.json');assert.equal(privateAccess.status(),404);
  const nativeNoAuth=await fetch('http://127.0.0.1:5280/capabilities');assert.equal(nativeNoAuth.status,401);
+ if(multiFormat){
+  for(const route of ['/api/cards/status','/api/decks/'+imported.deckId+'/export'])assert.equal((await fetch('http://localhost:4200'+route)).status,401);
+  assert.equal((await fetch('http://localhost:4200/api/cards/search',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401);
+  assert.equal((await page.request.post('http://localhost:4200/api/cards/search',{headers:{Origin:'http://untrusted.invalid'},data:{}})).status(),403);
+ }
  report.checks.push('Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected');
  const credential=JSON.parse(fs.readFileSync(path.join(root,'xmage-private','credentials.json'),'utf8'));
  for(const route of ['miss-next-decision','decision-fault']){const response=await fetch('http://127.0.0.1:5280/test/'+route,{method:'POST',headers:{Authorization:'Bearer '+credential.token,'Content-Type':'application/json'},body:'{}'});assert.equal(response.status,404,'Fault controls are absent in packaged Player Mode');}
@@ -58,7 +65,7 @@ try{
  assert.deepEqual(report.errors,[]);report.screenshots='Gameplay screenshots recorded separately; hidden lifecycle window is not captured';
  const closed=exited(desktop.process());await desktop.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].close());await closed;await portsClosed();desktop=null;
  assert.equal(fs.existsSync(path.join(root,'xmage-private','credentials.json')),false,'Owned bridge credential removed on normal close');report.checks.push('Normal window close releases all five fixed ports and removes its own native credential');
- await start();assert.ok((await get('/decks')).decks.some(deck=>deck.id===prior.import.deckId));assert.equal((await get('/xmage/match')).status,'idle');assert.equal(posts,0);
+ await start();assert.ok((await get('/decks')).decks.some(deck=>deck.id===imported.deckId));assert.equal((await get('/xmage/match')).status,'idle');assert.equal(posts,0);
  await desktop.evaluate(({app})=>{setTimeout(()=>app.exit(0),50);});await portsClosed();desktop=null;
  report.checks.push('A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring');report.passed=true;
  console.log(JSON.stringify({type:'PASS',checks:report.checks.length,gameplayPosts:posts}));
@@ -67,5 +74,5 @@ finally{
  if(desktop)try{await desktop.evaluate(({app})=>app.exit(0));}catch{}
  await portsClosed().catch(error=>report.errors.push(error.message));report.finished=new Date().toISOString();
  const result=path.join(root,'lifecycle-'+report.started.replaceAll(/[:.]/g,'-')+'.json');
- fs.writeFileSync(result,JSON.stringify(report,null,2)+'\n');fs.writeFileSync('.local/desktop-lifecycle-current.json',JSON.stringify({root,result,passed:report.passed},null,2)+'\n');
+ fs.writeFileSync(result,JSON.stringify(report,null,2)+'\n');fs.writeFileSync(multiFormat?'.local/multiformat-lifecycle-current.json':'.local/desktop-lifecycle-current.json',JSON.stringify({root,result,passed:report.passed},null,2)+'\n');
 }

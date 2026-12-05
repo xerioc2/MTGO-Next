@@ -7,7 +7,7 @@ public record MatchInfo(bool Enabled,string SessionId,long Revision,string Statu
  ImmutableArray<string> Opponents,string? TableId,int GameNumber,ImmutableArray<string> GameIds,string? Result,
  string? LastGameResult,Guid? DeckId,long DeckRevision,string? Error,ImmutableArray<MatchScore> Scores,
  ImmutableArray<MatchGameResult> Games,ImmutableArray<SideboardRow> Sideboard,string? StartCommandId=null,bool ControlPending=false,
- RecoveryInfo? Recovery=null,string? ViewerPlayerId=null,string? SideboardDecisionId=null,bool CanRecover=false);
+ RecoveryInfo? Recovery=null,string? ViewerPlayerId=null,string? SideboardDecisionId=null,bool CanRecover=false,string Format="Modern");
 public record RecoveryInfo(string Stage,string? FromSessionId,bool HadUncertainSubmission,string? Error);
 public record EngineRecoveryRequest(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,string DecisionId,long ExpectedSequence);
 public record EngineRecoveryResult(bool Accepted,string? Error);
@@ -17,6 +17,6 @@ public record EngineDiagnostics(long UptimeMs,long HeapUsedBytes,long HeapCommit
  int CommandQueueDepth,int Receipts,long ReceiptCharacters,int MatchReceipts,int RetainedLog,string RecoveryStage,
  string? RuntimeVersion=null,bool DecisionTracing=false,long TraceWritten=0,long TraceErrors=0,long PendingCallbackHandlers=0);
 public record MatchControl(Guid Id,int ProtocolVersion,string SessionId,long ExpectedRevision,string Operation,
- Guid? DeckId,long? DeckRevision,string Opponent,string? TableId,string? GameId,string? PlayerId);
+ Guid? DeckId,long? DeckRevision,string Opponent,string? TableId,string? GameId,string? PlayerId,string Format="Modern");
 public record EngineDeckEntry(string Name,string Set,string Number,int Quantity,bool Sideboard);
 public record MatchControlResult(bool Accepted,string? Error,MatchInfo? Status);

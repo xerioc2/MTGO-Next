@@ -17,6 +17,7 @@ builder.Services.AddSingleton<SnapshotBus>();
 builder.Services.AddSingleton(services=>{
     var path=builder.Configuration["LibraryPath"]??storage.Resolve("library.sqlite");
     var store=new LocalStore(path);store.Seed(MockCatalog.Cards);
+    var nativeCatalog=Path.Combine(AppContext.BaseDirectory,"catalog","xmage.ndjson");if(File.Exists(nativeCatalog))store.ImportEngineCatalog(nativeCatalog);
     store.MigrateLegacy(builder.Configuration["DeckPath"]??storage.Resolve("deck.json"));
     store.SeedPlayableDecks();store.SeedReliabilityDecks();return store;
 });
@@ -95,12 +96,23 @@ app.MapGet("/api/session", (ReplayAdapter a) => a.Status);
 app.MapGet("/api/collection", (ReplayAdapter a) => a.Collection);
 app.MapGet("/api/deck", (ReplayAdapter a) => a.ReadDeck());
 app.MapGet("/api/decks",(LocalStore store)=>store.ReadLibrary());
+app.MapPost("/api/cards/search",(CatalogQuery query,LocalStore store)=>{
+    try{return Results.Ok(store.Search(query));}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
+});
+app.MapGet("/api/cards/status",(LocalStore store)=>store.Status());
+app.MapGet("/api/constructed-formats",()=>ConstructedFormats.Names);
+app.MapPost("/api/cards/inspect",(CardLookup lookup,LocalStore store)=>{
+    var card=store.Get(lookup.Id);return card is null?Results.NotFound():Results.Ok(card);
+});
 app.MapGet("/api/decks/{id:guid}",(Guid id,LocalStore store)=>{
     var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==id);if(deck is null)return Results.NotFound();
-    return Results.Ok(new{deck,cards=deck.Entries.Select(e=>{var c=store.Get(e.CardId)!;return new{e.CardId,c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard};})});
+    return Results.Ok(new{deck,cards=deck.Entries.Select(e=>{var stored=store.Get(e.CardId)!;var c=stored.Source=="mock"?store.FindName(stored.Name)??stored:stored;return new{e.CardId,c.Name,c.ManaCost,c.TypeLine,c.OracleText,c.Colors,stored.SetCode,stored.CollectorNumber,e.Quantity,e.Sideboard};})});
+});
+app.MapPost("/api/decks/create",(DeckCreate input,LocalStore store)=>{
+    try{return Results.Ok(store.CreateWithEntries(input.Name,ConstructedFormats.Require(input.Format),"",[]));}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
 app.MapPost("/api/decks/import",(DeckImport input,LocalStore store)=>{
-    try{var entries=DeckText.Parse(input.Text,store);return Results.Ok(store.CreateWithEntries(input.Name,"Modern","Imported list",entries));}
+    try{var entries=DeckText.Parse(input.Text,store);return Results.Ok(store.CreateWithEntries(input.Name,ConstructedFormats.Require(input.Format),"Imported list",entries));}
     catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
 app.MapPost("/api/decks/from-draft",(Deck input,LocalStore store)=>{
@@ -114,6 +126,18 @@ app.MapPost("/api/decks/{id:guid}",(Guid id,LibraryDeck deck,LocalStore store)=>
     if(id!=deck.Id)return Results.BadRequest(new{error="Deck ID mismatch"});
     try{return Results.Ok(store.Save(deck));}catch(MtgoNext.Application.RevisionConflictException error){return Results.Conflict(new{error=error.Message});}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
+app.MapGet("/api/decks/{id:guid}/export",(Guid id,LocalStore store)=>{
+    var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==id);return deck is null?Results.NotFound():Results.Ok(new{text=DeckText.Export(deck,store,true)});
+});
+app.MapPost("/api/decks/{id:guid}/duplicate",(Guid id,LocalStore store)=>{
+    try{return Results.Ok(store.Duplicate(id));}catch(KeyNotFoundException error){return Results.NotFound(new{error=error.Message});}
+});
+app.MapPost("/api/decks/{id:guid}/active",(Guid id,LocalStore store)=>{
+    try{store.SetActive(id);return Results.Ok(new{activeId=id});}catch(KeyNotFoundException error){return Results.NotFound(new{error=error.Message});}
+});
+app.MapPost("/api/decks/{id:guid}/delete",(Guid id,DeckDelete input,LocalStore store)=>{
+    try{store.Delete(id,input.Revision);return Results.Ok(new{deleted=true});}catch(RevisionConflictException error){return Results.Conflict(new{error=error.Message});}
+});
 app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
 app.MapGet("/api/xmage/capabilities",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadCapabilitiesAsync(ct));
 app.MapPost("/api/xmage/sideboard",(MatchDecision decision,XMageAdapter adapter,CancellationToken ct)=>adapter.SubmitMatchDecisionAsync(decision,ct));
@@ -126,6 +150,7 @@ app.MapGet("/api/xmage/diagnostics",async(XMageAdapter adapter,IDecisionTrace tr
 app.MapPost("/api/xmage/match",async(MatchControl control,LocalStore store,XMageAdapter adapter,CancellationToken ct)=>{
     EngineDeckEntry[] entries=[];
     if(control.Operation=="start"){
+        if(!ConstructedFormats.Names.Contains(control.Format))return Results.BadRequest(new{error="Unsupported format workflow"});
         var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==control.DeckId);
         if(deck is null||deck.Revision!=control.DeckRevision)return Results.Conflict(new{error="Saved deck changed or is unavailable. Reload the library."});
         entries=deck.Entries.Select(e=>{var c=store.Get(e.CardId)??throw new InvalidDataException("Saved printing missing");return new EngineDeckEntry(c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard);}).ToArray();

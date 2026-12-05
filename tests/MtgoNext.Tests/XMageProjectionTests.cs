@@ -10,6 +10,16 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void PileCardsRequireTheNativeGroupContractAndKeepHiddenIdentitiesRedacted()
+    {
+        var card=new Card("native-reveal","Island","","","choice",true);
+        var decision=new GameDecision("decision","pile","open",1,1,1,false,[new("pile:1","Pile 1"),new("pile:2","Pile 2")],[],Groups:[new("pile:1","Pile 1",[card]),new("pile:2","Pile 2",[])]);
+        var state=State() with{Actions=[new("pile:1","Pile 1","xmage",[]),new("pile:2","Pile 2","xmage",[])],Engine=new(1,"session","me",decision,null)};
+        XMageAdapter.ValidateProjection(state);
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{Category="priority"}}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{Groups=[new("pile:1","Pile 1",[card with{Visible=false}]),new("pile:2","Pile 2",[])]}}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{Groups=[new("pile:1","Pile 1",[card with{Zone="hand",Owner="them"}]),new("pile:2","Pile 2",[])]}}}));
+    }
     [Fact] public void OnlyExplicitlyOfferedDecisionCardsMayBeProjected(){
         var candidate=new Card("offered","Island","","","choice",true,ManaCost:"",TypeLine:"Basic Land — Island");
         var state=State() with{Actions=[new("uuid:offered","Select Island","xmage",[])],Engine=new(1,"session","me",new("decision","target","open",1,1,1,false,[new("uuid:offered","Select Island")],["offered"],Candidates:[candidate]),null)};

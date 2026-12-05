@@ -1,0 +1,43 @@
+<section class="library-workspace" aria-label="Engine card library">
+  <div class="library-title"><div><div class="eyebrow">YOUR CARDS / YOUR DECKS</div><h1>{{mode()==='Deckbuilder'?'Build your next deck.':'Explore the card library.'}}</h1><p>Real card definitions from the installed engine. Original placeholder artwork.</p></div><button (click)="create()" [disabled]="busy()">New deck</button></div>
+  @if(error()){<p class="error" role="alert">{{error()}}</p>}
+  @if(note()){<p role="status">{{note()}}</p>}
+  <div class="library-columns">
+    <section class="catalog-browser" aria-label="Card browser">
+      <div class="catalog-filters">
+        <label>Find a card<input aria-label="Search engine cards" maxlength="160" [ngModel]="query()" (ngModelChange)="query.set($event)" (keyup.enter)="search()" placeholder="Name, e.g. Fireblast" /></label>
+        <label>Color<select [ngModel]="color()" (ngModelChange)="color.set($event);search()"><option value="">Any color</option><option value="W">White</option><option value="U">Blue</option><option value="B">Black</option><option value="R">Red</option><option value="G">Green</option><option value="C">Colorless</option></select></label>
+        <label>Type<select [ngModel]="type()" (ngModelChange)="type.set($event);search()"><option value="">Any type</option>@for(kind of ['Creature','Instant','Sorcery','Artifact','Enchantment','Planeswalker','Land','Battle'];track kind){<option [value]="kind">{{kind}}</option>}</select></label>
+        <label>Set<input maxlength="10" [ngModel]="set()" (ngModelChange)="set.set($event)" (keyup.enter)="search()" placeholder="Any set" /></label>
+        <button class="primary" (click)="search()" [disabled]="searching()">{{searching()?'Searching...':'Search cards'}}</button>
+        <label class="inventory"><input type="checkbox" [ngModel]="inventory()" (ngModelChange)="inventory.set($event);search()" /> Saved local inventory</label>
+        <label class="inventory"><input type="checkbox" aria-label="Show all printings" [ngModel]="allPrintings()" (ngModelChange)="allPrintings.set($event);search()" /> All printings</label>
+      </div>
+      <p class="catalog-count">{{total()}} {{allPrintings()?'printings':'card names'}} <span>{{inventory()?'Preserved sample inventory; no official account is connected.':'Engine availability is independent of ownership or format legality.'}}</span></p>
+      <div class="catalog-grid">
+        @for(card of cards();track card.id){<article class="catalog-native-card" [attr.data-color]="card.colors[0]||'C'" [attr.data-catalog-id]="card.id">
+          <button class="catalog-inspect" (click)="inspect(card)" [attr.aria-label]="'Inspect '+card.name"><span class="cost">{{card.manaCost}}</span><h3>{{card.name}}</h3><div class="original-art" aria-hidden="true"><span>✧</span></div><p class="card-type">{{card.typeLine}}</p><small>{{card.setCode.toUpperCase()}} · {{card.collectorNumber}} · {{card.rarity}}</small></button>
+          @if(draft()){<div class="card-add"><button (click)="add(card)" [attr.aria-label]="'Add '+card.name+' to mainboard'">+ Main</button><button (click)="add(card,true)" [attr.aria-label]="'Add '+card.name+' to sideboard'">+ Side</button></div>}
+        </article>}@empty{<p>No cards match these filters. Check the name or clear a filter.</p>}
+      </div>
+      <div class="catalog-pagination"><button (click)="next(-1)" [disabled]="offset()===0||searching()">Previous cards</button><span>{{total()?offset()+1:0}}–{{offset()+cards().length}} of {{total()}}</span><button (click)="next(1)" [disabled]="offset()+36>=total()||searching()">Next cards</button></div>
+    </section>
+    <aside class="library-editor" aria-label="Saved deck editor">
+      <label>Saved library deck<select aria-label="Library saved deck" [ngModel]="selected()" (ngModelChange)="select($event)" [disabled]="busy()">@for(deck of library();track deck.id){<option [value]="deck.id">{{deck.name}} · {{deck.format||'Unspecified'}}</option>}</select></label>
+      @if(draft();as deck){
+        <fieldset [disabled]="busy()">
+        <label>Deck name<input aria-label="Edit deck name" maxlength="80" [ngModel]="deck.name" (ngModelChange)="change('name',$event)" /></label>
+        <label>Deck format<select aria-label="Edit deck format" [ngModel]="deck.format||'Modern'" (ngModelChange)="change('format',$event)">@for(format of formats;track format){<option [value]="format">{{format}}</option>}</select></label>
+        <p class="deck-totals">{{totals().main}} mainboard / {{totals().side}} sideboard <strong>{{dirty()?'Unsaved changes':'Saved'}}</strong></p>
+        <div class="deck-editor-actions"><button class="primary" (click)="save()" [disabled]="busy()||!dirty()">Save deck changes</button><button (click)="duplicate()" [disabled]="busy()">Duplicate deck</button><button (click)="exportDeck()" [disabled]="busy()">Export saved deck</button></div>
+        @for(side of [false,true];track side){<h3>{{side?'Sideboard':'Mainboard'}}</h3><div class="deck-rows">@for(entry of deck.entries;track entry.cardId+entry.sideboard){@if(entry.sideboard===side){<div class="deck-row"><button class="row-inspect" (click)="inspectRow(entry.cardId)">{{rowName(entry.cardId)}}</button><input type="number" min="0" max="1000" step="1" [attr.aria-label]="(side?'Sideboard ':'Mainboard ')+rowName(entry.cardId)" [ngModel]="entry.quantity" (ngModelChange)="quantity(entry.cardId,side,$event)" /></div>}}</div>}
+        <p class="helper">Card copies and legality are checked by XMage when you start the chosen format. Editing never changes an active match.</p>
+        <details><summary>Delete this saved deck</summary><label class="inventory"><input type="checkbox" [ngModel]="deleteConfirmed()" (ngModelChange)="deleteConfirmed.set($event)" /> Confirm deletion</label><button (click)="remove()" [disabled]="busy()||!deleteConfirmed()">Delete deck</button></details>
+        </fieldset>
+      }
+      <details class="import-panel"><summary>Import a deck list</summary><label>Import deck name<input maxlength="80" aria-label="Import deck name" [ngModel]="importName()" (ngModelChange)="importName.set($event)" /></label><label>Import format<select aria-label="Import deck format" [ngModel]="importFormat()" (ngModelChange)="importFormat.set($event)">@for(format of formats;track format){<option [value]="format">{{format}}</option>}</select></label><label>Open deck file<input type="file" accept=".txt,.dck" aria-label="Open deck file" (change)="readFile($event)" /></label><label>Deck text<textarea aria-label="Import engine deck text" maxlength="50000" [ngModel]="importText()" (ngModelChange)="importText.set($event)" placeholder="Deck&#10;24 Mountain&#10;4 Fireblast&#10;Sideboard&#10;3 Pyroblast"></textarea></label><button class="primary" (click)="importDeck()" [disabled]="busy()||!importText()">Import engine deck</button><p class="helper">MTGO/plain text, XMage .dck and Arena-style quantities, optional (SET) collector numbers and Sideboard/SB: lines. Unknown cards or unavailable printings are explained before saving.</p></details>
+      @if(exportText()){<button (click)="download()">Download exported deck</button><label>Exported deck text<textarea aria-label="Exported engine deck" readonly [value]="exportText()"></textarea></label>}
+      @if(inspected();as card){<section class="library-inspector" aria-label="Library card inspection"><button class="close-inspector" (click)="inspected.set(null)" aria-label="Close library inspection">×</button><span class="cost">{{card.manaCost}}</span><h2>{{card.name}}</h2><p>{{card.typeLine}}</p><p class="rules-text">{{card.oracleText||'No rules text supplied for this legacy catalog entry.'}}</p>@for(face of card.faces;track face.name){<h3>{{face.name}}</h3><p>{{face.typeLine}}</p><p class="rules-text">{{face.oracleText}}</p>}<small>{{card.setCode.toUpperCase()}} {{card.collectorNumber}} · Rules metadata: XMage. Magic names/text belong to their respective rights holders. Artwork: original MTGO Next placeholders.</small></section>}
+    </aside>
+  </div>
+</section>

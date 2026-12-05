@@ -75,6 +75,7 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
         using var db = Open(); using var count = db.CreateCommand();
         var where = new List<string> { "c.active=1" };
         void Filter(string sql, string key, object value) { where.Add(sql); count.Parameters.AddWithValue(key, value); }
+        if(query.Source.Length>0){if(query.Source is not ("mock" or "scryfall" or "xmage"))throw new ArgumentException("Invalid catalog source");Filter("c.source=$source","$source",query.Source);}
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var words = Regex.Matches(query.Search, @"[\p{L}\p{N}]+").Select(m => '"' + m.Value + '"' + '*').ToArray();
@@ -96,13 +97,15 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
         // One read transaction keeps count and page consistent during catalog refresh.
         using var tx = db.BeginTransaction(deferred: true);
         count.Transaction = tx;
-        count.CommandText = "SELECT COUNT(*) FROM cards c WHERE " + predicate;
+        count.CommandText = "SELECT "+(query.UniqueNames?"COUNT(DISTINCT c.name COLLATE NOCASE)":"COUNT(*)")+" FROM cards c WHERE " + predicate;
         using var registration = cancellationToken.Register(count.Cancel);
         var total = Convert.ToInt32(count.ExecuteScalar());
         using var page = db.CreateCommand();
         foreach (SqliteParameter parameter in count.Parameters) page.Parameters.AddWithValue(parameter.ParameterName, parameter.Value);
         var order = query.Sort switch { "mana" => "c.mana_value,c.name,c.id", "set" => "c.set_code,c.name,c.id", _ => "c.name,c.id" };
-        page.CommandText = $"SELECT c.data,{OwnedSql} FROM cards c WHERE {predicate} ORDER BY {order} LIMIT $limit OFFSET $offset";
+        page.CommandText = query.UniqueNames
+            ? $"WITH matched AS (SELECT c.*,{OwnedSql} AS owned_count FROM cards c WHERE {predicate}), ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY name COLLATE NOCASE ORDER BY id) AS rank FROM matched) SELECT c.data,c.owned_count FROM ranked c WHERE c.rank=1 ORDER BY {order} LIMIT $limit OFFSET $offset"
+            : $"SELECT c.data,{OwnedSql} FROM cards c WHERE {predicate} ORDER BY {order} LIMIT $limit OFFSET $offset";
         page.Parameters.AddWithValue("$limit", query.Limit); page.Parameters.AddWithValue("$offset", query.Offset);
         using var pageCancellation = cancellationToken.Register(page.Cancel);
         using var reader = page.ExecuteReader(); var result = new List<CatalogCard>();
@@ -122,8 +125,9 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
         using var db = Open(); using var count = Command(db, "SELECT COUNT(*) FROM cards WHERE active=1");
         using var inventory = Command(db, "SELECT SUM(quantity) FROM inventory");
         using var updated = Command(db, "SELECT value FROM settings WHERE key='catalog_updated'");
+        using var engine = Command(db,"SELECT value FROM settings WHERE key='engine_catalog_pin'");
         var timestamp = updated.ExecuteScalar() as string;
-        return new(Convert.ToInt32(count.ExecuteScalar()), Convert.ToInt32(inventory.ExecuteScalar()), timestamp is null ? "Offline mock fallback" : "Scryfall bulk (local SQLite)", timestamp);
+        var owned=inventory.ExecuteScalar();return new(Convert.ToInt32(count.ExecuteScalar()),owned is null or DBNull?0:Convert.ToInt32(owned),engine.ExecuteScalar() is string?"Pinned XMage catalog and preserved local inventory":timestamp is null ? "Offline mock fallback" : "Scryfall bulk (local SQLite)", timestamp);
     }
     private static string EscapeLike(string value) => value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
 }

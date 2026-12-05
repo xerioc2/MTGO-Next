@@ -22,12 +22,14 @@ import {
   decisionContext,
 } from "./models";
 import {GameCard} from './game-card';
+import {DecisionGroups} from './decision-groups';
+import {EngineLibrary} from './engine-library';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,GameCard],
+  imports: [FormsModule,GameCard,DecisionGroups,EngineLibrary],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
@@ -44,6 +46,9 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     "Settings",
   ];
   readonly tab = signal("Overview");
+  readonly libraryOpened=signal(false);
+  navigate(tab:string){this.tab.set(tab);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
+  async librarySaved(id:string){this.selectedDeck.set(id);await this.loadLibrary();}
   readonly state = signal<Snapshot | null>(null);
   readonly cards = signal<CollectionCard[]>([]);
   readonly deck = signal<Deck>({ name: "Workshop draft", entries: [] });
@@ -95,6 +100,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly library=signal<LibraryDeck[]>([]);
   readonly selectedDeck=signal('');readonly deckDetails=signal<DeckDetails|null>(null);
   readonly matchOpponent=signal('computer');readonly matchBusy=signal(false);readonly concedeConfirmed=signal(false);
+  readonly matchFormat=signal('Modern');
   readonly libraryText=signal('');readonly libraryName=signal('Imported deck');
   readonly sideboardMain=signal<Record<string,number|undefined>>({});
   readonly matchAvailable=signal(false);
@@ -105,7 +111,9 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly choices = signal<Record<string, string | undefined>>({});
   readonly hoverId=signal<string|null>(null);
   readonly decisionCards=computed(()=>{const s=this.state();return (s?.engine?.decision?.candidates??[]).filter(c=>!s?.cards.some(p=>p.id===c.id));});
-  readonly visibleObjects=computed(()=>[...(this.state()?.cards??[]),...this.decisionCards()]);
+  readonly visibleObjects=computed(()=>[...(this.state()?.cards??[]),...this.decisionCards(),...(this.state()?.engine?.decision?.groups??[]).flatMap(g=>g.cards)]);
+  groupedAction(id:string){return !!this.state()?.engine?.decision?.groups?.some(g=>g.id===id);}
+  chooseGroup(id:string){const action=this.state()?.actions.find(a=>a.id===id);if(action)void this.dispatch(action);}
   readonly pinnedId=signal<string|null>(null);
   readonly inspected=computed(()=>this.visibleObjects().find(c=>c.id===(this.pinnedId()??this.hoverId())&&c.visible)??null);
   readonly decisionPrompt=computed(()=>this.state()?.scenario.replace(/^GAME_[A-Z_]+:\s*/,'')??'Waiting for game');
@@ -436,7 +444,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     if(!library.decks.some(d=>d.id===this.selectedDeck()))this.selectedDeck.set(library.activeId??library.decks[0]?.id??'');
     if(this.selectedDeck())await this.selectSavedDeck(this.selectedDeck());
   }
-  async selectSavedDeck(id:string){this.selectedDeck.set(id);this.deckDetails.set(await this.request<DeckDetails>('/decks/'+id));}
+  async selectSavedDeck(id:string){this.selectedDeck.set(id);const details=await this.request<DeckDetails>('/decks/'+id);this.deckDetails.set(details);if(this.match()?.formats.includes(details.deck.format))this.matchFormat.set(details.deck.format);}
   async refreshMatch(){
     if(this.engine()!=='xmage'||!this.match()?.enabled||this.matchPolling)return;this.matchPolling=true;
     try{const info=await this.request<MatchInfo>('/xmage/match'),previous=this.match();if(info.sessionId!==previous?.sessionId){
@@ -465,7 +473,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     try{
       const response=await this.request<{accepted:boolean;error:string|null;status:MatchInfo|null}>('/xmage/match',{
         id,protocolVersion:1,sessionId:m.sessionId,expectedRevision:m.revision,operation,
-        deckId:operation==='start'?deck!.id:null,deckRevision:operation==='start'?deck!.revision:null,opponent:this.matchOpponent(),
+        deckId:operation==='start'?deck!.id:null,deckRevision:operation==='start'?deck!.revision:null,opponent:this.matchOpponent(),format:this.matchFormat(),
         tableId:operation==='start'?null:m.tableId,gameId:operation==='start'?null:this.state()?.gameId??null,playerId:operation==='start'?null:this.state()?.engine?.playerId??null
       });
       if(!response.accepted){this.error.set(response.error??'Match command rejected');await this.refreshMatch();return;}
@@ -491,7 +499,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   sideboardReady(){return this.match()?.sideboard.every(r=>{const n=this.sideboardMain()[r.id];return n!==undefined&&Number.isInteger(n)&&n>=0&&n<=r.main+r.side;})??false;}
   async importLibraryDeck(){
     if(this.matchBusy())return;this.matchBusy.set(true);
-    try{const deck=await this.request<LibraryDeck>('/decks/import',{name:this.libraryName(),text:this.libraryText()});this.selectedDeck.set(deck.id);await this.loadLibrary();this.notice.set('Saved a new library deck. Existing decks were preserved.');}
+    try{const deck=await this.request<LibraryDeck>('/decks/import',{name:this.libraryName(),text:this.libraryText(),format:this.matchFormat()});this.selectedDeck.set(deck.id);await this.loadLibrary();this.notice.set('Saved a new library deck. Existing decks were preserved.');}
     catch(e){this.fail(e);}finally{this.matchBusy.set(false);}
   }
   async saveDraftToLibrary(){
