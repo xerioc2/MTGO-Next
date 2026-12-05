@@ -1,0 +1,7 @@
+// Serial, bounded feature validation. One owned desktop stack at a time.
+import fs from 'node:fs';import {spawnSync} from 'node:child_process';
+const file='.local/m29-validation-runner.json';if(fs.existsSync(file)){const old=JSON.parse(fs.readFileSync(file));fs.writeFileSync('.local/m29-validation-attempt-'+old.started.replaceAll(/[:.]/g,'-')+'.json',JSON.stringify(old,null,2)+'\n');}
+const steps=[['constructed',['spikes/xmage/multiformat-player.mjs']],['commander',['spikes/xmage/commander-player.mjs']],['variants',['spikes/xmage/commander-variants.mjs']],['lifecycle',['spikes/xmage/desktop-lifecycle.mjs','--multi-format']],['multiplayer-recovery',['spikes/xmage/desktop-recovery.mjs','--commander']],['upgrade',['spikes/xmage/desktop-upgrade.mjs']],['ordinary-launch',['spikes/xmage/desktop-normal-launch.mjs']]];
+const report={started:new Date().toISOString(),steps:[]};
+for(const [name,args] of steps){console.log(JSON.stringify({type:'validation-stage',name}));const started=new Date().toISOString();const result=spawnSync(process.execPath,args,{stdio:'inherit',windowsHide:true});report.steps.push({name,started,finished:new Date().toISOString(),exitCode:result.status,error:result.error?.message});fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');}
+report.finished=new Date().toISOString();report.passed=report.steps.every(s=>s.exitCode===0);fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');if(!report.passed)process.exitCode=1;

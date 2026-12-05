@@ -56,6 +56,16 @@ describe('engine library player workflows',()=>{
   f.componentInstance.draft.set(deck());f.componentInstance.importText.set('4 Unimplemented Card');await f.componentInstance.importDeck();
   expect(f.componentInstance.error()).toContain('pinned XMage catalog');expect(f.componentInstance.draft()?.id).toBe('deck');expect(vi.mocked(fetch).mock.calls).toHaveLength(1);
  });
+ it('preserves multiple explicit commander roles independently from mainboard and companion entries',async()=>{
+  const f=await setup(()=>ok({}));f.componentInstance.draft.set({...deck(),format:'Commander'});
+  f.componentInstance.add({...card,id:'rog',name:'Rograkh, Son of Rohgahh'},false,'commander');f.componentInstance.add({...card,id:'ked',name:'Kediss, Emberclaw Familiar'},false,'commander');f.componentInstance.add(card);
+  expect(f.componentInstance.leaders().map(e=>e.cardId)).toEqual(['rog','ked']);expect(f.componentInstance.totals()).toEqual({main:1,side:0});f.componentInstance.quantity('rog',false,2,'commander');expect(f.componentInstance.leaders()[0].quantity).toBe(2);
+  expect(f.componentInstance.draft()?.entries.find(e=>e.cardId===card.id)?.quantity).toBe(1);
+ });
+ it('changes a role only through an explicit edit and keeps all card copies',async()=>{
+  const f=await setup(()=>ok({}));f.componentInstance.draft.set({...deck(),format:'Commander'});f.componentInstance.add(card);f.componentInstance.quantity(card.id,false,3);f.componentInstance.changeRole(card.id,'main','background');
+  expect(f.componentInstance.totals()).toEqual({main:0,side:0});expect(f.componentInstance.draft()?.entries).toEqual([{cardId:card.id,quantity:3,sideboard:false,role:'background'}]);expect(localStorage.getItem('mtgo-library-draft:deck')).toContain('background');
+ });
 });
 describe('native card group decisions',()=>{
  afterEach(()=>TestBed.resetTestingModule());

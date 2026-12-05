@@ -13,7 +13,7 @@ const modes=process.argv.slice(2);const cases=[
  {format:'Vintage',name:'Vintage artifacts and X',lands:'20 Mountain\n1 Black Lotus\n1 Mox Ruby\n1 Sol Ring\n1 Mana Crypt',cards:['Memnite','Ornithopter','Goblin Guide','Monastery Swiftspear','Lightning Bolt','Fireball','Abrade','Guttersnipe','Reckless Impulse']},
  {format:'Pauper',name:'Pauper alternative costs',lands:'24 Mountain',cards:['Goblin Bushwhacker','Kessig Flamebreather','Thermo-Alchemist','Lightning Bolt','Chain Lightning','Lava Spike','Fireblast','Faithless Looting','Reckless Impulse']}
 ].filter(c=>!modes.length||modes.includes(c.format));
-const report={started:new Date().toISOString(),archiveSha256:pkg.sha256,version:'0.4.0-alpha.1',runs:[],catalogChecks:[],errors:[],screenshots:[]};let desktop,page,last,posts=0,commands=0;
+const report={started:new Date().toISOString(),archiveSha256:pkg.sha256,version:JSON.parse(fs.readFileSync('src/desktop/package.json','utf8')).version,runs:[],catalogChecks:[],errors:[],screenshots:[]};let desktop,page,last,posts=0,commands=0;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function get(route){const response=await page.request.get('http://localhost:4200/api'+route);if(!response.ok())return null;return response.json();}
 async function shot(label){const file=path.join(root,label+'.png');await page.screenshot({path:file,fullPage:true,timeout:10000});report.screenshots.push(file);}

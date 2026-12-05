@@ -2,7 +2,7 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
 const current=read('.local/multiformat-current.json'),run=read(current.result),pkg=read('.local/multiformat-package.json'),build=read('.local/portable-current.json');
-assert.ok(run.passed);assert.equal(run.archiveSha256,pkg.sha256);assert.equal(build.sha256,pkg.sha256);
+assert.equal(run.version,'0.4.0-alpha.1','This generator preserves the historical 0.4.0 evidence; use the milestone-specific generator for later builds');assert.ok(run.passed);assert.equal(run.archiveSha256,pkg.sha256);assert.equal(build.sha256,pkg.sha256);
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(pkg.archive)).digest('hex'),pkg.sha256);
 const extra={};for(const name of ['lifecycle','recovery','upgrade','errors']){const pointer=read('.local/multiformat-'+name+'-current.json');assert.ok(pointer.passed,name);extra[name]=read(pointer.result);assert.equal(extra[name].archiveSha256,pkg.sha256);}
 const counts=commands=>{const result={};for(const c of commands)result[c.category]=(result[c.category]??0)+1;return result;};

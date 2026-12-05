@@ -12,7 +12,7 @@ public final class MatchChecks {
         check(MatchLane.find("Lightning Bolt","M10","146")!=null,"Explicit printing resolves");
         rejects(()->MatchLane.find("Lightning Bolt","M10","0"));rejects(()->MatchLane.find("Not A Card","mock",""));
         check(ConstructedFormats.offered(new String[]{"Constructed - Pioneer","Constructed - Standard","Constructed - Commander","Constructed - Modern"}).equals(List.of("Standard","Pioneer","Modern")),"Only supported native validators offered in stable workflow order");
-        rejects(()->ConstructedFormats.nativeName("Commander"));rejects(()->ConstructedFormats.nativeName("Modern\n"));
+        rejects(()->ConstructedFormats.nativeName("Commander Tournament"));rejects(()->ConstructedFormats.nativeName("Modern\n"));
         var selectedLane=new MatchLane();selectedLane.formats=List.of("Pauper");selectedLane.format="Pauper";
         check(selectedLane.projection("generation",null).get("format").equals("Pauper"),"Actual match format projected for recovery and UI");
         var lane=new MatchLane();lane.deck=deck;lane.sideRows.put("sb0",new MatchLane.SideRow("sb0","Mountain","M10","244",60,15));

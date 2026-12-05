@@ -296,7 +296,7 @@
       </div>
       @if(engine()==='xmage'&&match()?.enabled){
         <section class="match-lifecycle" aria-label="Local match">
-          <div class="match-status"><h2>Best of three · {{match()?.format??'Modern'}}</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
+          <div class="match-status"><h2>{{match()?.format==='Commander'?'Commander · '+(match()?.playerCount??2)+' players':'Best of three · '+(match()?.format??'Modern')}}</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
           <details><summary (click)="loadCapabilities()">Formats and supported features</summary>
             @if(engineCapabilities();as capabilities){
               <p>Constructed formats use the engine's own deck validation and rules. Availability describes the client workflow; complete per-format validation and known gaps are recorded in the coverage report. Unsupported decisions pause safely.</p>
@@ -311,24 +311,25 @@
           @if(match()?.lastGameResult){<p class="game-result">{{match()?.lastGameResult}}</p>}
           @if(match()?.result){<p class="match-result" role="status">{{match()?.result}}</p>}
           @if(match()?.scores?.length){<p>@for(score of match()?.scores??[];track score.playerId){<span>{{playerName(score.playerId)}}: {{score.wins}} wins · </span>}</p>}
-          <details [open]="['idle','failed','finished'].includes(match()?.status??'')"><summary>Deck library and new match</summary>
+          <details [open]="['idle','failed','finished','terminated'].includes(match()?.status??'')"><summary>Deck library and new match</summary>
             <div class="match-setup">
               <label>Match format<select aria-label="Match format" [ngModel]="matchFormat()" (ngModelChange)="matchFormat.set($event)" [disabled]="matchBusy()">@for(format of match()?.formats??[];track format){<option [value]="format">{{format}}</option>}</select></label>
+              @if(matchFormat()==='Commander'){<label>Players<select aria-label="Player count" [ngModel]="matchPlayerCount()" (ngModelChange)="matchPlayerCount.set(+$event)" [disabled]="matchBusy()"><option [value]="2">2 - you and one computer</option><option [value]="4">4 - you and three computers</option></select></label>}
               <label>Saved deck<select aria-label="Saved deck" [ngModel]="selectedDeck()" (ngModelChange)="selectSavedDeck($event)" [disabled]="matchBusy()">@for(deck of library();track deck.id){<option [value]="deck.id">{{deck.name}} · {{deck.entries.length}} entries</option>}</select></label>
               <label>Local opponent<select aria-label="Local opponent" [ngModel]="matchOpponent()" (ngModelChange)="matchOpponent.set($event)" [disabled]="matchBusy()">@for(kind of match()?.opponents??[];track kind){<option [value]="kind">{{kind==='computer'?'XMage computer':'Practice opponent (keeps hand, passes)'}}</option>}</select></label>
-              <button class="primary" [disabled]="matchBusy()||!matchAvailable()||!selectedDeck()||!['idle','failed','finished'].includes(match()?.status??'')" (click)="controlMatch('start')">Validate deck and start match</button>
+              <button class="primary" [disabled]="matchBusy()||!matchAvailable()||!selectedDeck()||!['idle','failed','finished','terminated'].includes(match()?.status??'')" (click)="controlMatch('start')">Validate deck and start match</button>
             </div>
             <p>The engine validates construction and printings. Starting or sideboarding never overwrites the saved deck.</p>
-            @if(deckDetails();as details){<details><summary>{{details.deck.name}} · saved revision {{details.deck.revision}}</summary>@for(card of details.cards;track $index){<p>{{card.quantity}} × {{card.name}} · {{card.sideboard?'Sideboard':'Mainboard'}} · {{card.setCode}} {{card.collectorNumber}}</p>}</details>}
+            @if(deckDetails();as details){<details><summary>{{details.deck.name}} · saved revision {{details.deck.revision}}</summary>@for(card of details.cards;track $index){<p>{{card.quantity}} × {{card.name}} · {{card.role??(card.sideboard?'Sideboard':'Mainboard')}} · {{card.setCode}} {{card.collectorNumber}}</p>}</details>}
             <details><summary>Save or import a library deck</summary><button [disabled]="matchBusy()" (click)="saveDraftToLibrary()">Save current editor draft as a new deck</button>
               <label>Library deck name<input maxlength="80" [ngModel]="libraryName()" (ngModelChange)="libraryName.set($event)" /></label>
               <label>Deck list<textarea maxlength="50000" [ngModel]="libraryText()" (ngModelChange)="libraryText.set($event)" placeholder="24 Mountain&#10;4 Lightning Bolt&#10;Sideboard&#10;4 Shatter"></textarea></label>
               <button [disabled]="matchBusy()||!libraryText()" (click)="importLibraryDeck()">Import as a new saved deck</button>
             </details>
           </details>
-          @if(match()?.status==='playing'){
+          @if(['playing','eliminated','gameOver'].includes(match()?.status??'')){
             <div class="concede-controls"><label><input type="checkbox" [ngModel]="concedeConfirmed()" (ngModelChange)="concedeConfirmed.set($event)" /> Confirm concession</label>
-              <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('concede')">Concede this game</button>
+              <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending||match()?.status!=='playing'" (click)="controlMatch('concede')">Concede this game</button>
               <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('terminate')">Leave this match</button>
             </div>
           }
@@ -355,16 +356,21 @@
         <svg class="relation-overlay" aria-hidden="true" [attr.viewBox]="'0 0 '+relationSize().width+' '+relationSize().height" preserveAspectRatio="none">
           @for(line of relations();track $index){<path [attr.d]="line.path" [attr.class]="line.kind" />}
         </svg>
-        <div class="table">
+        <div class="table" [class.multiplayer-table]="s.players.length>2">
           <div class="opponent-zone">
-            <span>Opponent hand · {{s.zones[0].count}} hidden cards</span>
+            <span>{{s.players.length}} players · {{s.players.length-1}} opponent{{s.players.length===2?'':'s'}} · hands and libraries remain private</span>
+            @if(s.players.length>2){<button (click)="collapseOpponents()">Collapse opponents</button>}
           </div>
+          @if(s.players.length>2){<div class="seat-order-bar" aria-label="Native player order">@for(player of orderedPlayers();track player.id){<span [class.current-priority]="s.priorityPlayer===player.id"><b>{{player.name}}</b> {{player.life}} life @if(s.activePlayer===player.id){· Active} @if(s.priorityPlayer===player.id){· Priority} @if(player.eliminated){· Left}</span>}</div>}
           @for(side of boardPlayers();track side.player.id){
-            <section class="battlefield" [class.own-battlefield]="side.player.id===s.players[0].id" [attr.aria-label]="side.player.id===s.players[0].id?'Your battlefield':'Opponent battlefield'">
+            <section class="battlefield" [class.own-battlefield]="side.player.id===s.players[0].id" [class.eliminated-player]="side.player.eliminated" [attr.aria-label]="side.player.id===s.players[0].id?'Your battlefield':side.player.name+' battlefield'">
               <div class="player-strip" [attr.data-object-id]="side.player.id" [class.has-priority]="side.player.id===s.priorityPlayer">
                 <span>{{side.player.id===s.players[0].id?'You':side.player.name}} @if(side.player.id===s.activePlayer){<small>ACTIVE</small>} @if(side.player.id===s.priorityPlayer){<small>PRIORITY</small>}</span>
                 <b>{{side.player.life}} LIFE</b><span>{{clock(side.player.clockSeconds)}}</span>
               </div>
+              <div class="seat-meta"><small>Seat {{side.player.seat||$index+1}} · Hand: {{zoneCount(side.player.id,'hand')}} {{side.player.id===s.players[0].id?'cards':'hidden cards'}} · Library {{zoneCount(side.player.id,'library')}} @if(side.player.eliminated){· Left / eliminated}</small><button (click)="togglePlayer(side.player.id)" [attr.aria-label]="(collapsedPlayers()[side.player.id]?'Expand ':'Collapse ')+side.player.name">{{collapsedPlayers()[side.player.id]?'Expand':'Collapse'}}</button>@if(offeredObject(side.player.id)){<button (click)="selectObject(side.player.id)" [attr.aria-label]="'Choose player '+side.player.name">Choose player</button>}</div>
+              @if(!collapsedPlayers()[side.player.id]){
+              @if(side.command.length||match()?.format==='Commander'){<div class="command-zone" [attr.aria-label]="side.player.name+' command zone'"><h3>Command zone · {{side.command.length}}</h3><div class="commander-chips">@for(card of side.command;track card.id){<div class="commander-chip" [attr.data-object-id]="card.id" [class.selectable]="offeredObject(card.id)"><button (mouseenter)="hoverCard(card.id)" (mouseleave)="hoverCard(null)" (focus)="hoverCard(card.id)" (blur)="hoverCard(null)" (click)="pinCard(card.id)" [attr.aria-label]="'Inspect commander '+(card.visible?card.name:'face-down card')"><strong>{{card.visible?card.name:'Face-down card'}}</strong><small>{{card.visible?card.manaCost:''}}</small></button>@if(offeredObject(card.id)){<button class="primary commander-cast" [attr.data-command-action-id]="'uuid:'+card.id" [disabled]="busy()||!connected()" (click)="selectObject(card.id)" [attr.aria-label]="'Play or activate commander '+card.name">Play / activate</button>}</div>}</div></div>}
               @if(offeredObject(side.player.id)){<button class="player-target" [disabled]="busy()||!connected()" (click)="selectObject(side.player.id)">Select {{side.player.name}}</button>}
               @for(group of side.groups;track group.name){@if(group.cards.length){
                 <div class="permanent-lane"><small>{{group.name}} · {{group.cards.length}}</small><div class="card-row">
@@ -374,6 +380,7 @@
                 </div></div>
               }}
               @if(side.groups[0].cards.length+side.groups[1].cards.length+side.groups[2].cards.length===0){<p class="empty">No permanents.</p>}
+              }
             </section>
           }
           <div class="hand-heading"><small>YOUR HAND · {{hand().length}}</small><span>Hover or focus to inspect · click to pin · Escape to close</span></div>
@@ -389,8 +396,9 @@
           </div>
           @if(engine()==='xmage'){
             <details class="public-zones"><summary>Public graveyards and exile</summary>
-              @for(card of s.cards;track card.id){@if(card.zone==='graveyard'||card.zone==='exile'){<p>{{card.zone}} · {{card.visible?card.name:'Face-down card'}}</p>}}
+              @for(card of s.cards;track card.id){@if(card.zone==='graveyard'||card.zone==='exile'||card.zone==='revealed'){<p>{{card.zone}} · <button (click)="pinCard(card.id)">{{card.visible?card.name:'Face-down card'}}</button>@if(offeredObject(card.id)){<button (click)="selectObject(card.id)">Choose {{card.visible?card.name:'card'}}</button>}</p>}}
             </details>
+            @if(commanderAnnotations().length){<details class="commander-report"><summary>Engine Commander information</summary>@for(card of commanderAnnotations();track card.id){<h3>{{card.name}}</h3>@for(line of card.rules;track $index){<p>{{line}}</p>}}</details>}
           }
         </div>
         <aside class="match-controls">

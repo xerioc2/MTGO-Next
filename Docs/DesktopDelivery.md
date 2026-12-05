@@ -1,6 +1,8 @@
 # Portable Windows playable alpha
 
-The current delivery is **MTGO Next 0.4.0-alpha.1, Windows x64**, an initial local portable application. Extract the complete ZIP and open **MTGO Next.exe**. It bundles Electron, the Angular production build, a self-contained .NET 10 backend/supervisor, Temurin Java 21 and the pinned XMage runtime. Running it requires no .NET SDK/runtime installation, Node, npm, JDK, terminal or development server. The build machine still requires development tools; those are separate from the distributed application.
+The current delivery is **MTGO Next 0.5.0-alpha.1, Windows x64**, a local portable application. Extract the complete ZIP and open **MTGO Next.exe**. It bundles Electron, the Angular production build, a self-contained .NET 10 backend/supervisor, Temurin Java 21 and the pinned XMage runtime. Running it requires no .NET SDK/runtime installation, Node, npm, JDK, terminal or development server. The build machine still requires development tools; those are separate from the distributed application.
+
+M2.9 adds [Commander roles and native two/four-seat play](CommanderIntegration.md). Use explicit Commander/Background/Companion import headers or the Deckbuilder role controls, then select Commander and two/four players in Match. [Current validation](CommanderValidation.md) distinguishes complete games from initialized variants and lists remaining limits. The [0.4.0 evidence](MultiFormatAlpha.md) below remains historical; current artifact/check counts are in the M2.9 report.
 
 This is a partial two-player constructed client against XMage's computer opponent. Standard, Pioneer, Modern, Legacy, Vintage and Pauper have each completed a representative full native match in the final portable build. The [multi-format report](MultiFormatAlpha.md) and [capability matrix](XMageCapabilityMatrix.md) distinguish selectable workflow, native validation and actual gameplay evidence; they do not certify every card or decision.
 

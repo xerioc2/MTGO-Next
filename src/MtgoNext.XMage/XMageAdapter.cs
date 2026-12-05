@@ -49,7 +49,7 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
         if(control.Operation=="start")lock(gate){issuedMatchStarts.Add(control.Id.ToString());if(issuedMatchStarts.Count>256)issuedMatchStarts.Remove(issuedMatchStarts.First());}
         using var request=Request(HttpMethod.Post,"match",credential);
-        request.Content=JsonContent.Create(new{control.Id,control.ProtocolVersion,control.SessionId,control.ExpectedRevision,control.Operation,control.DeckId,control.DeckRevision,control.Opponent,control.TableId,control.GameId,control.PlayerId,control.Format,deck},options:Json);
+        request.Content=JsonContent.Create(new{control.Id,control.ProtocolVersion,control.SessionId,control.ExpectedRevision,control.Operation,control.DeckId,control.DeckRevision,control.Opponent,control.TableId,control.GameId,control.PlayerId,control.Format,control.PlayerCount,deck},options:Json);
         using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<MatchControlResult>(Json,timeout.Token)??throw new InvalidDataException("Missing match receipt");
     }
@@ -110,6 +110,12 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
         if (state.Players.IsDefaultOrEmpty || state.Cards.IsDefault || state.Actions.IsDefault || state.Zones.IsDefault || state.Stack.IsDefault)
             throw new InvalidDataException("Incomplete bridge projection.");
         var viewer = state.Players[0].Id;
+        if(state.Players.Length>10||state.Players.Select(p=>p.Id).Distinct().Count()!=state.Players.Length)throw new InvalidDataException("Invalid player collection");
+        if(state.SeatOrder is { } seats&&(seats.IsDefault||seats.Length!=state.Players.Length||!seats.Order().SequenceEqual(state.Players.Select(p=>p.Id).Order())))throw new InvalidDataException("Invalid native seat order");
+        if(state.Players.Any(p=>p.Seat!=0)&&(state.Players.Any(p=>p.Seat<1||p.Seat>10)||state.Players.Select(p=>p.Seat).Distinct().Count()!=state.Players.Length))throw new InvalidDataException("Invalid native seats");
+        if(state.Players[0].Eliminated&&state.Actions.Length>0&&
+            (state.Engine is not {Decision:{Category:"sideboard"},Match:{Status:"sideboarding"}}||state.Actions.Any(a=>a.Id!="sideboard")))
+            throw new InvalidDataException("Live game actions for an eliminated player are not allowed");
         if (state.Cards.Any(c => (!c.Visible && (c.Name is not null || c.Power is not null || c.Toughness is not null || c.Damage != 0 ||
             c.ManaCost is not null || c.TypeLine is not null || c.Rules is { Length: > 0 } || c.Types is { Length: > 0 } || c.Counters is { Count: > 0 } || c.AttachedTo is not null)) || (c.Zone == "hand" && c.Owner != viewer)))
             throw new InvalidDataException("Bridge exposed a forbidden hidden-card projection.");

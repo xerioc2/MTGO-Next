@@ -90,9 +90,9 @@ public sealed partial class LocalStore
         if (deck.Id == Guid.Empty || string.IsNullOrWhiteSpace(deck.Name) || deck.Name.Length > 80 || deck.Description is null || deck.Description.Length > 4000 || deck.Format is null || deck.Format.Length > 30 || deck.Entries is null || deck.Entries.Length > 1000)
             throw new ArgumentException("Invalid deck name, description, format or entry count.");
         foreach (var entry in deck.Entries)
-            if (entry is null || entry.Quantity is < 1 or > 9999 || string.IsNullOrEmpty(entry.CardId) || Get(entry.CardId) is null)
+            if (entry is null || entry.Quantity is < 1 or > 9999 || string.IsNullOrEmpty(entry.CardId) || Get(entry.CardId) is null || !DeckRoles.Valid(entry))
                 throw new ArgumentException("Unknown printing or invalid quantity in deck.");
-        if (deck.Entries.GroupBy(e => (e.CardId, e.Sideboard)).Any(g => g.Count() > 1)) throw new ArgumentException("Merge duplicate printings within each region.");
+        if (deck.Entries.GroupBy(e => (e.CardId,Region:DeckRoles.Region(e))).Any(g => g.Count() > 1)) throw new ArgumentException("Merge duplicate printings within each region.");
     }
 
     private static void InsertDeck(Microsoft.Data.Sqlite.SqliteConnection db, LibraryDeck deck)

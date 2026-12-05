@@ -41,7 +41,7 @@ async function pairAndLoad(){
  await cookies.set({url:ORIGIN+'/api/',name,value,path:'/api',httpOnly:true,secure:false,sameSite:'strict'});
  await window.loadURL(ORIGIN+'/');
 }
-async function isPlaying(){try{const r=await apiRequest('/xmage/match');if(!r.ok)return true;return !['idle','finished','failed'].includes((await r.json()).status);}catch{return true;}}
+async function isPlaying(){try{const r=await apiRequest('/xmage/match');if(!r.ok)return true;return !['idle','finished','failed','terminated'].includes((await r.json()).status);}catch{return true;}}
 function launchRuntime(){return new Promise((resolve,reject)=>{
  const exe=path.join(assets,'supervisor','MtgoNext.Desktop.Runtime.exe');coordinator=spawn(exe,['--assets',assets,'--data',data,'--parent',String(process.pid)],{cwd:assets,windowsHide:true,stdio:['pipe','pipe','pipe']});let pending='';const timer=setTimeout(()=>reject(Error('The local game engine did not finish starting. Restart MTGO Next.')),200000);
  coordinator.stdout.on('data',buffer=>{pending+=buffer.toString('utf8');if(pending.length>65536){reject(Error('Invalid local service response'));return;}let end;while((end=pending.indexOf('\n'))>=0){const line=pending.slice(0,end);pending=pending.slice(end+1);try{const message=JSON.parse(line);if(message.type==='ready'){ready=true;clearTimeout(timer);resolve();}else if(message.type==='error'){clearTimeout(timer);if(!ready)reject(Error(message.message));else fatal(message.message);}}catch{reject(Error('Invalid local service response'));}}});

@@ -1,4 +1,4 @@
-MTGO Next 0.4.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.5.0-alpha.1 - Windows x64 portable local alpha
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.
@@ -20,8 +20,12 @@ Two-player best-of-three workflows are available for Standard, Pioneer, Modern,
 Legacy, Vintage and Pauper. Legality follows the bundled engine's card pool and
 ban lists, not a live rules update. The catalog includes 94,360 engine printings;
 that count is not a claim that every card/decision has been playtested.
-Multiplayer setup, Commander, draft, sealed, cube and tournaments remain
-unavailable. See "Formats and supported features" in the match screen.
+Commander adds explicit Commander/Background/Companion deck regions and local
+two/four-seat workflows against XMage computers. Import lists with role headers,
+or assign roles in Deckbuilder; ordinary sideboards are never silently treated
+as commanders. Native validation decides legal commanders/pairs/color identity.
+Draft, sealed, cube, tournaments and remote human matchmaking remain unavailable.
+See "Formats and supported features" and the documented per-workflow evidence.
 
 Saved decks and private session data live in %APPDATA%\MTGO Next, independently
 of the extracted folder. Moving/replacing the folder preserves that library.

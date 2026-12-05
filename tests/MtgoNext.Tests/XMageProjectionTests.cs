@@ -10,6 +10,15 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void APlayerWhoLostAGameMaySideboardOnlyInTheOwnedMatchPhase()
+    {
+        var match=new MatchInfo(true,"session",1,"sideboarding",["Modern"],["computer"],"table",1,["engine-game"],null,"Native game loss",Guid.NewGuid(),1,null,[],[],[],StartCommandId:"start");
+        var decision=new GameDecision("decision","sideboard","open",1,1,1,false,[new("sideboard","Confirm sideboard")],[]);
+        var state=State() with{Players=[State().Players[0] with{Eliminated=true},State().Players[1]],Actions=[new("sideboard","Confirm sideboard","xmage",[])],Engine=new(1,"session","me",decision,null,match)};
+        XMageAdapter.ValidateProjection(state);
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Match=match with{Status="playing"},Decision=decision with{Category="priority"}}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Actions=[new("uuid:card","Play card","xmage",[])]}));
+    }
     [Fact] public void PileCardsRequireTheNativeGroupContractAndKeepHiddenIdentitiesRedacted()
     {
         var card=new Card("native-reveal","Island","","","choice",true);

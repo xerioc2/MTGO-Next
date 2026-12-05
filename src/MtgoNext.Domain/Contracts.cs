@@ -1,7 +1,8 @@
 using System.Collections.Immutable;
 namespace MtgoNext.Domain;
 
-public record Player(string Id, string Name, int Life, int ClockSeconds, ImmutableDictionary<string, int> Counters);
+public record Player(string Id, string Name, int Life, int ClockSeconds, ImmutableDictionary<string, int> Counters,
+ int Seat=0,bool Active=false,bool HasPriority=false,bool Eliminated=false,bool Human=false,ImmutableArray<string>? Designations=null);
 public record Card(string Id, string? Name, string Owner, string Controller, string Zone, bool Visible,
  bool Tapped = false, bool Transformed = false, bool Flipped = false, bool PhasedOut = false,
  string? AttachedTo = null, ImmutableDictionary<string, int>? Counters = null, string? Power = null, string? Toughness = null, int Damage = 0,
@@ -13,7 +14,7 @@ public record StackObject(string Id, string Label, string Controller, string Kin
 public record GameSnapshot(string GameId, long Sequence, string Scenario, int Turn, string Phase, string ActivePlayer,
  string? PriorityPlayer, string Connection, ImmutableArray<Player> Players, ImmutableArray<Card> Cards,
  ImmutableArray<Zone> Zones, ImmutableArray<StackObject> Stack, ImmutableArray<AvailableAction> Actions, ImmutableArray<string> Log,
- EngineContext? Engine = null, ImmutableArray<CombatGroup>? Combat = null);
+ EngineContext? Engine = null, ImmutableArray<CombatGroup>? Combat = null,ImmutableArray<string>? SeatOrder=null);
 public record CombatGroup(ImmutableArray<string> Attackers, ImmutableArray<string> Blockers, string Defender, bool Blocked);
 public record AmountInput(string Label, int Min, int Max);
 public record DecisionCardGroup(string Id,string Label,ImmutableArray<Card> Cards);
@@ -27,6 +28,6 @@ public record GameDecision(string Id, string Category, string Status, long Revis
 public record EngineSubmission(string CommandId, string DecisionId, string Status, string EngineAcceptance, long? ObservedRevision);
 public record CommandResult(bool Accepted, string? Error, GameSnapshot Snapshot);
 public record CollectionCard(string Id, string Name, string Type, string Color, int Quantity);
-public record DeckEntry(string CardId, int Quantity, bool Sideboard);
+public record DeckEntry(string CardId, int Quantity, bool Sideboard,string? Role=null);
 public record Deck(string Name, ImmutableArray<DeckEntry> Entries);
 public record SessionStatus(string Mode, bool Connected, string Detail);

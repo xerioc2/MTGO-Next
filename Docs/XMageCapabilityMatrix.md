@@ -1,6 +1,6 @@
 # XMage native capability matrix
 
-The 0.4.0 portable alpha exposes partially supported two-player Standard, Pioneer, Modern, Legacy, Vintage and Pauper workflows. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; these six have player setup paths and independently completed representative matches. Other rows remain unavailable, not implicitly enabled by engine support.
+The 0.5.0 portable alpha adds partially supported local two/four-seat Commander alongside two-player Standard, Pioneer, Modern, Legacy, Vintage and Pauper. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; these seven validators have player setup paths. Commander has actual two/four-seat game results; the six constructed formats retain separate complete-match evidence. Other rows remain unavailable, not implicitly enabled by engine support.
 
 Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackMethod.java), [ClientCallbackType](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackType.java), [CallbackClientImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/mage/client/remote/CallbackClientImpl.java), [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java). Binary APIs were compiled against pinned 1.4.63-V2 / 2026-11-17 17:59; the distribution's Git SHA remains unknown. The separately inspected source revision is not misrepresented as a verified binary SHA.
 
@@ -8,10 +8,10 @@ Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3
 
 - **Implemented and desktop-validated flow:** extract/launch, select/import a supported deck, native computer opponent, opening hand/mulligan, land/creature/instant, mana, targets, manual priority, combat selections, temporary sideboard and authoritative full-match result. External QA clicks current UI controls; no player automation is shipped.
 - **Partial decision support:** ten generic native decision families have normalized DTOs and validated native responses. Existing modal/trigger/search/replacement/numeric fixtures cover additional variants but do not certify arbitrary cards through Player Mode. The final desktop sweep exercised question, priority, mana, target, amount, ability, choice, triggerOrder, pile, attackers, blockers and sideboard categories. The separately implemented X-mana callback remains unobserved.
-- **Unavailable:** user-request dialogs, multiplayer setup, commander setup, limited pack/pool/build flows, tournaments, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
+- **Unavailable:** user-request dialogs, remote-human multiplayer, other seat-count/Commander-variant setup, limited pack/pool/build flows, tournaments, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
 - **Catalog and certification:** 94,360 printings / 32,832 implemented native classes across 595 sets are searchable/importable through the desktop library, with original placeholder art. This is metadata coverage, not every-card gameplay certification. Existing sample inventory and saved IDs are preserved. Native validation remains authoritative; unknown printings and unsupported variants are explained. See [library and contracts](MultiFormatAlpha.md).
 
-The complete public machine inventory is [stored beside this report](Validation/XMage-Capabilities-2026-12-05.json). A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
+The complete public machine inventory is [stored beside this report](Validation/XMage-Capabilities-M29-2026-12-05.json). A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
 
 ## Callback-by-callback audit
 
@@ -63,9 +63,22 @@ The registry classifies all native DIALOG methods using their native type. Ten h
 | REPLAY_UPDATE | UPDATE | unavailable | No replay view lane. |
 | REPLAY_DONE | TABLE_CHANGE | unavailable | No replay completion workflow. |
 
+## Commander evidence tiers
+
+M2.9 implements explicit commander/background/companion roles, native command-object projection, manual command-zone casting, native replacement/additional-cost decisions, dynamic player panels and authoritative elimination/result handling. The current UI offers two or four local seats with native computers, using the standard Commander validator. Every Commander capability remains partial.
+
+| Workflow | Listed | Native validation | Match created | Player controls | Complete game | Limits |
+| --- | --- | --- | --- | --- | --- | --- |
+| Commander, two seats | Yes | Yes | Yes | Exercised | Yes | Native Commander Two Player Duel game type with standard Commander validator; no alternate ban-list claim |
+| Commander, four seats | Yes | Yes | Yes | Exercised | Yes | One human/three native mirror-deck computers; actual completion distinguished from human elimination |
+| Partner / Choose a Background / Companion | Yes | Yes for tested lists | Yes | Opening/role decisions exercised | Not certified as separate full-match decks | Generic roles do not certify all pairs/cards |
+| Other Commander variants or seat counts | Yes for native entries | Not client-certified | Unavailable | Unavailable | No | Require independent workflow evidence |
+
+[Exact artifact and executed Commander validation](CommanderValidation.md), [integration contracts](CommanderIntegration.md), [multiplayer state/security](MultiplayerArchitecture.md). Native Commander damage/play counts are displayed as engine text. Reverse-order metadata, a structured damage matrix, format-aware free-mulligan settings and remote human sessions remain incomplete. The separate X-mana callback has no direct caller in the exact-jar audit and remains unobserved.
+
 ## Constructed evidence tiers
 
-The final 0.4.0 ZIP completed six separate native matches: **13 games / 1,946 explicit decisions / 1952 lifecycle+gameplay POSTs in 203.880 seconds**. External QA operated the actual packaged player controls. These are representative matches, not every-card or human usability acceptance. All rows remain partial. Legality follows the pinned runtime, without live rotation/ban-list updates.
+Historical M2.8 evidence: its final 0.4.0 ZIP completed six separate native matches: **13 games / 1,946 explicit decisions / 1952 lifecycle+gameplay POSTs in 203.880 seconds**. External QA operated the actual packaged player controls. These are representative matches, not every-card or human usability acceptance. All rows remain partial. Legality follows the pinned runtime, without live rotation/ban-list updates.
 
 | Format | Listed by XMage | Native deck validation | Match created | Player Mode exercised | Complete match | Decisions | Known limits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -76,7 +89,7 @@ The final 0.4.0 ZIP completed six separate native matches: **13 games / 1,946 ex
 | Vintage | Yes | Yes | Yes | Yes | 3 games | 415 | Restricted artifacts/X example; no every-card coverage |
 | Pauper | Yes | Yes | Yes | Yes | 2 games | 510 | Alternative-cost/burn example; no every-card coverage |
 
-[Exact artifact, per-format cards/decisions and independent failed attempts](Validation/MultiFormat-Alpha-2026-12-05.json). The separate X-mana callback remains unobserved; user-request dialogs, Commander/multiplayer, limited, tournaments and companion setup remain incomplete/unavailable.
+[Exact artifact, per-format cards/decisions and independent failed attempts](Validation/MultiFormat-Alpha-2026-12-05.json). The separate X-mana callback remains unobserved; user-request dialogs, remote-human multiplayer, limited and tournaments remain unavailable. M2.9 Commander/role evidence is tracked separately above.
 
 ## Every native deck validator
 
@@ -127,7 +140,7 @@ Each unavailable row requires its own setup/deck-role workflow and player-facing
 | Limited | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Variant Magic - Brawl | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Variant Magic - Centurion Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
-| Variant Magic - Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Commander | partial | Two/four local seats, explicit roles and complete native games verified; see Commander tiers |
 | Variant Magic - Duel Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Variant Magic - Freeform Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
 | Variant Magic - Freeform Unlimited Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
@@ -145,8 +158,8 @@ The production battlefield remains Angular DOM and currently assumes two seats. 
 | --- | --- | --- | --- |
 | Two Player Duel | 2-2 | 0 / 0 | partial |
 | Free For All | 3-10 | 0 / 0 | unavailable |
-| Commander Two Player Duel | 2-2 | 0 / 0 | unavailable |
-| Commander Free For All | 3-10 | 0 / 0 | unavailable |
+| Commander Two Player Duel | 2-2 | 0 / 0 | partial |
+| Commander Free For All | 3-10 | 0 / 0 | partial: four seats only |
 | Tiny Leaders Two Player Duel | 2-2 | 0 / 0 | unavailable |
 | Canadian Highlander Two Player Duel | 2-2 | 0 / 0 | unavailable |
 | Penny Dreadful Commander Free For All | 3-10 | 0 / 0 | unavailable |

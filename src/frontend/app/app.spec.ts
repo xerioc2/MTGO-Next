@@ -453,4 +453,11 @@ describe("application interaction contract", () => {
     const click=new MouseEvent('click',{bubbles:true,cancelable:true});summary.dispatchEvent(click);
     expect(click.defaultPrevented).toBe(false);
   });
+  it('renders four independent seats and command zones while keeping player controls manual',async()=>{
+    const f=await setup(),app=f.componentInstance;app.tab.set('Match');
+    app.state.set({...snapshot,players:[{id:'you',name:'You',life:40,clockSeconds:500},{id:'a',name:'Computer A',life:39,clockSeconds:500},{id:'b',name:'Computer B',life:38,clockSeconds:500},{id:'c',name:'Computer C',life:37,clockSeconds:500}],activePlayer:'b',priorityPlayer:'c',cards:[{id:'cmd',name:'Krenko, Mob Boss',owner:'you',controller:'you',zone:'command',visible:true,tapped:false}],zones:[{owner:'a',name:'hand',count:6},{owner:'b',name:'hand',count:5},{owner:'c',name:'hand',count:4}]});f.detectChanges();
+    expect(f.nativeElement.querySelectorAll('.battlefield').length).toBe(4);expect(f.nativeElement.textContent).toContain('Krenko, Mob Boss');expect(f.nativeElement.textContent).toContain('5 hidden cards');expect(f.nativeElement.querySelector('.multiplayer-table')).not.toBeNull();
+    const before=vi.mocked(fetch).mock.calls.length;f.nativeElement.querySelector('[aria-label="Collapse Computer B"]').click();f.detectChanges();expect(app.collapsedPlayers()['b']).toBe(true);expect(vi.mocked(fetch).mock.calls.length).toBe(before);
+    app.state.update(s=>s?{...s,seatOrder:['c','b','you','a']}:s);f.detectChanges();expect(app.orderedPlayers().map(p=>p.id)).toEqual(['c','b','you','a']);expect(app.state()?.players[0].id).toBe('you');
+  });
 });

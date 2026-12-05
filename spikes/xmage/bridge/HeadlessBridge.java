@@ -145,7 +145,7 @@ public final class HeadlessBridge {
                 if(PLAYABLE&&!harness&&method.equals("SHOW_USERMESSAGE")&&data instanceof List<?> notice&&notice.size()==2&&Set.of("Join Table","Submit deck").contains(String.valueOf(notice.get(0)))){
                     String detail=plain(String.valueOf(notice.get(1)));String secret=session.getSessionId();if(secret!=null&&!secret.isEmpty())detail=detail.replace(secret,"[session]");MATCH.error=detail.substring(0,Math.min(detail.length(),4000));publish();return;
                 }
-                if(PLAYABLE&&!harness&&method.equals("END_GAME_INFO")&&data instanceof GameEndView end&&end.getMatchView()!=null&&Objects.equals(MATCH.tableId,end.getMatchView().getTableId())){
+                if(PLAYABLE&&!harness&&!MATCH.status.equals("terminated")&&method.equals("END_GAME_INFO")&&data instanceof GameEndView end&&end.getMatchView()!=null&&Objects.equals(MATCH.tableId,end.getMatchView().getTableId())){
                     MATCH.lastGameResult=plain(end.getGameInfo());MATCH.scores=end.getPlayers().stream().map(p->(Object)map("playerId",p.getPlayerId(),"name",p.getName(),"wins",p.getWins())).toList();
                     if(end.getMatchView().getEndTime()!=null){MATCH.result=end.getMatchView().getResult();MATCH.controlPending=false;MATCH.state("finished");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;prompt="Match complete: "+MATCH.result;}
                     publish();return;
@@ -197,6 +197,7 @@ public final class HeadlessBridge {
                     log("ENGINE " + message.getMessage().replaceAll("<[^>]*>",""));
                 if(method.equals("GAME_INIT")) gameId=callback.getObjectId();
                 boolean decision=NativeDecisionRegistry.supported(callback.getMethod());
+                if(!harness&&PLAYABLE&&MATCH.status.equals("terminated")){ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;return;}
                 if(TEST_CONTROL&&!harness&&missNextDecision&&decision){missNextDecision=false;trace("test.prompt_dropped","intentional",callback.getMessageId(),0);log("TEST one native decision delivery intentionally missed");return;}
                 boolean unsupported=NativeDecisionRegistry.mustPause(callback.getMethod());
                 if((decision||unsupported)&&!order.decision(callback.getMessageId())){if(!harness)trace("native.prompt_filtered","outdated",callback.getMessageId(),0);return;}
@@ -405,6 +406,8 @@ public final class HeadlessBridge {
             if(stackObject instanceof CardView c)return "Select " + (c.isFaceDown()||c.hideInfo()?"face-down object":c.getName());
             for(PlayerView p:view.getPlayers())if(p.getBattlefield().containsKey(id)){CardView c=p.getBattlefield().get(id);return "Play / activate " + (c.isFaceDown()||c.hideInfo()?"face-down card":c.getName());}
             for(PlayerView p:view.getPlayers())if(p.getGraveyard().get(id) instanceof CardView c)return "Select " + (c.isFaceDown()||c.hideInfo()?"face-down card":c.getName());
+            for(PlayerView p:view.getPlayers())for(CommandObjectView object:p.getCommandObjectList())if(object.getId().equals(id)&&object instanceof CardView c)return "Play / activate " + (c.isFaceDown()||c.hideInfo()?"face-down card":c.getName());
+            for(RevealedView zone:view.getCompanion())if(zone.getCards().get(id) instanceof CardView c)return "Select " + (c.isFaceDown()||c.hideInfo()?"face-down card":c.getName());
             for(ExileView zone:view.getExile())if(zone.get(id) instanceof CardView c)return "Select " + (c.isFaceDown()||c.hideInfo()?"face-down card":c.getName());
         }
         return "Select server-provided object " + id.toString().substring(0,8);
@@ -432,18 +435,33 @@ public final class HeadlessBridge {
         if(viewer==null||viewer.view==null)return;
         GameView v=viewer.view; List<Object> players=new ArrayList<>(),cards=new ArrayList<>(),zones=new ArrayList<>(),stack=new ArrayList<>(),actions=new ArrayList<>();
         PlayerView me=v.getMyPlayer();if(me==null)return;
+        if(PLAYABLE&&MATCH.playerCount>2&&me.hasLeft()&&!Set.of("finished","terminated").contains(MATCH.status)){
+            // A native terminal player view closes this seat's interaction, not the game.
+            // Other native seats continue; only END_GAME_INFO/finished-match metadata supplies a result.
+            ALLOWED.clear();LABELS.clear();inFlight=false;PROTOCOL.invalidate("completed");MATCH.controlPending=false;MATCH.state("eliminated");
+            viewer.prompt="You have left or been eliminated. Remaining players are still playing.";
+        }
         PROTOCOL.playerId=me.getPlayerId().toString();PROTOCOL.gameId=viewer.gameId.toString();
         List<PlayerView> ordered=new ArrayList<>(v.getPlayers());ordered.sort(Comparator.comparing(p->!p.getPlayerId().equals(me.getPlayerId())));
         for(PlayerView p:ordered){
             String id=p.getPlayerId().toString();
-            players.add(map("id",id,"name",p.getName(),"life",p.getLife(),"clockSeconds",p.getPriorityTimeLeftSecs(),"counters",Map.of()));
-            if(!p.getPlayerId().equals(me.getPlayerId()))zones.add(0,map("owner",id,"name","hand","count",p.getHandCount()));
+            players.add(map("id",id,"name",p.getName(),"life",p.getLife(),"clockSeconds",p.getPriorityTimeLeftSecs(),"counters",p.getCounters().stream().collect(java.util.stream.Collectors.toMap(CounterView::getName,CounterView::getCount,(a,b)->b)),"seat",v.getPlayers().indexOf(p)+1,"active",p.isActive(),"hasPriority",p.hasPriority(),"eliminated",p.hasLeft(),"human",p.isHuman(),"designations",p.getDesignationNames()));
+            zones.add(map("owner",id,"name","hand","count",p.getHandCount()));
             zones.add(map("owner",id,"name","library","count",p.getLibraryCount()));
             zones.add(map("owner",id,"name","graveyard","count",p.getGraveyard().size()));
-            for(PermanentView c:p.getBattlefield().values())cards.add(card(c,id,"battlefield",c.isTapped()));
+            for(PermanentView c:p.getBattlefield().values()){
+                var projected=card(c,id,"battlefield",c.isTapped());projected.put("owner",v.getPlayers().stream().filter(owner->owner.getName().equals(c.getNameOwner())).map(owner->owner.getPlayerId().toString()).findFirst().orElse(""));cards.add(projected);
+            }
             for(SimpleCardView c:p.getGraveyard().values())if(c instanceof CardView full)cards.add(card(full,id,"graveyard",false));
+            int commandCount=0;for(CommandObjectView object:p.getCommandObjectList()){
+                CardView c=object instanceof CardView full?full:object instanceof EmblemView emblem?new CardView(emblem):object instanceof DungeonView dungeon?new CardView(dungeon):object instanceof PlaneView plane?new CardView(plane):null;
+                if(c!=null){cards.add(card(c,id,"command",false));commandCount++;}
+            }
+            zones.add(map("owner",id,"name","command","count",commandCount));
         }
         for(SimpleCardView c:v.getMyHand().values())if(c instanceof CardView full)cards.add(card(full,me.getPlayerId().toString(),"hand",false));
+        Set<UUID> projectedIds=new HashSet<>();for(var row:cards)projectedIds.add(UUID.fromString((String)((Map<?,?>)row).get("id")));
+        for(RevealedView zone:v.getCompanion())for(SimpleCardView object:zone.getCards().values())if(object instanceof CardView c&&projectedIds.add(c.getId()))cards.add(card(c,"","revealed",false));
         // ExileView is already viewer-filtered. Its DTO has no stable owner UUID; do not invent one.
         Set<UUID> exiled=new HashSet<>();
         for(ExileView zone:v.getExile())for(SimpleCardView c:zone.values())if(c instanceof CardView full&&exiled.add(c.getId()))cards.add(card(full,"","exile",false));
@@ -461,7 +479,7 @@ public final class HeadlessBridge {
         trace("bridge.snapshot_assigned",PROTOCOL.status,PROTOCOL.callbackId,ALLOWED.size());
         currentJson=JSON.toJson(map("gameId",viewer.gameId.toString(),"sequence",revision,"scenario",viewer.prompt,
             "turn",v.getTurn(),"phase",String.valueOf(v.getStep()),"activePlayer",String.valueOf(v.getActivePlayerId()),"priorityPlayer",priority,
-            "connection",viewer.live()&&opponent.live()?"connected":"disconnected","players",players,"cards",cards,"zones",zones,"stack",stack,"actions",actions,"log",visibleLog(),"combat",v.getCombat().stream().map(g->map("attackers",g.getAttackers().keySet(),"blockers",g.getBlockers().keySet(),"defender",g.getDefenderId(),"blocked",g.isBlocked())).toList(),"engine",engineContext(revision,choices,objects)));
+            "connection",viewer.live()&&opponent.live()?"connected":"disconnected","players",players,"seatOrder",v.getPlayers().stream().map(p->p.getPlayerId().toString()).toList(),"cards",cards,"zones",zones,"stack",stack,"actions",actions,"log",visibleLog(),"combat",v.getCombat().stream().map(g->map("attackers",g.getAttackers().keySet(),"blockers",g.getBlockers().keySet(),"defender",g.getDefenderId(),"blocked",g.isBlocked())).toList(),"engine",engineContext(revision,choices,objects)));
         publishedCount++;for(ArrayBlockingQueue<String> q:STREAMS){if(q.poll()!=null)coalescedCount++;q.offer(currentJson);}
     }
 
@@ -502,7 +520,7 @@ public final class HeadlessBridge {
     private static UUID uuid(JsonObject value,String key){return value.has(key)&&!value.get(key).isJsonNull()?UUID.fromString(value.get(key).getAsString()):null;}
     private static synchronized void saveRecovery(boolean force){
         if(vault==null||!PLAYABLE||!recoveryWritable)return;
-        if(Set.of("idle","finished","failed").contains(MATCH.status)){if(vault.exists())vault.clear();return;}
+        if(Set.of("idle","finished","failed","terminated").contains(MATCH.status)){if(vault.exists())vault.clear();return;}
         if(MATCH.tableId==null||viewer.gameId==null||viewer.playerId==null||!viewer.live()||!opponent.live())return;
         if(!force&&System.nanoTime()-recoverySavedAt<TimeUnit.SECONDS.toNanos(1))return;
         var data=JSON.toJsonTree(map("version",viewer.getVersion().toString(),"generation",PROTOCOL.sessionId,"room",MATCH.roomId,"match",MATCH.projection(PROTOCOL.sessionId,null),"viewer",peerRecord(viewer),"opponent",peerRecord(opponent),"deck",deckRecord(MATCH.deck),"opponentKind",MATCH.opponentKind,"uncertain",inFlight||MATCH.controlPending||Set.of("queued","sent","unknown").contains(Objects.toString(PROTOCOL.submissionStatus,"")))).getAsJsonObject();
@@ -529,7 +547,7 @@ public final class HeadlessBridge {
                 var p=data.getAsJsonObject(role);UUID player=uuid(p,"player");if(player==null||table.getSeats().stream().noneMatch(seat->p.get("name").getAsString().equals(seat.getPlayerName())&&player.equals(seat.getPlayerId())))throw new IllegalStateException("Original seat binding is gone");
             }
         }finally{probe.connectStop(false,false);}
-        var m=data.getAsJsonObject("match");MATCH.format=m.has("format")?m.get("format").getAsString():"Modern";MATCH.tableId=uuid(m,"tableId");MATCH.roomId=uuid(data,"room");MATCH.deckId=m.get("deckId").getAsString();MATCH.deckRevision=m.get("deckRevision").getAsLong();MATCH.startCommandId=m.get("startCommandId").getAsString();MATCH.opponentKind=data.get("opponentKind").getAsString();MATCH.revision=m.get("revision").getAsLong()+1;MATCH.state("restoring");
+        var m=data.getAsJsonObject("match");MATCH.format=m.has("format")?m.get("format").getAsString():"Modern";MATCH.playerCount=m.has("playerCount")?m.get("playerCount").getAsInt():2;MATCH.gameType=m.has("gameType")?m.get("gameType").getAsString():ConstructedFormats.gameType(MATCH.format,MATCH.playerCount);MATCH.tableId=uuid(m,"tableId");MATCH.roomId=uuid(data,"room");MATCH.deckId=m.get("deckId").getAsString();MATCH.deckRevision=m.get("deckRevision").getAsLong();MATCH.startCommandId=m.get("startCommandId").getAsString();MATCH.opponentKind=data.get("opponentKind").getAsString();MATCH.revision=m.get("revision").getAsLong()+1;MATCH.state("restoring");
         for(var g:m.getAsJsonArray("gameIds"))MATCH.gameIds.add(g.getAsString());MATCH.deck=MatchLane.resolve(data.getAsJsonArray("deck"));
         if(m.has("lastGameResult")&&!m.get("lastGameResult").isJsonNull())MATCH.lastGameResult=m.get("lastGameResult").getAsString();
         for(var entry:m.getAsJsonArray("games")){var history=entry.getAsJsonObject();String id=history.get("gameId").getAsString();if(MATCH.gameIds.contains(id))MATCH.games.add(map("gameId",id,"result",plain(history.get("result").getAsString())));}
@@ -549,15 +567,19 @@ public final class HeadlessBridge {
     }
     private static synchronized String matchControl(JsonObject input){
         Set<String> fields=Set.of("id","protocolVersion","sessionId","expectedRevision","operation","deckId","deckRevision","opponent","tableId","gameId","playerId","deck");
-        var expectedFields=new HashSet<>(fields);if(input.has("format"))expectedFields.add("format");if(!input.keySet().equals(expectedFields))throw new IllegalArgumentException("Invalid fields");
+        var expectedFields=new HashSet<>(fields);if(input.has("format"))expectedFields.add("format");if(input.has("playerCount"))expectedFields.add("playerCount");if(!input.keySet().equals(expectedFields))throw new IllegalArgumentException("Invalid fields");
         String id=input.get("id").getAsString(),payload=input.toString();if(UUID.fromString(id).equals(new UUID(0,0)))throw new IllegalArgumentException("Empty command ID");
         if(CONTROL_RECEIPTS.containsKey(id))return Objects.equals(CONTROL_PAYLOADS.get(id),payload)?CONTROL_RECEIPTS.get(id):JSON.toJson(map("accepted",false,"error","Command ID payload changed"));
         if(!PLAYABLE||input.get("protocolVersion").getAsBigDecimal().intValueExact()!=1||!PROTOCOL.sessionId.equals(input.get("sessionId").getAsString())||input.get("expectedRevision").getAsBigDecimal().longValueExact()!=MATCH.revision)
             return JSON.toJson(map("accepted",false,"error","Stale or invalid match context"));
         String operation=input.get("operation").getAsString();
         if(operation.equals("start")){
-            if(!Set.of("idle","finished","failed").contains(MATCH.status)||MATCH.formats.isEmpty()||!viewer.live()||!opponent.live())return JSON.toJson(map("accepted",false,"error","Match cannot start in its current state"));
+            if(!MATCH.canStart()||MATCH.formats.isEmpty()||!viewer.live()||!opponent.live())return JSON.toJson(map("accepted",false,"error","Match cannot start in its current state"));
             String format=input.has("format")?input.get("format").getAsString():"Modern";if(!MATCH.formats.contains(format))throw new IllegalArgumentException("Format workflow unavailable");MATCH.format=format;
+            int count=input.has("playerCount")?input.get("playerCount").getAsBigDecimal().intValueExact():2;
+            String gameType=ConstructedFormats.gameType(format,count);
+            if(viewer.session.getGameTypes().stream().noneMatch(t->t.getName().equals(gameType)&&count>=t.getMinPlayers()&&count<=t.getMaxPlayers()))throw new IllegalArgumentException("The native game type does not support this player count");
+            MATCH.playerCount=count;MATCH.gameType=gameType;
             UUID.fromString(input.get("deckId").getAsString());String kind=input.get("opponent").getAsString();if(!MATCH.opponents.contains(kind))throw new IllegalArgumentException("Unsupported opponent");
             if(!input.get("tableId").isJsonNull()||!input.get("gameId").isJsonNull()||!input.get("playerId").isJsonNull())throw new IllegalArgumentException("Start context must not bind an old game");
             MATCH.reset();recoveryStage="none";recoveryFrom=null;recoveryUncertain=false;LOG.clear();logOmitted=0;MATCH.controlPending=true;matchSubmittedAt=System.nanoTime();MATCH.startCommandId=id;MATCH.deckId=input.get("deckId").getAsString();MATCH.deckRevision=input.get("deckRevision").getAsBigDecimal().longValueExact();MATCH.opponentKind=kind;
@@ -566,11 +588,12 @@ public final class HeadlessBridge {
             for(Peer peer:new Peer[]{viewer,opponent}){peer.view=null;peer.gameId=null;peer.playerId=null;}
             RESPONSES.execute(()->startPlayable(entries,kind));
         }else{
-            if(MATCH.controlPending||MATCH.tableId==null||viewer.gameId==null||viewer.playerId==null||!MATCH.tableId.toString().equals(input.get("tableId").getAsString())||!viewer.gameId.toString().equals(input.get("gameId").getAsString())||!viewer.playerId.toString().equals(input.get("playerId").getAsString())||!MATCH.status.equals("playing"))return JSON.toJson(map("accepted",false,"error","Wrong match/player/game or inactive game"));
+            if(MATCH.controlPending||MATCH.tableId==null||viewer.gameId==null||viewer.playerId==null||!MATCH.tableId.toString().equals(input.get("tableId").getAsString())||!viewer.gameId.toString().equals(input.get("gameId").getAsString())||!viewer.playerId.toString().equals(input.get("playerId").getAsString())||!(operation.equals("terminate")?Set.of("playing","eliminated","gameOver").contains(MATCH.status):MATCH.status.equals("playing")))return JSON.toJson(map("accepted",false,"error","Wrong match/player/game or inactive game"));
             if(!Set.of("concede","terminate").contains(operation))throw new IllegalArgumentException("Unknown match operation");
-            UUID game=viewer.gameId;MATCH.revision++;MATCH.controlPending=true;matchSubmittedAt=System.nanoTime();ALLOWED.clear();PROTOCOL.invalidate("completed");publish();
+            UUID game=viewer.gameId,ownedTable=MATCH.tableId;MATCH.revision++;MATCH.controlPending=true;matchSubmittedAt=System.nanoTime();ALLOWED.clear();PROTOCOL.invalidate("completed");publish();
             RESPONSES.execute(()->{
-                boolean ok=operation.equals("concede")?viewer.session.sendPlayerAction(PlayerAction.CONCEDE,game,null):viewer.session.quitMatch(game);
+                boolean ok=operation.equals("concede")?viewer.session.sendPlayerAction(PlayerAction.CONCEDE,game,null):viewer.session.removeTable(MATCH.roomId,ownedTable);
+                if(ok&&operation.equals("terminate"))synchronized(HeadlessBridge.class){if(Objects.equals(ownedTable,MATCH.tableId)){MATCH.controlPending=false;MATCH.result=null;MATCH.state("terminated");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;viewer.prompt="You closed the owned local table. No winner was declared.";publish();}}
                 if(!ok)synchronized(HeadlessBridge.class){MATCH.error="Submission outcome uncertain. Synchronize; do not retry automatically.";MATCH.state("unknown");publish();}
             });
         }
@@ -597,17 +620,17 @@ public final class HeadlessBridge {
     }
     private static void startPlayable(JsonArray entries,String kind){
         try{
-            var deck=MatchLane.resolve(entries);
+            var deck=MatchLane.resolve(entries,MATCH.format);
             opponent.matchDeck=deck.copy();
-            MatchOptions options=new MatchOptions("MTGO Next playable alpha","Two Player Duel",true);
-            options.setDeckType(ConstructedFormats.nativeName(MATCH.format));options.setLimited(false);options.setWinsNeeded(2);options.setRange(RangeOfInfluence.ALL);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);options.setMatchTimeLimit(MatchTimeLimit.MIN__60);options.setMullgianType(mage.game.mulligan.MulliganType.LONDON);
+            MatchOptions options=new MatchOptions("MTGO Next playable alpha",MATCH.gameType,true);
+            options.setDeckType(ConstructedFormats.nativeName(MATCH.format));options.setLimited(false);options.setWinsNeeded(MATCH.format.equals("Commander")?1:2);options.setRange(RangeOfInfluence.ALL);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);options.setMatchTimeLimit(MatchTimeLimit.MIN__60);options.setMullgianType(mage.game.mulligan.MulliganType.LONDON);
             var type=kind.equals("computer")?mage.players.PlayerType.COMPUTER_MAD:mage.players.PlayerType.HUMAN;
-            options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);options.getPlayerTypes().add(type);
+            options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);for(int seat=1;seat<MATCH.playerCount;seat++)options.getPlayerTypes().add(type);
             TableView table=viewer.session.createTable(MATCH.roomId,options);if(table==null)throw new IllegalStateException("XMage did not create the table");
             synchronized(HeadlessBridge.class){MATCH.tableId=table.getTableId();MATCH.deck=deck;MATCH.revision++;}
             if(!viewer.session.joinTable(MATCH.roomId,table.getTableId(),viewer.name,mage.players.PlayerType.HUMAN,1,deck,""))throw new IllegalStateException("XMage rejected the deck for "+MATCH.format+". Check card legality, mainboard and sideboard quantities.");
             var peer=kind.equals("computer")?viewer:opponent;
-            if(!peer.session.joinTable(MATCH.roomId,table.getTableId(),kind.equals("computer")?"XMage computer":opponent.name,type,1,deck.copy(),""))throw new IllegalStateException("XMage could not seat the opponent with this deck");
+            for(int seat=1;seat<MATCH.playerCount;seat++)if(!peer.session.joinTable(MATCH.roomId,table.getTableId(),kind.equals("computer")?"XMage computer "+seat:opponent.name,type,1,deck.copy(),""))throw new IllegalStateException("XMage could not seat opponent "+seat+" with this deck");
             if(!viewer.session.startMatch(MATCH.roomId,table.getTableId()))throw new IllegalStateException("XMage did not start the match");
         }catch(Exception error){
             UUID table; synchronized(HeadlessBridge.class){table=MATCH.tableId;MATCH.controlPending=false;if(MATCH.error==null)MATCH.error=error instanceof IllegalArgumentException||error instanceof IllegalStateException?error.getMessage():"Local XMage match startup failed";MATCH.state("failed");}
@@ -615,7 +638,7 @@ public final class HeadlessBridge {
         }
     }
     private static void pollMatch(){
-        UUID table; synchronized(HeadlessBridge.class){table=MATCH.tableId;if(table==null||Set.of("failed","finished").contains(MATCH.status))return;}
+        UUID table; synchronized(HeadlessBridge.class){table=MATCH.tableId;if(table==null||Set.of("failed","finished","terminated").contains(MATCH.status))return;}
         try{
             MatchView finished=viewer.session.getFinishedMatches(MATCH.roomId).stream().filter(m->m.getTableId().equals(table)).findFirst().orElse(null);
             synchronized(HeadlessBridge.class){if(!Objects.equals(table,MATCH.tableId))return;if(finished!=null&&finished.getEndTime()!=null){MATCH.result=finished.getResult();MATCH.controlPending=false;MATCH.state("finished");ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;viewer.prompt="Match complete: "+MATCH.result;publish();}}

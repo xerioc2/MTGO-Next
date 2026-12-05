@@ -1,0 +1,1429 @@
+{
+  "milestone": "M2.9",
+  "version": "0.5.0-alpha.1",
+  "verifiedAt": "2026-12-05T19:22:55.059Z",
+  "artifact": {
+    "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261205T190137Z-72fd85\\MTGO-Next-0.5.0-alpha.1-win-x64-portable.zip",
+    "sha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+    "bytes": 393133879,
+    "extractedExecutable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Commander Extracted\\64cf1c5b\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "runtimeFiles": 962,
+    "published": false
+  },
+  "native": {
+    "distribution": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false
+  },
+  "commander": {
+    "started": "2026-12-05T19:09:32.823Z",
+    "finished": "2026-12-05T19:13:32.717Z",
+    "seconds": 239.894,
+    "passed": true,
+    "runs": [
+      {
+        "players": 2,
+        "completeGame": true,
+        "openingOnly": false,
+        "decisions": 202,
+        "result": "XMage computer 1 [1-0], next_p_813f74 [0-1]",
+        "startHandSeen": true,
+        "commandSeen": true,
+        "eliminationObserved": null,
+        "categories": {
+          "question": 2,
+          "priority": 157,
+          "mana": 22,
+          "attackers": 17,
+          "blockers": 2,
+          "ability": 1,
+          "target": 1
+        },
+        "commanderQuestions": [],
+        "commanderManaPrompts": [
+          "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [4a6]",
+          "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [4a6]",
+          "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [4a6]",
+          "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [4a6]"
+        ],
+        "nativeCommanderAnnotations": [
+          "Commander",
+          "Commander 1 time played from the command zone."
+        ],
+        "combatDefenders": [
+          "74ce82b2-4fd5-4fef-8135-6fadd05d0440",
+          "09987ef2-8aa5-4dab-aa9a-ab22b225ac64"
+        ]
+      },
+      {
+        "players": 4,
+        "completeGame": true,
+        "openingOnly": false,
+        "decisions": 416,
+        "result": "XMage computer 2 [1-0], XMage computer 3 [0-1], XMage computer 1 [0-1], next_p_813f74 [0-1]",
+        "startHandSeen": true,
+        "commandSeen": true,
+        "eliminationObserved": {
+          "turn": 50,
+          "remaining": 2
+        },
+        "categories": {
+          "target": 16,
+          "question": 4,
+          "priority": 327,
+          "mana": 43,
+          "attackers": 18,
+          "choice": 1,
+          "ability": 6,
+          "blockers": 1
+        },
+        "commanderQuestions": [
+          {
+            "prompt": "GAME_ASK: Move Krenko, Mob Boss [a35] to the command zone or leave it in current zone (GRAVEYARD)?",
+            "action": "Yes"
+          }
+        ],
+        "commanderManaPrompts": [
+          "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {2}{R}{R}{2}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {2}{R}{2}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {2}{2}Krenko, Mob Boss [a35]",
+          "GAME_PLAY_MANA: Pay {1}{2}Krenko, Mob Boss [a35]"
+        ],
+        "nativeCommanderAnnotations": [
+          "Commander",
+          "Commander 1 time played from the command zone.",
+          "Commander 2 times played from the command zone.",
+          "Commander 3 times played from the command zone."
+        ],
+        "combatDefenders": [
+          "4d9faa97-bfdb-44a7-a0fd-d06fcc1aba34",
+          "2817e8f9-9bab-4a31-82fb-7fdf932b845f",
+          "0cc63339-12c4-490c-8324-81e5b965cee1",
+          "6809b3f1-58c4-462a-85c9-2b7542b05f22"
+        ]
+      }
+    ],
+    "posts": 620,
+    "pageErrors": [],
+    "screenshots": [
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\commander-deck-roles.png",
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\2-players-turn-1.png",
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\2-players-turn-3.png",
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\2-players-native-result.png",
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\4-players-turn-1.png",
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\4-players-turn-5.png",
+      "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\4-players-native-result.png"
+    ]
+  },
+  "variants": {
+    "started": "2026-12-05T19:13:36.001Z",
+    "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+    "checks": [
+      "Actual editor creates a 100-card deck with an explicit commander; saved export/import preserves exact native identities and roles",
+      "Native Partner, Choose a Background and Companion lists validate and initialize with correct command-zone roles; explicit leave closes the owned table without inventing a winner",
+      "Native color-identity rejection and explicit-role rejection are explained without rewriting the saved deck",
+      "Commander role deck remains unchanged after games and rejected starts"
+    ],
+    "cases": [
+      {
+        "name": "Partner",
+        "deckId": "26f40769-bf53-4afc-8c51-41a6d5b9c91a",
+        "roles": [
+          {
+            "cardId": "xmage:cmr:197",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "commander"
+          },
+          {
+            "cardId": "xmage:cmr:188",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "commander"
+          }
+        ],
+        "commands": [
+          {
+            "prompt": "GAME_TARGET: Select a starting player",
+            "action": "Select next_p_85ddb1"
+          },
+          {
+            "prompt": "GAME_ASK: Mulligan down to 6 cards?",
+            "action": "No / keep hand"
+          }
+        ],
+        "validation": true,
+        "commandNames": [
+          "Rograkh, Son of Rohgahh",
+          "Kediss, Emberclaw Familiar"
+        ],
+        "revealed": [],
+        "explicitlyTerminated": true
+      },
+      {
+        "name": "Background",
+        "deckId": "e273770b-3efa-46b8-a375-f1ea4775214e",
+        "roles": [
+          {
+            "cardId": "xmage:clb:261",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "commander"
+          },
+          {
+            "cardId": "xmage:clb:241",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "background"
+          }
+        ],
+        "commands": [
+          {
+            "prompt": "GAME_TARGET: Select a starting player",
+            "action": "Select next_p_85ddb1"
+          },
+          {
+            "prompt": "GAME_ASK: Mulligan down to 6 cards?",
+            "action": "No / keep hand"
+          }
+        ],
+        "validation": true,
+        "commandNames": [
+          "Master Chef",
+          "Wilson, Refined Grizzly"
+        ],
+        "revealed": [],
+        "explicitlyTerminated": true
+      },
+      {
+        "name": "Companion",
+        "deckId": "64fcde10-c2d3-4d38-8a99-31e1365983a6",
+        "roles": [
+          {
+            "cardId": "xmage:2x2:234",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "commander"
+          },
+          {
+            "cardId": "xmage:iko:228",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "companion"
+          }
+        ],
+        "commands": [
+          {
+            "prompt": "GAME_ASK: Use Obosh, the Preypiercer [cb3] as your companion?",
+            "action": "Yes"
+          },
+          {
+            "prompt": "GAME_TARGET: Select a starting player",
+            "action": "Select next_p_85ddb1"
+          },
+          {
+            "prompt": "GAME_ASK: Mulligan down to 6 cards?",
+            "action": "No / keep hand"
+          }
+        ],
+        "validation": true,
+        "commandNames": [
+          "Judith, the Scourge Diva"
+        ],
+        "revealed": [
+          "Obosh, the Preypiercer",
+          "Obosh, the Preypiercer"
+        ],
+        "explicitlyTerminated": true
+      },
+      {
+        "name": "Rejected color identity",
+        "deckId": "07a0f712-ee06-4c02-a4a7-1e548985e3c2",
+        "roles": [
+          {
+            "cardId": "xmage:cmm:238",
+            "quantity": 1,
+            "sideboard": false,
+            "role": "commander"
+          }
+        ],
+        "commands": [],
+        "validation": false,
+        "rejected": "You (next_p_85ddb1) have an invalid deck for the selected Commander Format. \n\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your commander(s) allow only {R})\nIsland: Invalid color identity (includes {U}, but your com"
+      },
+      {
+        "name": "Rejected unassigned sideboard",
+        "deckId": "67a667f0-e735-40c3-b078-4bbab1cd96ab",
+        "roles": [],
+        "commands": [],
+        "validation": false,
+        "rejected": "Assign explicit Commander, Background or Companion roles; ordinary sideboard entries are not interpreted as commanders"
+      }
+    ],
+    "errors": [],
+    "passed": true,
+    "finished": "2026-12-05T19:15:55.680Z"
+  },
+  "constructedRegression": {
+    "version": "0.5.0-alpha.1",
+    "passed": true,
+    "matches": 6,
+    "games": 16,
+    "decisions": 2073,
+    "formats": [
+      {
+        "format": "Standard",
+        "nativeValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 418,
+        "result": "next_p_5db2ce [1-2], XMage computer 1 [2-1]",
+        "categories": {
+          "target": 11,
+          "question": 7,
+          "priority": 313,
+          "mana": 46,
+          "ability": 3,
+          "attackers": 32,
+          "blockers": 4,
+          "sideboard": 2
+        },
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0
+      },
+      {
+        "format": "Pioneer",
+        "nativeValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 293,
+        "result": "XMage computer 1 [2-1], next_p_5db2ce [1-2]",
+        "categories": {
+          "question": 3,
+          "priority": 225,
+          "mana": 25,
+          "blockers": 5,
+          "target": 11,
+          "attackers": 19,
+          "sideboard": 2,
+          "choice": 1,
+          "ability": 2
+        },
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0
+      },
+      {
+        "format": "Modern",
+        "nativeValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 177,
+        "result": "next_p_5db2ce [0-2], XMage computer 1 [2-0]",
+        "categories": {
+          "target": 10,
+          "question": 2,
+          "priority": 134,
+          "mana": 18,
+          "attackers": 11,
+          "sideboard": 1,
+          "ability": 1
+        },
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0
+      },
+      {
+        "format": "Legacy",
+        "nativeValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 437,
+        "result": "XMage computer 1 [1-2], next_p_5db2ce [2-1]",
+        "categories": {
+          "target": 12,
+          "question": 7,
+          "priority": 297,
+          "mana": 42,
+          "attackers": 62,
+          "blockers": 13,
+          "sideboard": 2,
+          "triggerOrder": 1,
+          "pile": 1
+        },
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0
+      },
+      {
+        "format": "Vintage",
+        "nativeValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 350,
+        "result": "next_p_5db2ce [2-1], XMage computer 1 [1-2]",
+        "categories": {
+          "target": 22,
+          "question": 4,
+          "priority": 240,
+          "ability": 9,
+          "mana": 28,
+          "blockers": 3,
+          "attackers": 35,
+          "amount": 5,
+          "sideboard": 2,
+          "triggerOrder": 2
+        },
+        "xAmountPrompts": [
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [3c9])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [a02])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [e3a])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [e3a])",
+          "GAME_GET_AMOUNT: Announce the value for {X} (source: Fireball [e3a])"
+        ],
+        "separateXmanaCallbacks": 0
+      },
+      {
+        "format": "Pauper",
+        "nativeValidation": true,
+        "matchCreated": true,
+        "playerModeExercised": true,
+        "completeMatch": true,
+        "games": 2,
+        "decisions": 398,
+        "result": "next_p_5db2ce [0-2], XMage computer 1 [2-0]",
+        "categories": {
+          "target": 95,
+          "question": 5,
+          "priority": 230,
+          "mana": 19,
+          "choice": 27,
+          "attackers": 12,
+          "sideboard": 1,
+          "ability": 9
+        },
+        "xAmountPrompts": [],
+        "separateXmanaCallbacks": 0
+      }
+    ]
+  },
+  "lifecycle": {
+    "started": "2026-12-05T19:15:55.919Z",
+    "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+    "checks": [
+      "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+      "35-second idle-lobby regression: no false stream error and no game POSTs",
+      "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+      "Native test controls return 404 even with owned backend authorization; tracing disabled",
+      "New windows and off-origin renderer requests blocked",
+      "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+      "Normal window close releases all five fixed ports and removes its own native credential",
+      "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+    ],
+    "errors": [],
+    "screenshots": "Gameplay screenshots recorded separately; hidden lifecycle window is not captured",
+    "passed": true,
+    "finished": "2026-12-05T19:17:18.078Z"
+  },
+  "recovery": {
+    "started": "2026-12-05T19:17:18.337Z",
+    "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+    "format": "Commander",
+    "checks": [
+      "Imported Commander deck starts and plays an engine-offered land through Player Mode",
+      "Same native engine/table/game/player restored with a fresh session and the selected native format; zero replay submissions",
+      "Intentional stale-session and other-seat command attempts are rejected by the actual protected API before native gameplay; no uncertain action is replayed",
+      "A fresh engine-offered decision works through the restored desktop session",
+      "Four-seat 1440x900 desktop has compact command chips, working inspection, native-order panels and opponent collapse without horizontal page overflow"
+    ],
+    "errors": [],
+    "processProof": {
+      "coordinator": "MtgoNext.Desktop.Runtime.exe",
+      "bridgeMarker": true,
+      "bridgeName": "java.exe",
+      "coordinatorParent": 76900,
+      "expectedMain": 76900
+    },
+    "viewport": {
+      "width": 1424,
+      "height": 835,
+      "scrollWidth": 1409,
+      "scrollHeight": 2173,
+      "playerPanels": 4,
+      "commandZones": 4,
+      "commandChipHeights": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "order": [
+        "XMage computer 2",
+        "next_p_e3ec6f",
+        "XMage computer 1",
+        "XMage computer 3"
+      ]
+    },
+    "screenshot": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\four-player-recovery-desktop.png",
+    "viewportScreenshot": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-05T19-09-32-822Z\\four-player-recovery-viewport.png",
+    "before": {
+      "game": "6ef00d8e-e572-44e6-95be-42c3bb805785",
+      "table": "6b4e1e50-7e61-4b28-9756-565adb33bf9e",
+      "player": "f2d058cf-54ba-407f-9bc0-facbc04846e0",
+      "session": "3f78d363-9f64-4ebb-95c5-e37a40fbbbac"
+    },
+    "recovered": {
+      "table": "6b4e1e50-7e61-4b28-9756-565adb33bf9e",
+      "format": "Commander",
+      "status": "playing"
+    },
+    "passed": true,
+    "finished": "2026-12-05T19:18:50.135Z"
+  },
+  "upgrade": {
+    "started": "2026-12-05T19:18:50.374Z",
+    "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+    "checks": [
+      "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+      "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+      "Preserved mock replay works through the actual portable UI"
+    ],
+    "errors": [],
+    "decksPreserved": 3,
+    "gameplayPosts": 0,
+    "passed": true,
+    "inventoryRowsPreserved": 58,
+    "rawDeckRecordsPreserved": 3,
+    "finished": "2026-12-05T19:19:16.218Z"
+  },
+  "normalLaunch": {
+    "started": "2026-12-05T19:21:10.809Z",
+    "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+    "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Commander Extracted\\64cf1c5b\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ],
+    "ready": {
+      "at": "2026-12-05T19:21:32.823Z",
+      "stage": "ready"
+    },
+    "mainPid": 60020,
+    "qaFlags": false,
+    "debuggingFlags": false,
+    "developerToolsInPath": false,
+    "passed": true,
+    "finished": "2026-12-05T19:21:38.418Z"
+  },
+  "xmanaAudit": {
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "classes": 62040,
+    "limitation": "Static direct-call audit; reflection and artificial injected callbacks are not gameplay evidence",
+    "jars": 86,
+    "directCallsites": []
+  },
+  "validation": {
+    "dotnetTests": 89,
+    "frontendTests": 63,
+    "nativeCheckPrograms": 11,
+    "angularInitialBytes": 289087,
+    "selfContainedPublishes": [
+      "backend",
+      "supervisor"
+    ],
+    "packaging": "passed",
+    "serialRunner": {
+      "started": "2026-12-05T19:05:51.364Z",
+      "steps": [
+        {
+          "name": "constructed",
+          "started": "2026-12-05T19:05:51.365Z",
+          "finished": "2026-12-05T19:09:32.614Z",
+          "exitCode": 0
+        },
+        {
+          "name": "commander",
+          "started": "2026-12-05T19:09:32.615Z",
+          "finished": "2026-12-05T19:13:35.791Z",
+          "exitCode": 0
+        },
+        {
+          "name": "variants",
+          "started": "2026-12-05T19:13:35.792Z",
+          "finished": "2026-12-05T19:15:55.694Z",
+          "exitCode": 0
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T19:15:55.695Z",
+          "finished": "2026-12-05T19:17:18.101Z",
+          "exitCode": 0
+        },
+        {
+          "name": "multiplayer-recovery",
+          "started": "2026-12-05T19:17:18.103Z",
+          "finished": "2026-12-05T19:18:50.153Z",
+          "exitCode": 0
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T19:18:50.153Z",
+          "finished": "2026-12-05T19:19:16.230Z",
+          "exitCode": 0
+        }
+      ],
+      "finished": "2026-12-05T19:19:16.231Z",
+      "passed": true
+    }
+  },
+  "independentCommanderAttempts": [
+    {
+      "started": "2026-12-05T17:39:06.260Z",
+      "archiveSha256": "6d0fd66c88f79f6436e186f60a2a95c552af110b0668f9cce385f086032addee",
+      "passed": false,
+      "error": "locator.waitFor: Target page, context or browser has been closed",
+      "runs": []
+    },
+    {
+      "started": "2026-12-05T17:41:13.014Z",
+      "archiveSha256": "6d0fd66c88f79f6436e186f60a2a95c552af110b0668f9cce385f086032addee",
+      "passed": false,
+      "error": "Command-zone cast not demonstrated",
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": false,
+          "openingOnly": true,
+          "decisions": 431,
+          "result": null,
+          "startHandSeen": true,
+          "commandSeen": false,
+          "eliminationObserved": null,
+          "categories": {
+            "target": 158,
+            "question": 3,
+            "priority": 188,
+            "mana": 18,
+            "attackers": 13,
+            "choice": 51
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [],
+          "nativeCommanderAnnotations": [
+            "{T}: Add {R}.",
+            "When {this} dies, you may have it deal 1 damage to any target.",
+            "When {this} enters, create a 1/1 red Goblin creature token.",
+            "Whenever {this} attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to {this}'s power.",
+            "First strike",
+            "When {this} enters, it deals 1 damage to each opponent and each creature and planeswalker they control.",
+            "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)",
+            "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until end of turn and attacks this combat if able.",
+            "Haste",
+            "This creature attacks this combat if able.",
+            "\n",
+            "ICON_REQUIREMust attack (Goblin Token [ef7])",
+            "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+            "Goblins you control: 1",
+            "Commander 1 time played from the command zone.",
+            "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+            "Goblins you control: 2",
+            "Other Goblins get +1/+1 and have mountainwalk.",
+            "Goblins you control: 3",
+            "Goblins you control: 6",
+            "Goblins you control: 7",
+            "ICON_REQUIREMust attack (Goblin Token [ea6])",
+            "As {this} enters, choose Khans or Dragons.",
+            "&bull Khans &mdash; At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.",
+            "&bull Dragons &mdash; Whenever a creature you control leaves the battlefield, {this} deals 1 damage to any target.",
+            "Chosen mode: Khans",
+            "Commander 2 times played from the command zone.",
+            "Kicker {R} (You may pay an additional {R} as you cast this spell.)",
+            "When {this} enters, if it was kicked, creatures you control get +1/+0 and gain haste until end of turn.",
+            "Goblin spells you cast cost {1} less to cast.",
+            "Goblins you control have haste.",
+            "Goblins you control: 14",
+            "Goblins you control: 15",
+            "{T}, Sacrifice {this}: It deals 1 damage to any target.",
+            "Goblins you control: 30"
+          ],
+          "combatDefenders": [
+            "d72b3a40-f162-4385-80d5-dbce64bd5980",
+            "2d129cf9-94f5-4136-a32a-43331e15c8f6"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T17:46:55.261Z",
+      "archiveSha256": "021b3c525cedd58418db871fce5a83af341fa2b47fb0240e6e28b2f16fea3673",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": false,
+          "openingOnly": true,
+          "decisions": 78,
+          "result": null,
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "target": 2,
+            "question": 2,
+            "priority": 57,
+            "mana": 12,
+            "ability": 1,
+            "attackers": 4
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {1}{R}{R}Krenko, Mob Boss [fdc]",
+            "GAME_PLAY_MANA: Pay {1}{R}Krenko, Mob Boss [fdc]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [fdc]"
+          ],
+          "nativeCommanderAnnotations": [
+            "{T}: Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.",
+            "Commander",
+            "\n",
+            "Goblins you control: 0",
+            "{T}: Add {R}.",
+            "Goblins you control: 1",
+            "Sacrifice {this}: It deals 1 damage to any target.",
+            "Defender",
+            "{T}: {this} deals 1 damage to each player.",
+            "Whenever a creature you control enters, {this} deals 1 damage to each opponent.",
+            "Goblins you control: 3",
+            "Haste",
+            "Other Goblin creatures you control get +1/+1 and have haste.",
+            "Goblins you control: 4",
+            "Echo {1}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)",
+            "When {this} enters or dies, create a 1/1 red Goblin creature token.",
+            "Goblins you control: 5",
+            "Goblin spells you cast cost {1} less to cast.",
+            "Goblins you control have haste.",
+            "Goblins you control: 6",
+            "{1}, Sacrifice {this}: Choose one &mdash;\n&bull {this} deals 2 damage to target creature.\n&bull Destroy target colorless nonland permanent.\n"
+          ],
+          "combatDefenders": [
+            "0b746a21-9eb7-4d36-86b2-af51ceb8aff5",
+            "23e42bbf-9a9f-4550-902e-eac73658ae95"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T17:49:54.379Z",
+      "archiveSha256": "021b3c525cedd58418db871fce5a83af341fa2b47fb0240e6e28b2f16fea3673",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'length')",
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 189,
+          "result": "next_p_71b480 [0-1], XMage computer 1 [1-0]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "question": 1,
+            "priority": 139,
+            "mana": 18,
+            "attackers": 16,
+            "ability": 4,
+            "target": 3,
+            "triggerOrder": 6,
+            "blockers": 2
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [829]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [829]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [829]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [829]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone."
+          ],
+          "combatDefenders": [
+            "b415f19a-b721-45d1-a5e7-8b59f523264f",
+            "3e9b59e3-2d54-4e65-b636-d02bf63b66fc"
+          ]
+        },
+        {
+          "players": 4,
+          "completeGame": false,
+          "openingOnly": false,
+          "decisions": 0,
+          "result": null,
+          "eliminationObserved": null,
+          "categories": {},
+          "commanderQuestions": [],
+          "commanderManaPrompts": [],
+          "nativeCommanderAnnotations": [],
+          "combatDefenders": []
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T17:52:16.314Z",
+      "archiveSha256": "021b3c525cedd58418db871fce5a83af341fa2b47fb0240e6e28b2f16fea3673",
+      "passed": false,
+      "error": "Native decision unusable: Engine confirmation timed out; synchronize. Do not automatically retry. unknown",
+      "runs": [
+        {
+          "players": 4,
+          "completeGame": false,
+          "openingOnly": false,
+          "decisions": 260,
+          "result": null,
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "question": 3,
+            "priority": 224,
+            "mana": 14,
+            "attackers": 10,
+            "target": 8,
+            "blockers": 1
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone.",
+            "Commander did 4 combat damage to player next_p_95f2a3.",
+            "Commander 2 times played from the command zone."
+          ],
+          "combatDefenders": [
+            "3a079c01-7256-4ad2-af75-d131bbef1a6a",
+            "560269ba-f88d-4b2e-bfc8-59c429649e10",
+            "9274bbd2-d636-4c99-913a-95421cdb56f5",
+            "21de93d9-fd03-4722-84f0-209c09940d24"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T18:02:22.855Z",
+      "archiveSha256": "a305e5fbfb1104e2321b6095c1f8a7114f1abda6167f987cd8aa12be20cd41f5",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 442,
+          "result": "XMage computer 1 [1-0], next_p_80e1de [0-1]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "question": 5,
+            "priority": 171,
+            "mana": 26,
+            "target": 169,
+            "choice": 55,
+            "blockers": 3,
+            "attackers": 10,
+            "ability": 3
+          },
+          "commanderQuestions": [
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [28c] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            },
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [28c] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            }
+          ],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {2}{R}{R}{2}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {2}{R}{2}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {2}{2}Krenko, Mob Boss [28c]",
+            "GAME_PLAY_MANA: Pay {1}{2}Krenko, Mob Boss [28c]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone.",
+            "Commander 2 times played from the command zone."
+          ],
+          "combatDefenders": [
+            "7804550c-4f11-4a9a-82ca-270d5e12e385",
+            "1edec02d-c7d4-4145-8798-76063235f32b"
+          ]
+        },
+        {
+          "players": 4,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 201,
+          "result": "XMage computer 3 [0-1], next_p_80e1de [0-1], XMage computer 1 [0-1], XMage computer 2 [1-0]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": {
+            "turn": 23,
+            "remaining": 2
+          },
+          "categories": {
+            "question": 2,
+            "priority": 158,
+            "mana": 14,
+            "target": 13,
+            "attackers": 11,
+            "blockers": 3
+          },
+          "commanderQuestions": [
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [4a1] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            }
+          ],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [4a1]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [4a1]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [4a1]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [4a1]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone.",
+            "Commander did 3 combat damage to player next_p_80e1de.",
+            "Commander 2 times played from the command zone."
+          ],
+          "combatDefenders": [
+            "f5437e86-8160-4789-b069-a52738855909",
+            "266c65c9-f430-4537-b8fc-5f84215c2950",
+            "8713c04d-fd87-4696-9fb5-415ad1669ff9",
+            "34020524-d699-467d-aa5c-018d5d1e2f70"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T18:12:55.549Z",
+      "archiveSha256": "0d0434335d04ea0ee98075dd8820b2da91a740b9659bb621269023907325c41b",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 103,
+          "result": "next_p_865e80 [1-0], XMage computer 1 [0-1]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "target": 2,
+            "question": 4,
+            "priority": 59,
+            "mana": 13,
+            "ability": 3,
+            "attackers": 22
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [65a]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [65a]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [65a]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone."
+          ],
+          "combatDefenders": [
+            "2db49dec-cb02-4c90-95e8-96f341cfc15f",
+            "d20dfaba-8452-4fda-b66b-c12f87710957"
+          ]
+        },
+        {
+          "players": 4,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 72,
+          "result": "next_p_865e80 [0-1], XMage computer 1 [1-0], XMage computer 3 [0-1], XMage computer 2 [0-1]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": {
+            "turn": 16,
+            "remaining": 2
+          },
+          "categories": {
+            "question": 1,
+            "priority": 65,
+            "target": 1,
+            "mana": 4,
+            "blockers": 1
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone."
+          ],
+          "combatDefenders": [
+            "41a4193f-a063-42bd-bc76-c70a2d10e992"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T18:27:38.730Z",
+      "archiveSha256": "6bec621cadbb68187a39a84ef0353a7415b13dc3fdee1926f787b8e57fb7ed1c",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 273,
+          "result": "next_p_717e3c [0-1], XMage computer 1 [1-0]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "question": 7,
+            "priority": 193,
+            "mana": 36,
+            "ability": 2,
+            "target": 6,
+            "attackers": 25,
+            "blockers": 2,
+            "choice": 1,
+            "triggerOrder": 1
+          },
+          "commanderQuestions": [
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [898] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            },
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [898] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            }
+          ],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [898]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [898]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [898]",
+            "GAME_PLAY_MANA: Pay {2}{R}{R}{2}Krenko, Mob Boss [898]",
+            "GAME_PLAY_MANA: Pay {2}{R}{2}Krenko, Mob Boss [898]",
+            "GAME_PLAY_MANA: Pay {2}{2}Krenko, Mob Boss [898]",
+            "GAME_PLAY_MANA: Pay {1}{2}Krenko, Mob Boss [898]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone.",
+            "Commander 2 times played from the command zone."
+          ],
+          "combatDefenders": [
+            "e7841162-713e-46a4-a46c-cdce9193a114",
+            "c435d054-4d4a-4e7c-b9d9-e277d8e036d6"
+          ]
+        },
+        {
+          "players": 4,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 227,
+          "result": "XMage computer 1 [0-1], next_p_717e3c [0-1], XMage computer 2 [0-1], XMage computer 3 [1-0]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": {
+            "turn": 28,
+            "remaining": 2
+          },
+          "categories": {
+            "question": 2,
+            "priority": 193,
+            "mana": 14,
+            "ability": 7,
+            "target": 4,
+            "blockers": 3,
+            "attackers": 4
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [094]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [094]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [094]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [094]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone.",
+            "Commander 2 times played from the command zone."
+          ],
+          "combatDefenders": [
+            "72fbb5fd-7fd5-47a4-914c-6d1ca64aebc8",
+            "ede57104-9c54-47ca-a592-c1595fc26e83",
+            "5481726a-e53a-4ce9-81e6-ccee5fdb8edf",
+            "8b492912-ba91-4319-8f5d-260c48300714"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T18:47:40.925Z",
+      "archiveSha256": "6bb965c1ddcd654988a8b293b6181263750aeb941e757d716657cfbce9055e20",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 120,
+          "result": "next_p_4a2326 [0-1], XMage computer 1 [1-0]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "target": 7,
+            "question": 2,
+            "priority": 91,
+            "mana": 15,
+            "ability": 3,
+            "choice": 2
+          },
+          "commanderQuestions": [
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [6f4] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            }
+          ],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [6f4]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [6f4]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [6f4]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [6f4]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone."
+          ],
+          "combatDefenders": [
+            "2e909810-2376-4fc2-8c0d-2b0ff3a43a43"
+          ]
+        },
+        {
+          "players": 4,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 284,
+          "result": "XMage computer 3 [1-0], XMage computer 2 [0-1], XMage computer 1 [0-1], next_p_4a2326 [0-1]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": {
+            "turn": 31,
+            "remaining": 2
+          },
+          "categories": {
+            "question": 6,
+            "priority": 226,
+            "mana": 24,
+            "target": 11,
+            "attackers": 8,
+            "ability": 5,
+            "blockers": 2,
+            "choice": 2
+          },
+          "commanderQuestions": [
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [a99] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            }
+          ],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [a99]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [a99]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [a99]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [a99]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone."
+          ],
+          "combatDefenders": [
+            "2a1d79b0-f4a1-4844-983b-f1b0bbd25155",
+            "e6c7cfff-b460-408d-87c3-b4ef83755b1a",
+            "427accaa-3218-4514-88cf-b0dd64c6fc5c",
+            "43c49f9e-7c4d-4803-b5cb-e1c0b58cfe02"
+          ]
+        }
+      ]
+    },
+    {
+      "started": "2026-12-05T19:09:32.823Z",
+      "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 202,
+          "result": "XMage computer 1 [1-0], next_p_813f74 [0-1]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": null,
+          "categories": {
+            "question": 2,
+            "priority": 157,
+            "mana": 22,
+            "attackers": 17,
+            "blockers": 2,
+            "ability": 1,
+            "target": 1
+          },
+          "commanderQuestions": [],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [4a6]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [4a6]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [4a6]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [4a6]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone."
+          ],
+          "combatDefenders": [
+            "74ce82b2-4fd5-4fef-8135-6fadd05d0440",
+            "09987ef2-8aa5-4dab-aa9a-ab22b225ac64"
+          ]
+        },
+        {
+          "players": 4,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 416,
+          "result": "XMage computer 2 [1-0], XMage computer 3 [0-1], XMage computer 1 [0-1], next_p_813f74 [0-1]",
+          "startHandSeen": true,
+          "commandSeen": true,
+          "eliminationObserved": {
+            "turn": 50,
+            "remaining": 2
+          },
+          "categories": {
+            "target": 16,
+            "question": 4,
+            "priority": 327,
+            "mana": 43,
+            "attackers": 18,
+            "choice": 1,
+            "ability": 6,
+            "blockers": 1
+          },
+          "commanderQuestions": [
+            {
+              "prompt": "GAME_ASK: Move Krenko, Mob Boss [a35] to the command zone or leave it in current zone (GRAVEYARD)?",
+              "action": "Yes"
+            }
+          ],
+          "commanderManaPrompts": [
+            "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {2}{R}{R}{2}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {2}{R}{2}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {2}{2}Krenko, Mob Boss [a35]",
+            "GAME_PLAY_MANA: Pay {1}{2}Krenko, Mob Boss [a35]"
+          ],
+          "nativeCommanderAnnotations": [
+            "Commander",
+            "Commander 1 time played from the command zone.",
+            "Commander 2 times played from the command zone.",
+            "Commander 3 times played from the command zone."
+          ],
+          "combatDefenders": [
+            "4d9faa97-bfdb-44a7-a0fd-d06fcc1aba34",
+            "2817e8f9-9bab-4a31-82fb-7fdf932b845f",
+            "0cc63339-12c4-490c-8324-81e5b965cee1",
+            "6809b3f1-58c4-462a-85c9-2b7542b05f22"
+          ]
+        }
+      ]
+    }
+  ],
+  "variantAttempts": [
+    {
+      "started": "2026-12-05T18:07:44.250Z",
+      "archiveSha256": "a305e5fbfb1104e2321b6095c1f8a7114f1abda6167f987cd8aa12be20cd41f5",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "started": "2026-12-05T18:15:42.916Z",
+      "archiveSha256": "0d0434335d04ea0ee98075dd8820b2da91a740b9659bb621269023907325c41b",
+      "passed": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Refresh match status', exact: true })\u001b[22m\n"
+    },
+    {
+      "started": "2026-12-05T18:18:43.880Z",
+      "archiveSha256": "0d0434335d04ea0ee98075dd8820b2da91a740b9659bb621269023907325c41b",
+      "passed": false,
+      "error": "Match cannot start in its current state\n\nfalse !== true\n"
+    },
+    {
+      "started": "2026-12-05T18:24:18.869Z",
+      "archiveSha256": "6bec621cadbb68187a39a84ef0353a7415b13dc3fdee1926f787b8e57fb7ed1c",
+      "passed": true,
+      "error": null
+    },
+    {
+      "started": "2026-12-05T18:49:59.614Z",
+      "archiveSha256": "6bb965c1ddcd654988a8b293b6181263750aeb941e757d716657cfbce9055e20",
+      "passed": true,
+      "error": null
+    },
+    {
+      "started": "2026-12-05T19:13:36.001Z",
+      "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "independentValidationAttempts": [
+    {
+      "started": "2026-12-05T18:27:38.407Z",
+      "steps": [
+        {
+          "name": "commander",
+          "started": "2026-12-05T18:27:38.409Z",
+          "finished": "2026-12-05T18:32:19.808Z",
+          "exitCode": 0
+        },
+        {
+          "name": "constructed",
+          "started": "2026-12-05T18:32:19.809Z",
+          "finished": "2026-12-05T18:34:15.265Z",
+          "exitCode": 1
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T18:34:15.266Z",
+          "finished": "2026-12-05T18:34:15.488Z",
+          "exitCode": 1
+        },
+        {
+          "name": "multiplayer-recovery",
+          "started": "2026-12-05T18:34:15.489Z",
+          "finished": "2026-12-05T18:41:05.158Z",
+          "exitCode": 0
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T18:41:05.159Z",
+          "finished": "2026-12-05T18:41:32.862Z",
+          "exitCode": 0
+        }
+      ],
+      "finished": "2026-12-05T18:41:32.863Z",
+      "passed": false
+    },
+    {
+      "started": "2026-12-05T18:43:54.699Z",
+      "steps": [
+        {
+          "name": "constructed",
+          "started": "2026-12-05T18:43:54.700Z",
+          "finished": "2026-12-05T18:47:40.716Z",
+          "exitCode": 0
+        },
+        {
+          "name": "commander",
+          "started": "2026-12-05T18:47:40.717Z",
+          "finished": "2026-12-05T18:49:59.397Z",
+          "exitCode": 0
+        },
+        {
+          "name": "variants",
+          "started": "2026-12-05T18:49:59.398Z",
+          "finished": "2026-12-05T18:52:20.764Z",
+          "exitCode": 0
+        },
+        {
+          "name": "lifecycle",
+          "started": "2026-12-05T18:52:20.764Z",
+          "finished": "2026-12-05T18:53:43.940Z",
+          "exitCode": 0
+        },
+        {
+          "name": "multiplayer-recovery",
+          "started": "2026-12-05T18:53:43.940Z",
+          "finished": "2026-12-05T18:54:48.112Z",
+          "exitCode": 0
+        },
+        {
+          "name": "upgrade",
+          "started": "2026-12-05T18:54:48.113Z",
+          "finished": "2026-12-05T18:55:14.753Z",
+          "exitCode": 0
+        }
+      ],
+      "finished": "2026-12-05T18:55:14.753Z",
+      "passed": true
+    }
+  ],
+  "ordinaryLaunchAttempts": [
+    {
+      "started": "2026-12-05T19:19:28.406Z",
+      "archiveSha256": "3c1accf35a9ceffe5c0f598d4efd5d2c83639f5b640dbef8d5296668e3966cac",
+      "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Commander Extracted\\64cf1c5b\\MTGO Next-win32-x64\\MTGO Next.exe",
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback"
+      ],
+      "ready": {
+        "at": "2026-12-05T19:19:50.821Z",
+        "stage": "ready"
+      },
+      "mainPid": 35248,
+      "qaFlags": false,
+      "debuggingFlags": false,
+      "developerToolsInPath": false,
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n'False' !== 'True'\n",
+      "finished": "2026-12-05T19:19:57.097Z"
+    }
+  ],
+  "limits": [
+    "Partial Commander support; only local two/four seats, one human and native mirror-deck computers",
+    "Partner/Background/Companion initialized variants are not complete-game certification for every card/pair",
+    "Separate X-mana callback still unobserved; exact-jar direct-call audit finds no callers",
+    "Native Commander damage/play count is text, not a structured damage matrix",
+    "Native initial seat order lacks an exposed reverse-order flag",
+    "Default native free-mulligan option retained; format-aware policy/settings remain unfinished",
+    "No remote humans, limited subsystem, clean-VM/signing/public-redistribution or human usability certification",
+    "No multi-hour soak, push or public release"
+  ]
+}

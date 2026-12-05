@@ -106,7 +106,7 @@ app.MapPost("/api/cards/inspect",(CardLookup lookup,LocalStore store)=>{
 });
 app.MapGet("/api/decks/{id:guid}",(Guid id,LocalStore store)=>{
     var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==id);if(deck is null)return Results.NotFound();
-    return Results.Ok(new{deck,cards=deck.Entries.Select(e=>{var stored=store.Get(e.CardId)!;var c=stored.Source=="mock"?store.FindName(stored.Name)??stored:stored;return new{e.CardId,c.Name,c.ManaCost,c.TypeLine,c.OracleText,c.Colors,stored.SetCode,stored.CollectorNumber,e.Quantity,e.Sideboard};})});
+    return Results.Ok(new{deck,cards=deck.Entries.Select(e=>{var stored=store.Get(e.CardId)!;var c=stored.Source=="mock"?store.FindName(stored.Name)??stored:stored;return new{e.CardId,c.Name,c.ManaCost,c.TypeLine,c.OracleText,c.Colors,c.ColorIdentity,stored.SetCode,stored.CollectorNumber,e.Quantity,e.Sideboard,e.Role};})});
 });
 app.MapPost("/api/decks/create",(DeckCreate input,LocalStore store)=>{
     try{return Results.Ok(store.CreateWithEntries(input.Name,ConstructedFormats.Require(input.Format),"",[]));}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
@@ -151,9 +151,10 @@ app.MapPost("/api/xmage/match",async(MatchControl control,LocalStore store,XMage
     EngineDeckEntry[] entries=[];
     if(control.Operation=="start"){
         if(!ConstructedFormats.Names.Contains(control.Format))return Results.BadRequest(new{error="Unsupported format workflow"});
+        if(control.PlayerCount is not (2 or 4)||control.Format!="Commander"&&control.PlayerCount!=2)return Results.BadRequest(new{error="This workflow supports two players, or two/four players for Commander."});
         var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==control.DeckId);
         if(deck is null||deck.Revision!=control.DeckRevision)return Results.Conflict(new{error="Saved deck changed or is unavailable. Reload the library."});
-        entries=deck.Entries.Select(e=>{var c=store.Get(e.CardId)??throw new InvalidDataException("Saved printing missing");return new EngineDeckEntry(c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard);}).ToArray();
+        entries=deck.Entries.Select(e=>{var c=store.Get(e.CardId)??throw new InvalidDataException("Saved printing missing");return new EngineDeckEntry(c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard,DeckRoles.Region(e));}).ToArray();
     }
     return Results.Ok(await adapter.ControlMatchAsync(control,entries,ct));
 });

@@ -101,6 +101,11 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly selectedDeck=signal('');readonly deckDetails=signal<DeckDetails|null>(null);
   readonly matchOpponent=signal('computer');readonly matchBusy=signal(false);readonly concedeConfirmed=signal(false);
   readonly matchFormat=signal('Modern');
+  readonly matchPlayerCount=signal(2);
+  readonly collapsedPlayers=signal<Record<string,boolean>>({});
+  togglePlayer(id:string){this.collapsedPlayers.update(value=>({...value,[id]:!value[id]}));}
+  collapseOpponents(){const me=this.state()?.players[0]?.id;this.collapsedPlayers.update(value=>({...value,...Object.fromEntries((this.state()?.players??[]).filter(p=>p.id!==me).map(p=>[p.id,true]))}));}
+  zoneCount(id:string,name:string){return this.state()?.zones.find(zone=>zone.owner===id&&zone.name===name)?.count??0;}
   readonly libraryText=signal('');readonly libraryName=signal('Imported deck');
   readonly sideboardMain=signal<Record<string,number|undefined>>({});
   readonly matchAvailable=signal(false);
@@ -116,10 +121,12 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   chooseGroup(id:string){const action=this.state()?.actions.find(a=>a.id===id);if(action)void this.dispatch(action);}
   readonly pinnedId=signal<string|null>(null);
   readonly inspected=computed(()=>this.visibleObjects().find(c=>c.id===(this.pinnedId()??this.hoverId())&&c.visible)??null);
+  readonly commanderAnnotations=computed(()=>(this.state()?.cards??[]).filter(c=>c.visible&&c.rules?.some(r=>/^Commander\b/.test(r))).map(c=>({id:c.id,name:c.name,rules:c.rules!.filter(r=>/^Commander\b/.test(r))})));
+  readonly orderedPlayers=computed(()=>{const s=this.state(),order=s?.seatOrder??s?.players.map(p=>p.id)??[];return [...(s?.players??[])].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));});
   readonly decisionPrompt=computed(()=>this.state()?.scenario.replace(/^GAME_[A-Z_]+:\s*/,'')??'Waiting for game');
   readonly boardPlayers=computed(()=>[...(this.state()?.players??[])].reverse().map(player=>{
     const cards=(this.state()?.cards??[]).filter(c=>c.zone==='battlefield'&&c.controller===player.id);
-    return {player,groups:[
+    return {player,command:(this.state()?.cards??[]).filter(c=>c.zone==='command'&&c.controller===player.id),groups:[
       {name:'Creatures',cards:cards.filter(c=>c.types?.includes('CREATURE'))},
       {name:'Lands',cards:cards.filter(c=>!c.types?.includes('CREATURE')&&c.types?.includes('LAND'))},
       {name:'Other permanents',cards:cards.filter(c=>!c.types?.includes('CREATURE')&&!c.types?.includes('LAND'))},
@@ -472,7 +479,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     const id=crypto.randomUUID(),previous=this.state();
     try{
       const response=await this.request<{accepted:boolean;error:string|null;status:MatchInfo|null}>('/xmage/match',{
-        id,protocolVersion:1,sessionId:m.sessionId,expectedRevision:m.revision,operation,
+        id,protocolVersion:1,sessionId:m.sessionId,expectedRevision:m.revision,operation,playerCount:this.matchFormat()==='Commander'?this.matchPlayerCount():2,
         deckId:operation==='start'?deck!.id:null,deckRevision:operation==='start'?deck!.revision:null,opponent:this.matchOpponent(),format:this.matchFormat(),
         tableId:operation==='start'?null:m.tableId,gameId:operation==='start'?null:this.state()?.gameId??null,playerId:operation==='start'?null:this.state()?.engine?.playerId??null
       });

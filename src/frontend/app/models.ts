@@ -34,7 +34,8 @@ export interface Snapshot {
   activePlayer: string;
   priorityPlayer: string | null;
   connection: string;
-  players: { id: string; name: string; life: number; clockSeconds: number }[];
+  players: { id: string; name: string; life: number; clockSeconds: number;seat?:number;active?:boolean;hasPriority?:boolean;eliminated?:boolean;human?:boolean;designations?:string[] }[];
+  seatOrder?:string[];
   cards: Card[];
   zones: { owner: string; name: string; count: number }[];
   stack: { id: string; label: string; kind: string; targets?: string[] }[];
@@ -59,10 +60,11 @@ export interface MatchInfo {
  viewerPlayerId?:string|null;sideboardDecisionId?:string|null;
  canRecover?:boolean;
  format?:string;
+ playerCount?:number;gameType?:string;
 }
-export interface LibraryDeck { id:string;name:string;format:string;description:string;favorite:boolean;entries:{cardId:string;quantity:number;sideboard:boolean}[];revision:number;updatedAt:string; }
+export interface LibraryDeck { id:string;name:string;format:string;description:string;favorite:boolean;entries:{cardId:string;quantity:number;sideboard:boolean;role?:string|null}[];revision:number;updatedAt:string; }
 export interface DeckLibrary {decks:LibraryDeck[];activeId:string|null;}
-export interface DeckDetails {deck:LibraryDeck;cards:{cardId:string;name:string;setCode:string;collectorNumber:string;quantity:number;sideboard:boolean}[];}
+export interface DeckDetails {deck:LibraryDeck;cards:{cardId:string;name:string;setCode:string;collectorNumber:string;quantity:number;sideboard:boolean;role?:string|null}[];}
 export function decisionContext(state: Snapshot) {
   const e = state.engine;
   if (!e || e.protocolVersion !== 1 || !e.decision || e.decision.status !== 'open' || e.decision.revision !== state.sequence || e.playerId !== state.players[0]?.id) throw Error('No current authorized engine decision. Synchronize.');
