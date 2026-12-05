@@ -10,7 +10,8 @@ public sealed class DecisionTraceTests:IDisposable
     [Fact]public void JournalContainsOnlyWhitelistedMetadataAndRejectsSecrets(){
         var writer=new BoundedDecisionTrace(directory);var entry=Entry();writer.Write(entry);
         using var json=JsonDocument.Parse(File.ReadAllText(Path.Combine(directory,"api.ndjson")));
-        Assert.Equal(new[]{"at","stage","sessionId","gameId","playerId","decisionId","revision","commandId","status","count"},json.RootElement.EnumerateObject().Select(p=>p.Name));
+        Assert.Equal(new[]{"at","stage","sessionId","gameId","playerId","decisionId","revision","commandId","status","count","monotonicTicks","monotonicFrequency"},json.RootElement.EnumerateObject().Select(p=>p.Name));
+        Assert.True(json.RootElement.GetProperty("monotonicTicks").GetInt64()>0);Assert.True(json.RootElement.GetProperty("monotonicFrequency").GetInt64()>0);
         writer.Write(entry with{SessionId="PRIVATE_SESSION_SENTINEL"});
         writer.Write(entry with{Status="Untrusted prompt or token"});Assert.Equal(2,writer.WriteErrors);
         Assert.DoesNotContain("PRIVATE_SESSION_SENTINEL",File.ReadAllText(Path.Combine(directory,"api.ndjson")));

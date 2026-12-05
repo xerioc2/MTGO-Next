@@ -1,4 +1,4 @@
-param([switch]$UseExistingServer,[switch]$SkipStress)
+param([switch]$UseExistingServer,[switch]$SkipStress,[switch]$NativeDiagnostics)
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 Add-Type -Path (Join-Path $PSScriptRoot 'OwnedProcessJob.cs')
@@ -10,6 +10,7 @@ try{
     try{$socket.Connect('127.0.0.1',5280);throw 'Stop the current owned bridge before running this suite.'}catch [Net.Sockets.SocketException]{}finally{$socket.Dispose()}
     $arguments='-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $PSScriptRoot 'Run-LocalEngine.ps1')+'" -Scenario play -TestControl'
     if($UseExistingServer){$arguments+=' -UseExistingServer'}
+    if($NativeDiagnostics){$arguments+=' -NativeDiagnostics -TraceDirectory "'+(Join-Path $workspace '.local/xmage-evidence/m271-regression-trace')+'"'}
     $supervisor=Start-Process powershell.exe -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'supervisor.out.log') -RedirectStandardError (Join-Path $run 'supervisor.err.log');$job.Assign($supervisor)
     $deadline=[DateTime]::UtcNow.AddSeconds(180)
     while(!$ownership){

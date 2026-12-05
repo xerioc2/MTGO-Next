@@ -2,11 +2,24 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
 import {pairPage,closeBrowser} from '../../scripts/local-client.mjs';
 import {chromium} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
+import {activateOfferedAction} from './ui-activation.mjs';
 const api='http://127.0.0.1:5274/api',mode=process.argv[2]??'priority',b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:1600,height:1050}});
-const get=async path=>{const r=await fetch(api+path);return r.ok?r.json():null;};const delay=ms=>new Promise(r=>setTimeout(r,ms));let posts=0;
+const get=async path=>{const r=await fetch(api+path);return r.ok?r.json():null;};const delay=ms=>new Promise(r=>setTimeout(r,ms));let posts=0,definiteStaleRejections=0;
 p.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/api/xmage/commands'))posts++;});
 async function ready(){for(let i=0;i<400;i++){const s=await get('/xmage/state');if(s?.engine?.decision?.status==='open'&&s.actions.length)return s;await delay(60);}throw Error('No current native decision');}
-async function action(s,id){await p.waitForFunction(n=>Number(document.querySelector('.match-meta')?.textContent?.match(/Snapshot #(\d+)/)?.[1])>=n,s.sequence);const response=p.waitForResponse(r=>r.url().endsWith('/api/xmage/commands')&&r.request().method()==='POST');await p.locator('[data-action-id="'+id+'"]').click();const receipt=await(await response).json();assert.ok(receipt.accepted,receipt.error);return ready();}
+async function action(s,id){
+ for(let selection=0;selection<4;selection++){
+  assert.ok(s.actions.some(a=>a.id===id),'Choose only a currently offered native response');
+  const response=p.waitForResponse(r=>r.url().endsWith('/api/xmage/commands')&&r.request().method()==='POST');response.catch(()=>{});let activation;
+  for(let i=0;i<100;i++){activation=await activateOfferedAction(p,{actionId:id,session:s.engine.sessionId,game:s.gameId,decision:s.engine.decision.id,sequence:s.sequence});if(activation.started)break;await delay(60);}
+  assert.ok(activation?.started,'No fetch began; decision/controls changed before activation');const receipt=await(await response).json();
+  if(receipt.accepted)return ready();
+  // A definite revision rejection occurs before native enqueue. This is a new AI
+  // selection from a fresh view, never a repeat after a started/uncertain native action.
+  assert.equal(receipt.accepted,false);assert.equal(receipt.error,'Stale state revision');assert.equal(receipt.snapshot.engine.decision.id,s.engine.decision.id);assert.equal(receipt.snapshot.engine.decision.status,'open');
+  definiteStaleRejections++;s=await ready();
+ }throw Error('Definite stale-state rejection bound exceeded');
+}
 try{
  await pairPage(p);await p.locator('nav button').filter({hasText:'Match'}).click();await p.getByLabel('Gameplay source').selectOption('xmage');
  let match=await get('/xmage/match');if(['idle','failed','finished'].includes(match.status)){
@@ -60,13 +73,21 @@ try{
   await p.getByRole('button',{name:'Confirm sideboard',exact:true}).click();s=await ready();assert.equal(s.engine.match.gameNumber,2);
  }else{
   s=await ready();assert.equal(s.gameId,before.gameId);assert.notEqual(s.engine.decision.id,before.engine.decision.id);
+  if(process.argv.includes('--verify-late-start')){
+   const decision=s.engine.decision.id,traceRoot=process.env.MTGONEXT_TEST_TRACE_ROOT??'.local/xmage-evidence/m27-trace';let preserved;
+   for(let i=0;i<80;i++){
+    const events=readFileSync(traceRoot+'/bridge.ndjson','utf8').trim().split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.sessionId===s.engine.sessionId);
+    preserved=events.find(r=>r.stage==='native.start_preserved');if(preserved){assert.ok(events.some(r=>r.stage==='test.start_held'),'Actual native startup callback was deliberately delayed');break;}await delay(75);
+   }
+   assert.ok(preserved,'Delayed actual START_GAME preserved a fresh native query');const after=await ready();assert.equal(after.engine.decision.id,decision,'Startup metadata must not replace or clear the fresh ticket');assert.equal(after.engine.match.status,'playing');s=after;
+  }
   if((mode==='target'||mode==='mana')&&s.engine.decision.category!==before.engine.decision.category){assert.equal(s.engine.decision.category,'priority');assert.ok(s.cards.some(c=>c.id===declaredSpell.id&&c.zone==='hand'),'Native reconnect canceled the announcement and returned the exact spell to hand');}else assert.equal(s.engine.decision.category,before.engine.decision.category);
   const rejected=await(await fetch(api+'/xmage/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(oldCommand)})).json();assert.equal(rejected.accepted,false);
   let id=mode==='target'&&s.engine.decision.category==='target'?s.actions.find(a=>a.id==='uuid:'+s.players.find(p=>p.id!==s.engine.playerId).id)?.id:s.actions.find(a=>a.id==='boolean:false')?.id;
   if(mode==='mana'&&s.engine.decision.category==='mana'){manaContext.restoredPrompt=s.scenario;id=s.actions.find(a=>a.id.startsWith('mana:'))?.id??s.actions.find(a=>a.id.startsWith('uuid:')&&s.cards.some(c=>a.id==='uuid:'+c.id&&c.zone==='battlefield'&&!c.tapped&&c.types?.includes('LAND')))?.id;}
   assert.ok(id);await action(s,id);
  }
- mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m26-recovery-'+mode+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),mode,originalGame:before.gameId,restoredGame:s.gameId,tablePreserved:true,playerPreserved:true,newPublicGeneration:true,newDecision:true,oldCommandsRejected:true,automaticGameplayReplays:0,postRecoveryAction:true,originalCategory:before.engine.decision.category,restoredCategory:s.engine.decision.category,declaredSpell,manaContext,recovery:restored.recovery,activeReloadRefused,sideboardNegativeChecks},null,2));
+ mkdirSync('.local/xmage-evidence',{recursive:true});writeFileSync('.local/xmage-evidence/m26-recovery-'+mode+'.json',JSON.stringify({verifiedAt:new Date().toISOString(),mode,originalGame:before.gameId,restoredGame:s.gameId,tablePreserved:true,playerPreserved:true,newPublicGeneration:true,newDecision:true,oldCommandsRejected:true,automaticGameplayReplays:0,definiteStaleRejections,postRecoveryAction:true,originalCategory:before.engine.decision.category,restoredCategory:s.engine.decision.category,declaredSpell,manaContext,recovery:restored.recovery,activeReloadRefused,sideboardNegativeChecks},null,2));
  console.log('PASS actual bridge-process recovery:',mode,'same native match/player, new decision generation, no gameplay replay.');
 }catch(error){mkdirSync('.local/xmage-evidence',{recursive:true});await p.screenshot({path:'.local/xmage-evidence/m26-recovery-'+mode+'-failure.png',fullPage:true});throw error;}
 finally{await closeBrowser(b);}

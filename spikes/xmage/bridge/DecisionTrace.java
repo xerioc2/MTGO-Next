@@ -29,7 +29,7 @@ final class DecisionTrace {
         var row=new LinkedHashMap<String,Object>();row.put("at",Instant.now().toString());row.put("stage","runtime.gc_completed");row.put("status",status);row.put("durationMs",duration);row.put("heapBeforeBytes",heapBefore);row.put("heapAfterBytes",heapAfter);append(row);
     }
     private void append(Map<String,Object> row){
-        rows.addLast(row);if(rows.size()>MAX_ROWS)rows.removeFirst();
+        row.put("monotonicNs",System.nanoTime());rows.addLast(row);if(rows.size()>MAX_ROWS)rows.removeFirst();
         try{
             if(Files.exists(file)&&Files.size(file)>=SEGMENT_BYTES){for(int i=SEGMENTS-1;i>=1;i--){Path from=i==1?file:Path.of(file+"."+(i-1)),to=Path.of(file+"."+i);if(Files.exists(from))Files.move(from,to,StandardCopyOption.REPLACE_EXISTING);}}
             Files.writeString(file,JSON.toJson(row)+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE,StandardOpenOption.APPEND);written++;

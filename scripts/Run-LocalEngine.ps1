@@ -1,4 +1,4 @@
-param([string]$SpikeRoot=(Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'),[ValidateSet('play','default','smoke','triggers','combat','advanced','mana','stack','effects','m24-first','m24-first-double','m24-combo','m24-trample','m24-prevent','m24-targets','m24-target-partial','m24-target-all','m24-repeat','m24-revise','m24-replace-exile','m24-replace-library','m26-modal','m26-phyrexian','m27-payment')][string]$Scenario='play',[switch]$UseExistingServer,[switch]$TestControl,[switch]$Restore,[switch]$DisableBridgeRecovery,[switch]$ForgetRecovery,[ValidateRange(0,5)][int]$MaxBridgeRestores=3,[string]$TraceDirectory)
+param([string]$SpikeRoot=(Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'),[ValidateSet('play','default','smoke','triggers','combat','advanced','mana','stack','effects','m24-first','m24-first-double','m24-combo','m24-trample','m24-prevent','m24-targets','m24-target-partial','m24-target-all','m24-repeat','m24-revise','m24-replace-exile','m24-replace-library','m26-modal','m26-phyrexian','m27-payment')][string]$Scenario='play',[switch]$UseExistingServer,[switch]$TestControl,[switch]$Restore,[switch]$DisableBridgeRecovery,[switch]$ForgetRecovery,[ValidateRange(0,5)][int]$MaxBridgeRestores=3,[string]$TraceDirectory,[switch]$NativeDiagnostics)
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 if($TraceDirectory){$TraceDirectory=[IO.Path]::GetFullPath($TraceDirectory);if(!$TraceDirectory.StartsWith((Join-Path $workspace '.local')+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Trace directory must remain in workspace .local.'};New-Item -ItemType Directory -Force $TraceDirectory|Out-Null}
@@ -12,12 +12,14 @@ $serverProcess=$null;$bridgeProcess=$null;$sessionId=$null;$stopRequested=$false
 function Listening([int]$port){$socket=New-Object Net.Sockets.TcpClient;try{$socket.Connect('127.0.0.1',$port);return $true}catch [Net.Sockets.SocketException]{return $false}finally{$socket.Dispose()}}
 function Launch([string]$script,[string]$extra,[string]$label){
     if($TraceDirectory){$extra+=' -TraceDirectory "'+$TraceDirectory+'" '}
+    if($NativeDiagnostics){$extra+=' -NativeDiagnostics '}
     $arguments='-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $workspace $script)+'" -SpikeRoot "'+$SpikeRoot+'" '+$extra
     return Start-Process powershell.exe -ArgumentList $arguments -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $run ($label+'.out.log')) -RedirectStandardError (Join-Path $run ($label+'.err.log'))
 }
 function BridgeFlags([string]$extra){
     if($Scenario -eq 'play' -and !$DisableBridgeRecovery -and $recoveryAttempts -lt $MaxBridgeRestores){$extra+=' -ManagedRecovery'}
     if($TestControl){$extra+=' -TestControl'}
+    if($TestControl -and $env:MTGONEXT_TEST_DELAY_RESTORE_START -eq '1'){$extra+=' -DelayRestoreStart'}
     return $extra
 }
 try{

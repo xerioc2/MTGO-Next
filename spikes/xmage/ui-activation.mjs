@@ -5,7 +5,7 @@ export async function activateOfferedAction(page,context){
     return page.evaluate(c=>{
         const meta=document.querySelector('.match-meta'),controls=document.querySelector('.decision-controls');
         const button=[...document.querySelectorAll('button[data-action-id]')].find(b=>b.getAttribute('data-action-id')===c.actionId),revision=Number(meta?.textContent?.match(/Snapshot #(\d+)/)?.[1]);
-        if(meta?.dataset.sessionId!==c.session||meta?.dataset.gameId!==c.game||!Number.isFinite(revision)||revision<c.sequence||controls?.getAttribute('aria-busy')!=='false'||!button||button.disabled)return {started:false};
+        if(meta?.dataset.sessionId!==c.session||meta?.dataset.gameId!==c.game||meta?.dataset.decisionId!==c.decision||!Number.isFinite(revision)||revision<c.sequence||controls?.getAttribute('aria-busy')!=='false'||!button||button.disabled)return {started:false};
         if(window.__m26?.lastDecision&&window.__m26.lastDecision!==c.decision)return {started:false};
         let submission=null;const original=window.fetch;
         window.fetch=function(input,init){

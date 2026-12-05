@@ -22,6 +22,7 @@ import {
   decisionContext,
 } from "./models";
 import {GameCard} from './game-card';
+import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 @Component({
   selector: "mtgo-app",
   standalone: true,
@@ -70,6 +71,19 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly error = signal("");
   readonly notice = signal("");
   readonly connected = signal(false);
+  readonly connectionFault=signal<ConnectionFault|null>(null);
+  readonly connectionLabel=computed(()=>{
+    const fault=this.connectionFault();if(fault)return faultLabels[fault];
+    if(this.engine()==='xmage'){
+      if(this.state()?.connection==='disconnected'||['disconnected','recoveryFailed'].includes(this.match()?.status??''))return 'Session disconnected';
+      if(['unknown','failed','restoring'].includes(this.match()?.status??'')||['unknown','failed','unsupported'].includes(this.state()?.engine?.decision?.status??''))return 'Synchronization required';
+      if(this.matchAvailable()&&!this.state()&&!this.switchingEngine()&&['idle','finished'].includes(this.match()?.status??''))return 'XMage ready';
+      return this.connected()?'XMage connected':'Synchronizing XMage';
+    }
+    return this.connected()?'Mock connected':'Service offline';
+  });
+  readonly connectionHealthy=computed(()=>!this.switchingEngine()&&this.state()?.connection!=='disconnected'&&['Mock connected','XMage connected','XMage ready'].includes(this.connectionLabel()));
+  private streamFailureVersion=0;
   readonly engine = signal<"mock" | "xmage">("mock");
   readonly switchingEngine = signal(false);
   readonly busy = signal(false);
@@ -160,7 +174,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       if (pairing) {
         history.replaceState(null, '', location.pathname + location.search);
         const response = await fetch('/api/auth/pair', {method:'POST',headers:{'Content-Type':'application/json','X-MTGO-Pairing':pairing},body:'{}'});
-        if (!response.ok) throw Error('Local pairing expired. Run scripts/Open-Client.ps1 again.');
+        if (!response.ok) throw new LocalServiceError('pairing','Browser pairing failed or expired. Run scripts/Open-Client.ps1 again.');
       }
       const [state, cards, deck] = await Promise.all([
         this.request<Snapshot>("/state"),
@@ -189,7 +203,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     events.onopen = () => {
       if (this.events === events) {
         this.connected.set(this.engine() !== 'xmage');
-        this.error.set("");
+        if(this.engine()==='mock'&&!this.connectionFault())this.error.set("");
       }
     };
     events.onmessage = (e) => {
@@ -197,20 +211,27 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       try {
         const next=JSON.parse(e.data) as Snapshot;this.deliveryTrace.record('frontend.sse_received',next,'received');this.apply(next);
         const current=this.state();
-        if(this.engine()==='xmage'&&current?.engine?.sessionId===next.engine?.sessionId&&current?.gameId===next.gameId&&current?.sequence===next.sequence)this.connected.set(next.connection==='connected');
+        if(current?.gameId===next.gameId&&current?.sequence===next.sequence&&(this.engine()!=='xmage'||current.engine?.sessionId===next.engine?.sessionId)){
+          this.streamFailureVersion++;this.connected.set(next.connection==='connected');
+          if(this.connectionFault()==='synchronization'||this.connectionFault()==='backend'||this.connectionFault()==='engine'){this.connectionFault.set(null);this.error.set('');}
+        }
       } catch {
         this.connected.set(false);
-        this.error.set("Invalid snapshot received. Synchronize before acting.");
+        this.fail(new LocalServiceError('synchronization','Invalid snapshot received. Synchronize before acting.'));
       }
     };
     events.onerror = () => {
       if (this.events === events) {
         this.connected.set(false);
-        this.error.set(
-          "Connection interrupted. State may be stale. Reconnecting…",
-        );
+        this.fail(navigator.onLine?new LocalServiceError('synchronization','State stream interrupted. Controls are paused while the current state reconnects.'):transportFailure());
+        const version=++this.streamFailureVersion;
+        setTimeout(()=>{if(!this.abort.signal.aborted&&this.events===events&&version===this.streamFailureVersion)void this.checkStreamFailure(events,version);},250);
       }
     };
+  }
+  private async checkStreamFailure(events:EventSource,version:number){
+    try{await this.request('/session');if(this.engine()==='xmage')await this.request('/xmage/match');}
+    catch(e){if(this.events===events&&version===this.streamFailureVersion)this.fail(e);}
   }
   async selectEngine(mode: "mock" | "xmage") {
     if (this.initializing() || this.busy() || this.switchingEngine()) return;
@@ -218,7 +239,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     try {
       let state:Snapshot|null=null,lobby:MatchInfo|null=null;
       try{state=await this.request<Snapshot>((mode==='xmage'?'/xmage':'')+'/state');}
-      catch(error){if(mode!=='xmage'||(error instanceof Error&&error.message.startsWith('Local session expired')))throw error;lobby=await this.request<MatchInfo>('/xmage/match');if(!lobby.enabled)throw error;}
+      catch(error){if(mode!=='xmage'||error instanceof LocalServiceError&&error.status!==404)throw error;lobby=await this.request<MatchInfo>('/xmage/match');if(!lobby.enabled)throw error;}
       if(state?.engine?.match?.enabled)lobby=state.engine.match;
       const previousSession=this.match()?.sessionId;if(previousSession&&lobby?.sessionId&&previousSession!==lobby.sessionId)this.retiredEngineSessions.add(previousSession);
       this.events?.close();
@@ -232,8 +253,10 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       if(state)this.apply(state);
       this.connected.set(false);
       this.error.set("");
+      this.connectionFault.set(null);
       this.openEvents();
     } catch (e) {
+      this.connected.set(false);this.matchAvailable.set(false);
       this.fail(e);
     } finally {
       this.switchingEngine.set(false);
@@ -276,7 +299,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }else this.deliveryTrace.record('frontend.snapshot_filtered',next,'older_or_equal');
   }
   async request<T>(path: string, body?: unknown): Promise<T> {
-    const response = await fetch("/api" + path, {
+    let response:Response;
+    try{response = await fetch("/api" + path, {
       signal: this.abort.signal,
       ...(body === undefined
         ? {}
@@ -285,15 +309,13 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           }),
-    });
+    });}catch(e){if(this.abort.signal.aborted)throw e;throw transportFailure();}
     if (!response.ok) {
-      if (response.status === 401) {this.connected.set(false);this.events?.close();throw Error('Local session expired. Run scripts/Open-Client.ps1 to pair this browser.');}
       const problem = await response.json().catch(() => null);
-      throw Error(
-        problem?.error ?? "Local service returned " + response.status,
-      );
+      if(response.status===401){this.connected.set(false);this.events?.close();}
+      throw responseFailure(response.status,problem);
     }
-    return response.json() as Promise<T>;
+    try{return await response.json() as T;}catch{throw new LocalServiceError('synchronization','Invalid local API response. Synchronize before acting.');}
   }
   async dispatch(action: Action) {
     const state = this.state();
@@ -393,11 +415,12 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     const size={width:Math.max(1,Math.round(bounds.width)),height:Math.max(1,Math.round(bounds.height))};if(JSON.stringify(size)!==JSON.stringify(this.relationSize()))this.relationSize.set(size);
   }
   async synchronize() {
-    if(this.engine()==='xmage'&&this.match()?.enabled&&!this.state()){await this.refreshMatch();return;}
+    if(this.engine()==='xmage'&&!this.state()){await this.selectEngine('xmage');return;}
     try {
       const fresh=await this.request<Snapshot>(this.enginePath("/state"));
       this.apply(fresh);
       this.connected.set(this.engine()!=='xmage'||fresh.connection==='connected');
+      this.connectionFault.set(null);this.error.set('');this.openEvents();
       this.notice.set("Full snapshot synchronized.");
     } catch (e) {
       this.fail(e);
@@ -589,10 +612,12 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     localStorage.setItem("mtgo-scale", value);
   }
   fail(e: unknown) {
-    if (!this.abort.signal.aborted)
+    if (!this.abort.signal.aborted){
+      if(e instanceof LocalServiceError){this.connectionFault.set(e.fault);this.connected.set(false);this.matchAvailable.set(false);}
       this.error.set(
         e instanceof Error ? e.message : "Unexpected application error",
       );
+    }
   }
   clock(seconds: number) {
     return (

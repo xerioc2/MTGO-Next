@@ -56,6 +56,7 @@ public final class HeadlessBridge {
     private static final Map<String,String> CONTROL_RECEIPTS=new LinkedHashMap<>(),CONTROL_PAYLOADS=new LinkedHashMap<>();
     private static final boolean RESTORE="restore".equals(System.getenv("MTGONEXT_RECOVERY_MODE"));
     private static final boolean MANAGED_RECOVERY="1".equals(System.getenv("MTGONEXT_MANAGED_RECOVERY")),TEST_CONTROL="1".equals(System.getenv("MTGONEXT_TEST_CONTROL"));
+    private static final boolean DELAY_RESTORE_START=TEST_CONTROL&&"1".equals(System.getenv("MTGONEXT_TEST_DELAY_RESTORE_START"));
     private static boolean preserveForRecovery,missNextDecision;
     private static String deliveryFault="none";
     private static int deliveryDelay;
@@ -93,6 +94,7 @@ public final class HeadlessBridge {
         volatile boolean lost;
         DeckCardLists matchDeck;
         boolean counterSubmitted;
+        boolean startupHeld;
         boolean live(){return !lost && session.isConnected();}
         private final CallbackOrder order = new CallbackOrder();
         Peer(String name, boolean harness) {this.name=name;this.harness=harness;this.session=new SessionImpl(this);}
@@ -104,6 +106,7 @@ public final class HeadlessBridge {
             if(!session.connectStart(connection) || !session.isConnected() || !session.isServerReady())
                 throw new IllegalStateException("Could not establish local XMage session: " + name);
             RemotingPolicy.singleAttempt(session);
+            mage.mtgonext.NativeCallbackTrace.bridge("bridge.native_session_bound",session.getSessionId(),PROTOCOL.sessionId,null);
             HEARTBEATS.scheduleWithFixedDelay(()->{if(live())session.ping();synchronized(HeadlessBridge.class){saveRecovery(false);}},5,10,TimeUnit.SECONDS);
             log("CONNECTED " + name + " version=" + getVersion());
         }
@@ -115,7 +118,11 @@ public final class HeadlessBridge {
         public void showMessage(String message){log(harness?"MESSAGE Test opponent session notice":"MESSAGE Viewer native session notice");}
         public void showError(String message){log("ERROR " + name + " session operation failed");}
         public void onNewConnection(){}
-        public synchronized void onCallback(ClientCallback callback){
+        public void onCallback(ClientCallback callback){
+            mage.mtgonext.NativeCallbackTrace.bridge("bridge.callback_arrived",session.getSessionId(),PROTOCOL.sessionId,callback);
+            synchronized(this){onCallbackLocked(callback);}
+        }
+        private void onCallbackLocked(ClientCallback callback){
             if(!harness)CALLBACK_ENTRIES.incrementAndGet();
             try {
               if(!harness)trace("native.callback_entered",callback.getMethod()==null?"missing_method":callback.getMethod().name().toLowerCase(Locale.ROOT),callback.getMessageId(),0);
@@ -123,6 +130,7 @@ public final class HeadlessBridge {
                 callbackCount++;
                 if(TEST_CONTROL&&!harness){
                     String raw=callback.getMethod().name();boolean prompt=Set.of("GAME_SELECT","GAME_ASK","GAME_TARGET","GAME_PLAY_MANA","GAME_CHOOSE_ABILITY","GAME_CHOOSE_CHOICE","GAME_GET_AMOUNT","GAME_GET_MULTI_AMOUNT").contains(raw);
+                    if(RESTORE&&DELAY_RESTORE_START&&raw.equals("START_GAME")&&!startupHeld){startupHeld=true;trace("test.start_held","received",callback.getMessageId(),1200);HEARTBEATS.schedule(()->onCallback(callback),1200,TimeUnit.MILLISECONDS);return;}
                     if(prompt&&deliveryFault.equals("duplicate")){deliveryFault="none";HEARTBEATS.schedule(()->viewer.onCallback(callback),25,TimeUnit.MILLISECONDS);trace("test.prompt_duplicated","armed",callback.getMessageId(),0);}
                     else if(prompt&&(deliveryFault.equals("delay")||deliveryFault.equals("hold_prompt"))){String mode=deliveryFault;deliveryFault="none";heldPrompt=callback;trace("test.prompt_held","received",callback.getMessageId(),deliveryDelay);if(mode.equals("delay"))HEARTBEATS.schedule(HeadlessBridge::releaseDeliveryFault,deliveryDelay,TimeUnit.MILLISECONDS);return;}
                     else if(deliveryFault.equals("hold_view")&&raw.startsWith("GAME_")&&callback.getMethod().getType().mustIgnoreOnOutdated()){deliveryFault="none";heldView=callback;trace("test.view_held","received",callback.getMessageId(),0);return;}
@@ -157,7 +165,14 @@ public final class HeadlessBridge {
                     UUID oldChat=chatId;
                     if(RESTORE&&playerId!=null&&!playerId.equals(start.getPlayerId()))throw new IllegalStateException("Restored player binding mismatch");
                     if(PLAYABLE&&!harness){
-                        if(gameId!=null&&gameId.equals(start.getGameId())&&view!=null&&MATCH.status.equals("playing"))return;
+                        if(gameId!=null&&gameId.equals(start.getGameId())&&view!=null){
+                            // Native reconnection can deliver a fresh decision before START_GAME.
+                            // Startup metadata must not erase that already-authoritative binding.
+                            if(MATCH.status.equals("restoring")){MATCH.controlPending=false;MATCH.state("playing");}
+                            trace("native.start_preserved","same_game_view",callback.getMessageId(),0);
+                            if(chatId==null)RESPONSES.execute(()->session.getGameChatId(gameId).ifPresent(id->{chatId=id;session.joinChat(id);}));
+                            publish();return;
+                        }
                         if(!MATCH.gameIds.contains(start.getGameId().toString()))MATCH.gameIds.add(start.getGameId().toString());MATCH.controlPending=false;MATCH.scores=List.of();MATCH.state("playing");ALLOWED.clear();LABELS.clear();PROTOCOL.decisionId=null;PROTOCOL.status="closed";inFlight=false;view=null;
                     }
                     gameId=start.getGameId();playerId=start.getPlayerId();
@@ -664,6 +679,8 @@ public final class HeadlessBridge {
         if(vault!=null&&!preserveForRecovery&&(!RESTORE||restorationVerified))try{vault.clear();}catch(Exception ignored){}
     }
     public static void main(String[] args){
+        SerializationProbe.install();
+        BoundedJavaSerializationManager.install();
         NativeRuntimeTrace.install("bridge_runtime");
         Runtime.getRuntime().addShutdownHook(new Thread(HeadlessBridge::cleanup,"bridge-cleanup"));
         try{start();}catch(Exception error){System.err.println(RESTORE?"Native recovery failed; the original match was not reconstructed or replayed.":"Local bridge startup failed; inspect the owned runtime and capabilities.");System.exit(1);}
@@ -705,7 +722,7 @@ public final class HeadlessBridge {
             if(!e.getRequestMethod().equals("POST") || !"application/json".equals(e.getRequestHeaders().getFirst("Content-Type")) || e.getRequestHeaders().getFirst("Origin")!=null){json(e,403,"{}");return;}
             json(e,200,"{\"stopping\":true}");new Thread(()->System.exit(0),"local-bridge-shutdown").start();
         });
-        context("/state",e->{String state=state();json(e,state==null?503:200,state==null?"{\"error\":\"Waiting for engine\"}":state);});
+        context("/state",e->{String state=state();json(e,state==null?(PLAYABLE?404:503):200,state==null?(PLAYABLE?"{\"code\":\"game_not_started\",\"error\":\"No active game\"}":"{\"error\":\"Waiting for engine\"}"):state);});
         context("/diagnostics",e->{synchronized(HeadlessBridge.class){json(e,200,JSON.toJson(diagnostics()));}});
         context("/test/miss-next-decision",e->{if(!TEST_CONTROL){json(e,404,"{}");return;}byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}synchronized(HeadlessBridge.class){missNextDecision=true;}json(e,200,"{\"armed\":true}");});
         context("/test/decision-fault",e->{

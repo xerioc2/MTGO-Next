@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Diagnostics;
 using MtgoNext.Application;
 namespace MtgoNext.XMage;
 
@@ -12,11 +13,14 @@ public sealed class BoundedDecisionTrace(string? directory):IDecisionTrace
     public void Write(DecisionTraceEntry entry)
     {
         if(path is null)return;
+        var observed=Stopwatch.GetTimestamp();
         if(!ValidWord(entry.Stage,true)||!ValidWord(entry.Status,false)||new[]{entry.SessionId,entry.GameId,entry.PlayerId,entry.DecisionId,entry.CommandId}.Any(id=>id is not null&&!Guid.TryParse(id,out _))){lock(gate)WriteErrors++;return;}
         lock(gate)try{
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             if(File.Exists(path)&&new FileInfo(path).Length>=8*1024*1024)for(var i=3;i>=1;i--){var from=i==1?path:path+"."+(i-1);if(File.Exists(from))File.Move(from,path+"."+i,true);}
-            File.AppendAllText(path,JsonSerializer.Serialize(entry,new JsonSerializerOptions(JsonSerializerDefaults.Web))+"\n");
+            var row=JsonSerializer.SerializeToNode(entry,new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+            row["monotonicTicks"]=observed;row["monotonicFrequency"]=Stopwatch.Frequency;
+            File.AppendAllText(path,row.ToJsonString()+"\n");
         }catch(IOException){WriteErrors++;}catch(UnauthorizedAccessException){WriteErrors++;}
     }
     private static bool ValidWord(string s,bool dot)=>s.Length is >0 and <=64&&s.All(c=>c is >= 'a' and <= 'z'||c=='_'||(dot&&c=='.'));

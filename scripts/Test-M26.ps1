@@ -1,4 +1,4 @@
-param([switch]$UseExistingServer,[switch]$SkipSoak,[ValidateRange(0,43200)][int]$Seconds=7200,[ValidateRange(2,1000)][int]$Games=20,[ValidateRange(0,10000)][int]$DelayMilliseconds=1500)
+param([switch]$UseExistingServer,[switch]$SkipSoak,[ValidateRange(0,43200)][int]$Seconds=7200,[ValidateRange(2,1000)][int]$Games=20,[ValidateRange(0,10000)][int]$DelayMilliseconds=1500,[switch]$NativeDiagnostics)
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 Add-Type -Path (Join-Path $PSScriptRoot 'OwnedProcessJob.cs')
@@ -11,6 +11,7 @@ try{foreach($scenario in @('play','m26-modal','m26-phyrexian')){
  try{
   $arguments='-NoProfile -ExecutionPolicy Bypass -File "'+(Join-Path $PSScriptRoot 'Run-LocalEngine.ps1')+'" -Scenario '+$scenario+' -TestControl -MaxBridgeRestores 5'
   if($UseExistingServer){$arguments+=' -UseExistingServer'}
+  if($NativeDiagnostics){$arguments+=' -NativeDiagnostics -TraceDirectory "'+(Join-Path $workspace '.local/xmage-evidence/m271-regression-trace')+'"'}
   $supervisor=Start-Process powershell.exe -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'supervisor.out.log') -RedirectStandardError (Join-Path $run 'supervisor.err.log');$job.Assign($supervisor)
   $deadline=[DateTime]::UtcNow.AddSeconds(180)
   while(!$ownership){

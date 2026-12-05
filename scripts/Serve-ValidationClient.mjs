@@ -8,7 +8,7 @@ const server=http.createServer(async(req,res)=>{
  if(!['localhost:4200','127.0.0.1:4200'].includes(req.headers.host)){res.writeHead(403).end();return;}
  if(req.url.startsWith('/api/')){
   const upstream=http.request({hostname:'127.0.0.1',port:5274,path:req.url,method:req.method,headers:{...req.headers,host:'localhost:4200'}},reply=>{res.writeHead(reply.statusCode,reply.headers);reply.pipe(res);reply.on('error',()=>res.destroy());});
-  upstream.on('error',()=>{if(res.headersSent)res.destroy();else res.writeHead(503,{'Content-Type':'application/json'}).end('{"error":"Local API unavailable"}');});
+  upstream.on('error',()=>{if(res.headersSent)res.destroy();else res.writeHead(503,{'Content-Type':'application/json'}).end('{"code":"backend_unavailable","error":"Could not reach the local API. Start the backend and synchronize."}');});
   req.on('aborted',()=>upstream.destroy());res.on('close',()=>upstream.destroy());req.pipe(upstream);return;
  }
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}

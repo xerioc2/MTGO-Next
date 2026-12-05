@@ -9,14 +9,15 @@ import {chromium} from '../../.local/xmage-browser/node_modules/playwright/index
 const option=(name,fallback)=>process.argv.find(a=>a.startsWith('--'+name+'='))?.split('=').slice(1).join('=')??fallback;
 const duration=Number(option('seconds','7200')),minimumGames=Number(option('games','20')),pause=Number(option('delay','1000'));
 const kinds=option('decks','red').split(','),opponent=option('opponent','computer');
-const label=option('label','m26');assert.ok(['m26','m27'].includes(label));const churn=option('churn',label==='m27'?'false':'true')==='true',traceRoot=resolve(option('trace-root','.local/xmage-evidence/m27-trace'));
+const label=option('label','m26');assert.ok(['m26','m27','m271'].includes(label));const diagnostic=label!=='m26',churn=option('churn',diagnostic?'false':'true')==='true',traceRoot=resolve(option('trace-root','.local/xmage-evidence/m27-trace'));
 assert.ok(traceRoot.startsWith(resolve('.local')+sep),'Trace metadata remains in workspace .local');
 const root=join('.local/xmage-evidence/'+label+'-soak',new Date().toISOString().replace(/[:.]/g,'-'));mkdirSync(root,{recursive:true});
 writeFileSync('.local/xmage-evidence/'+label+'-soak-current.json',JSON.stringify({directory:root,duration,minimumGames,pause,kinds,churn,traceRoot}));
 const api='http://127.0.0.1:5274/api',browser=await chromium.launch({channel:'chrome',headless:true}),page=await browser.newPage({viewport:{width:1600,height:1050}});
 const summary={started:new Date().toISOString(),durationTargetSeconds:duration,minimumGames,delayMs:pause,decks:kinds,opponent,games:0,matches:[],acceptedDecisions:0,definiteRejections:0,metrics:0,pageErrors:[],unsupported:[],maxBattlefield:0,maximumLog:0,refreshes:0,offlineRecoveries:0,automaticGameplayReplays:0};
-let failed,latest,metricsBusy=false,stopping=false,metricTimer,seqPosts=0,expectedSession,measurementStarted=label!=='m27';let started=Date.now();const delay=ms=>new Promise(r=>setTimeout(r,ms));
-Object.assign(summary,{label,churn,configuration:{duration,minimumGames,pause,kinds,opponent,nativeShuffleSeed:null,seedAvailability:'No verified native seed contract; normal upstream shuffling',traceRoot,inputMethod:label==='m27'?'atomic_dom_activation':'pointer'},failures:0,waitingForDecisionMs:0,transportErrors:0,reconnects:0,revisionGaps:0,watchdog:null,deferredActivations:0,waitingForControlsMs:0});
+summary.environment={browser:browser.version(),node:process.version,platform:process.platform};
+let failed,latest,metricsBusy=false,stopping=false,metricTimer,seqPosts=0,expectedSession,measurementStarted=!diagnostic;let started=Date.now();const delay=ms=>new Promise(r=>setTimeout(r,ms));
+Object.assign(summary,{label,churn,configuration:{duration,minimumGames,pause,kinds,opponent,nativeShuffleSeed:null,seedAvailability:'No verified native seed contract; normal upstream shuffling',traceRoot,inputMethod:diagnostic?'atomic_dom_activation':'pointer'},failures:0,waitingForDecisionMs:0,transportErrors:0,reconnects:0,revisionGaps:0,watchdog:null,deferredActivations:0,waitingForControlsMs:0});
 const get=async path=>{const r=await fetch(api+path,{signal:AbortSignal.timeout(7000)});return r.ok?r.json():null;};
 const append=(name,value)=>appendFileSync(join(root,name+'.ndjson'),JSON.stringify(value)+'\n');
 function appendTrace(row){const p=join(root,'frontend-trace.ndjson');if(existsSync(p)&&statSync(p).size>=8*1024*1024)for(let i=3;i>=1;i--){const from=i===1?p:p+'.'+(i-1);if(existsSync(from))renameSync(from,p+'.'+i);}appendFileSync(p,JSON.stringify(row)+'\n');}
@@ -53,10 +54,10 @@ async function ready(after){
   const m=await get('/xmage/match');if(m?.status==='finished')return {finished:m};if(['failed','recoveryFailed','unknown'].includes(m?.status))throw Error(m.error??m.status);
   if(m?.status==='sideboarding'&&m.sideboardDecisionId){const probe=await get('/xmage/state');if(!probe)return {matchDecision:m};}
   const s=await get('/xmage/state');if(s){latest=s;summary.maxBattlefield=Math.max(summary.maxBattlefield,s.cards.filter(c=>c.zone==='battlefield').length);summary.maximumLog=Math.max(summary.maximumLog,s.log.length);
-   if(label==='m27'&&expectedSession&&s.engine.sessionId!==expectedSession)throw Error('Public generation changed during an uninterrupted endurance run');
+   if(diagnostic&&expectedSession&&s.engine.sessionId!==expectedSession)throw Error('Public generation changed during an uninterrupted endurance run');
    assert.ok(s.cards.filter(c=>c.zone==='hand').every(c=>c.owner===s.engine.playerId),'No opponent hand identities');
-   const d=s.engine.decision;if(['unsupported','failed'].includes(d?.status)){summary.unsupported.push({prompt:s.scenario,category:d.category,game:s.gameId});throw Error('Unsupported native decision: '+s.scenario);}
-   if(label==='m27'&&['unknown','disconnected'].includes(d?.status))throw Error('Decision delivery watchdog: '+d.status);
+   const d=s.engine.decision;if(d?.status==='unsupported'){summary.unsupported.push({prompt:s.scenario,category:d.category,game:s.gameId});throw Error('Unsupported native decision: '+s.scenario);}
+   if(diagnostic&&['unknown','disconnected','failed'].includes(d?.status))throw Error('Decision delivery watchdog: '+d.status);
    if(d?.status==='open'&&s.actions.length&&(!after||s.engine.sessionId!==after.session||d.id!==after.decision)){summary.waitingForDecisionMs+=Date.now()-waiting;return s;}
   }await delay(60);
  }throw Error('No fresh authoritative decision: '+latest?.scenario);
@@ -93,7 +94,7 @@ async function send(s){
  await page.waitForFunction(()=>document.querySelector('.decision-controls')?.getAttribute('aria-busy')==='false');
  if(action.id==='amount')for(let i=0;i<values.length;i++)await page.getByLabel('Amount '+(i+1),{exact:true}).fill(values[i]);
  const response=page.waitForResponse(r=>r.url().endsWith('/api/xmage/commands')&&r.request().method()==='POST');response.catch(()=>{});
- if(label==='m27'){
+ if(diagnostic){
   let activation;for(let attempt=0;attempt<100;attempt++){
    activation=await activateOfferedAction(page,{actionId:action.id,session:s.engine.sessionId,game:s.gameId,decision:s.engine.decision.id,sequence:s.sequence});
    if(activation.started)break;
@@ -125,6 +126,6 @@ try{
   if(churn&&summary.matches.length%5===0){const before=seqPosts;await page.context().setOffline(true);await delay(1000);await page.context().setOffline(false);await page.reload({waitUntil:'domcontentloaded'});await page.getByLabel('Gameplay source').waitFor();assert.equal(seqPosts,before,'Browser reload/offline period never replays a gameplay command');summary.refreshes++;summary.offlineRecoveries++;}
  }
  assert.equal(summary.pageErrors.length,0);summary.passed=true;await metrics('finish');
-}catch(error){failed=error;summary.passed=false;summary.failures++;summary.error=error.message;if(label==='m27')try{summary.watchdog=await captureStall({root,traceRoot,page,latest,reason:error.message});}catch{summary.watchdog={classification:'evidence_collection_failed'};}await page.screenshot({path:join(root,'failure.png'),fullPage:true}).catch(()=>{});console.error(error);}
-finally{stopping=true;clearInterval(metricTimer);summary.finished=new Date().toISOString();save();await closeBrowser(browser);console.log('SOAK_EVIDENCE',root);}
+}catch(error){failed=error;summary.passed=false;summary.failures++;summary.error=error.message;if(diagnostic)try{summary.watchdog=await captureStall({root,traceRoot,page,latest,reason:error.message});}catch{summary.watchdog={classification:'evidence_collection_failed'};}await page.screenshot({path:join(root,'failure.png'),fullPage:true}).catch(()=>{});console.error(error);}
+finally{stopping=true;clearInterval(metricTimer);summary.gameplayCommandPosts=seqPosts;summary.finished=new Date().toISOString();save();await closeBrowser(browser);console.log('SOAK_EVIDENCE',root);}
 if(failed)process.exitCode=1;

@@ -42,7 +42,7 @@ app.Use(async (context, next) =>
     if(context.Request.Path=="/api/auth/pair"){
         if(context.Request.Method!="POST"||!context.Request.HasJsonContentType()||origin is null){context.Response.StatusCode=403;return;}
         var cookie=access.Pair(context.Request.Headers["X-MTGO-Pairing"],context.Request.Cookies[LocalAccess.CookieName]);
-        if(cookie is null){context.Response.StatusCode=401;return;}
+        if(cookie is null){context.Response.StatusCode=401;await context.Response.WriteAsJsonAsync(new{code="pairing_required",error="Browser pairing grant is invalid or expired. Run scripts/Open-Client.ps1."});return;}
         context.Response.Cookies.Append(LocalAccess.CookieName,cookie,new CookieOptions{HttpOnly=true,SameSite=SameSiteMode.Strict,Path="/api",MaxAge=TimeSpan.FromHours(8),IsEssential=true});
         await context.Response.WriteAsJsonAsync(new {paired=true});return;
     }
@@ -52,7 +52,7 @@ app.Use(async (context, next) =>
         await context.Response.WriteAsJsonAsync(new {pairingCode=access.IssueGrant()});return;
     }
     var session=context.Request.Cookies[LocalAccess.CookieName];
-    if(!automation&&!access.Browser(session)){context.Response.StatusCode=401;await context.Response.WriteAsJsonAsync(new {error="Local session requires pairing. Run scripts/Open-Client.ps1."});return;}
+    if(!automation&&!access.Browser(session)){context.Response.StatusCode=401;await context.Response.WriteAsJsonAsync(new {code=string.IsNullOrEmpty(session)?"pairing_required":"authentication_expired",error="Local session requires pairing. Run scripts/Open-Client.ps1."});return;}
     if(!automation&&context.Request.Method!="GET"&&origin is null){context.Response.StatusCode=403;return;}
     if(context.Request.Path=="/api/auth/logout"){
         if(context.Request.Method!="POST"||!context.Request.HasJsonContentType()){context.Response.StatusCode=405;return;}
@@ -71,13 +71,16 @@ app.Use(async (context, next) =>
     catch (Exception error) when (context.Request.Path.StartsWithSegments("/api/xmage") &&
         error is HttpRequestException or IOException or InvalidDataException or System.Text.Json.JsonException or OperationCanceledException)
     {
+        if(context.Request.Path=="/api/xmage/state"&&error is HttpRequestException{StatusCode:System.Net.HttpStatusCode.NotFound}&&!context.Response.HasStarted){
+            context.Response.StatusCode=404;await context.Response.WriteAsJsonAsync(new{code="game_not_started",error="No active XMage game. The local match lobby is available separately."});return;
+        }
         app.Logger.LogWarning("Local XMage bridge unavailable or invalid ({ErrorType})",error.GetType().Name);
         if (!context.Response.HasStarted && !context.RequestAborted.IsCancellationRequested)
         {
             context.Response.StatusCode = 503;
             var message="XMage bridge unavailable. Start the isolated server and bridge; mock mode remains available.";
             try{var path=Path.Combine(Path.GetDirectoryName(bridgeCredentialPath)!,"lifecycle.json");if(File.Exists(path)&&new FileInfo(path).Length<4096){using var status=System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));if(status.RootElement.GetProperty("reason").GetString()=="engineLost"&&DateTimeOffset.TryParse(status.RootElement.GetProperty("utc").GetString(),out var ended)&&DateTimeOffset.UtcNow-ended<TimeSpan.FromMinutes(10))message="The XMage rules-engine process terminated. The active match was lost. Start a new local session; UI snapshots cannot restore the engine.";}}catch(IOException){}catch(System.Text.Json.JsonException){}catch(KeyNotFoundException){}
-            await context.Response.WriteAsJsonAsync(new { error = message });
+            await context.Response.WriteAsJsonAsync(new { code="engine_unavailable",error = message });
         }
     }
 });

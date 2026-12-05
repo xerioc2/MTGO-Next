@@ -306,7 +306,7 @@ describe("application interaction contract", () => {
   });
   it('disables actions on expired API authentication without retrying',async()=>{
     const app=(await setup()).componentInstance;app.connected.set(true);
-    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:401} as Response);const before=vi.mocked(fetch).mock.calls.length;
+    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:401,json:async()=>({code:'authentication_expired'})} as Response);const before=vi.mocked(fetch).mock.calls.length;
     await app.dispatch(snapshot.actions[0]);expect(vi.mocked(fetch).mock.calls.length).toBe(before+1);expect(app.connected()).toBe(false);expect(app.error()).toContain('Open-Client.ps1');expect(app.state()?.sequence).toBe(1);
   });
   it('removes a one-time browser grant before sending the pairing request',async()=>{
@@ -360,10 +360,37 @@ describe("application interaction contract", () => {
   });
   it('opens an authenticated idle lobby without inventing a battlefield',async()=>{
     const app=(await setup()).componentInstance;
-    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:503,json:async()=>({error:'Waiting'})} as Response)
+    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:404,json:async()=>({code:'game_not_started',error:'Waiting'})} as Response)
       .mockResolvedValueOnce({ok:true,json:async()=>({...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]})} as Response)
       .mockResolvedValueOnce({ok:true,json:async()=>({decks:[],activeId:null})} as Response);
     await app.selectEngine('xmage');expect(app.engine()).toBe('xmage');expect(app.state()).toBeNull();expect(app.matchAvailable()).toBe(true);expect(app.connected()).toBe(false);
+  });
+  it('disables stale lobby readiness after a library fetch fails and retries only reads on synchronize',async()=>{
+    const app=(await setup()).componentInstance,idle={...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]};
+    const noGame={ok:false,status:404,json:async()=>({code:'game_not_started'})} as Response;
+    vi.mocked(fetch).mockResolvedValueOnce(noGame).mockResolvedValueOnce({ok:true,json:async()=>idle} as Response).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await app.selectEngine('xmage');expect(app.matchAvailable()).toBe(false);expect(app.connected()).toBe(false);expect(app.connectionLabel()).toBe('Backend unavailable');expect(app.error()).toContain('local API');
+    const before=vi.mocked(fetch).mock.calls.length;
+    vi.mocked(fetch).mockResolvedValueOnce(noGame).mockResolvedValueOnce({ok:true,json:async()=>idle} as Response).mockResolvedValueOnce({ok:true,json:async()=>({decks:[],activeId:null})} as Response);
+    await app.synchronize();expect(app.connectionLabel()).toBe('XMage ready');expect(app.error()).toBe('');
+    expect(vi.mocked(fetch).mock.calls.slice(before).every(c=>!c[1]?.method)).toBe(true);
+  });
+  it('distinguishes missing pairing from an expired browser session and preserves disabled controls',async()=>{
+    const app=(await setup()).componentInstance;
+    for(const [code,label] of [['pairing_required','Browser pairing required'],['authentication_expired','Authentication expired']]){
+      vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:401,json:async()=>({code})} as Response);await app.synchronize();
+      expect(app.connectionLabel()).toBe(label);expect(app.connected()).toBe(false);expect(app.error()).toContain('Open-Client.ps1');
+    }
+  });
+  it('does not label a disconnected authoritative session as ready',async()=>{
+    const app=(await setup()).componentInstance;app.engine.set('xmage');app.matchAvailable.set(true);
+    app.apply({...engineFrame(),connection:'disconnected',actions:[]});expect(app.connectionLabel()).toBe('Session disconnected');expect(app.connected()).toBe(false);
+  });
+  it('shows a non-green synchronization status for failed or unknown native decisions',async()=>{
+    const app=(await setup()).componentInstance;app.engine.set('xmage');const frame=engineFrame();
+    for(const [i,status]of ['unknown','failed'].entries()){app.apply({...frame,sequence:i+10,actions:[],engine:{...frame.engine!,decision:{...frame.engine!.decision!,status}}});expect(app.connectionLabel()).toBe('Synchronization required');expect(app.connectionHealthy()).toBe(false);}
+    app.apply({...frame,sequence:20});app.connected.set(true);
+    for(const status of ['unknown','failed','restoring']){app.match.set({...alphaMatch(),status});expect(app.connectionLabel()).toBe('Synchronization required');expect(app.connectionHealthy()).toBe(false);}
   });
   it('keeps a new native game that arrives before its start acknowledgment',async()=>{
     const app=(await setup()).componentInstance,f=engineFrame();app.engine.set('xmage');app.apply({...f,engine:{...f.engine!,match:alphaMatch()}});

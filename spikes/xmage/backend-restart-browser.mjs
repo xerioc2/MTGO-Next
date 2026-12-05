@@ -29,13 +29,15 @@ try{
  const initial=JSON.parse(readFileSync('.local/app-private/access.json','utf8')).appSessionId;
  writeFileSync('.local/xmage-evidence/m22-restart-ready.json',JSON.stringify({ready:true,priorGameId:before.gameId}));
  console.log('READY_BACKEND_RESTART: receipt was intentionally dropped; exactly one gameplay POST. Waiting for an explicit backend restart.');
- let restarted=false;
- for(let i=0;i<600;i++){try{if(JSON.parse(readFileSync('.local/app-private/access.json','utf8')).appSessionId!==initial){restarted=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
+ let restarted=false;const outageStatuses=new Set();
+ for(let i=0;i<600;i++){outageStatuses.add((await page.locator('header .connection').innerText()).trim());try{if(JSON.parse(readFileSync('.local/app-private/access.json','utf8')).appSessionId!==initial){restarted=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
  assert.ok(restarted,'Backend restart observed');
- await page.reload({waitUntil:'domcontentloaded'});await page.getByText('Local session expired.',{exact:false}).waitFor();
+ await page.reload({waitUntil:'domcontentloaded'});await page.getByText('Authentication expired.',{exact:false}).waitFor();
  assert.equal((await page.request.get('http://localhost:4200/api/state')).status(),401,'Old browser cookie invalid after backend restart');
  await pairPage(page);await page.locator('nav button').filter({hasText:'Match'}).click();await page.getByLabel('Gameplay source').selectOption('xmage');
  const after=await get();assert.equal(after.gameId,before.gameId);assert.equal(after.engine.sessionId,before.engine.sessionId);assert.equal(commands.length,count+1);
+ if(process.argv.includes('--expect-backend-unavailable'))assert.ok([...outageStatuses].some(s=>s.includes('Backend unavailable')),'Actual API outage must have a distinct browser status');
  writeFileSync('.local/xmage-evidence/m22-backend-restart.json',JSON.stringify({verifiedAt:new Date().toISOString(),gameId:after.gameId,missingAckNoRetry:true,oldCookieRejected:true,repaired:true,sameEngineGame:true,gameplayPostsAfterRestart:0},null,2));
+ writeFileSync('.local/xmage-evidence/m271-backend-restart.json',JSON.stringify({verifiedAt:new Date().toISOString(),gameId:after.gameId,actualApiOutage:true,outageStatuses:[...outageStatuses],missingAckNoRetry:true,oldCookieRejected:true,securelyRepaired:true,sameNativeGenerationAndGame:true,gameplayPostsAfterRestart:0,manualOwnerTesting:false},null,2));
  console.log('PASS lost receipt, no retry, backend token rotation, old-cookie rejection and re-paired view of the same engine game.');
 }finally{await closeBrowser(browser);}

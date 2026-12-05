@@ -11,7 +11,8 @@ try{
  await page.locator('nav button').filter({hasText:'Match'}).click();
  const before=await(await page.request.get('http://localhost:4200/api/xmage/state')).json();
  await page.getByLabel('Gameplay source').selectOption('xmage');
- await page.getByText('Connection interrupted. State may be stale.',{exact:false}).waitFor();assert.ok(interrupted);
+ await page.getByText('State stream interrupted. Controls are paused',{exact:false}).waitFor();assert.ok(interrupted);
+ assert.match(await page.locator('header .connection').innerText(),/Synchronization required/);
  assert.equal(await page.locator('button[data-action-id]:not(:disabled)').count(),0);
  await page.unroute('**/api/xmage/events');
  await page.getByText('XMage connected',{exact:false}).waitFor({timeout:20000});

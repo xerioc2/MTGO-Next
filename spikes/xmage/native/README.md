@@ -1,0 +1,28 @@
+# Isolated XMage callback diagnostics
+
+This opt-in source build instruments native query creation and delivery. It does not change Magic rules, choose a response, enlarge queues, retry a player command, or modify the original runtime jars. Normal startup does not load it. The M2.7.1 user request explicitly authorizes this isolated upstream diagnostic modification.
+
+`pin.json` records the actual distribution/archive and all 86 runtime jar hashes separately from the inspected source commit `3094d3759325641498c084f912e33b2149e65143`. The archive does **not** establish its Git commit. Do not describe that commit as verified binary provenance. Only the small required source set is cached under ignored `.local/xmage-research`; the complete repository is not imported.
+
+```powershell
+node spikes/xmage/native/prepare.mjs
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-NativeDiagnostics.ps1
+node --test spikes/xmage/native/analyze-delivery.test.mjs
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-LocalEngine.ps1 -Scenario play -DisableBridgeRecovery -NativeDiagnostics -TraceDirectory C:/Users/xerio/mtgo2.0/.local/xmage-evidence/m271-trace
+```
+
+Run the existing .NET API with separate deck/library files and `--DecisionTracePath` pointing to the same trace directory. Use the established protected browser-pairing helper. Never put bridge credentials or native restore tokens in the browser.
+
+`prepare.mjs` is the reproducible source transformation: every original source hash and unique replacement anchor must match. It also emits a standard `diagnostics.patch` in the ignored build directory. It compiles pristine source first and gates 125 critical members against the actual jars, then builds the diagnostic classes. The audit recognizes the Java 8 `Object.getClass` versus Java 21 `Objects.requireNonNull` compiler receiver check; other critical instruction differences fail preparation. Noncritical compiler differences remain explicitly reported rather than establishing a binary Git revision. The build manifest hashes modified sources, patch and generated classes. The launcher rejects changed pins, helper, preparation/audit scripts or classes. Native class loading uses the existing classpath plus the public `PluginUtil.classLoader.addURL` interface for a directory containing **only** HumanPlayer plugin classes. XMage's plugin loader is child-first; a main-classpath-only overlay is insufficient.
+
+`BytecodeAudit.java` uses the JDK's internal ASM **offline** to compare files. Its `--add-exports` option is not passed to the running server or bridge. There is no JVM agent, bytecode injection, public listener, deserialization endpoint or full engine object export.
+
+Native metadata journals are asynchronous and bounded to four approximately 8 MiB segments per process, with a 4,096-row write queue, bounded counters and explicit omission/error totals. A per-run owner-protected HMAC key correlates native sessions without logging their IDs. It is passed only through the owned children's environment. The trace records UUIDs, callback enums/IDs, queue depths, UTC/monotonic clocks and sanitized statuses. Exception messages, payloads, player selections and card lists are excluded. Sanitized exception frames allow only known bridge/SDK code. A nonzero diagnostic omission/error count prevents conclusive failure classification.
+
+`NativeDeliveryChecks.java` deliberately creates transport envelopes, queue pressure, a send exception, lock contention and an SDK client exception against actual native classes. These are **injected transport tests**, not rules-engine gameplay or evidence that an historical stall had the same cause. `analyze-delivery.mjs` only reads metadata; it cannot send a command or repair a game.
+
+The live filter-loss investigation also produced `BoundedJavaSerializationManager` in the isolated bridge. Unlike this opt-in overlay, that correction is registered in both normal and diagnostic XMage launchers. It uses the public JBoss serialization-manager interface, leaves native jars and wire encoding unchanged, and applies the existing global filter with message-relative byte/reference metrics. The same depth 128, 200,000-reference/array and 16 MiB limits remain; other Java input streams retain the global policy. Native cache cleanup must be available or creation fails. `FramePolicyChecks` compares identical original/corrected callback streams and confirms that both readers reject the same oversized single messages. See [the complete observed causal chain](../../../Docs/M271RootCauseEvidence.md). The controlled repeated-stream tests are transport checks, not fabricated Magic gameplay.
+
+`SerialShapeChecks.java` compares original/diagnostic `serialVersionUID` and field shapes in isolated class loaders without serializing an engine object. The test waits for actual journal write counters before exiting. `Test-M27.ps1 -NativeDiagnostics` includes a controlled restoration case that delays an actual native startup callback, proving that later startup metadata cannot clear a fresh same-game decision. `-DelayRestoreStart` is accepted by the bridge launcher only with `-TestControl`; the supervisor's test-only environment flag propagates it to replacement bridges. Neither is used for normal play or endurance certification.
+
+Upstream source remains under the [MIT license](UPSTREAM-LICENSE.txt), copyright 2010 betasteward@gmail.com. Preserve that notice with derivative diagnostic source/binaries. Third-party jars and card/artwork rights retain their separate terms; no artwork or full distribution is tracked or redistributed by this directory.

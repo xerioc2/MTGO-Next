@@ -41,7 +41,7 @@ try{
   const owned=readdirSync('.local/engine-runs').map(d=>'.local/engine-runs/'+d).find(d=>{try{const o=JSON.parse(readFileSync(d+'/ownership.json','utf8'));return o.sessionId===s.engine.sessionId&&o.testControls&&o.serverOwned;}catch{return false;}});assert.ok(owned,'Owned server/test supervisor required; borrowed server is never stopped');writeFileSync(owned+'/control','server');
   await until(async()=>!(await listening(5280))&&!(await listening(17181))&&!(await listening(17182)),'Owned engine trees did not close');
   const r=await fetch(api+'/xmage/state');assert.equal(r.status,503);const problem=await r.json();assert.match(problem.error,/rules-engine process terminated.*active match was lost/i);
-  await page.getByText('Service offline',{exact:false}).waitFor({timeout:15000});assert.equal(await page.locator('button[data-action-id]:not(:disabled)').count(),0);assert.equal(posts,beforePosts);
+  await page.locator('header .connection').filter({hasText:'Engine unavailable'}).waitFor({timeout:15000});assert.equal(await page.locator('button[data-action-id]:not(:disabled)').count(),0);assert.equal(posts,beforePosts);
   const stale=await fetch(api+'/xmage/commands',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(oldCommand)});assert.equal(stale.status,503);assert.equal((await fetch(api+'/state')).status,200);assert.deepEqual(errors,[]);
   writeFileSync('.local/xmage-evidence/m26-engine-loss.json',JSON.stringify({at:new Date().toISOString(),originalGame:original.gameId,actualOwnedServerTerminated:true,ownedPortsClosed:true,explicitMatchLoss:true,oldCommandStatus:503,staleControlsDisabled:true,noReconstruction:true,automaticGameplayReplays:0,mockAvailable:true,pageErrors:errors},null,2));
  }else{

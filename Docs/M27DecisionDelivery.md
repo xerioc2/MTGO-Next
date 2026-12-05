@@ -1,5 +1,7 @@
 # M2.7 native decision delivery
 
+M2.7.1 evidence clarification: the headless bridge disables the `SessionImpl` logger to protect native session values. Absence of an SDK batch error in these older logs cannot rule out a batch exception. The newer [source diagnostics and evidence](M271RootCauseEvidence.md) capture safe callback/batch exception metadata before that logger. Historical run files and conclusions about unknown creation-to-reception boundaries remain preserved.
+
 Status: **M2.7 partially complete**. The original M2.6 missing mana callback is **unresolved**, and a new unforced native priority stall is preserved with causal tracing. No speculative engine or legality correction has been applied. Local checkpoint `6359010f38dcf9411da05952988eabe5b465ac49` preserves the validated M2.6 source before this work.
 
 ## Preserved failure evidence

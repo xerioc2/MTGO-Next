@@ -27,10 +27,8 @@
       <div class="header-actions">
         <span
           class="connection"
-          [class.offline]="(!connected()&&!matchAvailable())||state()?.connection==='disconnected'"
-          >● {{engine()==='xmage'&&matchAvailable()&&!state()?'XMage ready':connected() ? (state()?.connection==='disconnected'?'Adapter
-          disconnected':(engine()==='xmage'?'XMage connected':'Mock
-          connected')):'Service offline'}}</span
+          [class.offline]="!connectionHealthy()"
+          >● {{connectionLabel()}}</span
         ><button (click)="changeTheme()" aria-label="Toggle color theme">
           ◐
         </button>
