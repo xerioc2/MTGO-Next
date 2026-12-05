@@ -1,0 +1,15 @@
+24 Mountain
+4 Raging Goblin
+4 Goblin Piker
+4 Hill Giant
+4 Lightning Bolt
+4 Shock
+4 Lava Axe
+4 Volcanic Hammer
+4 Incinerate
+4 Spark Elemental
+
+Sideboard
+4 Shatter
+4 Goblin Balloon Brigade
+7 Mountain

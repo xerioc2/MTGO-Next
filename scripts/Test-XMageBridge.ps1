@@ -8,7 +8,7 @@ $sources=(Get-ChildItem -LiteralPath (Join-Path $workspace 'spikes/xmage/bridge'
 $sources+=Join-Path $workspace 'spikes/xmage/native/NativeCallbackTrace.java'
 & javac -encoding UTF-8 -classpath $libs -d $classes $sources
 if($LASTEXITCODE -ne 0){throw 'Bridge check compilation failed.'}
-$checks=@('ProjectionChecks','ProtocolChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks')
+$checks=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks')
 if($WithServer){$checks+=@('RemotingChecks','RestoreChecks','CrashRestoreChecks')}
 foreach($check in $checks){
     & java '--add-opens=java.base/java.io=ALL-UNNAMED' '-Djava.awt.headless=true' '-Djdk.serialFilter=maxdepth=128;maxrefs=200000;maxarray=200000;maxbytes=16777216' '-Dorg.apache.commons.collections.enableUnsafeSerialization=false' -cp ($classes+';'+$libs) $check

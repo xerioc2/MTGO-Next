@@ -1,0 +1,316 @@
+{
+  "verifiedAt": "2026-12-05T04:51:39.674Z",
+  "scope": "Initial local portable Windows alpha; partial Modern workflow, not complete Magic/all-format certification",
+  "artifact": {
+    "archive": ".local/portable/20261205T044134Z-ea5f1d/MTGO-Next-0.3.0-alpha.1-win-x64-portable.zip",
+    "bytes": 387982316,
+    "sha256": "a383fb9d1fd5cee510c7e44682423dd3a44e0c9a6fd4d9453d5f6827087046a0",
+    "version": "0.3.0-alpha.1",
+    "platform": "win-x64",
+    "runtimeFiles": 961,
+    "published": false,
+    "signed": false,
+    "publicRedistributionReview": "Incomplete"
+  },
+  "runtimes": {
+    "electron": "45.6.1",
+    "javaVersion": "21.0.13.1+2-LTS",
+    "javaArchiveSha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1",
+    "xmage": "1.4.63-V2",
+    "xmageBuild": "2026-11-17 17:59",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false,
+    "pinnedJarCount": 86
+  },
+  "gameplay": {
+    "resultFile": ".local/desktop-qa/2026-12-05T04-44-02-544Z/result.json",
+    "started": "2026-12-05T04:44:02.546Z",
+    "finished": "2026-12-05T04:45:19.755Z",
+    "durationSeconds": 77.209,
+    "games": 3,
+    "decisions": 303,
+    "gameplayAndMatchPosts": 304,
+    "authoritativeResult": "XMage computer [2-1], next_p_86784c [1-2]",
+    "categories": [
+      "attackers",
+      "mana",
+      "priority",
+      "question",
+      "sideboard",
+      "target"
+    ],
+    "sideboards": [
+      {
+        "afterGame": 1,
+        "edited": true
+      },
+      {
+        "afterGame": 2,
+        "edited": true
+      }
+    ],
+    "playerHandBoundaryChecks": 516,
+    "pageErrors": [],
+    "shell": {
+      "packaged": true,
+      "version": "0.3.0-alpha.1",
+      "nodeIntegration": false,
+      "contextIsolation": true,
+      "sandbox": true,
+      "webSecurity": true,
+      "runtimePath": "C:\\WINDOWS\\System32;C:\\WINDOWS",
+      "javaHomePresent": false,
+      "dotnetRootPresent": false
+    },
+    "renderer": {
+      "require": "undefined",
+      "process": "undefined",
+      "exposed": [
+        "playerMode",
+        "repairSession",
+        "version"
+      ],
+      "hash": ""
+    },
+    "styles": {
+      "shell": "flex",
+      "sidebar": "sticky"
+    },
+    "import": {
+      "mainboard": 60,
+      "sideboard": 15,
+      "text": "4 Raging Goblin\n4 Goblin Piker\n4 Hill Giant\n4 Lightning Bolt\n4 Shock\n4 Lava Axe\n4 Volcanic Hammer\n4 Incinerate\n4 Spark Elemental\n24 Mountain\nSideboard\n4 Shatter\n4 Goblin Balloon Brigade\n7 Mountain"
+    },
+    "screenshots": [
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/player-lobby.png",
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/game-1.png",
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/sideboard-1.png",
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/game-2.png",
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/sideboard-2.png",
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/game-3.png",
+      ".local/desktop-qa/2026-12-05T04-44-02-544Z/match-result.png"
+    ],
+    "driver": "spikes/xmage/desktop-player.mjs",
+    "automatedStrategyShipped": false,
+    "humanPlaytesting": false
+  },
+  "lifecycle": {
+    "resultFile": ".local/desktop-qa/2026-12-05T04-44-02-544Z/lifecycle-2026-12-05T04-45-22-028Z.json",
+    "started": "2026-12-05T04:45:22.028Z",
+    "finished": "2026-12-05T04:46:49.253Z",
+    "passed": true,
+    "checks": [
+      "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+      "35-second idle-lobby regression: no false stream error and no game POSTs",
+      "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+      "Native test controls return 404 even with owned backend authorization; tracing disabled",
+      "New windows and off-origin renderer requests blocked",
+      "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+      "Normal window close releases all five fixed ports and removes its own native credential",
+      "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+    ],
+    "errors": [],
+    "driver": "spikes/xmage/desktop-lifecycle.mjs"
+  },
+  "automatedChecks": {
+    "dotnet": {
+      "passed": 80,
+      "failed": 0
+    },
+    "frontend": {
+      "passed": 52,
+      "failed": 0
+    },
+    "angularProductionBuild": {
+      "passed": true,
+      "initialBytes": 248351
+    },
+    "selfContainedBackendPublish": true,
+    "selfContainedSupervisorPublish": true,
+    "electronPackaging": true,
+    "shellSyntaxCheck": true,
+    "native": {
+      "passedPrograms": 10,
+      "programs": [
+        "ProjectionChecks",
+        "ProtocolChecks",
+        "NativeDecisionChecks",
+        "AmountChecks",
+        "SerializationChecks",
+        "FramePolicyChecks",
+        "MatchChecks",
+        "RecoveryChecks",
+        "SelectionChecks",
+        "TraceChecks"
+      ]
+    },
+    "exhaustiveInventory": {
+      "callbacks": 43,
+      "deckValidators": 52,
+      "gameTypes": 17,
+      "tournamentTypes": 21
+    }
+  },
+  "correctedProductDefects": [
+    "Native config uses XML attributes",
+    "Keep Windows named-mutex ownership on synchronous entry thread",
+    "Handle an exited supervisor pipe during shutdown",
+    "Wait for bounded supervisor cleanup before normal desktop exit",
+    "Use CSP-compatible stylesheet loading",
+    "Explicitly allow authenticated capability GET route",
+    "Do not open a game-view stream for an idle pre-game lobby",
+    "Pause every unsupported native dialog",
+    "Allow the loaded capability panel to collapse instead of cancelling its summary click"
+  ],
+  "validationLimits": [
+    "Two earlier desktop artifacts passed separate matches; their counts are not combined with the final run",
+    "Initial failed launch/release-build checks and lifecycle harness failures were retained separately",
+    "Lifecycle harness corrected Host normalization, diagnostics envelope access, removed versus retained revoked cookie semantics, a polling/repair race and implicit desktop navigation waits",
+    "Hidden lifecycle screenshot was omitted after functional assertions; actual gameplay screenshots are recorded",
+    "One earlier visible lifecycle window closed without a recorded launch failure; cause remains unproven",
+    "Not a clean Windows VM, signing/SmartScreen or all-Windows-version certification",
+    "Not all native cards, decisions, formats, multiplayer or limited workflows are implemented",
+    "Full third-party redistribution/corresponding-source obligations remain under review",
+    "Creation-time process containment and stronger local IPC/native transport isolation remain release hardening"
+  ],
+  "preservation": {
+    "m271EvidenceChanged": false,
+    "boundedSerializationPolicy": "depth 128, references 200000, array 200000, bytes 16777216 per verified message; global policy retained",
+    "additionalMultiHourRuns": 0,
+    "mockModeRetained": true,
+    "developmentSavedDataPreserved": true,
+    "officialMtgoConnections": false,
+    "proprietaryArtwork": false
+  },
+  "packagedShellFiles": [
+    "/main.cjs",
+    "/package.json",
+    "/preload.cjs",
+    "/startup.html"
+  ],
+  "packagedShellSha256": {
+    "main.cjs": "bcbfa13666beb932738b4cae31f5fca43a2f18dee88711501e21ee137adecfcc",
+    "preload.cjs": "a9ef11c89e7f57d5bc1a53cba9599d4a027af06e77f698ee41287079aec1ec89",
+    "startup.html": "ba1ecfb99a61fdfb18120e32abf64babd0b0cb81ae5a581954a856bcf6e78387"
+  },
+  "implementationSourceSha256": {
+    "AGENTS.md": "1807d0fe57e159bd8d1723483ff1263f8de556606c9ef78602c2dd555a8ab55b",
+    "scripts/Build-Portable.ps1": "38f7acc795564998858946a0a8fe0cc9297c09311a0b94ddd89392b7762c71f7",
+    "scripts/Package-Desktop.mjs": "489d4b3ad9e924b60b70fbeedf47954477df74abb60b90db8e6a94a053666184",
+    "src/MtgoNext.Desktop.Runtime/Program.cs": "d35550094b55849c85dade8770d820c83514d5eb4805fe8c956a2d4920e0a3d0",
+    "scripts/OwnedProcessJob.cs": "3a83935daad0c3f09f3f49972e087a783fe2f83fd90263bd356e038fcd9e1b1f",
+    "src/MtgoNext.Host/Program.cs": "8b65aeaeb56655d90e801789a7b467a824fe8e11c0763107cba603b3196ee2c9",
+    "src/MtgoNext.Host/ApplicationStorage.cs": "2146e08098cbc9c37c3aeb33026cf0cccacdeb98ab677439e358c9b31fc85f0c",
+    "src/MtgoNext.Application/Providers.cs": "0dec8868d0facc70b698e6e087f6ff098e854ff157214297059247a7d02f3fa4",
+    "src/MtgoNext.XMage/XMageAdapter.cs": "9054dfa288ce3de900400039061da388913250f6397acda8aa737de4b9badbce",
+    "src/MtgoNext.Domain/EngineCapabilities.cs": "3acf4fab0808d96b8b79dea7cfc56c6c30c7b4c1a03b09803aa9b2ef9caa4148",
+    "src/frontend/app/app.ts": "5b067e03b802e973264cd6dda3cc9714779b0c45face54d0884b207988d19796",
+    "src/frontend/app/shell.html": "692278259aea44f0f0db11eef030677cba16febf1726135e5ed13a1f34ce3aa9",
+    "src/frontend/angular.json": "94f2a063ae074d84b62781cfc0561357abcc0175de0a623808d2e94c0b056f9e",
+    "spikes/xmage/bridge/NativeDecisionRegistry.java": "5a43019c9ce309e3210212c92dbf30366070b318168fc2bb0eae2b69b6612c03",
+    "spikes/xmage/bridge/NativeCapabilities.java": "6e2b3cbac571d882293bf5fd7eff8a02371184ebf7837905a0279444795423b7",
+    "spikes/xmage/bridge/HeadlessBridge.java": "0e70763598c3485b548e7b8c7f20d78f612ad59936f401732662ff6a2b8ab16d",
+    "spikes/xmage/bridge/BoundedJavaSerializationManager.java": "40acaf0724d2b00b3fcd975ed4733df4758353d384cba1500ce04afb8fb4c909"
+  },
+  "ordinaryRuntimeObservation": {
+    "at": "2026-12-05T04:51:06.7477364Z",
+    "qaInspectorListenersPresent": false,
+    "listeners": [
+      {
+        "port": 60484,
+        "pid": 44972,
+        "address": "127.0.0.1"
+      },
+      {
+        "port": 17182,
+        "pid": 44972,
+        "address": "127.0.0.1"
+      },
+      {
+        "port": 17181,
+        "pid": 44972,
+        "address": "127.0.0.1"
+      },
+      {
+        "port": 5280,
+        "pid": 29124,
+        "address": "127.0.0.1"
+      },
+      {
+        "port": 5274,
+        "pid": 66828,
+        "address": "127.0.0.1"
+      },
+      {
+        "port": 4200,
+        "pid": 24028,
+        "address": "127.0.0.1"
+      }
+    ],
+    "archiveSha256": "a383fb9d1fd5cee510c7e44682423dd3a44e0c9a6fd4d9453d5f6827087046a0",
+    "allListenersLoopback": true,
+    "bundledProcesses": [
+      {
+        "pid": 24028,
+        "name": "MTGO Next.exe",
+        "relativeExecutable": "MTGO Next.exe"
+      },
+      {
+        "pid": 68104,
+        "name": "MTGO Next.exe",
+        "relativeExecutable": "MTGO Next.exe"
+      },
+      {
+        "pid": 60744,
+        "name": "MTGO Next.exe",
+        "relativeExecutable": "MTGO Next.exe"
+      },
+      {
+        "pid": 36852,
+        "name": "MtgoNext.Desktop.Runtime.exe",
+        "relativeExecutable": "resources\\runtime\\supervisor\\MtgoNext.Desktop.Runtime.exe"
+      },
+      {
+        "pid": 44972,
+        "name": "java.exe",
+        "relativeExecutable": "resources\\runtime\\java\\bin\\java.exe"
+      },
+      {
+        "pid": 29124,
+        "name": "java.exe",
+        "relativeExecutable": "resources\\runtime\\java\\bin\\java.exe"
+      },
+      {
+        "pid": 66828,
+        "name": "MtgoNext.Host.exe",
+        "relativeExecutable": "resources\\runtime\\backend\\MtgoNext.Host.exe"
+      },
+      {
+        "pid": 74600,
+        "name": "MTGO Next.exe",
+        "relativeExecutable": "MTGO Next.exe"
+      }
+    ]
+  },
+  "ordinaryDesktopReady": {
+    "at": "2026-12-05T04:50:14.955Z",
+    "archiveSha256": "a383fb9d1fd5cee510c7e44682423dd3a44e0c9a6fd4d9453d5f6827087046a0",
+    "status": "idle",
+    "playerMode": true,
+    "opponents": [
+      "computer"
+    ],
+    "savedDecks": 3,
+    "tracing": false,
+    "qaControls": false,
+    "gameCommandsSubmitted": 0,
+    "ordinaryProfile": true
+  },
+  "oneTimeWorkspaceLibraryPreservation": {
+    "savedLibraryCopied": true,
+    "credentialsCopied": false,
+    "sha256": "c62335c519d6cf73ebe2dcb83ba53eda836e82873ffe84a665767f42e2f8e1e4",
+    "sourcePreserved": true,
+    "editorDraftCopied": false
+  }
+}

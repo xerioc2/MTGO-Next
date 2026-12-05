@@ -1,5 +1,7 @@
 # Desktop security boundary design
 
+The owner has authorized and prioritized an initial portable Windows alpha. [Desktop delivery](DesktopDelivery.md) now describes its implemented boundary, actual validation and remaining release-hardening limits. Electron main owns pairing/cookie bootstrap; grants do not enter the renderer URL. The historical M2.2 design below is retained as its baseline, not a statement that packaging is still deferred. Creation-time job assignment, signing, stronger local IPC/transport isolation and full redistribution review remain open; this local alpha is not a public release.
+
 M2.2 defines a boundary for a future desktop host. **No desktop application, installer or packaging work is introduced.** Browser development remains supported through explicit local pairing, and Angular DOM/.NET/XMage remain separate layers.
 
 ## Principals and capabilities

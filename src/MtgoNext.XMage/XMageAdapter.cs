@@ -8,7 +8,7 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IDisposable
+public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, IDisposable
 {
     public void Trace(string stage,GameSnapshot state,string status,string? commandId=null){if(trace?.Enabled==true&&state.Engine is { } e)trace.Write(new(DateTimeOffset.UtcNow,stage,e.SessionId,state.GameId,e.PlayerId,e.Decision?.Id,state.Sequence,commandId,status,state.Actions.Length));}
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -17,6 +17,13 @@ public sealed class XMageAdapter(HttpClient client, Func<BridgeCredentials> cred
     private readonly object gate = new();
     private readonly HashSet<string> retiredSessions = [];
     private readonly HashSet<string> issuedMatchStarts = [];
+    public async Task<EngineCapabilities> ReadCapabilitiesAsync(CancellationToken ct){
+        var credential=credentials();using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        using var request=Request(HttpMethod.Get,"capabilities",credential);using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
+        var result=await response.Content.ReadFromJsonAsync<EngineCapabilities>(Json,timeout.Token)??throw new InvalidDataException("Missing engine capabilities");
+        if(result.ProtocolVersion!=1||result.SessionId!=credential.SessionId||result.Callbacks.IsDefault||result.CallbackCount!=result.Callbacks.Length||result.Formats.IsDefault||result.GameTypes.IsDefault||result.Tournaments.IsDefault)throw new InvalidDataException("Invalid engine capabilities");
+        return result;
+    }
     public async Task<EngineRecoveryResult> RequestRecoveryAsync(EngineRecoveryRequest recovery,CancellationToken ct){
         var credential=credentials();if(recovery.Id==Guid.Empty||recovery.ProtocolVersion!=1||recovery.SessionId!=credential.SessionId)return new(false,"Invalid recovery session");
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));using var request=Request(HttpMethod.Post,"recover",credential);request.Content=JsonContent.Create(recovery,options:Json);

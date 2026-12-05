@@ -1,0 +1,993 @@
+{
+  "protocolVersion": 1,
+  "playerMode": true,
+  "callbackCount": 43,
+  "callbacks": [
+    {
+      "method": "CHATMESSAGE",
+      "nativeType": "MESSAGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Only the owned game chat channel and GAME messages reach the bounded log."
+    },
+    {
+      "method": "SHOW_USERMESSAGE",
+      "nativeType": "MESSAGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Join Table / Submit deck validation notices only; other notices are not a complete notification system."
+    },
+    {
+      "method": "SERVER_MESSAGE",
+      "nativeType": "MESSAGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Server-wide announcements have no client workflow."
+    },
+    {
+      "method": "JOINED_TABLE",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Table creation/join uses verified session return values; no lobby/table browser."
+    },
+    {
+      "method": "START_TOURNAMENT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No tournament setup or navigation."
+    },
+    {
+      "method": "TOURNAMENT_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No tournament model; upstream client marks this unused."
+    },
+    {
+      "method": "TOURNAMENT_UPDATE",
+      "nativeType": "UPDATE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": true,
+      "contractAnalysis": "No tournament model; upstream client marks this unused."
+    },
+    {
+      "method": "TOURNAMENT_OVER",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No tournament completion workflow; upstream client marks this unused."
+    },
+    {
+      "method": "START_DRAFT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No draft entry workflow."
+    },
+    {
+      "method": "SIDEBOARD",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Constructed pool-conserving editor and submitDeck; limited construction flag pauses."
+    },
+    {
+      "method": "CONSTRUCT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No limited pool construction workflow."
+    },
+    {
+      "method": "DRAFT_OVER",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No draft completion workflow."
+    },
+    {
+      "method": "DRAFT_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No pack projection."
+    },
+    {
+      "method": "DRAFT_PICK",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No authoritative pick UI/response contract implemented."
+    },
+    {
+      "method": "DRAFT_UPDATE",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No pack/pick lifecycle."
+    },
+    {
+      "method": "SHOW_TOURNAMENT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No tournament viewer."
+    },
+    {
+      "method": "WATCHGAME",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No spectator authorization/projection workflow."
+    },
+    {
+      "method": "VIEW_LIMITED_DECK",
+      "nativeType": "MESSAGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No limited-deck viewing workflow."
+    },
+    {
+      "method": "VIEW_SIDEBOARD",
+      "nativeType": "MESSAGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No separate native sideboard-view dialog; constructed editor uses SIDEBOARD."
+    },
+    {
+      "method": "USER_REQUEST_DIALOG",
+      "nativeType": "DIALOG",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No request/approval workflow; unhandled native dialogs explicitly pause in the generalized registry."
+    },
+    {
+      "method": "GAME_REDRAW_GUI",
+      "nativeType": "CLIENT_SIDE_EVENT",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": true,
+      "contractAnalysis": "Native desktop-only event; Angular renders immutable snapshots independently."
+    },
+    {
+      "method": "START_GAME",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Verifies owned table/player, joins game/chat and preserves a newer restored same-game query."
+    },
+    {
+      "method": "GAME_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Player-specific GameView whitelist; hidden opponent identities excluded."
+    },
+    {
+      "method": "GAME_UPDATE_AND_INFORM",
+      "nativeType": "UPDATE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": true,
+      "contractAnalysis": "Player-specific view and bounded sanitized public game feedback."
+    },
+    {
+      "method": "GAME_INFORM_PERSONAL",
+      "nativeType": "MESSAGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Candidate view can update; personal notification content has no complete dedicated handler."
+    },
+    {
+      "method": "GAME_ERROR",
+      "nativeType": "MESSAGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Clears controls and reports unsupported/error; raw engine objects are never exposed."
+    },
+    {
+      "method": "GAME_UPDATE",
+      "nativeType": "UPDATE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": true,
+      "contractAnalysis": "Full immutable player-specific projection; monotonic view/revision filtering."
+    },
+    {
+      "method": "GAME_TARGET",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Engine-supplied targets, options/card lists and explicit optional/finish/remove controls; UUID/boolean responses."
+    },
+    {
+      "method": "GAME_CHOOSE_ABILITY",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "AbilityPickerView choices become offered UUID responses."
+    },
+    {
+      "method": "GAME_CHOOSE_PILE",
+      "nativeType": "DIALOG",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Two native CardsView piles are not normalized; pauses instead of inventing a selection."
+    },
+    {
+      "method": "GAME_CHOOSE_CHOICE",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Bounded native string choices, including supported modal/multi-choice encodings."
+    },
+    {
+      "method": "GAME_ASK",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Native yes/no offered responses, including mulligan."
+    },
+    {
+      "method": "GAME_SELECT",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Native playable UUIDs and boolean finish/pass, plus native attacker/blocker lists; some category labels still depend on prompt wording."
+    },
+    {
+      "method": "GAME_PLAY_MANA",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Native playable objects, displayed native mana pool and explicit ManaType responses; no independent cost solver."
+    },
+    {
+      "method": "GAME_PLAY_XMANA",
+      "nativeType": "DIALOG",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Separate X-mana payment callback is not normalized; pauses. Supported amount callbacks do not establish X-mana completeness."
+    },
+    {
+      "method": "GAME_GET_AMOUNT",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Native scalar minimum/maximum; validated integer response."
+    },
+    {
+      "method": "GAME_GET_MULTI_AMOUNT",
+      "nativeType": "DIALOG",
+      "availability": "partial",
+      "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Native row/total bounds; validated exact string-vector response encoding."
+    },
+    {
+      "method": "GAME_OVER",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Native game result closes decisions; match lifecycle can proceed to sideboarding."
+    },
+    {
+      "method": "END_GAME_INFO",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "partial",
+      "reason": "Implemented for the validated two-player constructed workflow",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "Owned-table GameEndView provides authoritative wins/result; no fabricated outcomes."
+    },
+    {
+      "method": "REPLAY_GAME",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No replay workflow."
+    },
+    {
+      "method": "REPLAY_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No replay state lane."
+    },
+    {
+      "method": "REPLAY_UPDATE",
+      "nativeType": "UPDATE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": true,
+      "ignoreOutdated": true,
+      "contractAnalysis": "No replay view lane."
+    },
+    {
+      "method": "REPLAY_DONE",
+      "nativeType": "TABLE_CHANGE",
+      "availability": "unavailable",
+      "reason": "No player-facing handler; associated workflow is not offered",
+      "canComeInAnyOrder": false,
+      "ignoreOutdated": false,
+      "contractAnalysis": "No replay completion workflow."
+    }
+  ],
+  "formats": [
+    {
+      "name": "Block Constructed - Amonkhet",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Battle for Zendikar",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Innistrad",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Ixalan",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Kaladesh",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Kamigawa",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Khans of Tarkir",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Lorwyn",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Return to Ravnica",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Scars of Mirrodin",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Shadowmoor",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Shadows over Innistrad",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Shards of Alara",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Theros",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed - Zendikar",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Block Constructed Custom - Star Wars",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Australian Highlander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Canadian Highlander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Eternal",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - European Highlander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Extended",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Freeform",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Freeform Unlimited",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Frontier",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Historic",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Historical Type 2",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Legacy",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Modern",
+      "availability": "partial",
+      "reason": "Playable two-player matches; unsupported decisions pause explicitly"
+    },
+    {
+      "name": "Constructed - Modern - No Banned List",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Old School 93/94",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Old School 93/94 - Channel Fireball Rules",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Old School 93/94 - EC Rules",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Old School 93/94 - EudoGames Rules",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Old School 93/94 - Italian Rules",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Pauper",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Pioneer",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Premodern",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Standard",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Super Type 2",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Constructed - Vintage",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Limited",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Brawl",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Centurion Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Duel Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Freeform Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Freeform Unlimited Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - MTGO 1v1 Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Momir Basic",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Oathbreaker",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Penny Dreadful Commander",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    },
+    {
+      "name": "Variant Magic - Tiny Leaders",
+      "availability": "unavailable",
+      "reason": "Advertised by the engine; client setup and full workflow are not independently validated"
+    }
+  ],
+  "gameTypes": [
+    {
+      "name": "Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "partial"
+    },
+    {
+      "name": "Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Commander Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Commander Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Tiny Leaders Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Canadian Highlander Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Penny Dreadful Commander Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Freeform Commander Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Freeform Commander Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Freeform Unlimited Commander",
+      "minPlayers": 2,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Oathbreaker Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Oathbreaker Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Brawl Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Brawl Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Momir Basic Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Momir Basic Free For All",
+      "minPlayers": 3,
+      "maxPlayers": 10,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Custom Pillar of the Paruns Two Player Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "teams": 0,
+      "playersPerTeam": 0,
+      "availability": "unavailable"
+    }
+  ],
+  "tournaments": [
+    {
+      "name": "Constructed Elimination",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": false,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Constructed Swiss",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": false,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Elimination",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Elimination (Cube)",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Elimination (Random)",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Elimination (Reshuffled)",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Elimination (Rich Man)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Elimination (Rich Man Cube)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Swiss",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Swiss (Cube)",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Swiss (Random)",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Swiss (Reshuffled)",
+      "minPlayers": 4,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Swiss (Rich Man)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Booster Draft Swiss (Rich Man Cube)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": true,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Sealed Elimination",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Sealed Elimination (Cube)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Sealed Swiss",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Sealed Swiss (Cube)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Jumpstart Elimination",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Jumpstart Swiss",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    },
+    {
+      "name": "Jumpstart Elimination (Custom)",
+      "minPlayers": 2,
+      "maxPlayers": 16,
+      "draft": false,
+      "limited": true,
+      "availability": "unavailable"
+    }
+  ],
+  "draftCubes": [
+    "Cube From Deck (your custom cube)",
+    "MTGO Legacy Cube (2021 August)",
+    "MTGO Vintage Cube (2025 October)",
+    "Legendary Cube",
+    "Legendary Cube April 2016",
+    "Modern Cube 2017",
+    "MTGO Khans Expanded Cube",
+    "MTGO Cube March 2014",
+    "MTGA Cube 2020 April",
+    "SCG Con Cube 2018 December",
+    "The Peasant's Toolbox",
+    "www.mtgcube.com",
+    "The Pauper Cube (2025 May)",
+    "Ben's Cube",
+    "Cube Tutor 360 Pauper",
+    "Cube Tutor 720",
+    "Eric Klug's Pro Tour Cube",
+    "Guillaume Matignon's Jenny's/Johnny's Cube",
+    "Jim Davis's Cube",
+    "Jospeh Vasoli's Peasant Cube",
+    "Sam Black's No Search Cube",
+    "Timothee Simonot's Twisted Color Pie Cube",
+    "elmikkino's Mono Blue Cube"
+  ],
+  "sourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+  "distribution": "1.4.63-V2",
+  "distributionBuild": "2026-11-17 17:59",
+  "binaryGitRevisionVerified": false
+}

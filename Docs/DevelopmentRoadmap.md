@@ -1,5 +1,26 @@
 # Development roadmap
 
+## Current direction: playable desktop delivery
+
+The owner's priority change supersedes earlier infrastructure-first sequencing and historical restrictions that deferred packaging or broader engine workflows. Preserve M2.7.1's completed evidence and corrections. During early feature work use short targeted tests; another multi-hour soak requires a specific critical-defect reproduction need. AI performs implementation, installation validation and player-facing automation without owner technical work or claimed human playtesting.
+
+The next acceptance target is a local portable Windows distribution: extract, launch, import a supported real deck, and finish an actual engine-controlled match through Player Mode without .NET/Node/Java development tools. Keep the .NET API, Angular DOM UI, optional XMage adapter, mock mode, authentication/ownership/hidden-information boundaries and uncertain-action protections. Building a local artifact does not authorize public release or a push.
+
+| Priority | Player-facing outcome | Required evidence |
+| --- | --- | --- |
+| 1. Portable Windows application | Bundled desktop UI, self-contained backend, open-source Java runtime and pinned engine; startup, pairing, shutdown and failure handling | Launch the extracted artifact with developer tools removed from PATH; automate the actual desktop window; verify cleanup and isolated user data |
+| 2. Interactive Player Mode | The player chooses mulligans, spells, mana, targets, priority, combat and sideboarding | Short desktop flows using only engine-offered responses; QA automation isolated from normal application startup |
+| 3. General native decisions | Exhaustive callback/decision inventory and a generalized decision contract | A capability matrix linked to pinned native enums, bridge handlers, DTOs and actual UI; unsupported cases pause explicitly |
+| 4. Formats and multiplayer/limited | Constructed, multiplayer and limited setup/play workflows derived from native capabilities | Validate each format/workflow independently; show implemented, partial and unavailable states accurately |
+| 5. Cards, collection and decks | Browse actual card data, import supported lists, edit/select saved decks and play full matches | Player-facing import-to-match tests; preserve saved data and disclose catalog/ownership limits |
+| 6. Beta/release validation | Broader card/decision and installation coverage before optimization and endurance | Targeted regressions first; long endurance only at later readiness gates or for a critical reproduction |
+
+A fixture pass is evidence for that fixture. Feature completion requires availability and successful use in the distributed player application. The [capability matrix](XMageCapabilityMatrix.md) now tracks every native callback and advertised format/workflow, preventing unsupported entries being presented as playable.
+
+The first [portable local alpha](DesktopDelivery.md) has been built and tested through an extracted desktop EXE: supported deck import, manual player controls, actual native computer matches and authoritative match results, with no developer-tool PATH. This meets the initial launch/import/play slice; it does not complete the overall client. Generalized decisions are partial, catalog/import remains limited, and other constructed, multiplayer/commander, limited and tournament workflows remain unavailable. Continue broad feature work from this actual application, keeping short targeted desktop regressions and the existing security/recovery protections.
+
+## Preserved milestone history
+
 M2.7.1 passed its bounded local acceptance: a fresh uninterrupted 7,422.080-second run, 41 games/17 matches, 4,325 explicit submissions and all 21,503 native callbacks delivered. Native creation-to-SDK instrumentation reproduced cumulative serialization quota loss; the public serialization-manager correction keeps the same resource limits per message. All post-fix M2.7/M2.6/M2.4/M2.5 and native/browser/security/mock checks passed. Late restored startup preserves a fresh native query, and failed browser setup clears healthy readiness. Older individual failures cannot be retrospectively attributed without their missing filter metrics. See [investigation](M271NativeCallbackInvestigation.md), [root-cause evidence](M271RootCauseEvidence.md), [executed regressions](M271RegressionValidation.md) and [endurance/resource limits](M271EnduranceResults.md). Next recommended work is broader native decision/card coverage and longer resource validation; it was not begun. Retain Angular DOM, .NET, mock mode, local-only networking, explicit decisions and no uncertain-action replay. AI performed validation; no human usability test is claimed. M2.8, multiplayer deployment, packaging and a renderer rewrite remain outside this milestone.
 
 M2.7 is **partially complete**: bounded causal tracing and real delivery/mana/recovery regressions are implemented, but the fresh required run failed at 54.85 minutes and a separate short run captured an unforced native priority gap before bridge reception. The original mana cause is unresolved. Next: isolate query creation, server enqueue/send and SDK arrival in a separately pinned upstream diagnostic build, correct the demonstrated boundary, then run a genuinely new uninterrupted 120-minute measurement. Do not choose retries until one happens to pass. [Decision evidence](M27DecisionDelivery.md), [independent outcomes](M27EnduranceValidation.md) and [memory analysis](M27MemoryProfile.md) preserve the failures. The [owner human checklist](M27HumanPlaytest.md) is prepared but unperformed; extended play remains uncertified. Keep Angular DOM, .NET, explicit priority, mock workflows and local-only engine access. No unrelated catalog expansion, renderer migration or multiplayer deployment is part of this reliability follow-up.
@@ -26,7 +47,7 @@ M1.2 catalog/SQLite/multi-deck work began before the user's reprioritization to 
 | M5 | Complete client experience | Authorized leagues/tournaments/trades/chat, transaction safety, accessible settings and packaged lifecycle/upgrade tests |
 | M6 | Independent client feasibility | Official permission and documented engine/account/service interfaces; possible only if these become available |
 
-M0 uses a local browser host. Native packaging is intentionally deferred, not implicitly completed. M1/M2 can proceed independently of M3. No schedule or feasibility promise is made for M6.
+M0 originally used a local browser host and deferred packaging. The current direction above makes portable delivery the immediate priority; the historical milestone table does not override it. No schedule or feasibility promise is made for official MTGO integration.
 
 M1 increment implemented: 24 real card names with mock ownership, combined search/color/type filters, sorting, bounded paging, local single-deck persistence, editable names, main/sideboard management, text import/export and validation feedback. See ADR 0002. M1 remains open for virtualized large catalogs, a multi-deck library and browser accessibility/performance checks.
 

@@ -288,7 +288,7 @@
               (ngModelChange)="selectEngine($event)"
             >
               <option value="mock">Mock replay</option>
-              <option value="xmage">XMage local spike</option>
+              <option value="xmage">Player Mode - XMage</option>
             </select></label
           ><button (click)="synchronize()">↻ Full snapshot</button>
         </div>
@@ -296,6 +296,14 @@
       @if(engine()==='xmage'&&match()?.enabled){
         <section class="match-lifecycle" aria-label="Local match">
           <div class="match-status"><h2>Best of three · Modern</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
+          <details><summary (click)="loadCapabilities()">Formats and supported features</summary>
+            @if(engineCapabilities();as capabilities){
+              <p>The engine advertises these formats. Modern two-player play is available; unsupported decisions pause safely. Other workflows are shown honestly until validated in this client.</p>
+              <table><thead><tr><th>Format</th><th>Client availability</th></tr></thead><tbody>@for(format of capabilities.formats;track format.name){<tr><td>{{format.name}}</td><td>{{format.availability==='partial'?'Partially supported':'Unavailable'}}</td></tr>}</tbody></table>
+              <p>{{capabilities.callbackCount}} native callback types audited. Multiplayer setup, tournaments, draft and sealed construction remain unavailable in this build.</p>
+              <details><summary>Native decision coverage</summary><table><thead><tr><th>Callback</th><th>Coverage</th></tr></thead><tbody>@for(callback of capabilities.callbacks;track callback.method){<tr><td>{{callback.method}}</td><td>{{callback.availability==='partial'?'Supported subset':'Unavailable'}}</td></tr>}</tbody></table></details>
+            }@else{<p>Loading engine capabilities...</p>}
+          </details>
           @if(match()?.canRecover||recovering()){<p>An engine response is uncertain. Recovery requests fresh decisions; an unfinished cast may be cancelled.</p><button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">{{recovering()?'Recovering session…':'Recover session'}}</button>}
           @if(match()?.error){<p class="error" role="alert">{{match()?.error}}</p>}
           @if(match()?.recovery?.stage==='restored'){<p role="status">Session restored from the engine. Earlier controls are no longer valid. @if(match()?.recovery?.hadUncertainSubmission){An earlier submission had an uncertain outcome; use the current decision.}</p>}

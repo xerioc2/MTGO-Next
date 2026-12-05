@@ -77,6 +77,7 @@ describe("application interaction contract", () => {
     );
   });
   afterEach(() => {
+    delete window.mtgoDesktop;
     TestBed.resetTestingModule();
     vi.unstubAllGlobals();
   });
@@ -360,10 +361,12 @@ describe("application interaction contract", () => {
   });
   it('opens an authenticated idle lobby without inventing a battlefield',async()=>{
     const app=(await setup()).componentInstance;
+    const priorEvents=MockEvents.instances.length,retired=MockEvents.instances.at(-1)!;
     vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:404,json:async()=>({code:'game_not_started',error:'Waiting'})} as Response)
       .mockResolvedValueOnce({ok:true,json:async()=>({...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]})} as Response)
       .mockResolvedValueOnce({ok:true,json:async()=>({decks:[],activeId:null})} as Response);
     await app.selectEngine('xmage');expect(app.engine()).toBe('xmage');expect(app.state()).toBeNull();expect(app.matchAvailable()).toBe(true);expect(app.connected()).toBe(false);
+    expect(MockEvents.instances.length).toBe(priorEvents);retired.onerror?.();expect(app.connectionLabel()).toBe('XMage ready');
   });
   it('disables stale lobby readiness after a library fetch fails and retries only reads on synchronize',async()=>{
     const app=(await setup()).componentInstance,idle={...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]};
@@ -421,5 +424,33 @@ describe("application interaction contract", () => {
     const app=(await setup()).componentInstance,f=engineFrame(),m={...alphaMatch(),sessionId:f.engine!.sessionId,canRecover:true};app.engine.set('xmage');app.apply({...f,engine:{...f.engine!,match:m,decision:{...f.engine!.decision!,status:'unknown'}}});
     vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>({accepted:true,error:null})} as Response);const before=vi.mocked(fetch).mock.calls.length;await app.recoverSession();
     const calls=vi.mocked(fetch).mock.calls.slice(before);expect(calls.length).toBe(1);expect(calls[0][0]).toBe('/api/xmage/recover');expect(JSON.parse(calls[0][1]!.body as string).decisionId).toBe(f.engine!.decision!.id);expect(app.recovering()).toBe(true);expect(app.connected()).toBe(false);await app.recoverSession();expect(vi.mocked(fetch).mock.calls.length).toBe(before+1);
+  });
+  it('opens the packaged player lobby without submitting any player decisions',async()=>{
+    Object.defineProperty(window,'mtgoDesktop',{configurable:true,value:{playerMode:true,version:'alpha',repairSession:vi.fn()}});
+    const idle={...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]};
+    vi.mocked(fetch).mockImplementation(async input=>{
+      const url=String(input);return {ok:!url.endsWith('/xmage/state'),status:url.endsWith('/xmage/state')?404:200,json:async()=>
+        url.endsWith('/xmage/state')?{code:'game_not_started'}:url.endsWith('/xmage/match')?idle:url.endsWith('/decks')?{decks:[],activeId:null}:url.endsWith('/collection')?[]:url.endsWith('/deck')?{name:'Draft',entries:[]}:snapshot} as Response;
+    });
+    await TestBed.configureTestingModule({imports:[App]}).compileComponents();
+    const f=TestBed.createComponent(App);f.detectChanges();await f.whenStable();
+    await vi.waitFor(()=>expect(f.componentInstance.matchAvailable()).toBe(true));
+    expect(f.componentInstance.engine()).toBe('xmage');expect(f.componentInstance.tab()).toBe('Match');expect(f.componentInstance.state()).toBeNull();
+    expect(vi.mocked(fetch).mock.calls.every(call=>call[1]?.method!=='POST')).toBe(true);
+  });
+  it('repairs desktop pairing through its narrow shell interface without replaying gameplay',async()=>{
+    const app=(await setup()).componentInstance,repairSession=vi.fn(async()=>{});
+    Object.defineProperty(window,'mtgoDesktop',{configurable:true,value:{playerMode:true,version:'alpha',repairSession}});
+    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:401,json:async()=>({code:'authentication_expired'})} as Response);
+    await app.synchronize();expect(app.error()).toContain('Reconnect');expect(app.error()).not.toContain('Open-Client.ps1');
+    const before=vi.mocked(fetch).mock.calls.length;await app.synchronize();
+    expect(repairSession).toHaveBeenCalledOnce();expect(vi.mocked(fetch).mock.calls.length).toBe(before);
+  });
+  it('allows the format panel to close after its capabilities are loaded',async()=>{
+    const f=await setup(),app=f.componentInstance;app.tab.set('Match');app.engine.set('xmage');app.match.set(alphaMatch());
+    app.engineCapabilities.set({callbackCount:0,callbacks:[],formats:[],gameTypes:[],tournaments:[]});f.detectChanges();
+    const summary=Array.from(f.nativeElement.querySelectorAll('summary') as NodeListOf<HTMLElement>).find(node=>node.textContent==='Formats and supported features')!;
+    const click=new MouseEvent('click',{bubbles:true,cancelable:true});summary.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(false);
   });
 });

@@ -1,0 +1,37 @@
+// Curate public evidence; never read/copy credentials, cookies, grants or native recovery data.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {extractFile,listPackage} from '../../src/desktop/node_modules/@electron/asar/lib/asar.js';
+const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+const portable=read('.local/portable-current.json'),qaPointer=read('.local/desktop-qa-current.json'),qa=read(qaPointer.result);
+const lifecyclePointer=read('.local/desktop-lifecycle-current.json'),lifecycle=read(lifecyclePointer.result);
+assert.equal(qa.passed,true);assert.equal(lifecycle.passed,true);
+assert.equal(qa.archiveSha256,portable.sha256);assert.equal(lifecycle.archiveSha256,portable.sha256);
+const relative=file=>path.relative(process.cwd(),file).replaceAll('\\','/');
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+assert.equal(sha(fs.readFileSync(portable.archive)),portable.sha256);
+const asar=path.join(portable.directory,'resources','app.asar'),shellFiles=listPackage(asar).map(file=>file.replaceAll('\\','/')).sort();
+assert.deepEqual(shellFiles,['/main.cjs','/package.json','/preload.cjs','/startup.html']);
+const shellHashes={};for(const file of ['main.cjs','preload.cjs','startup.html']){const packaged=extractFile(asar,file),source=fs.readFileSync('src/desktop/'+file);assert.ok(packaged.equals(source),'Packaged shell differs from validated source: '+file);shellHashes[file]=sha(packaged);}
+const sourceFiles=['AGENTS.md','scripts/Build-Portable.ps1','scripts/Package-Desktop.mjs','src/MtgoNext.Desktop.Runtime/Program.cs','scripts/OwnedProcessJob.cs','src/MtgoNext.Host/Program.cs','src/MtgoNext.Host/ApplicationStorage.cs','src/MtgoNext.Application/Providers.cs','src/MtgoNext.XMage/XMageAdapter.cs','src/MtgoNext.Domain/EngineCapabilities.cs','src/frontend/app/app.ts','src/frontend/app/shell.html','src/frontend/angular.json','spikes/xmage/bridge/NativeDecisionRegistry.java','spikes/xmage/bridge/NativeCapabilities.java','spikes/xmage/bridge/HeadlessBridge.java','spikes/xmage/bridge/BoundedJavaSerializationManager.java'];
+const sources=Object.fromEntries(sourceFiles.map(file=>[file,sha(fs.readFileSync(file))]));
+const pin=read('src/desktop/runtime-pin.json'),native=read('spikes/xmage/native/pin.json');
+const report={
+ verifiedAt:new Date().toISOString(),scope:'Initial local portable Windows alpha; partial Modern workflow, not complete Magic/all-format certification',
+ artifact:{archive:relative(portable.archive),bytes:portable.bytes,sha256:portable.sha256,version:'0.3.0-alpha.1',platform:'win-x64',runtimeFiles:portable.runtimeFiles,published:false,signed:false,publicRedistributionReview:'Incomplete'},
+ runtimes:{electron:pin.electron,javaVersion:pin.javaVersion,javaArchiveSha256:pin.javaSha256,xmage:native.distribution,xmageBuild:native.distributionBuild,inspectedSourceRevision:native.sourceRevision,binaryGitRevisionVerified:false,pinnedJarCount:Object.keys(native.jars).length},
+ gameplay:{resultFile:relative(qaPointer.result),started:qa.started,finished:qa.finished,durationSeconds:(Date.parse(qa.finished)-Date.parse(qa.started))/1000,games:qa.games.length,decisions:qa.commands.length,gameplayAndMatchPosts:qa.posts,authoritativeResult:qa.result.result,categories:[...new Set(qa.commands.map(c=>c.category))].sort(),sideboards:qa.sideboards,playerHandBoundaryChecks:qa.hiddenInformationChecks,pageErrors:qa.errors,shell:qa.shell,renderer:qa.renderer,styles:qa.styles,import:{mainboard:qa.import.mainboard,sideboard:qa.import.sideboard,text:qa.import.text},screenshots:qa.screenshots.map(relative),driver:'spikes/xmage/desktop-player.mjs',automatedStrategyShipped:false,humanPlaytesting:false},
+ lifecycle:{resultFile:relative(lifecyclePointer.result),started:lifecycle.started,finished:lifecycle.finished,passed:lifecycle.passed,checks:lifecycle.checks,errors:lifecycle.errors,driver:'spikes/xmage/desktop-lifecycle.mjs'},
+ automatedChecks:{dotnet:{passed:80,failed:0},frontend:{passed:52,failed:0},angularProductionBuild:{passed:true,initialBytes:fs.readdirSync(path.join(portable.directory,'resources/runtime/frontend')).filter(file=>/\.(js|css)$/.test(file)).reduce((sum,file)=>sum+fs.statSync(path.join(portable.directory,'resources/runtime/frontend',file)).size,0)},selfContainedBackendPublish:true,selfContainedSupervisorPublish:true,electronPackaging:true,shellSyntaxCheck:true,native:{passedPrograms:10,programs:['ProjectionChecks','ProtocolChecks','NativeDecisionChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks']},exhaustiveInventory:{callbacks:43,deckValidators:52,gameTypes:17,tournamentTypes:21}},
+ correctedProductDefects:['Native config uses XML attributes','Keep Windows named-mutex ownership on synchronous entry thread','Handle an exited supervisor pipe during shutdown','Wait for bounded supervisor cleanup before normal desktop exit','Use CSP-compatible stylesheet loading','Explicitly allow authenticated capability GET route','Do not open a game-view stream for an idle pre-game lobby','Pause every unsupported native dialog','Allow the loaded capability panel to collapse instead of cancelling its summary click'],
+ validationLimits:['Two earlier desktop artifacts passed separate matches; their counts are not combined with the final run','Initial failed launch/release-build checks and lifecycle harness failures were retained separately','Lifecycle harness corrected Host normalization, diagnostics envelope access, removed versus retained revoked cookie semantics, a polling/repair race and implicit desktop navigation waits','Hidden lifecycle screenshot was omitted after functional assertions; actual gameplay screenshots are recorded','One earlier visible lifecycle window closed without a recorded launch failure; cause remains unproven','Not a clean Windows VM, signing/SmartScreen or all-Windows-version certification','Not all native cards, decisions, formats, multiplayer or limited workflows are implemented','Full third-party redistribution/corresponding-source obligations remain under review','Creation-time process containment and stronger local IPC/native transport isolation remain release hardening'],
+ preservation:{m271EvidenceChanged:false,boundedSerializationPolicy:'depth 128, references 200000, array 200000, bytes 16777216 per verified message; global policy retained',additionalMultiHourRuns:0,mockModeRetained:true,developmentSavedDataPreserved:true,officialMtgoConnections:false,proprietaryArtwork:false},
+ packagedShellFiles:shellFiles,packagedShellSha256:shellHashes,implementationSourceSha256:sources
+};
+for(const [file,key]of [['.local/desktop-process-paths.json','ordinaryRuntimeObservation'],['.local/desktop-normal-ready.json','ordinaryDesktopReady'],['.local/desktop-library-migration.json','oneTimeWorkspaceLibraryPreservation']])if(fs.existsSync(file)){
+ const proof=read(file);if(proof.archiveSha256)assert.equal(proof.archiveSha256,portable.sha256);report[key]=proof;
+}
+fs.writeFileSync('Docs/Validation/Desktop-Alpha-2026-12-04.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({passed:true,archiveSha256:portable.sha256,games:report.gameplay.games,decisions:report.gameplay.decisions,lifecycleChecks:lifecycle.checks.length,packagedShellMatchesSource:true}));

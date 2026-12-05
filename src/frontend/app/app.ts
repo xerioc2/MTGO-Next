@@ -23,6 +23,7 @@ import {
 } from "./models";
 import {GameCard} from './game-card';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
+import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
@@ -72,6 +73,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly notice = signal("");
   readonly connected = signal(false);
   readonly connectionFault=signal<ConnectionFault|null>(null);
+  readonly engineCapabilities=signal<{callbackCount:number;callbacks:{method:string;nativeType:string;availability:string;reason:string}[];formats:{name:string;availability:string;reason:string}[];gameTypes:{name:string;minPlayers:number;maxPlayers:number;availability:string}[];tournaments:{name:string;draft:boolean;limited:boolean;availability:string}[]}|null>(null);
+  async loadCapabilities(){if(this.engineCapabilities())return;try{this.engineCapabilities.set(await this.request('/xmage/capabilities'));}catch(e){this.fail(e);}}
   readonly connectionLabel=computed(()=>{
     const fault=this.connectionFault();if(fault)return faultLabels[fault];
     if(this.engine()==='xmage'){
@@ -174,7 +177,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       if (pairing) {
         history.replaceState(null, '', location.pathname + location.search);
         const response = await fetch('/api/auth/pair', {method:'POST',headers:{'Content-Type':'application/json','X-MTGO-Pairing':pairing},body:'{}'});
-        if (!response.ok) throw new LocalServiceError('pairing','Browser pairing failed or expired. Run scripts/Open-Client.ps1 again.');
+        if (!response.ok) throw new LocalServiceError('pairing','Browser pairing failed or expired. '+pairingHelp());
       }
       const [state, cards, deck] = await Promise.all([
         this.request<Snapshot>("/state"),
@@ -191,7 +194,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     } finally {
       this.initializing.set(false);
     }
-    if(localStorage.getItem('mtgo-game-source')==='xmage') {this.tab.set('Match');await this.selectEngine('xmage');}
+    if(localStorage.getItem('mtgo-game-source')==='xmage'||window.mtgoDesktop?.playerMode) {this.tab.set('Match');await this.selectEngine('xmage');}
   }
   private enginePath(path: string) {
     return (this.engine() === "xmage" ? "/xmage" : "") + path;
@@ -242,7 +245,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       catch(error){if(mode!=='xmage'||error instanceof LocalServiceError&&error.status!==404)throw error;lobby=await this.request<MatchInfo>('/xmage/match');if(!lobby.enabled)throw error;}
       if(state?.engine?.match?.enabled)lobby=state.engine.match;
       const previousSession=this.match()?.sessionId;if(previousSession&&lobby?.sessionId&&previousSession!==lobby.sessionId)this.retiredEngineSessions.add(previousSession);
-      this.events?.close();
+      this.events?.close();this.events=undefined;
       this.engine.set(mode);
       localStorage.setItem('mtgo-game-source',mode);
       this.state.set(null);
@@ -254,7 +257,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       this.connected.set(false);
       this.error.set("");
       this.connectionFault.set(null);
-      this.openEvents();
+      // An idle lobby has no GameView. Poll its authenticated lifecycle until a game starts.
+      if(mode==='mock'||state||!['idle','finished','failed'].includes(lobby?.status??''))this.openEvents();
     } catch (e) {
       this.connected.set(false);this.matchAvailable.set(false);
       this.fail(e);
@@ -415,6 +419,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     const size={width:Math.max(1,Math.round(bounds.width)),height:Math.max(1,Math.round(bounds.height))};if(JSON.stringify(size)!==JSON.stringify(this.relationSize()))this.relationSize.set(size);
   }
   async synchronize() {
+    if(window.mtgoDesktop&&['authentication','pairing'].includes(this.connectionFault()??'')){await window.mtgoDesktop.repairSession();return;}
     if(this.engine()==='xmage'&&!this.state()){await this.selectEngine('xmage');return;}
     try {
       const fresh=await this.request<Snapshot>(this.enginePath("/state"));
@@ -440,7 +445,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         if(info.recovery.stage==='restored'){await this.selectEngine('xmage');this.notice.set(info.recovery.hadUncertainSubmission?'Session restored. An earlier submission had an uncertain outcome; only the current engine decision is available.':'Session restored. Current engine state and decisions are ready.');}
         else this.notice.set(info.recovery.error??'Restoring the original match. Earlier controls are disabled.');
       }else this.notice.set('Engine bridge changed. Select XMage again to bind the new session.');return;
-    }if(info.revision>=previous!.revision){if(info.sideboardDecisionId&&info.sideboardDecisionId!==previous?.sideboardDecisionId)this.sideboardMain.set(Object.fromEntries(info.sideboard.map(r=>[r.id,r.main])));this.match.set(info);}this.matchAvailable.set(!['disconnected','unknown','restoring','recoveryFailed'].includes(info.status));}
+    }if(info.revision>=previous!.revision){if(info.sideboardDecisionId&&info.sideboardDecisionId!==previous?.sideboardDecisionId)this.sideboardMain.set(Object.fromEntries(info.sideboard.map(r=>[r.id,r.main])));this.match.set(info);}this.matchAvailable.set(!['disconnected','unknown','restoring','recoveryFailed'].includes(info.status));
+      if(!this.events&&['starting','playing','sideboarding'].includes(info.status))this.openEvents();}
     catch(e){this.connected.set(false);this.matchAvailable.set(false);this.fail(e);}finally{this.matchPolling=false;}
   }
   async recoverSession(){
@@ -470,6 +476,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         if(this.state()?.engine?.match?.startCommandId!==id){this.state.set(null);this.closeInspection();}
       }
       this.notice.set('Match request queued. Waiting for XMage; no automatic replay.');
+      if(operation==='start'&&!this.events)this.openEvents();
     }catch(e){this.connected.set(false);this.notice.set('Match request outcome uncertain. Refresh status; do not retry automatically.');this.fail(e);}
     finally{this.matchBusy.set(false);}
   }

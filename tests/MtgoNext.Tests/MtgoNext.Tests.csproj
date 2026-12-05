@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" /><PackageReference Include="xunit" Version="2.9.3" /><PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" /><ProjectReference Include="../../src/MtgoNext.Mock/MtgoNext.Mock.csproj" /></ItemGroup><ItemGroup><Content Include="../../fixtures/match.json" Link="match.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup><ItemGroup>
   <ProjectReference Include="..\..\src\MtgoNext.Data\MtgoNext.Data.csproj" />
   <ProjectReference Include="..\..\src\MtgoNext.XMage\MtgoNext.XMage.csproj" />
-</ItemGroup><ItemGroup><Compile Include="../../src/MtgoNext.Host/LocalAccess.cs" Link="LocalAccess.cs" /></ItemGroup></Project>
+</ItemGroup><ItemGroup><Compile Include="../../src/MtgoNext.Host/LocalAccess.cs" Link="LocalAccess.cs" /><Compile Include="../../src/MtgoNext.Host/ApplicationStorage.cs" Link="ApplicationStorage.cs" /></ItemGroup></Project>

@@ -1,0 +1,21 @@
+import java.util.*;
+import mage.interfaces.callback.*;
+import mage.remote.SessionImpl;
+
+/** Public native metadata only. Workflow availability never predicts legal game actions. */
+final class NativeCapabilities {
+    private static final Set<String> DECISIONS=NativeDecisionRegistry.SUPPORTED;
+    private static final Set<String> VIEWS=Set.of("START_GAME","GAME_INIT","GAME_UPDATE","GAME_UPDATE_AND_INFORM","GAME_OVER","END_GAME_INFO","SIDEBOARD","CHATMESSAGE","SHOW_USERMESSAGE");
+    static Map<String,Object> inspect(SessionImpl session,String generation){
+        List<Object> callbacks=new ArrayList<>();for(var method:ClientCallbackMethod.values()){
+            String name=method.name(),status=DECISIONS.contains(name)||VIEWS.contains(name)?"partial":"unavailable";
+            String reason=DECISIONS.contains(name)?"Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported":VIEWS.contains(name)?"Implemented for the validated two-player constructed workflow":"No player-facing handler; associated workflow is not offered";
+            callbacks.add(map("method",name,"nativeType",method.getType().name(),"availability",status,"reason",reason,"canComeInAnyOrder",method.getType().canComeInAnyOrder(),"ignoreOutdated",method.getType().mustIgnoreOnOutdated()));
+        }
+        var formats=Arrays.stream(session.getDeckTypes()).sorted().map(name->(Object)map("name",name,"availability",name.equals("Constructed - Modern")?"partial":"unavailable","reason",name.equals("Constructed - Modern")?"Playable two-player matches; unsupported decisions pause explicitly":"Advertised by the engine; client setup and full workflow are not independently validated")).toList();
+        var games=session.getGameTypes().stream().map(g->(Object)map("name",g.getName(),"minPlayers",g.getMinPlayers(),"maxPlayers",g.getMaxPlayers(),"teams",g.getNumTeams(),"playersPerTeam",g.getPlayersPerTeam(),"availability",g.getName().equals("Two Player Duel")?"partial":"unavailable")).toList();
+        var tournaments=session.getTournamentTypes().stream().map(t->(Object)map("name",t.getName(),"minPlayers",t.getMinPlayers(),"maxPlayers",t.getMaxPlayers(),"draft",t.isDraft(),"limited",t.isLimited(),"availability","unavailable")).toList();
+        return map("protocolVersion",1,"sessionId",generation,"playerMode","1".equals(System.getenv("MTGONEXT_PLAYER_MODE")),"callbackCount",callbacks.size(),"callbacks",callbacks,"formats",formats,"gameTypes",games,"tournaments",tournaments,"draftCubes",Arrays.asList(session.getDraftCubes()));
+    }
+    private static Map<String,Object> map(Object... pairs){Map<String,Object> m=new LinkedHashMap<>();for(int i=0;i<pairs.length;i+=2)m.put((String)pairs[i],pairs[i+1]);return m;}
+}

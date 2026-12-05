@@ -1,0 +1,9 @@
+{
+  "name": "mtgo-next-desktop",
+  "version": "0.3.0-alpha.1",
+  "description": "MTGO Next portable local Magic client",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": { "check": "node --check main.cjs" },
+  "devDependencies": { "electron": "45.6.1", "@electron/packager": "20.3.1" }
+}

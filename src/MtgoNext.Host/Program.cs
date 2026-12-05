@@ -6,27 +6,27 @@ using MtgoNext.Data;
 using MtgoNext.Host.Security;
 using MtgoNext.Application;
 var builder = WebApplication.CreateBuilder(args);
+var storage=new ApplicationStorage(builder.Environment.ContentRootPath,builder.Configuration["AppDataRoot"]);
 builder.WebHost.UseUrls("http://127.0.0.1:5274");
 builder.WebHost.ConfigureKestrel(options=>{options.Limits.MaxConcurrentConnections=64;options.Limits.MaxRequestBodySize=65536;options.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(10);options.Limits.KeepAliveTimeout=TimeSpan.FromSeconds(30);});
 builder.Logging.ClearProviders(); builder.Logging.AddJsonConsole();
 builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(new ReplayAdapter(Path.Combine(AppContext.BaseDirectory, "fixtures", "match.json"),
-    builder.Configuration["DeckPath"] ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "../../.local/deck.json"))));
+    builder.Configuration["DeckPath"] ?? storage.Resolve("deck.json")));
 builder.Services.AddSingleton<SnapshotBus>();
 builder.Services.AddSingleton(services=>{
-    var path=builder.Configuration["LibraryPath"]??Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/library.sqlite"));
+    var path=builder.Configuration["LibraryPath"]??storage.Resolve("library.sqlite");
     var store=new LocalStore(path);store.Seed(MockCatalog.Cards);
-    store.MigrateLegacy(builder.Configuration["DeckPath"]??Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/deck.json")));
+    store.MigrateLegacy(builder.Configuration["DeckPath"]??storage.Resolve("deck.json"));
     store.SeedPlayableDecks();store.SeedReliabilityDecks();return store;
 });
-var bridgeCredentialPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "../../.local/xmage-private/credentials.json"));
-var traceDirectory=string.IsNullOrWhiteSpace(builder.Configuration["DecisionTracePath"])?null:builder.Configuration["DecisionTracePath"];
-if(!string.IsNullOrEmpty(traceDirectory)){traceDirectory=Path.GetFullPath(traceDirectory);var local=Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local"))+Path.DirectorySeparatorChar;if(!traceDirectory.StartsWith(local,StringComparison.OrdinalIgnoreCase))throw new ArgumentException("Diagnostic trace must remain in the workspace .local directory.");}
+var bridgeCredentialPath=storage.Resolve("xmage-private/credentials.json");
+var traceDirectory=storage.Trace(builder.Configuration["DecisionTracePath"]);
 builder.Services.AddSingleton<IDecisionTrace>(new BoundedDecisionTrace(traceDirectory));
 builder.Services.AddSingleton(services=>new XMageAdapter(new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5280/"), Timeout = Timeout.InfiniteTimeSpan }, () => BridgeCredentials.Load(bridgeCredentialPath),services.GetRequiredService<IDecisionTrace>()));
 var app = builder.Build();
 using var access = new LocalAccess();
-var accessDirectory=Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath,"../../.local/app-private"));
+var accessDirectory=storage.Resolve("app-private");
 app.Lifetime.ApplicationStarted.Register(()=>access.Publish(accessDirectory));
 var streams=new SemaphoreSlim(8);
 app.Use(async (context, next) =>
@@ -115,6 +115,7 @@ app.MapPost("/api/decks/{id:guid}",(Guid id,LibraryDeck deck,LocalStore store)=>
     try{return Results.Ok(store.Save(deck));}catch(MtgoNext.Application.RevisionConflictException error){return Results.Conflict(new{error=error.Message});}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
 app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
+app.MapGet("/api/xmage/capabilities",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadCapabilitiesAsync(ct));
 app.MapPost("/api/xmage/sideboard",(MatchDecision decision,XMageAdapter adapter,CancellationToken ct)=>adapter.SubmitMatchDecisionAsync(decision,ct));
 app.MapPost("/api/xmage/recover",(EngineRecoveryRequest request,XMageAdapter adapter,CancellationToken ct)=>adapter.RequestRecoveryAsync(request,ct));
 app.MapGet("/api/xmage/diagnostics",async(XMageAdapter adapter,IDecisionTrace trace,CancellationToken ct)=>{

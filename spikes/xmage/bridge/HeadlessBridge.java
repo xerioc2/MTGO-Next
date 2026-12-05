@@ -196,9 +196,9 @@ public final class HeadlessBridge {
                 if(!harness && method.equals("GAME_UPDATE_AND_INFORM") && data instanceof GameClientMessage message)
                     log("ENGINE " + message.getMessage().replaceAll("<[^>]*>",""));
                 if(method.equals("GAME_INIT")) gameId=callback.getObjectId();
-                boolean decision=Set.of("GAME_SELECT","GAME_ASK","GAME_TARGET","GAME_PLAY_MANA","GAME_CHOOSE_ABILITY","GAME_CHOOSE_CHOICE","GAME_GET_AMOUNT","GAME_GET_MULTI_AMOUNT").contains(method);
+                boolean decision=NativeDecisionRegistry.supported(callback.getMethod());
                 if(TEST_CONTROL&&!harness&&missNextDecision&&decision){missNextDecision=false;trace("test.prompt_dropped","intentional",callback.getMessageId(),0);log("TEST one native decision delivery intentionally missed");return;}
-                boolean unsupported=Set.of("GAME_PLAY_XMANA","GAME_CHOOSE_PILE","SIDEBOARD","GAME_ERROR").contains(method);
+                boolean unsupported=NativeDecisionRegistry.mustPause(callback.getMethod());
                 if((decision||unsupported)&&!order.decision(callback.getMessageId())){if(!harness)trace("native.prompt_filtered","outdated",callback.getMessageId(),0);return;}
                 if(harness){
                     if(decision){
@@ -367,7 +367,10 @@ public final class HeadlessBridge {
                         if(!PLAYABLE||!MATCH.status.equals("sideboarding")){prompt=ending;ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;if(PLAYABLE&&!MATCH.status.equals("finished"))MATCH.state("gameOver");}
                     }
                     else if(unsupported){
-                        prompt="Unsupported engine decision: "+method;ALLOWED.clear();PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"unsupported",false);PROTOCOL.invalidate("unsupported");LABELS.clear();inFlight=false;log(prompt);
+                        prompt="Unsupported engine decision: "+method;ALLOWED.clear();
+                        if(gameId!=null&&playerId!=null)PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"unsupported",false);
+                        else if(PLAYABLE){MATCH.error=prompt;MATCH.state("unknown");}
+                        PROTOCOL.invalidate("unsupported");LABELS.clear();inFlight=false;log(prompt);
                     }
                     // Informational updates do not erase a pending decision. Every browser payload is a full projection.
                     if(view!=null)publish();
@@ -686,6 +689,8 @@ public final class HeadlessBridge {
         try{start();}catch(Exception error){System.err.println(RESTORE?"Native recovery failed; the original match was not reconstructed or replayed.":"Local bridge startup failed; inspect the owned runtime and capabilities.");System.exit(1);}
     }
     private static void start()throws Exception{
+        boolean playerMode="1".equals(System.getenv("MTGONEXT_PLAYER_MODE"));
+        if(playerMode&&(!PLAYABLE||TEST_CONTROL||DELAY_RESTORE_START))throw new IllegalStateException("Player Mode cannot start QA scenarios or fault controls");
         System.setProperty("java.awt.headless","true");
         // Upstream ping errors include native session credentials; retain only our sanitized lifecycle diagnostics.
         org.apache.log4j.Logger.getLogger(SessionImpl.class).setLevel(org.apache.log4j.Level.OFF);
@@ -700,7 +705,8 @@ public final class HeadlessBridge {
         UUID room=viewer.session.getMainRoomId();
         MATCH.roomId=room;
         MATCH.supportsModern=Arrays.asList(viewer.session.getDeckTypes()).contains("Constructed - Modern");
-        if(Arrays.asList(viewer.session.getPlayerTypes()).contains(mage.players.PlayerType.COMPUTER_MAD))MATCH.opponents=List.of("computer","practice");
+        if(Arrays.asList(viewer.session.getPlayerTypes()).contains(mage.players.PlayerType.COMPUTER_MAD))MATCH.opponents=playerMode?List.of("computer"):List.of("computer","practice");
+        else if(playerMode)MATCH.opponents=List.of();
         if(!PLAYABLE){
         MatchOptions options=new MatchOptions("MTGO Next isolated bridge spike","Two Player Duel",true);
         options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);
@@ -724,6 +730,7 @@ public final class HeadlessBridge {
         });
         context("/state",e->{String state=state();json(e,state==null?(PLAYABLE?404:503):200,state==null?(PLAYABLE?"{\"code\":\"game_not_started\",\"error\":\"No active game\"}":"{\"error\":\"Waiting for engine\"}"):state);});
         context("/diagnostics",e->{synchronized(HeadlessBridge.class){json(e,200,JSON.toJson(diagnostics()));}});
+        context("/capabilities",e->{if(!e.getRequestMethod().equals("GET")){json(e,405,"{}");return;}json(e,200,JSON.toJson(NativeCapabilities.inspect(viewer.session,PROTOCOL.sessionId)));});
         context("/test/miss-next-decision",e->{if(!TEST_CONTROL){json(e,404,"{}");return;}byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}synchronized(HeadlessBridge.class){missNextDecision=true;}json(e,200,"{\"armed\":true}");});
         context("/test/decision-fault",e->{
             if(!TEST_CONTROL){json(e,404,"{}");return;}

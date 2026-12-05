@@ -20,6 +20,28 @@ public sealed class XMageTransportTests
     private static HttpResponseMessage Response<T>(T value) => new(HttpStatusCode.OK) { Content = JsonContent.Create(value, options: Json) };
     private static XMageAdapter Adapter(Handler handler) => new(new HttpClient(handler) { BaseAddress = new("http://127.0.0.1:5280/") }, () => Credential);
 
+    [Fact] public async Task CapabilityReadUsesAuthenticatedTypedMetadataWithoutChangingGameplay()
+    {
+        var capabilities=new EngineCapabilities(1,Credential.SessionId,true,1,[new("GAME_ASK","DIALOG","partial","Engine offered boolean",false,false)],[new("Constructed - Modern","partial","Validated subset")],[],[],[]);
+        using var adapter=Adapter(new Handler((request,_)=>{
+            Assert.Equal("/capabilities",request.RequestUri!.AbsolutePath);Assert.Equal(HttpMethod.Get,request.Method);
+            Assert.Equal("Bearer",request.Headers.Authorization!.Scheme);Assert.Equal(Credential.Token,request.Headers.Authorization.Parameter);
+            return Task.FromResult(Response(capabilities));
+        }));
+        var actual=await adapter.ReadCapabilitiesAsync(default);Assert.True(actual.PlayerMode);Assert.Single(actual.Callbacks);
+        Assert.Throws<InvalidOperationException>(()=>adapter.Snapshot);
+    }
+    [Theory]
+    [InlineData(2,false,0)]
+    [InlineData(1,true,0)]
+    [InlineData(1,false,4)]
+    public async Task CapabilityReadRejectsWrongVersionGenerationOrInventoryCount(int version,bool foreign,int count)
+    {
+        var capabilities=new EngineCapabilities(version,foreign?Guid.NewGuid().ToString():Credential.SessionId,true,count,[],[],[],[],[]);
+        using var adapter=Adapter(new Handler((_,_)=>Task.FromResult(Response(capabilities))));
+        await Assert.ThrowsAsync<InvalidDataException>(()=>adapter.ReadCapabilitiesAsync(default));
+    }
+
     [Fact] public async Task LateReceiptDoesNotRegressCachedAuthoritativeState()
     {
         using var adapter = Adapter(new Handler((request, _) => Task.FromResult(request.Method == HttpMethod.Get

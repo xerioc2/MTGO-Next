@@ -1,0 +1,78 @@
+'use strict';
+const {app,BrowserWindow,Menu,dialog,ipcMain}=require('electron');
+const {spawn}=require('node:child_process');
+const http=require('node:http');const fs=require('node:fs');const fsp=require('node:fs/promises');const path=require('node:path');
+const ORIGIN='http://localhost:4200';let window,coordinator,proxy,quitting=false,ready=false,stopping=false,stopped=false;
+const arg=name=>process.argv.find(a=>a.startsWith(name+'='))?.slice(name.length+1);
+const qaRoot=arg('--qa-data-root');if(qaRoot&&!path.isAbsolute(qaRoot))throw Error('QA data directory must be absolute');
+if(qaRoot){fs.mkdirSync(qaRoot,{recursive:true});app.setPath('userData',qaRoot);}else app.setPath('userData',path.join(app.getPath('appData'),'MTGO Next'));
+const data=app.getPath('userData');const assets=app.isPackaged?path.join(process.resourcesPath,'runtime'):arg('--assets');
+function launchStatus(stage,message){try{fs.writeFileSync(path.join(data,'desktop-launch.json'),JSON.stringify({at:new Date().toISOString(),stage,...(message?{message}:{})})+'\n');}catch{}}
+if(!app.requestSingleInstanceLock()){app.quit();return;}
+app.on('second-instance',()=>{window?.show();window?.focus();});
+function within(base,file){const p=path.resolve(base,file);if(p!==base&&!p.startsWith(base+path.sep))throw Error('Invalid local asset path');return p;}
+async function startProxy(){
+ const root=path.resolve(assets,'frontend'),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+ proxy=http.createServer(async(req,res)=>{
+  if(!['localhost:4200','127.0.0.1:4200'].includes(req.headers.host)){res.writeHead(403).end();return;}
+  if(req.url.startsWith('/api/')){
+   const upstream=http.request({hostname:'127.0.0.1',port:5274,path:req.url,method:req.method,headers:{...req.headers,host:'localhost:4200'}},reply=>{res.writeHead(reply.statusCode,reply.headers);reply.pipe(res);reply.on('error',()=>res.destroy());});
+   upstream.on('error',()=>{if(res.headersSent)res.destroy();else res.writeHead(503,{'Content-Type':'application/json'}).end('{"code":"backend_unavailable","error":"The local application service is unavailable. Restart MTGO Next."}');});req.on('aborted',()=>upstream.destroy());res.on('close',()=>upstream.destroy());req.pipe(upstream);return;
+  }
+  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
+  try{
+   const url=new URL(req.url,ORIGIN);let file=within(root,'.'+decodeURIComponent(url.pathname));if(file===root)file=path.join(root,'index.html');
+   const bytes=await fsp.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:bytes);
+  }catch{res.writeHead(404).end();}
+ });await new Promise((resolve,reject)=>{proxy.once('error',reject);proxy.listen(4200,'127.0.0.1',resolve);});
+}
+async function apiRequest(route,body,headers={}){
+ const access=JSON.parse(await fsp.readFile(path.join(data,'app-private','access.json'),'utf8'));
+ return fetch('http://127.0.0.1:5274/api'+route,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+access.automationToken,...(body===undefined?{}:{'Content-Type':'application/json'}),...headers},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(6000)});
+}
+async function pairAndLoad(){
+ const r=await apiRequest('/auth/grant',{});if(!r.ok)throw Error('Local desktop pairing is unavailable. Restart MTGO Next.');const grant=await r.json();
+ const cookies=window.webContents.session.cookies,name='mtgonext.local';
+ const prior=(await cookies.get({url:ORIGIN+'/api/',name})).find(cookie=>cookie.path==='/api');
+ const paired=await apiRequest('/auth/pair',{}, {Origin:ORIGIN,'X-MTGO-Pairing':grant.pairingCode,...(prior&&/^[A-Za-z0-9_-]{43}$/.test(prior.value)?{Cookie:name+'='+prior.value}:{})});
+ const value=paired.headers.get('set-cookie')?.match(/^mtgonext\.local=([A-Za-z0-9_-]{43});/i)?.[1];
+ if(!paired.ok||!value)throw Error('Local desktop pairing failed. Restart MTGO Next.');
+ // Main owns the one-use grant and cookie bootstrap; neither appears in renderer URLs/IPC.
+ await cookies.set({url:ORIGIN+'/api/',name,value,path:'/api',httpOnly:true,secure:false,sameSite:'strict'});
+ await window.loadURL(ORIGIN+'/');
+}
+async function isPlaying(){try{const r=await apiRequest('/xmage/match');if(!r.ok)return true;return !['idle','finished','failed'].includes((await r.json()).status);}catch{return true;}}
+function launchRuntime(){return new Promise((resolve,reject)=>{
+ const exe=path.join(assets,'supervisor','MtgoNext.Desktop.Runtime.exe');coordinator=spawn(exe,['--assets',assets,'--data',data,'--parent',String(process.pid)],{cwd:assets,windowsHide:true,stdio:['pipe','pipe','pipe']});let pending='';const timer=setTimeout(()=>reject(Error('The local game engine did not finish starting. Restart MTGO Next.')),200000);
+ coordinator.stdout.on('data',buffer=>{pending+=buffer.toString('utf8');if(pending.length>65536){reject(Error('Invalid local service response'));return;}let end;while((end=pending.indexOf('\n'))>=0){const line=pending.slice(0,end);pending=pending.slice(end+1);try{const message=JSON.parse(line);if(message.type==='ready'){ready=true;clearTimeout(timer);resolve();}else if(message.type==='error'){clearTimeout(timer);if(!ready)reject(Error(message.message));else fatal(message.message);}}catch{reject(Error('Invalid local service response'));}}});
+ coordinator.stdin.on('error',()=>{});coordinator.stderr.on('data',()=>{});coordinator.on('error',()=>{clearTimeout(timer);reject(Error('The bundled application runtime could not start. Extract a fresh copy of MTGO Next.'));});coordinator.on('exit',()=>{clearTimeout(timer);if(!quitting){if(!ready)reject(Error('The local game services stopped during startup.'));else fatal('The local game services stopped. No game action was automatically replayed.');}});
+ });}
+function fatal(message){if(quitting)return;launchStatus('failed',message);dialog.showErrorBox('MTGO Next',message);app.quit();}
+app.whenReady().then(async()=>{
+ try{
+  if(!assets||!path.isAbsolute(assets))throw Error('Bundled application files are unavailable. Extract a fresh copy of MTGO Next.');
+  window=new BrowserWindow({title:'MTGO Next',width:1500,height:1000,minWidth:980,minHeight:700,backgroundColor:'#101613',webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,devTools:false}});
+  window.webContents.setWindowOpenHandler(()=>({action:'deny'}));window.webContents.on('will-attach-webview',e=>e.preventDefault());
+  window.webContents.on('will-navigate',(event,url)=>{if(!url.startsWith(ORIGIN+'/'))event.preventDefault();});
+  window.webContents.session.setPermissionRequestHandler((_,__,callback)=>callback(false));window.webContents.session.setPermissionCheckHandler(()=>false);
+  window.webContents.session.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(details,callback)=>callback({cancel:!details.url.startsWith(ORIGIN+'/')}));
+  await window.loadFile(path.join(__dirname,'startup.html'));
+  ipcMain.handle('desktop:reconnect',async event=>{if(event.sender!==window.webContents||event.senderFrame!==window.webContents.mainFrame||!event.senderFrame.url.startsWith(ORIGIN+'/'))throw Error('Invalid desktop sender');await pairAndLoad();});
+  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'MTGO Next',submenu:[{label:'Reconnect',click:()=>{if(ready)pairAndLoad().catch(e=>fatal(e.message));}},{type:'separator'},{role:'quit',label:'Exit'}]},{label:'View',submenu:[{role:'togglefullscreen'},{role:'resetzoom'},{role:'zoomin'},{role:'zoomout'}]}]));
+  window.on('close',event=>{if(quitting)return;event.preventDefault();void(async()=>{const active=ready&&await isPlaying();if(active){const result=await dialog.showMessageBox(window,{type:'question',buttons:['Keep playing','Exit and end local game'],defaultId:0,cancelId:0,title:'Leave this table?',message:'Closing MTGO Next stops your local engine. An active game cannot be resumed after the engine exits.'});if(result.response===0)return;}quitting=true;app.quit();})();});
+  launchStatus('starting');await startProxy();await launchRuntime();await pairAndLoad();launchStatus('ready');
+ }catch(error){fatal(error.code==='EADDRINUSE'?'Another local application is using port 4200. Close the other MTGO Next session before launching.':error.message);}
+});
+app.on('before-quit',event=>{
+ if(!quitting&&window){event.preventDefault();window.close();return;}
+ if(!stopped&&coordinator&&coordinator.exitCode===null){
+  event.preventDefault();if(stopping)return;stopping=true;proxy?.close();
+  const finish=()=>{if(stopped)return;stopped=true;clearTimeout(deadline);app.quit();};
+  const deadline=setTimeout(finish,10000);coordinator.once('exit',finish);
+  if(coordinator.stdin.writable&&!coordinator.stdin.destroyed)coordinator.stdin.end('stop\n');
+  return;
+ }
+ proxy?.close();
+});
+app.on('window-all-closed',()=>{quitting=true;app.quit();});
+module.exports={within};

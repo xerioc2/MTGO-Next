@@ -1,0 +1,183 @@
+# XMage native capability matrix
+
+The portable alpha exposes a supported subset of two-player Modern play. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata from the actual packaged client reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Each advertised format is classified independently; only Modern has a player setup path. Other rows are unavailable, not implicitly enabled by engine support.
+
+Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackMethod.java), [ClientCallbackType](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackType.java), [CallbackClientImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/mage/client/remote/CallbackClientImpl.java), [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java). Binary APIs were compiled against pinned 1.4.63-V2 / 2026-11-17 17:59; the distribution's Git SHA remains unknown. The separately inspected source revision is not misrepresented as a verified binary SHA.
+
+## Availability and evidence
+
+- **Implemented and desktop-validated flow:** extract/launch, select/import a supported deck, native computer opponent, opening hand/mulligan, land/creature/instant, mana, targets, manual priority, combat selections, temporary sideboard and authoritative full-match result. External QA clicks current UI controls; no player automation is shipped.
+- **Partial decision support:** eight generic native decision families have normalized DTOs and validated native responses. Existing modal/trigger/search/replacement/numeric fixtures cover additional variants but do not certify arbitrary cards through Player Mode. The current desktop scenario exercised question, priority, mana, target, amount, attackers, blockers and sideboard categories.
+- **Unavailable:** pile selection, the separate X-mana callback, user-request dialogs, multiplayer setup, commander setup, limited pack/pool/build flows, tournaments, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
+- **Catalog limitation:** import accepts recognized local catalog names/printings; it is not an arbitrary complete XMage card importer. The existing Collection/editor is a sample local inventory, not an official account collection. No comprehensive per-card certification exists; cards outside the import catalog are unavailable and supported names can still reach an unsupported decision variant.
+
+The complete public machine inventory is [stored beside this report](Validation/XMage-Capabilities-2026-12-04.json). A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
+
+## Callback-by-callback audit
+
+The registry classifies all native DIALOG methods using their native type. Eight have generic response decoders; the three remaining dialog methods pause. GAME_ERROR and unsupported SIDEBOARD paths also clear controls. Informational updates preserve pending decisions. Every reply remains bound to the current server/player/game/decision/revision; metadata is never treated as a legal action.
+
+| Native callback | Type | Availability | Contract and limitation |
+| --- | --- | --- | --- |
+| CHATMESSAGE | MESSAGE | partial | Only the owned game chat channel and GAME messages reach the bounded log. |
+| SHOW_USERMESSAGE | MESSAGE | partial | Join Table / Submit deck validation notices only; other notices are not a complete notification system. |
+| SERVER_MESSAGE | MESSAGE | unavailable | Server-wide announcements have no client workflow. |
+| JOINED_TABLE | TABLE_CHANGE | unavailable | Table creation/join uses verified session return values; no lobby/table browser. |
+| START_TOURNAMENT | TABLE_CHANGE | unavailable | No tournament setup or navigation. |
+| TOURNAMENT_INIT | TABLE_CHANGE | unavailable | No tournament model; upstream client marks this unused. |
+| TOURNAMENT_UPDATE | UPDATE | unavailable | No tournament model; upstream client marks this unused. |
+| TOURNAMENT_OVER | TABLE_CHANGE | unavailable | No tournament completion workflow; upstream client marks this unused. |
+| START_DRAFT | TABLE_CHANGE | unavailable | No draft entry workflow. |
+| SIDEBOARD | TABLE_CHANGE | partial | Constructed pool-conserving editor and submitDeck; limited construction flag pauses. |
+| CONSTRUCT | TABLE_CHANGE | unavailable | No limited pool construction workflow. |
+| DRAFT_OVER | TABLE_CHANGE | unavailable | No draft completion workflow. |
+| DRAFT_INIT | TABLE_CHANGE | unavailable | No pack projection. |
+| DRAFT_PICK | TABLE_CHANGE | unavailable | No authoritative pick UI/response contract implemented. |
+| DRAFT_UPDATE | TABLE_CHANGE | unavailable | No pack/pick lifecycle. |
+| SHOW_TOURNAMENT | TABLE_CHANGE | unavailable | No tournament viewer. |
+| WATCHGAME | TABLE_CHANGE | unavailable | No spectator authorization/projection workflow. |
+| VIEW_LIMITED_DECK | MESSAGE | unavailable | No limited-deck viewing workflow. |
+| VIEW_SIDEBOARD | MESSAGE | unavailable | No separate native sideboard-view dialog; constructed editor uses SIDEBOARD. |
+| USER_REQUEST_DIALOG | DIALOG | unavailable | No request/approval workflow; unhandled native dialogs explicitly pause in the generalized registry. |
+| GAME_REDRAW_GUI | CLIENT_SIDE_EVENT | unavailable | Native desktop-only event; Angular renders immutable snapshots independently. |
+| START_GAME | TABLE_CHANGE | partial | Verifies owned table/player, joins game/chat and preserves a newer restored same-game query. |
+| GAME_INIT | TABLE_CHANGE | partial | Player-specific GameView whitelist; hidden opponent identities excluded. |
+| GAME_UPDATE_AND_INFORM | UPDATE | partial | Player-specific view and bounded sanitized public game feedback. |
+| GAME_INFORM_PERSONAL | MESSAGE | unavailable | Candidate view can update; personal notification content has no complete dedicated handler. |
+| GAME_ERROR | MESSAGE | unavailable | Clears controls and reports unsupported/error; raw engine objects are never exposed. |
+| GAME_UPDATE | UPDATE | partial | Full immutable player-specific projection; monotonic view/revision filtering. |
+| GAME_TARGET | DIALOG | partial | Engine-supplied targets, options/card lists and explicit optional/finish/remove controls; UUID/boolean responses. |
+| GAME_CHOOSE_ABILITY | DIALOG | partial | AbilityPickerView choices become offered UUID responses. |
+| GAME_CHOOSE_PILE | DIALOG | unavailable | Two native CardsView piles are not normalized; pauses instead of inventing a selection. |
+| GAME_CHOOSE_CHOICE | DIALOG | partial | Bounded native string choices, including supported modal/multi-choice encodings. |
+| GAME_ASK | DIALOG | partial | Native yes/no offered responses, including mulligan. |
+| GAME_SELECT | DIALOG | partial | Native playable UUIDs and boolean finish/pass, plus native attacker/blocker lists; some category labels still depend on prompt wording. |
+| GAME_PLAY_MANA | DIALOG | partial | Native playable objects, displayed native mana pool and explicit ManaType responses; no independent cost solver. |
+| GAME_PLAY_XMANA | DIALOG | unavailable | Separate X-mana payment callback is not normalized; pauses. Supported amount callbacks do not establish X-mana completeness. |
+| GAME_GET_AMOUNT | DIALOG | partial | Native scalar minimum/maximum; validated integer response. |
+| GAME_GET_MULTI_AMOUNT | DIALOG | partial | Native row/total bounds; validated exact string-vector response encoding. |
+| GAME_OVER | TABLE_CHANGE | partial | Native game result closes decisions; match lifecycle can proceed to sideboarding. |
+| END_GAME_INFO | TABLE_CHANGE | partial | Owned-table GameEndView provides authoritative wins/result; no fabricated outcomes. |
+| REPLAY_GAME | TABLE_CHANGE | unavailable | No replay workflow. |
+| REPLAY_INIT | TABLE_CHANGE | unavailable | No replay state lane. |
+| REPLAY_UPDATE | UPDATE | unavailable | No replay view lane. |
+| REPLAY_DONE | TABLE_CHANGE | unavailable | No replay completion workflow. |
+
+## Every native deck validator
+
+Each unavailable row requires its own setup/deck-role workflow and player-facing validation. A shared constructed validator alone does not establish multiplayer, commanders, companions or limited support.
+
+| Native format | Client availability | Evidence / missing workflow |
+| --- | --- | --- |
+| Block Constructed - Amonkhet | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Battle for Zendikar | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Innistrad | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Ixalan | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Kaladesh | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Kamigawa | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Khans of Tarkir | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Lorwyn | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Return to Ravnica | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Scars of Mirrodin | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Shadowmoor | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Shadows over Innistrad | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Shards of Alara | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Theros | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed - Zendikar | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Block Constructed Custom - Star Wars | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Australian Highlander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Canadian Highlander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Eternal | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - European Highlander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Extended | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Freeform | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Freeform Unlimited | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Frontier | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Historic | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Historical Type 2 | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Legacy | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Modern | partial | Playable two-player matches; unsupported decisions pause explicitly |
+| Constructed - Modern - No Banned List | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Old School 93/94 | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Old School 93/94 - Channel Fireball Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Old School 93/94 - EC Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Old School 93/94 - EudoGames Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Old School 93/94 - Italian Rules | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Pauper | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Pioneer | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Premodern | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Standard | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Super Type 2 | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Constructed - Vintage | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Limited | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Brawl | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Centurion Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Duel Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Freeform Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Freeform Unlimited Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - MTGO 1v1 Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Momir Basic | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Oathbreaker | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Penny Dreadful Commander | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+| Variant Magic - Tiny Leaders | unavailable | Advertised by the engine; client setup and full workflow are not independently validated |
+
+## Every native game type
+
+The production battlefield remains Angular DOM and currently assumes two seats. Multi-seat layouts, turn ownership, teams/range/attack options and authorized perspectives need explicit implementation before those game types are offered.
+
+| Game type | Players | Teams / players per team | Client availability |
+| --- | --- | --- | --- |
+| Two Player Duel | 2-2 | 0 / 0 | partial |
+| Free For All | 3-10 | 0 / 0 | unavailable |
+| Commander Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Commander Free For All | 3-10 | 0 / 0 | unavailable |
+| Tiny Leaders Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Canadian Highlander Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Penny Dreadful Commander Free For All | 3-10 | 0 / 0 | unavailable |
+| Freeform Commander Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Freeform Commander Free For All | 3-10 | 0 / 0 | unavailable |
+| Freeform Unlimited Commander | 2-10 | 0 / 0 | unavailable |
+| Oathbreaker Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Oathbreaker Free For All | 3-10 | 0 / 0 | unavailable |
+| Brawl Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Brawl Free For All | 3-10 | 0 / 0 | unavailable |
+| Momir Basic Two Player Duel | 2-2 | 0 / 0 | unavailable |
+| Momir Basic Free For All | 3-10 | 0 / 0 | unavailable |
+| Custom Pillar of the Paruns Two Player Duel | 2-2 | 0 / 0 | unavailable |
+
+## Every native tournament type
+
+All are unavailable in the client. Limited requires pack/pick/pool projection, server-authorized choices, construction and transition to real games; constructed tournaments require registration, pairings and rounds. No synthetic picks/results or local Magic rules are proposed.
+
+| Tournament | Players | Draft | Limited | Client availability |
+| --- | --- | --- | --- | --- |
+| Constructed Elimination | 4-16 | false | false | unavailable |
+| Constructed Swiss | 4-16 | false | false | unavailable |
+| Booster Draft Elimination | 4-16 | true | true | unavailable |
+| Booster Draft Elimination (Cube) | 4-16 | true | true | unavailable |
+| Booster Draft Elimination (Random) | 4-16 | true | true | unavailable |
+| Booster Draft Elimination (Reshuffled) | 4-16 | true | true | unavailable |
+| Booster Draft Elimination (Rich Man) | 2-16 | true | true | unavailable |
+| Booster Draft Elimination (Rich Man Cube) | 2-16 | true | true | unavailable |
+| Booster Draft Swiss | 4-16 | true | true | unavailable |
+| Booster Draft Swiss (Cube) | 4-16 | true | true | unavailable |
+| Booster Draft Swiss (Random) | 4-16 | true | true | unavailable |
+| Booster Draft Swiss (Reshuffled) | 4-16 | true | true | unavailable |
+| Booster Draft Swiss (Rich Man) | 2-16 | true | true | unavailable |
+| Booster Draft Swiss (Rich Man Cube) | 2-16 | true | true | unavailable |
+| Sealed Elimination | 2-16 | false | true | unavailable |
+| Sealed Elimination (Cube) | 2-16 | false | true | unavailable |
+| Sealed Swiss | 2-16 | false | true | unavailable |
+| Sealed Swiss (Cube) | 2-16 | false | true | unavailable |
+| Jumpstart Elimination | 2-16 | false | true | unavailable |
+| Jumpstart Swiss | 2-16 | false | true | unavailable |
+| Jumpstart Elimination (Custom) | 2-16 | false | true | unavailable |
+
+Native cube names are preserved as public metadata in the JSON inventory; listing a cube does not enable a draft.
+
+## Generalized decision interface and next work
+
+Retain GameSnapshot / EngineDecision / GameAction / GameCommand, and IEngineCapabilityProvider. The adapter converts native callback payloads into bounded offered choices, object IDs, amounts, selection state and safe inspection candidates. The UI renders these generic controls and submits the exact offered values; it does not calculate legality. NativeDecisionRegistry is shared by the inventory and dispatcher, with an exhaustive enum/type regression.
+
+Next, normalize pile and X-mana payloads and replace remaining English-prompt category assumptions with verified native options where available. For each new schema, add shape/hidden-information/revision tests and an actual desktop flow using an ordinary supported deck. Then expose constructed-format selection and validate each validator independently, before enabling commander/multiplayer and limited/tournament workflows. Keep unsupported rows visible until each full user flow passes.

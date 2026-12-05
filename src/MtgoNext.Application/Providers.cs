@@ -8,6 +8,7 @@ public interface ICollectionProvider { ImmutableArray<CollectionCard> Collection
 public interface IDeckProvider { Deck ReadDeck(); Deck SaveDeck(Deck deck); }
 public interface ISessionProvider { SessionStatus Status { get; } }
 public interface IEngineRecoveryProvider { Task<EngineRecoveryResult> RequestRecoveryAsync(EngineRecoveryRequest request,CancellationToken cancellationToken); }
+public interface IEngineCapabilityProvider { Task<EngineCapabilities> ReadCapabilitiesAsync(CancellationToken cancellationToken); }
 // Optional local match lifecycle. Deck identity is resolved by the application before adapter submission.
 public interface IMatchLifecycleProvider
 {
