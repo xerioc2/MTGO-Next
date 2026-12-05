@@ -1,0 +1,199 @@
+{
+  "recordedAt": "2026-12-05T01:06:17.846Z",
+  "sourceCheckpoint": "d63a9e808886f3d122a9138d3e5f7a34a0214304",
+  "scope": "Focused validation completed before the separate required endurance run",
+  "backend": {
+    "command": "dotnet test --no-restore --verbosity minimal",
+    "passed": 74,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "command": "npm.cmd test -- --watch=false",
+    "passed": 49,
+    "failed": 0,
+    "testFiles": 4
+  },
+  "builds": {
+    "release": {
+      "passed": true,
+      "warnings": 0,
+      "errors": 0
+    },
+    "angular": {
+      "passed": true,
+      "initialKilobytes": 246.22,
+      "estimatedTransferKilobytes": 65.83,
+      "main": "main-DYMPABMM.js"
+    }
+  },
+  "java": {
+    "withServer": true,
+    "programs": [
+      "ProjectionChecks",
+      "ProtocolChecks",
+      "AmountChecks",
+      "SerializationChecks",
+      "FramePolicyChecks",
+      "MatchChecks",
+      "RecoveryChecks",
+      "SelectionChecks",
+      "TraceChecks",
+      "RemotingChecks",
+      "RestoreChecks",
+      "CrashRestoreChecks"
+    ],
+    "verifiedAt": "2026-12-05T00:35:13.2978463Z",
+    "passed": true
+  },
+  "nativeControlledFaultChecks": {
+    "passed": true,
+    "buildId": "1f05a1763f97b44ac612",
+    "at": "2026-12-05T00:43:46.7354216Z",
+    "historicalRootCauseProven": false,
+    "controlledFaults": true
+  },
+  "serializationConfiguration": {
+    "passed": true,
+    "missingJavaIoOpeningRejected": true,
+    "missingGlobalPolicyRejected": true,
+    "missingOpeningFailure": "Upstream input class initialization refuses inaccessible java.io cache method",
+    "at": "2026-12-05T00:49:36.9081958Z"
+  },
+  "readOnlyClassifier": {
+    "passed": 4,
+    "failed": 0
+  },
+  "mock": {
+    "passed": true,
+    "transitions": 12,
+    "checks": [
+      "shell/proxy",
+      "collection",
+      "isolated draft save",
+      "SSE snapshot",
+      "duplicate commands",
+      "hidden identities",
+      "foreign Origin rejected"
+    ]
+  },
+  "m24": {
+    "passed": true,
+    "fixtures": [
+      "first",
+      "first-double",
+      "combo",
+      "trample",
+      "prevent",
+      "targets",
+      "target-partial",
+      "target-all",
+      "repeat",
+      "revise",
+      "replace-exile",
+      "replace-library"
+    ]
+  },
+  "m25": {
+    "passed": true,
+    "modes": [
+      {
+        "mode": "three",
+        "finished": "2026-12-05T00:50:07.907Z",
+        "games": 3,
+        "uiSubmissions": 192,
+        "error": null
+      },
+      {
+        "mode": "sweep",
+        "finished": "2026-12-05T00:50:28.438Z",
+        "games": 2,
+        "uiSubmissions": 167,
+        "error": null
+      },
+      {
+        "mode": "computer",
+        "finished": "2026-12-05T00:51:09.015Z",
+        "games": 3,
+        "uiSubmissions": 344,
+        "error": null
+      },
+      {
+        "mode": "stress",
+        "finished": "2026-12-05T00:51:51.171Z",
+        "games": 2,
+        "uiSubmissions": 250,
+        "error": null
+      }
+    ]
+  },
+  "postfixPersistentClient": {
+    "captureAt": "2026-12-05T00:51:58.4861579Z",
+    "scope": "Last recorded counter snapshot from the persistent post-correction full-match client",
+    "sdkReceived": 6655,
+    "deserializationRejections": 0,
+    "diagnosticErrors": 0,
+    "diagnosticOmissions": 0
+  },
+  "browserHealth": {
+    "at": "2026-12-05T00:55:09.167Z",
+    "browser": "158.0.8127.89",
+    "passed": true,
+    "cases": [
+      {
+        "name": "failed_catalog_fetch",
+        "status": "● Backend unavailable",
+        "controlled": true
+      },
+      {
+        "name": "read_only_bootstrap_recovered",
+        "controlled": false
+      },
+      {
+        "name": "browser_offline_and_reconnect",
+        "controlled": true
+      },
+      {
+        "name": "typed_engine_unavailable",
+        "controlled": true
+      },
+      {
+        "name": "revoked_actual_browser_session",
+        "controlled": false
+      },
+      {
+        "name": "secure_repair",
+        "controlled": false
+      },
+      {
+        "name": "disconnected_session_projection",
+        "controlled": true,
+        "scope": "UI-only fault; no engine state fabricated as gameplay"
+      },
+      {
+        "name": "unpaired_browser",
+        "controlled": false
+      }
+    ],
+    "gameplayPosts": 0,
+    "pageErrors": [],
+    "manualOwnerTesting": false
+  },
+  "actualApiRestart": {
+    "verifiedAt": "2026-12-04T23:41:00.847Z",
+    "actualApiOutage": true,
+    "outageStatuses": [
+      "● XMage connected",
+      "● Synchronization required",
+      "● Backend unavailable"
+    ],
+    "missingAckNoRetry": true,
+    "oldCookieRejected": true,
+    "securelyRepaired": true,
+    "sameNativeGenerationAndGame": true,
+    "gameplayPostsAfterRestart": 0,
+    "manualOwnerTesting": false
+  },
+  "humanGameplayTesting": false,
+  "uninterrupted120MinuteResult": "Recorded separately; no duration or game counts from this file contribute to endurance acceptance"
+}

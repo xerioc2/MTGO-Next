@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-05T03:00:44.324Z",
+  "scope": "Post-run read-only audit of all important callback methods, including startup and sideboard; process-lifetime counters",
+  "passed": true,
+  "important": [
+    {
+      "method": "END_GAME_INFO",
+      "queued": 41,
+      "received": 41,
+      "gap": 0
+    },
+    {
+      "method": "GAME_ASK",
+      "queued": 41,
+      "received": 41,
+      "gap": 0
+    },
+    {
+      "method": "GAME_GET_MULTI_AMOUNT",
+      "queued": 4,
+      "received": 4,
+      "gap": 0
+    },
+    {
+      "method": "GAME_INIT",
+      "queued": 41,
+      "received": 41,
+      "gap": 0
+    },
+    {
+      "method": "GAME_OVER",
+      "queued": 41,
+      "received": 41,
+      "gap": 0
+    },
+    {
+      "method": "GAME_PLAY_MANA",
+      "queued": 561,
+      "received": 561,
+      "gap": 0
+    },
+    {
+      "method": "GAME_SELECT",
+      "queued": 3530,
+      "received": 3530,
+      "gap": 0
+    },
+    {
+      "method": "GAME_TARGET",
+      "queued": 165,
+      "received": 165,
+      "gap": 0
+    },
+    {
+      "method": "JOINED_TABLE",
+      "queued": 17,
+      "received": 17,
+      "gap": 0
+    },
+    {
+      "method": "SIDEBOARD",
+      "queued": 24,
+      "received": 24,
+      "gap": 0
+    },
+    {
+      "method": "START_GAME",
+      "queued": 41,
+      "received": 41,
+      "gap": 0
+    }
+  ],
+  "traceIntegrity": {
+    "metricErrors": 0,
+    "bridgeTraceErrors": 0,
+    "apiTraceErrors": 0,
+    "allBridgeTracingEnabled": true,
+    "allApiTracingEnabled": true,
+    "frontendTraceOverflows": 0
+  },
+  "native": {
+    "serverRuntime": "33e978f2-0ed1-4205-9351-8387f0c49305",
+    "clientRuntime": "28f75821-f601-474b-837b-9e39cac12a32",
+    "serverWritten": 264432,
+    "clientWritten": 129021,
+    "errors": 0,
+    "omitted": 0
+  }
+}

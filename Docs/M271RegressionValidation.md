@@ -1,6 +1,6 @@
 # M2.7.1 regression validation
 
-Status: validation in progress. This document records executed checks, not planned passes.
+Status: **focused regressions and the independent endurance acceptance checks passed**. This document records executed checks, not planned passes. Historical individual-run attribution and scope limits remain in the [causal report](M271RootCauseEvidence.md).
 
 | Check | Executed result |
 | --- | --- |
@@ -23,7 +23,31 @@ Status: validation in progress. This document records executed checks, not plann
 | Mock smoke | Passed shell/proxy, 24-card collection, isolated draft save, SSE, twelve replay transitions, duplicate commands, hidden identities and rejected foreign origin. |
 | Message-boundary filter correction | Identical encoded callbacks: original reader loses synthetic dialog 168, corrected reader delivers all 220. Original and corrected readers both reject identical oversized array/depth/reference/byte fixtures; unregistered streams fail closed. |
 | Invalid serialization launch configuration | Missing `java.io` cache access is rejected during upstream input-class initialization; missing global policy is rejected by the manager. The initial negative-test harness expected an `IOException`, but the installed upstream class fails earlier with `InaccessibleObjectException`; the final check asserts that actual fail-closed boundary. |
+| Fresh uninterrupted endurance | Passed 7,422.080 seconds, 41 games/17 matches and 4,325 explicit UI submissions/POSTs. Zero failures, rejections, unsupported prompts, native delivery errors, diagnostic loss, reloads or gameplay replay. |
+| Independent delivery/cohort audit | All 21,503 callbacks constructed/queued/removed/handed off/received/dispatched/entered bridge. Zero gaps across all eleven important methods, including startup/sideboard. All 286 artifact/source hashes, service identities and public generation unchanged. Final match finished, connected state, completed decision, zero actions and zero native human/mana waits. |
+| Normal service restoration | Secure-paired Chrome read-only verification passed three saved starter decks, initial mock snapshot, healthy idle native lobby and disabled Java/.NET/browser detailed tracing; zero gameplay POSTs. Test controls are off. |
 
 The first resumed mana check passed mixed mana, X, hybrid, cancellation and browser SSE recovery, then exposed the restoration ordering defect above. The evidence was preserved and the supported bridge correction was tested; the failed attempt is not relabeled a pass. A separate native-check run initially exited before its asynchronous trace writer had drained. The check now waits on actual written/counter totals within a five-second bound and passes without arbitrary sleep or omitted evidence.
 
-The controlled native SDK test proves only the injected failure mechanism. No game result, callback count or short-run duration satisfies the separate uninterrupted 120-minute requirement. Final browser, gameplay, recovery, mock, build and endurance results will be recorded before completion.
+The controlled native SDK test proves only the injected failure mechanism. No game result, callback count or short-run duration satisfies the separate uninterrupted 120-minute requirement. The [sanitized focused-validation record](Validation/XMage-M271-Regressions-2026-12-04.json) preserves final builds, counts, actual API restart, eight Chrome health cases and the post-fix persistent-client results. Endurance is recorded separately.
+
+## Repeatable checks
+
+Use isolated application storage and the documented local API/production-client startup. Do not run multiple native suites against the same ports concurrently. These are the executed check entry points:
+
+```powershell
+dotnet test --no-restore --verbosity minimal
+dotnet build -c Release --no-restore --verbosity minimal
+Push-Location src/frontend
+npm.cmd test -- --watch=false
+npm.cmd run build
+Pop-Location
+node spikes/xmage/native/prepare.mjs
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-NativeDiagnostics.ps1
+node --test spikes/xmage/native/analyze-delivery.test.mjs
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-M27.ps1 -NativeDiagnostics
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-M24.ps1 -NativeDiagnostics
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-M25.ps1 -NativeDiagnostics
+```
+
+The M2.7 entry point includes M2.6 without its older soak. Java's twelve programs run with an owned server through that suite. M2.4/M2.5 were also executed with an explicitly borrowed server owned by the test parent. On a fresh idle native lobby, `node spikes/xmage/m271-browser-health.mjs --all` verifies the final production health matrix without gameplay POSTs. On a fresh isolated mock replay, `node scripts/smoke.mjs` exercises twelve transitions and saves only the selected test draft. [Endurance instructions and outcome](M271EnduranceResults.md) retain the independent 7,200-second threshold.

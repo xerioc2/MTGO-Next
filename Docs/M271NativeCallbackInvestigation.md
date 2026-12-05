@@ -1,6 +1,6 @@
 # M2.7.1 native callback investigation
 
-Status: native creation/delivery instrumentation and a live deserialization-loss diagnosis are established; post-fix validation is in progress. **No M2.7.1 completion or 120-minute pass is claimed.** The starting application checkpoint is `29f0a0343c06ab5af006ed10de378c4c990f39f6`.
+Status: **M2.7.1 acceptance evidence is complete for the reproduced callback-loss mechanism**. The fresh uninterrupted run completed 7,422.080 seconds, 41 games, 17 matches and 4,325 explicit submissions. All 21,503 callbacks crossed the native delivery path, with zero losses, rejections or diagnostic omissions/errors. Attribution of the older individual failures remains limited. See [independent results](M271EnduranceResults.md). The starting application checkpoint is `29f0a0343c06ab5af006ed10de378c4c990f39f6`; the measured source checkpoint is `d63a9e8`.
 
 ## Actual runtime and source provenance
 
@@ -23,6 +23,8 @@ Pristine recompilation and offline bytecode inspection confirm the relevant queu
 | Headless `Peer` | Uses `MageClient`, without Swing. A probe now runs before the existing peer serialization lock, followed by existing duplicate/view/decision filters and normalized immutable snapshots. |
 
 Primary upstream sources: [callback methods](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackMethod.java), [types](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackType.java), [queue](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbacksQueue.java), [server session](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Server/src/main/java/mage/server/Session.java), [SDK session](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java).
+
+The actual type flags are `UPDATE(true,true)`, `MESSAGE(true,false)`, `CLIENT_SIDE_EVENT(true,true)` and `DIALOG`/`TABLE_CHANGE(false,false)`, where the pair means `canComeInAnyOrder`/`mustIgnoreOnOutdated`. Priority (`GAME_SELECT`), mana, target, question, ability, choice, pile and amount callbacks are `DIALOG`. `GAME_UPDATE` and `GAME_UPDATE_AND_INFORM` are `UPDATE`. This explains replaceable views without treating a missing dialog as normal coalescing. `GAME_CHOOSE_PILE` remains outside the implemented browser decision subset.
 
 ## Creation-to-continuation tracing
 

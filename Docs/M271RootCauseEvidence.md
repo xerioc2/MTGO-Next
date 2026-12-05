@@ -1,6 +1,6 @@
 # M2.7.1 root-cause evidence
 
-Status: **a real callback-loss mechanism is now established and corrected; post-fix validation is running**. A cumulative Java deserialization byte limit rejected a live remoting callback before SDK reception. Attribution of the original M2.6/M2.7 individual failures remains unproven because those runs did not record filter metrics. No queue-capacity or rules correction is claimed.
+Status: **a real callback-loss mechanism is established, corrected and validated by a fresh uninterrupted 123-minute-42-second run**. A cumulative Java deserialization byte limit rejected a live remoting callback before SDK reception. After correction, all 21,503 callbacks were queued, handed off, received and dispatched without rejection or loss. Attribution of the original M2.6/M2.7 individual failures remains unproven because those runs did not record filter metrics. No queue-capacity or rules correction is claimed.
 
 ## Preserved historical failures
 
@@ -30,7 +30,7 @@ The autonomous Chrome regression verifies `Backend unavailable` with the actiona
 
 The focused run preserved an actual mana-query timeline in `.local/xmage-evidence/m271-verified-timeline.json`: query `57e11924-3bae-42ae-a1a8-09fa052169a8`, game `9e1245ed-3d5e-4802-bbd0-b87b4d8c672a`, native callback 91. Observed stages include engine preparation/construction, server dispatch/assignment/construction, message ID/queue/send/handoff, SDK receipt/batch dispatch, bridge normalization, .NET reception/SSE, explicit response and HumanPlayer storage/wakeup. Browser presentation records are retained by the same focused run's separate public-decision journal.
 
-The later live filter reproduction below establishes a transport loss mechanism. Keep that observation, the verified browser defect and attribution of the individual historical failures as separate claims. Fresh endurance validation remains pending.
+The later live filter reproduction below establishes a transport loss mechanism. Keep that observation, the verified browser defect and attribution of the individual historical failures as separate claims. The fresh independently checked endurance run is recorded below and in the separate results report.
 
 ## Newly reproduced restoration defect and supported correction
 
@@ -85,4 +85,23 @@ The launcher flags remain **depth 128, references 200,000, arrays 200,000 and by
 
 The earlier pinned Swing callback source also explicitly handles startup after game data. That supports the separate restoration fix, not the filter diagnosis: [CallbackClientImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/mage/client/remote/CallbackClientImpl.java). Its saved research copy is ignored source, SHA-256 `f58efc0164f24b310dd6be3db987292578c548bd00f0bb2f1a7ca6d3055a1d59`.
 
-A new uninterrupted 120-minute run remains required after post-fix regressions. The observed filter failure is a demonstrated callback-loss cause; similarity does not retroactively prove that every older stall had this cause.
+The fresh required run passed after post-fix regressions: 7,422.080 continuous seconds, 41 games, 17 matches and 4,325 explicit submissions, with no failed/rejected submission, unsupported prompt, native delivery failure, diagnostic loss or recovery. The [endurance report](M271EnduranceResults.md) and [all-important-callback audit](Validation/XMage-M271-Audit-2026-12-04.json) retain the measured evidence. The observed filter failure is a demonstrated callback-loss cause; similarity does not retroactively prove that every older stall had this cause.
+
+## Complete path observed during the required run
+
+The [sanitized actual mana timeline](Validation/XMage-M271-DeliveryTimeline-2026-12-04.json) records required-run game `1c11fb53-a8e2-4a80-bbcc-fd4e8dedf192`, query `e08a2172-1f72-4c5e-80be-494652150026`, callback **637**, public ticket `0e0180db-68b0-459d-bdc1-888904950722` and submission `11a414c6-cd33-4155-b3ec-8e76dc494ce6`. It is a completed actual query, independent of whether the full run subsequently succeeds.
+
+| UTC, December 5 (December 4 Central) | Observed boundary |
+| --- | --- |
+| 00:59:49.1923473 | Human preparation, actual query construction, server dispatch and player assignment; separate monotonic timestamps retained. |
+| 00:59:49.1953437 | Callback constructed, ID 637 assigned, important queue depth 1, removed to depth 0, lock acquired and remoting handoff/return; session valid. |
+| 00:59:49.1963470 | Human wait opens; SDK receives and dispatches callback 637; bridge entry observed. |
+| 00:59:49.1993459 | Bridge normalizes the new public ticket at revision 878. |
+| 00:59:49.2015378 / .2019281 | .NET receives the snapshot and publishes SSE. |
+| 00:59:49.202 | Angular receives that revision/ticket. |
+| 00:59:50.726 | One explicit UI activation submits the ticket after the configured 1,500 ms pacing delay. |
+| 00:59:50.727 | Angular's lifecycle marker observes the matching committed DOM. |
+| 00:59:50.7318112 | Bridge begins the single native response; command ID matches the browser submission. |
+| 00:59:50.7328106 | HumanPlayer enters/stores the response and wakes with an answer; distinct native monotonic timestamps retained. |
+
+The Angular lifecycle marker can run on a later change-detection cycle, including after the click that observed an already-present button. It is not a first-paint latency measurement. The activation driver separately checks the current DOM generation/game/decision/revision and enabled native action before clicking once. The soak's independent animation-frame observer measures SSE-to-DOM latency. Cross-process monotonic clocks are not treated as one shared epoch, and RPC return alone is never a rules acknowledgment.

@@ -1,0 +1,285 @@
+{
+  "capturedAt": "2026-12-05T01:00:00.762Z",
+  "scope": "Actual required-run native mana query; no injected fault or gameplay intervention",
+  "publicGeneration": "10c54058-3a18-42bb-9e99-c6cae0c4c5b4",
+  "gameId": "1c11fb53-a8e2-4a80-bbcc-fd4e8dedf192",
+  "playerId": "26960655-381c-4b8c-916e-df1bcbfc4fd9",
+  "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+  "callbackId": 637,
+  "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+  "commandId": "11a414c6-cd33-4155-b3ec-8e76dc494ce6",
+  "timeline": [
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.192347300Z",
+      "monotonicNs": 1164515439713800,
+      "stage": "engine.query_prepared",
+      "status": "prepared",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.192347300Z",
+      "monotonicNs": 1164515439744900,
+      "stage": "engine.query_created",
+      "status": "constructed",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.192347300Z",
+      "monotonicNs": 1164515439757200,
+      "stage": "server.query_dispatched",
+      "status": "received",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.192347300Z",
+      "monotonicNs": 1164515439796900,
+      "stage": "server.player_assigned",
+      "status": "assigned",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442828100,
+      "stage": "native.callback_constructed",
+      "status": "constructed",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "callbackId": 0,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442914300,
+      "stage": "native.callback_id_assigned",
+      "status": "assigned",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0,
+      "sessionValid": true,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442920400,
+      "stage": "native.queue_inserted",
+      "status": "important",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 1,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442925200,
+      "stage": "native.queue_removed",
+      "status": "important",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442929000,
+      "stage": "native.send_attempt",
+      "status": "attempt",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0,
+      "sessionValid": true,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442932100,
+      "stage": "native.lock_acquired",
+      "status": "acquired",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0,
+      "sessionValid": true,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515442948900,
+      "stage": "native.remoting_handoff",
+      "status": "handoff",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0,
+      "sessionValid": true,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.195343700Z",
+      "monotonicNs": 1164515443157400,
+      "stage": "native.remoting_return",
+      "status": "returned",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0,
+      "sessionValid": true,
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:49.196347Z",
+      "monotonicNs": 1164515443286200,
+      "stage": "engine.wait_open",
+      "status": "waiting",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "client",
+      "at": "2026-12-05T00:59:49.196347Z",
+      "monotonicNs": 1164515443524700,
+      "stage": "native.sdk_received",
+      "status": "received",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637
+    },
+    {
+      "source": "client",
+      "at": "2026-12-05T00:59:49.196347Z",
+      "monotonicNs": 1164515443577900,
+      "stage": "native.sdk_dispatch",
+      "status": "calling_client",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637,
+      "queueDepth": 0
+    },
+    {
+      "source": "client",
+      "at": "2026-12-05T00:59:49.196347Z",
+      "monotonicNs": 1164515443583500,
+      "stage": "bridge.callback_arrived",
+      "status": "observed",
+      "sessionRef": "cfcb4cfacbb4dd96e50d627d913c699a",
+      "callbackId": 637
+    },
+    {
+      "source": "bridge",
+      "at": "2026-12-05T00:59:49.199345900Z",
+      "monotonicNs": 1164515447021600,
+      "stage": "bridge.decision_normalized",
+      "status": "open",
+      "nativeCallbackId": 637,
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": "10b58e76-1869-4539-aca7-2473dec31a5c",
+      "revision": 878
+    },
+    {
+      "source": "api",
+      "at": "2026-12-05T00:59:49.2015378+00:00",
+      "monotonicTicks": 11645154484702,
+      "monotonicFrequency": 10000000,
+      "stage": "api.snapshot_received",
+      "status": "sse",
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": null,
+      "revision": 878
+    },
+    {
+      "source": "api",
+      "at": "2026-12-05T00:59:49.2019281+00:00",
+      "monotonicTicks": 11645154488604,
+      "monotonicFrequency": 10000000,
+      "stage": "api.sse_published",
+      "status": "written",
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": null,
+      "revision": 878
+    },
+    {
+      "source": "frontend",
+      "at": "2026-12-05T00:59:49.202Z",
+      "monotonicMs": 224241.20000004768,
+      "stage": "frontend.sse_received",
+      "status": "received",
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": null,
+      "revision": 878
+    },
+    {
+      "source": "frontend",
+      "at": "2026-12-05T00:59:50.726Z",
+      "monotonicMs": 225765.60000014305,
+      "stage": "frontend.player_submitted",
+      "status": "explicit",
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": "11a414c6-cd33-4155-b3ec-8e76dc494ce6",
+      "revision": 878
+    },
+    {
+      "source": "frontend",
+      "at": "2026-12-05T00:59:50.727Z",
+      "monotonicMs": 225766.5,
+      "stage": "frontend.ui_presented",
+      "status": "dom_committed",
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": null,
+      "revision": 878
+    },
+    {
+      "source": "bridge",
+      "at": "2026-12-05T00:59:50.731811200Z",
+      "monotonicNs": 1164516979632800,
+      "stage": "native.send_started",
+      "status": "unconfirmed",
+      "decisionId": "0e0180db-68b0-459d-bdc1-888904950722",
+      "commandId": "11a414c6-cd33-4155-b3ec-8e76dc494ce6",
+      "revision": 878
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:50.732810600Z",
+      "monotonicNs": 1164516980601100,
+      "stage": "engine.response_entered",
+      "status": "open",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:50.732810600Z",
+      "monotonicNs": 1164516980622100,
+      "stage": "engine.response_stored",
+      "status": "open",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    },
+    {
+      "source": "server",
+      "at": "2026-12-05T00:59:50.732810600Z",
+      "monotonicNs": 1164516980670400,
+      "stage": "engine.wait_woke",
+      "status": "answer",
+      "queryId": "e08a2172-1f72-4c5e-80be-494652150026",
+      "category": "mana"
+    }
+  ]
+}

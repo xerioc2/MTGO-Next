@@ -1,0 +1,3143 @@
+{
+  "recordedAt": "2026-12-05T03:01:31.361Z",
+  "sourceCheckpoint": "d63a9e808886f3d122a9138d3e5f7a34a0214304",
+  "nativeBuildId": "1f05a1763f97b44ac612",
+  "sourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+  "binaryGitRevisionVerified": false,
+  "directory": "C:/Users/xerio/mtgo2.0/.local/xmage-evidence/m271-soak/2026-12-05T00-56-04-587Z",
+  "continuousSeconds": 7422.08,
+  "endurancePassed": true,
+  "checks": {
+    "driverPassed": true,
+    "fullDuration": true,
+    "minimumCertifiedGames": true,
+    "completeMatches": true,
+    "certifiedGameIds": true,
+    "acceptedCommandRows": true,
+    "allCommandPostsAccounted": true,
+    "noUnknownReplay": true,
+    "noInjectedChurn": true,
+    "noDriverFailures": true,
+    "sameCohort": true,
+    "noNativeDiagnosticLoss": true,
+    "noNativeSendFailure": true,
+    "noSdkAbandonment": true,
+    "allBlockingCallbacksReceived": true,
+    "finalMatchFinished": true,
+    "finalAuthoritativeState": true,
+    "noDeserializationRejections": true,
+    "noNativeQueueDrops": true
+  },
+  "summary": {
+    "started": "2026-12-05T00:56:14.487Z",
+    "durationTargetSeconds": 7200,
+    "minimumGames": 20,
+    "delayMs": 1500,
+    "decks": [
+      "red"
+    ],
+    "opponent": "computer",
+    "games": 41,
+    "matches": [
+      {
+        "at": "2026-12-05T01:02:43.411Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "e8ca7079-f348-482d-9236-a15079456f24",
+          "1c11fb53-a8e2-4a80-bbcc-fd4e8dedf192"
+        ],
+        "games": 2,
+        "result": "next_p_220271 [0-2], XMage computer [2-0]",
+        "scores": [
+          {
+            "playerId": "26960655-381c-4b8c-916e-df1bcbfc4fd9",
+            "name": "next_p_220271",
+            "wins": 0
+          },
+          {
+            "playerId": "8e856fbc-c8f7-4ed9-a518-d10538320b5e",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:08:15.121Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "af0cfdee-ecd7-4ce5-91c3-94627e4d4b72",
+          "5bb42390-01bc-4ae5-a68e-f008198b2878"
+        ],
+        "games": 2,
+        "result": "next_p_220271 [0-2], XMage computer [2-0]",
+        "scores": [
+          {
+            "playerId": "d16a45b5-02cf-4fe5-90db-8cdeb256bd16",
+            "name": "next_p_220271",
+            "wins": 0
+          },
+          {
+            "playerId": "53c3b978-a80a-4c2d-a140-c722acc3b5d7",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:17:39.625Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "98afc285-4af0-409c-b0f3-3bdbeffc7135",
+          "1916479a-2802-4cd6-a793-462f777e48f9",
+          "749db512-0169-47df-aed3-10bf487106d1"
+        ],
+        "games": 3,
+        "result": "XMage computer [2-1], next_p_220271 [1-2]",
+        "scores": [
+          {
+            "playerId": "ad284e42-4ff4-4120-81b6-e5f0f5a92e79",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "5e121627-d464-41a8-8115-6c774a6152c3",
+            "name": "next_p_220271",
+            "wins": 1
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:23:30.293Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "f7430786-d095-4be5-8cea-710e8818e94b",
+          "7b666ccd-e9d5-458c-9e39-d5037e5d6720"
+        ],
+        "games": 2,
+        "result": "next_p_220271 [0-2], XMage computer [2-0]",
+        "scores": [
+          {
+            "playerId": "959bf596-2526-4e4e-8208-59cae2a9cdc0",
+            "name": "next_p_220271",
+            "wins": 0
+          },
+          {
+            "playerId": "0cbff389-01a1-4ed4-8154-b0d09d77f224",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:32:05.716Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "1a696f7e-306c-489c-b2f9-3656a7ce1e20",
+          "91615274-0e1d-46f2-bf17-47bbbf343859",
+          "962b708a-bb89-4700-a79e-1226833f9b51"
+        ],
+        "games": 3,
+        "result": "XMage computer [2-1], next_p_220271 [1-2]",
+        "scores": [
+          {
+            "playerId": "c7d0b5c2-7972-47e9-ac23-cdec0868be82",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "59bbda25-384f-4a58-92c9-c5ef37c76692",
+            "name": "next_p_220271",
+            "wins": 1
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:38:04.095Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "67512afb-b15a-4967-a819-9178f58d68cf",
+          "d918ddbd-9a32-47cf-b9f4-02a8bb3ac536"
+        ],
+        "games": 2,
+        "result": "XMage computer [2-0], next_p_220271 [0-2]",
+        "scores": [
+          {
+            "playerId": "b7aed4c5-4101-4282-abda-19b48f2ca22d",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "bc93daf1-9967-4b78-a7cd-687da55c12c2",
+            "name": "next_p_220271",
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:46:09.731Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "48be8a88-043c-4b50-a209-1521eb2063c9",
+          "93e1d8bf-61fa-493c-87b0-49a5ae93d2d7",
+          "95086665-6878-4645-a456-64a61f2a3b7e"
+        ],
+        "games": 3,
+        "result": "XMage computer [2-1], next_p_220271 [1-2]",
+        "scores": [
+          {
+            "playerId": "9a0e12a1-aeb6-4074-9d1c-3942173b61ec",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "a47ef5ad-559e-4c3c-bb47-b8029c6d5ce4",
+            "name": "next_p_220271",
+            "wins": 1
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T01:54:34.490Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "b2ff8aaa-52da-4141-b020-fa245d0bcba6",
+          "301ab85e-07ba-4068-8805-20ef1981ca92",
+          "a325ca77-7bcb-4705-bafa-19235268f6b2"
+        ],
+        "games": 3,
+        "result": "next_p_220271 [1-2], XMage computer [2-1]",
+        "scores": [
+          {
+            "playerId": "dda67ac7-03f7-4cca-b346-8d71ad9d4563",
+            "name": "next_p_220271",
+            "wins": 1
+          },
+          {
+            "playerId": "5fdaf5f0-0984-40dd-8923-e5ff0f489ac3",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:01:23.130Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "99f297c2-eb6f-465c-851f-dfcc8848b51b",
+          "43d86b28-4efd-4be7-9687-d3df20822b02"
+        ],
+        "games": 2,
+        "result": "next_p_220271 [2-0], XMage computer [0-2]",
+        "scores": [
+          {
+            "playerId": "10d2a135-9ced-4b7b-adfd-cc781f9e02cc",
+            "name": "next_p_220271",
+            "wins": 2
+          },
+          {
+            "playerId": "5bda2aac-c1df-49e7-8930-3b1a27cf79fe",
+            "name": "XMage computer",
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:07:51.385Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "7125098a-2de6-41df-996b-d4dfe687c3c3",
+          "2d075d28-c378-4b53-8458-1c57d86161f6"
+        ],
+        "games": 2,
+        "result": "XMage computer [2-0], next_p_220271 [0-2]",
+        "scores": [
+          {
+            "playerId": "7216ece6-8e44-4b28-9a4b-5936c10435a0",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "392c8488-cea4-402e-8f3c-44b561cbaf06",
+            "name": "next_p_220271",
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:17:01.515Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "5b874a50-2572-473a-aa77-641ed91cfed7",
+          "ba7cacb9-65ba-4900-8d70-7d42cdf8b768",
+          "89982001-6639-4e7f-a7aa-bb6dd4c17fa2"
+        ],
+        "games": 3,
+        "result": "XMage computer [1-2], next_p_220271 [2-1]",
+        "scores": [
+          {
+            "playerId": "28bd6072-d7d8-45ab-901b-fb6e1af0ecba",
+            "name": "XMage computer",
+            "wins": 1
+          },
+          {
+            "playerId": "2d9f1e09-2a31-4e1d-a861-5af0294103b5",
+            "name": "next_p_220271",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:23:07.591Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "f328075e-e863-49d9-a7f4-5851eab568e2",
+          "c9b3e3d2-02df-4a2d-896a-71e7573771b8"
+        ],
+        "games": 2,
+        "result": "XMage computer [0-2], next_p_220271 [2-0]",
+        "scores": [
+          {
+            "playerId": "30ebb16f-4ad7-4246-a3d8-97354a9d833a",
+            "name": "XMage computer",
+            "wins": 0
+          },
+          {
+            "playerId": "5ea1ba0e-137f-44e5-ae2f-fd716d7f3035",
+            "name": "next_p_220271",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:32:07.171Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "20652154-b5fb-4174-907b-c3b8cda97ab7",
+          "697196be-61f6-46a5-9f25-12d947704431",
+          "f782a7a2-96d1-4d09-8049-17cf3752147f"
+        ],
+        "games": 3,
+        "result": "next_p_220271 [1-2], XMage computer [2-1]",
+        "scores": [
+          {
+            "playerId": "4106e115-0271-448c-bf0c-90ffb6417697",
+            "name": "next_p_220271",
+            "wins": 1
+          },
+          {
+            "playerId": "f8b33df6-cd48-4ee0-9d07-53c3eda98b50",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:42:40.656Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "4910aec3-8b98-4c97-bb84-b0e821cf5d17",
+          "68ef6c6a-c1e7-4313-a277-921d9942313b",
+          "1c271bc5-4e17-4b17-8a83-832183ddce46"
+        ],
+        "games": 3,
+        "result": "XMage computer [1-2], next_p_220271 [2-1]",
+        "scores": [
+          {
+            "playerId": "9871c4be-6fcc-4ec9-96be-61b9808eb7b1",
+            "name": "XMage computer",
+            "wins": 1
+          },
+          {
+            "playerId": "5e915072-9ef7-48a4-aa0e-09078e734efd",
+            "name": "next_p_220271",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:48:24.773Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "c87c9dac-8bdd-4194-bd97-480095e182d8",
+          "a3e8830a-f7e1-4a68-8604-d9e7e93a765c"
+        ],
+        "games": 2,
+        "result": "XMage computer [2-0], next_p_220271 [0-2]",
+        "scores": [
+          {
+            "playerId": "e87e2cd2-0cea-429b-8796-3e3a3bba8279",
+            "name": "XMage computer",
+            "wins": 2
+          },
+          {
+            "playerId": "36c83a6f-f25e-47d2-81d2-3424abb138d7",
+            "name": "next_p_220271",
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:53:59.776Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "4ba16b02-cf89-49c9-be82-9d996c6b2b61",
+          "94c59d74-0d3c-4858-81cf-7251bbaf1fc9"
+        ],
+        "games": 2,
+        "result": "next_p_220271 [0-2], XMage computer [2-0]",
+        "scores": [
+          {
+            "playerId": "2fdf4f69-22db-46b1-8094-8d011f895fcd",
+            "name": "next_p_220271",
+            "wins": 0
+          },
+          {
+            "playerId": "f1e28fd8-1b92-45ff-9e90-f20b140ee36f",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      },
+      {
+        "at": "2026-12-05T02:59:56.466Z",
+        "deck": "Modern red starter",
+        "deckId": "8db3d9e5-981b-4f18-a13e-e6e4d061d0ee",
+        "revision": 1,
+        "gameIds": [
+          "a4d7d1a7-f549-4f21-8c2d-32186d16f3a6",
+          "e4030ea7-72a5-447c-b63f-5703af7b3e28"
+        ],
+        "games": 2,
+        "result": "next_p_220271 [0-2], XMage computer [2-0]",
+        "scores": [
+          {
+            "playerId": "dab4aad0-09f0-40f0-aa8c-8a211875de44",
+            "name": "next_p_220271",
+            "wins": 0
+          },
+          {
+            "playerId": "6cc06316-caa4-4b6f-9402-b0e424742027",
+            "name": "XMage computer",
+            "wins": 2
+          }
+        ]
+      }
+    ],
+    "acceptedDecisions": 4325,
+    "definiteRejections": 0,
+    "metrics": 778,
+    "pageErrors": [],
+    "unsupported": [],
+    "maxBattlefield": 18,
+    "maximumLog": 1001,
+    "refreshes": 0,
+    "offlineRecoveries": 0,
+    "automaticGameplayReplays": 0,
+    "environment": {
+      "browser": "158.0.8127.89",
+      "node": "v24.15.0",
+      "platform": "win32"
+    },
+    "label": "m271",
+    "churn": false,
+    "configuration": {
+      "duration": 7200,
+      "minimumGames": 20,
+      "pause": 1500,
+      "kinds": [
+        "red"
+      ],
+      "opponent": "computer",
+      "nativeShuffleSeed": null,
+      "seedAvailability": "No verified native seed contract; normal upstream shuffling",
+      "traceRoot": "C:\\Users\\xerio\\mtgo2.0\\.local\\xmage-evidence\\m271-required-trace-20261205T005337Z",
+      "inputMethod": "atomic_dom_activation"
+    },
+    "failures": 0,
+    "waitingForDecisionMs": 304664,
+    "transportErrors": 225,
+    "reconnects": 225,
+    "revisionGaps": 47,
+    "watchdog": null,
+    "deferredActivations": 8149,
+    "waitingForControlsMs": 554578,
+    "publicGeneration": "10c54058-3a18-42bb-9e99-c6cae0c4c5b4",
+    "passed": true,
+    "gameplayCommandPosts": 4325,
+    "finished": "2026-12-05T02:59:56.567Z",
+    "elapsedSeconds": 7422.08
+  },
+  "nativeCounters": {
+    "scope": "Fresh native process lifetime, including bootstrap and terminal callbacks; not a filtered measurement-window estimate",
+    "nativeQueryEvents": 9793,
+    "humanQueryPreparations": 4301,
+    "responsesStored": 4301,
+    "responseWakeups": 4310,
+    "callbacksConstructed": 21503,
+    "callbacksQueued": 21503,
+    "callbacksRemoved": 21503,
+    "sendAttempts": 21503,
+    "handoffs": 21503,
+    "handoffReturns": 21503,
+    "callbackDrops": 0,
+    "viewSupersessions": 0,
+    "lockContentions": 0,
+    "sendFailures": 0,
+    "discardedCallbacks": 0,
+    "sdkReceived": 21503,
+    "sdkDispatched": 21503,
+    "sdkBatchExceptions": 0,
+    "sdkAbandoned": 0,
+    "bridgeEntries": 21503,
+    "decisions": {
+      "GAME_SELECT": {
+        "queued": 3530,
+        "received": 3530,
+        "gap": 0
+      },
+      "GAME_PLAY_MANA": {
+        "queued": 561,
+        "received": 561,
+        "gap": 0
+      },
+      "GAME_ASK": {
+        "queued": 41,
+        "received": 41,
+        "gap": 0
+      },
+      "GAME_TARGET": {
+        "queued": 165,
+        "received": 165,
+        "gap": 0
+      },
+      "GAME_CHOOSE_ABILITY": {
+        "queued": 0,
+        "received": 0,
+        "gap": 0
+      },
+      "GAME_CHOOSE_CHOICE": {
+        "queued": 0,
+        "received": 0,
+        "gap": 0
+      },
+      "GAME_GET_AMOUNT": {
+        "queued": 0,
+        "received": 0,
+        "gap": 0
+      },
+      "GAME_GET_MULTI_AMOUNT": {
+        "queued": 4,
+        "received": 4,
+        "gap": 0
+      }
+    },
+    "diagnosticErrors": 0,
+    "diagnosticOmissions": 0,
+    "deserializationRejections": 0
+  },
+  "metrics": {
+    "observations": 776,
+    "successful": 776,
+    "errors": [],
+    "inputToAuthoritativeMs": {
+      "samples": 4325,
+      "min": 5.299999952316284,
+      "p50": 27.09999990463257,
+      "p95": 65.29999995231628,
+      "p99": 98.39999985694885,
+      "max": 3063.7000000476837
+    },
+    "sseToDomFrameMs": {
+      "samples": 23560,
+      "min": 0.09999990463256836,
+      "p50": 3,
+      "p95": 5.099999904632568,
+      "p99": 5.8999998569488525,
+      "max": 15.200000047683716
+    },
+    "uncorrelatedCommands": 0,
+    "raf": {
+      "weightedFps": 238.00984832142325,
+      "intervalP95Ms": {
+        "samples": 776,
+        "min": 4.2000000001862645,
+        "p50": 4.30000000000291,
+        "p95": 8.299999999813735,
+        "p99": 8.300000000046566,
+        "max": 8.400000000372529
+      },
+      "maximumFrameMs": 75
+    },
+    "browser": {
+      "JSHeapUsedSize": {
+        "samples": 776,
+        "min": 5316484,
+        "p50": 7353096,
+        "p95": 8297132,
+        "p99": 8826268,
+        "max": 10381760,
+        "first": 6740536,
+        "last": 7468184
+      },
+      "JSHeapTotalSize": {
+        "samples": 776,
+        "min": 6168576,
+        "p50": 10625024,
+        "p95": 13508608,
+        "p99": 14295040,
+        "max": 15605760,
+        "first": 9052160,
+        "last": 11149312
+      },
+      "Nodes": {
+        "samples": 776,
+        "min": 481,
+        "p50": 1829,
+        "p95": 2956,
+        "p99": 3073,
+        "max": 3499,
+        "first": 1090,
+        "last": 2429
+      },
+      "Documents": {
+        "samples": 776,
+        "min": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 6,
+        "first": 6,
+        "last": 1
+      },
+      "JSEventListeners": {
+        "samples": 776,
+        "min": 76,
+        "p50": 191,
+        "p95": 289,
+        "p99": 442,
+        "max": 533,
+        "first": 258,
+        "last": 221
+      },
+      "pendingClientCommands": {
+        "samples": 776,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 1,
+        "first": 0,
+        "last": 0
+      }
+    },
+    "bridge": {
+      "heapUsedBytes": {
+        "samples": 776,
+        "min": 43915960,
+        "p50": 91913944,
+        "p95": 133770144,
+        "p99": 141224936,
+        "max": 142569456,
+        "first": 102937616,
+        "last": 92079496
+      },
+      "heapCommittedBytes": {
+        "samples": 776,
+        "min": 184549376,
+        "p50": 201326592,
+        "p95": 201326592,
+        "p99": 201326592,
+        "max": 201326592,
+        "first": 184549376,
+        "last": 201326592
+      },
+      "gcCollections": {
+        "samples": 776,
+        "min": 26,
+        "p50": 203,
+        "p95": 360,
+        "p99": 373,
+        "max": 376,
+        "first": 26,
+        "last": 376
+      },
+      "gcMilliseconds": {
+        "samples": 776,
+        "min": 88,
+        "p50": 419,
+        "p95": 685,
+        "p99": 707,
+        "max": 711,
+        "first": 88,
+        "last": 711
+      },
+      "threads": {
+        "samples": 776,
+        "min": 48,
+        "p50": 48,
+        "p95": 73,
+        "p99": 78,
+        "max": 79,
+        "first": 79,
+        "last": 48
+      },
+      "callbacks": {
+        "samples": 776,
+        "min": 16,
+        "p50": 10777,
+        "p95": 20439,
+        "p99": 21349,
+        "max": 21503,
+        "first": 16,
+        "last": 21503
+      },
+      "duplicateCallbacks": {
+        "samples": 776,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "first": 0,
+        "last": 0
+      },
+      "projections": {
+        "samples": 776,
+        "min": 10,
+        "p50": 15035,
+        "p95": 28578,
+        "p99": 29831,
+        "max": 30049,
+        "first": 10,
+        "last": 30049
+      },
+      "coalescedProjections": {
+        "samples": 776,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "first": 0,
+        "last": 0
+      },
+      "subscriptions": {
+        "samples": 776,
+        "min": 0,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1,
+        "first": 1,
+        "last": 1
+      },
+      "queueDepth": {
+        "samples": 776,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "first": 0,
+        "last": 0
+      },
+      "pendingCommands": {
+        "samples": 776,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 1,
+        "first": 0,
+        "last": 0
+      },
+      "commandQueueDepth": {
+        "samples": 776,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "first": 0,
+        "last": 0
+      },
+      "receipts": {
+        "samples": 776,
+        "min": 0,
+        "p50": 256,
+        "p95": 256,
+        "p99": 256,
+        "max": 256,
+        "first": 0,
+        "last": 256
+      },
+      "receiptCharacters": {
+        "samples": 776,
+        "min": 0,
+        "p50": 8777980,
+        "p95": 11971206,
+        "p99": 13815337,
+        "max": 14314156,
+        "first": 0,
+        "last": 8499054
+      },
+      "matchReceipts": {
+        "samples": 776,
+        "min": 1,
+        "p50": 9,
+        "p95": 16,
+        "p99": 17,
+        "max": 17,
+        "first": 1,
+        "last": 17
+      },
+      "retainedLog": {
+        "samples": 776,
+        "min": 6,
+        "p50": 470,
+        "p95": 1000,
+        "p99": 1000,
+        "max": 1000,
+        "first": 10,
+        "last": 753
+      }
+    },
+    "api": {
+      "managedBytes": {
+        "samples": 776,
+        "min": 4106200,
+        "p50": 13063704,
+        "p95": 21205568,
+        "p99": 25193464,
+        "max": 29909960,
+        "first": 10282464,
+        "last": 12550632
+      },
+      "privateBytes": {
+        "samples": 776,
+        "min": 54243328,
+        "p50": 66043904,
+        "p95": 72249344,
+        "p99": 74022912,
+        "max": 76296192,
+        "first": 54243328,
+        "last": 65097728
+      },
+      "gen0Collections": {
+        "samples": 776,
+        "min": 3,
+        "p50": 1036,
+        "p95": 2044,
+        "p99": 2103,
+        "max": 2128,
+        "first": 3,
+        "last": 2128
+      },
+      "gen1Collections": {
+        "samples": 776,
+        "min": 1,
+        "p50": 524,
+        "p95": 1050,
+        "p99": 1062,
+        "max": 1081,
+        "first": 1,
+        "last": 1081
+      },
+      "gen2Collections": {
+        "samples": 776,
+        "min": 0,
+        "p50": 513,
+        "p95": 1027,
+        "p99": 1038,
+        "max": 1057,
+        "first": 0,
+        "last": 1057
+      },
+      "subscriptions": {
+        "samples": 776,
+        "min": 0,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1,
+        "first": 1,
+        "last": 1
+      }
+    },
+    "processes": {
+      "api": {
+        "pids": [
+          77128
+        ],
+        "samples": 439,
+        "firstAt": "2026-12-05T00:56:22.7630152Z",
+        "lastAt": "2026-12-05T02:59:45.2113213Z",
+        "resources": {
+          "privateBytes": {
+            "samples": 439,
+            "min": 55123968,
+            "p50": 64757760,
+            "p95": 71032832,
+            "p99": 72577024,
+            "max": 73936896,
+            "first": 57356288,
+            "last": 65089536
+          },
+          "workingSet": {
+            "samples": 439,
+            "min": 104308736,
+            "p50": 118353920,
+            "p95": 125198336,
+            "p99": 126615552,
+            "max": 127410176,
+            "first": 105406464,
+            "last": 118689792
+          },
+          "heapUsedBytes": {
+            "samples": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "first": null,
+            "last": null
+          },
+          "heapCommittedBytes": {
+            "samples": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "first": null,
+            "last": null
+          },
+          "metaspaceUsedBytes": {
+            "samples": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "first": null,
+            "last": null
+          },
+          "handles": {
+            "samples": 439,
+            "min": 559,
+            "p50": 569,
+            "p95": 583,
+            "p99": 588,
+            "max": 592,
+            "first": 573,
+            "last": 568
+          },
+          "threads": {
+            "samples": 439,
+            "min": 49,
+            "p50": 52,
+            "p95": 53,
+            "p99": 54,
+            "max": 55,
+            "first": 52,
+            "last": 52
+          },
+          "tcpConnections": {
+            "samples": 439,
+            "min": 7,
+            "p50": 9,
+            "p95": 11,
+            "p99": 12,
+            "max": 12,
+            "first": 11,
+            "last": 9
+          },
+          "established": {
+            "samples": 439,
+            "min": 5,
+            "p50": 6,
+            "p95": 7,
+            "p99": 8,
+            "max": 8,
+            "first": 7,
+            "last": 6
+          }
+        },
+        "warmedResources": {
+          "privateBytes": {
+            "samples": 403,
+            "min": 56299520,
+            "p50": 64729088,
+            "p95": 71032832,
+            "p99": 72577024,
+            "max": 73936896,
+            "first": 67637248,
+            "last": 65089536
+          },
+          "heapUsedBytes": {
+            "samples": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "first": null,
+            "last": null
+          },
+          "handles": {
+            "samples": 403,
+            "min": 559,
+            "p50": 569,
+            "p95": 582,
+            "p99": 587,
+            "max": 592,
+            "first": 585,
+            "last": 568
+          },
+          "threads": {
+            "samples": 403,
+            "min": 49,
+            "p50": 52,
+            "p95": 53,
+            "p99": 53,
+            "max": 54,
+            "first": 51,
+            "last": 52
+          },
+          "established": {
+            "samples": 403,
+            "min": 5,
+            "p50": 6,
+            "p95": 7,
+            "p99": 8,
+            "max": 8,
+            "first": 5,
+            "last": 6
+          }
+        },
+        "gc": null,
+        "tenMinuteBuckets": [
+          {
+            "fromMinute": 0,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 55123968,
+              "p50": 65282048,
+              "p95": 69505024,
+              "p99": 69824512,
+              "max": 69824512,
+              "first": 57356288,
+              "last": 67780608
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 10,
+            "samples": 34,
+            "privateBytes": {
+              "samples": 34,
+              "min": 57565184,
+              "p50": 63315968,
+              "p95": 73588736,
+              "p99": 73936896,
+              "max": 73936896,
+              "first": 67637248,
+              "last": 57565184
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 20,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 58580992,
+              "p50": 64548864,
+              "p95": 68059136,
+              "p99": 73682944,
+              "max": 73682944,
+              "first": 58580992,
+              "last": 66617344
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 30,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 56299520,
+              "p50": 62427136,
+              "p95": 70029312,
+              "p99": 72118272,
+              "max": 72118272,
+              "first": 66523136,
+              "last": 66756608
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 40,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 59318272,
+              "p50": 63049728,
+              "p95": 68947968,
+              "p99": 69050368,
+              "max": 69050368,
+              "first": 68947968,
+              "last": 63049728
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 50,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 56713216,
+              "p50": 63082496,
+              "p95": 66809856,
+              "p99": 68759552,
+              "max": 68759552,
+              "first": 65343488,
+              "last": 63770624
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 60,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 59895808,
+              "p50": 67915776,
+              "p95": 71520256,
+              "p99": 71979008,
+              "max": 71979008,
+              "first": 60637184,
+              "last": 64626688
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 70,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 60870656,
+              "p50": 65343488,
+              "p95": 69701632,
+              "p99": 70127616,
+              "max": 70127616,
+              "first": 60870656,
+              "last": 64512000
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 80,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 57397248,
+              "p50": 63963136,
+              "p95": 71032832,
+              "p99": 73216000,
+              "max": 73216000,
+              "first": 63963136,
+              "last": 63082496
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 90,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 57094144,
+              "p50": 65863680,
+              "p95": 71499776,
+              "p99": 71540736,
+              "max": 71540736,
+              "first": 65028096,
+              "last": 71413760
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 100,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 58122240,
+              "p50": 61911040,
+              "p95": 72364032,
+              "p99": 72577024,
+              "max": 72577024,
+              "first": 72364032,
+              "last": 69267456
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 110,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 63512576,
+              "p50": 67207168,
+              "p95": 71811072,
+              "p99": 72163328,
+              "max": 72163328,
+              "first": 69476352,
+              "last": 68816896
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          },
+          {
+            "fromMinute": 120,
+            "samples": 13,
+            "privateBytes": {
+              "samples": 13,
+              "min": 64139264,
+              "p50": 66658304,
+              "p95": 69296128,
+              "p99": 69296128,
+              "max": 69296128,
+              "first": 64581632,
+              "last": 65089536
+            },
+            "heapUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            },
+            "metaspaceUsedBytes": {
+              "samples": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null,
+              "first": null,
+              "last": null
+            }
+          }
+        ]
+      },
+      "bridge": {
+        "pids": [
+          72276
+        ],
+        "samples": 439,
+        "firstAt": "2026-12-05T00:56:22.7630152Z",
+        "lastAt": "2026-12-05T02:59:45.2113213Z",
+        "resources": {
+          "privateBytes": {
+            "samples": 439,
+            "min": 645029888,
+            "p50": 736645120,
+            "p95": 738906112,
+            "p99": 738906112,
+            "max": 739020800,
+            "first": 645029888,
+            "last": 738906112
+          },
+          "workingSet": {
+            "samples": 439,
+            "min": 575291392,
+            "p50": 679333888,
+            "p95": 686903296,
+            "p99": 687140864,
+            "max": 687173632,
+            "first": 575291392,
+            "last": 687173632
+          },
+          "heapUsedBytes": {
+            "samples": 439,
+            "min": 46606336,
+            "p50": 105644032,
+            "p95": 142716928,
+            "p99": 152678400,
+            "max": 156788736,
+            "first": 63248384,
+            "last": 122231808
+          },
+          "heapCommittedBytes": {
+            "samples": 439,
+            "min": 184549376,
+            "p50": 201326592,
+            "p95": 201326592,
+            "p99": 201326592,
+            "max": 201326592,
+            "first": 184549376,
+            "last": 201326592
+          },
+          "metaspaceUsedBytes": {
+            "samples": 439,
+            "min": 272493568,
+            "p50": 274079744,
+            "p95": 274111488,
+            "p99": 274113536,
+            "max": 274113536,
+            "first": 272493568,
+            "last": 274113536
+          },
+          "handles": {
+            "samples": 439,
+            "min": 865,
+            "p50": 866,
+            "p95": 942,
+            "p99": 958,
+            "max": 967,
+            "first": 960,
+            "last": 866
+          },
+          "threads": {
+            "samples": 439,
+            "min": 87,
+            "p50": 87,
+            "p95": 113,
+            "p99": 119,
+            "max": 121,
+            "first": 121,
+            "last": 87
+          },
+          "tcpConnections": {
+            "samples": 439,
+            "min": 12,
+            "p50": 13,
+            "p95": 14,
+            "p99": 14,
+            "max": 15,
+            "first": 15,
+            "last": 13
+          },
+          "established": {
+            "samples": 439,
+            "min": 6,
+            "p50": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "first": 8,
+            "last": 7
+          }
+        },
+        "warmedResources": {
+          "privateBytes": {
+            "samples": 403,
+            "min": 684982272,
+            "p50": 736710656,
+            "p95": 738906112,
+            "p99": 738906112,
+            "max": 739020800,
+            "first": 684982272,
+            "last": 738906112
+          },
+          "heapUsedBytes": {
+            "samples": 403,
+            "min": 54433792,
+            "p50": 107417600,
+            "p95": 143959040,
+            "p99": 152678400,
+            "max": 156788736,
+            "first": 74835968,
+            "last": 122231808
+          },
+          "handles": {
+            "samples": 403,
+            "min": 865,
+            "p50": 866,
+            "p95": 911,
+            "p99": 927,
+            "max": 932,
+            "first": 929,
+            "last": 866
+          },
+          "threads": {
+            "samples": 403,
+            "min": 87,
+            "p50": 87,
+            "p95": 102,
+            "p99": 107,
+            "max": 109,
+            "first": 108,
+            "last": 87
+          },
+          "established": {
+            "samples": 403,
+            "min": 6,
+            "p50": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "first": 7,
+            "last": 7
+          }
+        },
+        "gc": {
+          "YGC": 338,
+          "YGCT": 0.604,
+          "FGC": 0,
+          "FGCT": 0,
+          "CGC": 10,
+          "CGCT": 0.015000000000000001,
+          "GCT": 0.619
+        },
+        "tenMinuteBuckets": [
+          {
+            "fromMinute": 0,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 645029888,
+              "p50": 679899136,
+              "p95": 702578688,
+              "p99": 702828544,
+              "max": 702828544,
+              "first": 645029888,
+              "last": 684982272
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 46606336,
+              "p50": 88071168,
+              "p95": 128747520,
+              "p99": 130273280,
+              "max": 130273280,
+              "first": 63248384,
+              "last": 113438720
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 272493568,
+              "p50": 273571840,
+              "p95": 273836032,
+              "p99": 273838080,
+              "max": 273838080,
+              "first": 272493568,
+              "last": 273838080
+            }
+          },
+          {
+            "fromMinute": 10,
+            "samples": 34,
+            "privateBytes": {
+              "samples": 34,
+              "min": 684982272,
+              "p50": 703295488,
+              "p95": 706248704,
+              "p99": 706277376,
+              "max": 706277376,
+              "first": 684982272,
+              "last": 706146304
+            },
+            "heapUsedBytes": {
+              "samples": 34,
+              "min": 61688832,
+              "p50": 92468224,
+              "p95": 130310144,
+              "p99": 137178112,
+              "max": 137178112,
+              "first": 74835968,
+              "last": 105221120
+            },
+            "metaspaceUsedBytes": {
+              "samples": 34,
+              "min": 273839104,
+              "p50": 273907712,
+              "p95": 273965056,
+              "p99": 273966080,
+              "max": 273966080,
+              "first": 273839104,
+              "last": 273966080
+            }
+          },
+          {
+            "fromMinute": 20,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 706146304,
+              "p50": 707084288,
+              "p95": 725139456,
+              "p99": 725168128,
+              "max": 725168128,
+              "first": 706146304,
+              "last": 724918272
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 64611328,
+              "p50": 102656000,
+              "p95": 129010688,
+              "p99": 134251520,
+              "max": 134251520,
+              "first": 85689344,
+              "last": 116855808
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 273974272,
+              "p50": 274006016,
+              "p95": 274010112,
+              "p99": 274010112,
+              "max": 274010112,
+              "first": 273974272,
+              "last": 274010112
+            }
+          },
+          {
+            "fromMinute": 30,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 724893696,
+              "p50": 735588352,
+              "p95": 735850496,
+              "p99": 735920128,
+              "max": 735920128,
+              "first": 724918272,
+              "last": 735920128
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 60510208,
+              "p50": 100122624,
+              "p95": 142117888,
+              "p99": 144943104,
+              "max": 144943104,
+              "first": 90180608,
+              "last": 81067008
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 274011136,
+              "p50": 274024448,
+              "p95": 274029568,
+              "p99": 274029568,
+              "max": 274029568,
+              "first": 274011136,
+              "last": 274029568
+            }
+          },
+          {
+            "fromMinute": 40,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 735920128,
+              "p50": 736317440,
+              "p95": 736645120,
+              "p99": 736645120,
+              "max": 736645120,
+              "first": 735920128,
+              "last": 736645120
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 70502400,
+              "p50": 121046016,
+              "p95": 142618624,
+              "p99": 142716928,
+              "max": 142716928,
+              "first": 70502400,
+              "last": 108951552
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 274030592,
+              "p50": 274054144,
+              "p95": 274056192,
+              "p99": 274057216,
+              "max": 274057216,
+              "first": 274030592,
+              "last": 274057216
+            }
+          },
+          {
+            "fromMinute": 50,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 736645120,
+              "p50": 736645120,
+              "p95": 736645120,
+              "p99": 736698368,
+              "max": 736698368,
+              "first": 736645120,
+              "last": 736645120
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 54433792,
+              "p50": 101702656,
+              "p95": 146167808,
+              "p99": 152430592,
+              "max": 152430592,
+              "first": 54433792,
+              "last": 73531392
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 274057216,
+              "p50": 274064384,
+              "p95": 274072576,
+              "p99": 274072576,
+              "max": 274072576,
+              "first": 274057216,
+              "last": 274072576
+            }
+          },
+          {
+            "fromMinute": 60,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 736645120,
+              "p50": 736645120,
+              "p95": 736710656,
+              "p99": 736710656,
+              "max": 736710656,
+              "first": 736645120,
+              "last": 736710656
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 59654144,
+              "p50": 107726848,
+              "p95": 156644352,
+              "p99": 156788736,
+              "max": 156788736,
+              "first": 136003584,
+              "last": 75590656
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 274072576,
+              "p50": 274079744,
+              "p95": 274083840,
+              "p99": 274083840,
+              "max": 274083840,
+              "first": 274072576,
+              "last": 274083840
+            }
+          },
+          {
+            "fromMinute": 70,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 736710656,
+              "p50": 737361920,
+              "p95": 737886208,
+              "p99": 738897920,
+              "max": 738897920,
+              "first": 736710656,
+              "last": 738897920
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 56472576,
+              "p50": 98483200,
+              "p95": 150708224,
+              "p99": 152152064,
+              "max": 152152064,
+              "first": 134955008,
+              "last": 94204928
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 274083840,
+              "p50": 274083840,
+              "p95": 274084864,
+              "p99": 274084864,
+              "max": 274084864,
+              "first": 274083840,
+              "last": 274084864
+            }
+          },
+          {
+            "fromMinute": 80,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 738897920,
+              "p50": 738906112,
+              "p95": 738906112,
+              "p99": 739020800,
+              "max": 739020800,
+              "first": 738897920,
+              "last": 738906112
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 69424128,
+              "p50": 106932224,
+              "p95": 149707776,
+              "p99": 154903552,
+              "max": 154903552,
+              "first": 99243008,
+              "last": 121425920
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 274084864,
+              "p50": 274098176,
+              "p95": 274098176,
+              "p99": 274098176,
+              "max": 274098176,
+              "first": 274084864,
+              "last": 274098176
+            }
+          },
+          {
+            "fromMinute": 90,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 738906112,
+              "p50": 738906112,
+              "p95": 738906112,
+              "p99": 738906112,
+              "max": 738906112,
+              "first": 738906112,
+              "last": 738906112
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 56110080,
+              "p50": 107664384,
+              "p95": 141199360,
+              "p99": 148424704,
+              "max": 148424704,
+              "first": 116280320,
+              "last": 126520320
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 274098176,
+              "p50": 274100224,
+              "p95": 274108416,
+              "p99": 274108416,
+              "max": 274108416,
+              "first": 274098176,
+              "last": 274108416
+            }
+          },
+          {
+            "fromMinute": 100,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 738906112,
+              "p50": 738906112,
+              "p95": 738906112,
+              "p99": 738906112,
+              "max": 738906112,
+              "first": 738906112,
+              "last": 738906112
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 59841536,
+              "p50": 102029312,
+              "p95": 135716864,
+              "p99": 147872768,
+              "max": 147872768,
+              "first": 132245504,
+              "last": 95216640
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 274108416,
+              "p50": 274108416,
+              "p95": 274109440,
+              "p99": 274109440,
+              "max": 274109440,
+              "first": 274108416,
+              "last": 274109440
+            }
+          },
+          {
+            "fromMinute": 110,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 738906112,
+              "p50": 738906112,
+              "p95": 738906112,
+              "p99": 738906112,
+              "max": 738906112,
+              "first": 738906112,
+              "last": 738906112
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 62949376,
+              "p50": 114859008,
+              "p95": 146151424,
+              "p99": 149725184,
+              "max": 149725184,
+              "first": 141129728,
+              "last": 149725184
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 274109440,
+              "p50": 274111488,
+              "p95": 274112512,
+              "p99": 274112512,
+              "max": 274112512,
+              "first": 274109440,
+              "last": 274112512
+            }
+          },
+          {
+            "fromMinute": 120,
+            "samples": 13,
+            "privateBytes": {
+              "samples": 13,
+              "min": 738906112,
+              "p50": 738906112,
+              "p95": 738906112,
+              "p99": 738906112,
+              "max": 738906112,
+              "first": 738906112,
+              "last": 738906112
+            },
+            "heapUsedBytes": {
+              "samples": 13,
+              "min": 74035200,
+              "p50": 121563136,
+              "p95": 152678400,
+              "p99": 152678400,
+              "max": 152678400,
+              "first": 127137792,
+              "last": 122231808
+            },
+            "metaspaceUsedBytes": {
+              "samples": 13,
+              "min": 274112512,
+              "p50": 274113536,
+              "p95": 274113536,
+              "p99": 274113536,
+              "max": 274113536,
+              "first": 274112512,
+              "last": 274113536
+            }
+          }
+        ]
+      },
+      "engine": {
+        "pids": [
+          35344
+        ],
+        "samples": 439,
+        "firstAt": "2026-12-05T00:56:22.7630152Z",
+        "lastAt": "2026-12-05T02:59:45.2113213Z",
+        "resources": {
+          "privateBytes": {
+            "samples": 439,
+            "min": 1323032576,
+            "p50": 1503195136,
+            "p95": 1524207616,
+            "p99": 1524740096,
+            "max": 1524920320,
+            "first": 1421357056,
+            "last": 1331888128
+          },
+          "workingSet": {
+            "samples": 439,
+            "min": 1161125888,
+            "p50": 1329397760,
+            "p95": 1351602176,
+            "p99": 1352208384,
+            "max": 1352560640,
+            "first": 1245806592,
+            "last": 1192091648
+          },
+          "heapUsedBytes": {
+            "samples": 439,
+            "min": 177519616,
+            "p50": 442795008,
+            "p95": 701190144,
+            "p99": 730523648,
+            "max": 738015232,
+            "first": 524564480,
+            "last": 371594240
+          },
+          "heapCommittedBytes": {
+            "samples": 439,
+            "min": 720371712,
+            "p50": 900726784,
+            "p95": 900726784,
+            "p99": 900726784,
+            "max": 900726784,
+            "first": 900726784,
+            "last": 720371712
+          },
+          "metaspaceUsedBytes": {
+            "samples": 439,
+            "min": 286964736,
+            "p50": 291446784,
+            "p95": 291607552,
+            "p99": 291656704,
+            "max": 291656704,
+            "first": 286964736,
+            "last": 291561472
+          },
+          "handles": {
+            "samples": 439,
+            "min": 749,
+            "p50": 759,
+            "p95": 826,
+            "p99": 844,
+            "max": 852,
+            "first": 844,
+            "last": 752
+          },
+          "threads": {
+            "samples": 439,
+            "min": 73,
+            "p50": 76,
+            "p95": 98,
+            "p99": 104,
+            "max": 107,
+            "first": 104,
+            "last": 74
+          },
+          "tcpConnections": {
+            "samples": 439,
+            "min": 8,
+            "p50": 8,
+            "p95": 8,
+            "p99": 8,
+            "max": 9,
+            "first": 9,
+            "last": 8
+          },
+          "established": {
+            "samples": 439,
+            "min": 5,
+            "p50": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "first": 5,
+            "last": 5
+          }
+        },
+        "warmedResources": {
+          "privateBytes": {
+            "samples": 403,
+            "min": 1323032576,
+            "p50": 1504780288,
+            "p95": 1524207616,
+            "p99": 1524740096,
+            "max": 1524920320,
+            "first": 1486897152,
+            "last": 1331888128
+          },
+          "heapUsedBytes": {
+            "samples": 403,
+            "min": 177519616,
+            "p50": 442795008,
+            "p95": 702924800,
+            "p99": 730523648,
+            "max": 738015232,
+            "first": 237364224,
+            "last": 371594240
+          },
+          "handles": {
+            "samples": 403,
+            "min": 749,
+            "p50": 757,
+            "p95": 797,
+            "p99": 818,
+            "max": 826,
+            "first": 809,
+            "last": 752
+          },
+          "threads": {
+            "samples": 403,
+            "min": 73,
+            "p50": 75,
+            "p95": 88,
+            "p99": 94,
+            "max": 96,
+            "first": 93,
+            "last": 74
+          },
+          "established": {
+            "samples": 403,
+            "min": 5,
+            "p50": 5,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "first": 5,
+            "last": 5
+          }
+        },
+        "gc": {
+          "YGC": 146,
+          "YGCT": 0.32199999999999995,
+          "FGC": 0,
+          "FGCT": 0,
+          "CGC": 2,
+          "CGCT": 0.015999999999999997,
+          "GCT": 0.338
+        },
+        "tenMinuteBuckets": [
+          {
+            "fromMinute": 0,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1421357056,
+              "p50": 1482485760,
+              "p95": 1497903104,
+              "p99": 1498329088,
+              "max": 1498329088,
+              "first": 1421357056,
+              "last": 1487036416
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 208527360,
+              "p50": 437764096,
+              "p95": 683902976,
+              "p99": 696651776,
+              "max": 696651776,
+              "first": 524564480,
+              "last": 682526720
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 286964736,
+              "p50": 288972800,
+              "p95": 290587648,
+              "p99": 290643968,
+              "max": 290643968,
+              "first": 286964736,
+              "last": 290643968
+            }
+          },
+          {
+            "fromMinute": 10,
+            "samples": 34,
+            "privateBytes": {
+              "samples": 34,
+              "min": 1486897152,
+              "p50": 1502838784,
+              "p95": 1506721792,
+              "p99": 1506820096,
+              "max": 1506820096,
+              "first": 1486897152,
+              "last": 1506721792
+            },
+            "heapUsedBytes": {
+              "samples": 34,
+              "min": 224598016,
+              "p50": 452184064,
+              "p95": 669730816,
+              "p99": 704763904,
+              "max": 704763904,
+              "first": 237364224,
+              "last": 583017472
+            },
+            "metaspaceUsedBytes": {
+              "samples": 34,
+              "min": 290648064,
+              "p50": 290954240,
+              "p95": 291084288,
+              "p99": 291084288,
+              "max": 291084288,
+              "first": 290648064,
+              "last": 291084288
+            }
+          },
+          {
+            "fromMinute": 20,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 1506709504,
+              "p50": 1507172352,
+              "p95": 1508569088,
+              "p99": 1508691968,
+              "max": 1508691968,
+              "first": 1506787328,
+              "last": 1508691968
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 208578560,
+              "p50": 488894464,
+              "p95": 736324608,
+              "p99": 738015232,
+              "max": 738015232,
+              "first": 644532224,
+              "last": 655215616
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 291088384,
+              "p50": 291132416,
+              "p95": 291175424,
+              "p99": 291175424,
+              "max": 291175424,
+              "first": 291088384,
+              "last": 291175424
+            }
+          },
+          {
+            "fromMinute": 30,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1508757504,
+              "p50": 1511362560,
+              "p95": 1513877504,
+              "p99": 1514065920,
+              "max": 1514065920,
+              "first": 1508757504,
+              "last": 1514065920
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 207509504,
+              "p50": 445137920,
+              "p95": 730523648,
+              "p99": 736499712,
+              "max": 736499712,
+              "first": 260632576,
+              "last": 445137920
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 291183616,
+              "p50": 291207168,
+              "p95": 291243008,
+              "p99": 291244032,
+              "max": 291244032,
+              "first": 291183616,
+              "last": 291244032
+            }
+          },
+          {
+            "fromMinute": 40,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1514065920,
+              "p50": 1521397760,
+              "p95": 1521991680,
+              "p99": 1522049024,
+              "max": 1522049024,
+              "first": 1514065920,
+              "last": 1522049024
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 210369536,
+              "p50": 461198336,
+              "p95": 723657728,
+              "p99": 727701504,
+              "max": 727701504,
+              "first": 601783296,
+              "last": 664805376
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 291245056,
+              "p50": 291275776,
+              "p95": 291312640,
+              "p99": 291317760,
+              "max": 291317760,
+              "first": 291245056,
+              "last": 291317760
+            }
+          },
+          {
+            "fromMinute": 50,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 1521995776,
+              "p50": 1522696192,
+              "p95": 1523703808,
+              "p99": 1523703808,
+              "max": 1523703808,
+              "first": 1522049024,
+              "last": 1523486720
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 227660800,
+              "p50": 459173888,
+              "p95": 712947712,
+              "p99": 728528896,
+              "max": 728528896,
+              "first": 422446080,
+              "last": 530699264
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 291317760,
+              "p50": 291347456,
+              "p95": 291400704,
+              "p99": 291422208,
+              "max": 291422208,
+              "first": 291317760,
+              "last": 291422208
+            }
+          },
+          {
+            "fromMinute": 60,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1523552256,
+              "p50": 1523957760,
+              "p95": 1524469760,
+              "p99": 1524469760,
+              "max": 1524469760,
+              "first": 1523552256,
+              "last": 1524363264
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 223405056,
+              "p50": 454868992,
+              "p95": 728264704,
+              "p99": 732130304,
+              "max": 732130304,
+              "first": 316440576,
+              "last": 410610688
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 291428352,
+              "p50": 291464192,
+              "p95": 291532800,
+              "p99": 291532800,
+              "max": 291532800,
+              "first": 291428352,
+              "last": 291532800
+            }
+          },
+          {
+            "fromMinute": 70,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 1448144896,
+              "p50": 1479786496,
+              "p95": 1524830208,
+              "p99": 1524920320,
+              "max": 1524920320,
+              "first": 1524363264,
+              "last": 1493614592
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 225981440,
+              "p50": 471232512,
+              "p95": 706738176,
+              "p99": 724948992,
+              "max": 724948992,
+              "first": 536744960,
+              "last": 321801216
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 291532800,
+              "p50": 291560448,
+              "p95": 291586048,
+              "p99": 291586048,
+              "max": 291586048,
+              "first": 291532800,
+              "last": 291586048
+            }
+          },
+          {
+            "fromMinute": 80,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1323032576,
+              "p50": 1495891968,
+              "p95": 1506803712,
+              "p99": 1506803712,
+              "max": 1506803712,
+              "first": 1493753856,
+              "last": 1323450368
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 213724160,
+              "p50": 473304064,
+              "p95": 681596928,
+              "p99": 701190144,
+              "max": 701190144,
+              "first": 571698176,
+              "last": 570354688
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 291481600,
+              "p50": 291647488,
+              "p95": 291656704,
+              "p99": 291656704,
+              "max": 291656704,
+              "first": 291604480,
+              "last": 291481600
+            }
+          },
+          {
+            "fromMinute": 90,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1323454464,
+              "p50": 1326161920,
+              "p95": 1329889280,
+              "p99": 1329889280,
+              "max": 1329889280,
+              "first": 1323454464,
+              "last": 1329889280
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 183379968,
+              "p50": 418578432,
+              "p95": 595314688,
+              "p99": 602697728,
+              "max": 602697728,
+              "first": 226787328,
+              "last": 320646144
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 291481600,
+              "p50": 291482624,
+              "p95": 291495936,
+              "p99": 291495936,
+              "max": 291495936,
+              "first": 291481600,
+              "last": 291495936
+            }
+          },
+          {
+            "fromMinute": 100,
+            "samples": 36,
+            "privateBytes": {
+              "samples": 36,
+              "min": 1329700864,
+              "p50": 1329934336,
+              "p95": 1331118080,
+              "p99": 1331212288,
+              "max": 1331212288,
+              "first": 1329889280,
+              "last": 1331118080
+            },
+            "heapUsedBytes": {
+              "samples": 36,
+              "min": 177519616,
+              "p50": 374048768,
+              "p95": 572620800,
+              "p99": 595931136,
+              "max": 595931136,
+              "first": 247733248,
+              "last": 369335296
+            },
+            "metaspaceUsedBytes": {
+              "samples": 36,
+              "min": 291495936,
+              "p50": 291513344,
+              "p95": 291514368,
+              "p99": 291514368,
+              "max": 291514368,
+              "first": 291495936,
+              "last": 291514368
+            }
+          },
+          {
+            "fromMinute": 110,
+            "samples": 35,
+            "privateBytes": {
+              "samples": 35,
+              "min": 1331040256,
+              "p50": 1331679232,
+              "p95": 1331949568,
+              "p99": 1331949568,
+              "max": 1331949568,
+              "first": 1331122176,
+              "last": 1331851264
+            },
+            "heapUsedBytes": {
+              "samples": 35,
+              "min": 186694656,
+              "p50": 352738304,
+              "p95": 582596608,
+              "p99": 590460928,
+              "max": 590460928,
+              "first": 442795008,
+              "last": 340101120
+            },
+            "metaspaceUsedBytes": {
+              "samples": 35,
+              "min": 291514368,
+              "p50": 291530752,
+              "p95": 291534848,
+              "p99": 291534848,
+              "max": 291534848,
+              "first": 291514368,
+              "last": 291534848
+            }
+          },
+          {
+            "fromMinute": 120,
+            "samples": 13,
+            "privateBytes": {
+              "samples": 13,
+              "min": 1331683328,
+              "p50": 1331888128,
+              "p95": 1331994624,
+              "p99": 1331994624,
+              "max": 1331994624,
+              "first": 1331683328,
+              "last": 1331888128
+            },
+            "heapUsedBytes": {
+              "samples": 13,
+              "min": 206338048,
+              "p50": 371594240,
+              "p95": 604895232,
+              "p99": 604895232,
+              "max": 604895232,
+              "first": 451361792,
+              "last": 371594240
+            },
+            "metaspaceUsedBytes": {
+              "samples": 13,
+              "min": 291534848,
+              "p50": 291535872,
+              "p95": 291561472,
+              "p99": 291561472,
+              "max": 291561472,
+              "first": 291534848,
+              "last": 291561472
+            }
+          }
+        ]
+      }
+    },
+    "cdpWork": {
+      "TaskDuration": {
+        "seconds": 275.77070499999996,
+        "resets": 0,
+        "method": "sum of positive interval deltas; current value on counter reset"
+      },
+      "LayoutDuration": {
+        "seconds": 10.779117,
+        "resets": 0,
+        "method": "sum of positive interval deltas; current value on counter reset"
+      },
+      "RecalcStyleDuration": {
+        "seconds": 9.7743,
+        "resets": 0,
+        "method": "sum of positive interval deltas; current value on counter reset"
+      }
+    },
+    "controlsWaitMs": {
+      "samples": 4325,
+      "min": 3,
+      "p50": 5,
+      "p95": 1485,
+      "p99": 2968,
+      "max": 3066
+    },
+    "processWindow": {
+      "started": "2026-12-05T00:56:14.487Z",
+      "finished": "2026-12-05T02:59:56.567Z",
+      "excludedOutsideWindow": 6
+    },
+    "afterGameplay": {
+      "api": {
+        "samples": 4,
+        "privateBytes": {
+          "samples": 4,
+          "min": 63217664,
+          "p50": 63340544,
+          "p95": 63643648,
+          "p99": 63643648,
+          "max": 63643648,
+          "first": 63643648,
+          "last": 63340544
+        },
+        "heapUsedBytes": {
+          "samples": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null,
+          "first": null,
+          "last": null
+        },
+        "handles": {
+          "samples": 4,
+          "min": 563,
+          "p50": 567,
+          "p95": 576,
+          "p99": 576,
+          "max": 576,
+          "first": 569,
+          "last": 576
+        },
+        "threads": {
+          "samples": 4,
+          "min": 49,
+          "p50": 51,
+          "p95": 53,
+          "p99": 53,
+          "max": 53,
+          "first": 53,
+          "last": 52
+        }
+      },
+      "bridge": {
+        "samples": 4,
+        "privateBytes": {
+          "samples": 4,
+          "min": 738934784,
+          "p50": 738934784,
+          "p95": 738938880,
+          "p99": 738938880,
+          "max": 738938880,
+          "first": 738934784,
+          "last": 738938880
+        },
+        "heapUsedBytes": {
+          "samples": 4,
+          "min": 100557824,
+          "p50": 100995072,
+          "p95": 102021120,
+          "p99": 102021120,
+          "max": 102021120,
+          "first": 100557824,
+          "last": 102021120
+        },
+        "handles": {
+          "samples": 4,
+          "min": 863,
+          "p50": 864,
+          "p95": 864,
+          "p99": 864,
+          "max": 864,
+          "first": 864,
+          "last": 864
+        },
+        "threads": {
+          "samples": 4,
+          "min": 88,
+          "p50": 88,
+          "p95": 88,
+          "p99": 88,
+          "max": 88,
+          "first": 88,
+          "last": 88
+        }
+      },
+      "engine": {
+        "samples": 4,
+        "privateBytes": {
+          "samples": 4,
+          "min": 1331961856,
+          "p50": 1331961856,
+          "p95": 1332035584,
+          "p99": 1332035584,
+          "max": 1332035584,
+          "first": 1331961856,
+          "last": 1332035584
+        },
+        "heapUsedBytes": {
+          "samples": 4,
+          "min": 473840640,
+          "p50": 474731520,
+          "p95": 476314624,
+          "p99": 476314624,
+          "max": 476314624,
+          "first": 473840640,
+          "last": 476314624
+        },
+        "handles": {
+          "samples": 4,
+          "min": 747,
+          "p50": 747,
+          "p95": 747,
+          "p99": 747,
+          "max": 747,
+          "first": 747,
+          "last": 747
+        },
+        "threads": {
+          "samples": 4,
+          "min": 74,
+          "p50": 74,
+          "p95": 74,
+          "p99": 74,
+          "max": 74,
+          "first": 74,
+          "last": 74
+        }
+      }
+    }
+  },
+  "final": {
+    "at": "2026-12-05T03:00:50.662Z",
+    "passed": true,
+    "changedFiles": [],
+    "sameProcesses": true,
+    "sameGeneration": true,
+    "finalMatchStatus": "finished",
+    "finalGameIds": [
+      "a4d7d1a7-f549-4f21-8c2d-32186d16f3a6",
+      "e4030ea7-72a5-447c-b63f-5703af7b3e28"
+    ],
+    "finalGameNumber": 2,
+    "finalState": {
+      "gameId": "e4030ea7-72a5-447c-b63f-5703af7b3e28",
+      "sequence": 30049,
+      "connection": "connected",
+      "decisionStatus": "completed",
+      "actionCount": 0,
+      "submissionStatus": "callbackObserved"
+    },
+    "processes": [
+      {
+        "port": 5274,
+        "parent": 22300,
+        "pid": 77128,
+        "nativeOverlay": false,
+        "createdUtc": "2026-12-05T00:54:09.9214280Z"
+      },
+      {
+        "port": 5280,
+        "parent": 74100,
+        "pid": 72276,
+        "nativeOverlay": true,
+        "createdUtc": "2026-12-05T00:54:27.0918740Z"
+      },
+      {
+        "port": 17181,
+        "parent": 48748,
+        "pid": 35344,
+        "nativeOverlay": true,
+        "createdUtc": "2026-12-05T00:54:02.2522110Z"
+      },
+      {
+        "port": 4200,
+        "parent": 75868,
+        "pid": 72532,
+        "nativeOverlay": false,
+        "createdUtc": "2026-12-04T23:37:23.1075360Z"
+      }
+    ]
+  },
+  "reproducedLossCauseEstablished": true,
+  "historicalIndividualRunAttribution": "Unproven: original M2.6/M2.7 runs did not record filter rejection metrics",
+  "milestoneStatus": "acceptance evidence complete for reproduced loss mechanism; original-run attribution remains limited",
+  "additionalAudit": {
+    "allImportantCallbacks": {
+      "at": "2026-12-05T03:00:44.324Z",
+      "scope": "Post-run read-only audit of all important callback methods, including startup and sideboard; process-lifetime counters",
+      "passed": true,
+      "important": [
+        {
+          "method": "END_GAME_INFO",
+          "queued": 41,
+          "received": 41,
+          "gap": 0
+        },
+        {
+          "method": "GAME_ASK",
+          "queued": 41,
+          "received": 41,
+          "gap": 0
+        },
+        {
+          "method": "GAME_GET_MULTI_AMOUNT",
+          "queued": 4,
+          "received": 4,
+          "gap": 0
+        },
+        {
+          "method": "GAME_INIT",
+          "queued": 41,
+          "received": 41,
+          "gap": 0
+        },
+        {
+          "method": "GAME_OVER",
+          "queued": 41,
+          "received": 41,
+          "gap": 0
+        },
+        {
+          "method": "GAME_PLAY_MANA",
+          "queued": 561,
+          "received": 561,
+          "gap": 0
+        },
+        {
+          "method": "GAME_SELECT",
+          "queued": 3530,
+          "received": 3530,
+          "gap": 0
+        },
+        {
+          "method": "GAME_TARGET",
+          "queued": 165,
+          "received": 165,
+          "gap": 0
+        },
+        {
+          "method": "JOINED_TABLE",
+          "queued": 17,
+          "received": 17,
+          "gap": 0
+        },
+        {
+          "method": "SIDEBOARD",
+          "queued": 24,
+          "received": 24,
+          "gap": 0
+        },
+        {
+          "method": "START_GAME",
+          "queued": 41,
+          "received": 41,
+          "gap": 0
+        }
+      ],
+      "traceIntegrity": {
+        "metricErrors": 0,
+        "bridgeTraceErrors": 0,
+        "apiTraceErrors": 0,
+        "allBridgeTracingEnabled": true,
+        "allApiTracingEnabled": true,
+        "frontendTraceOverflows": 0
+      },
+      "native": {
+        "serverRuntime": "33e978f2-0ed1-4205-9351-8387f0c49305",
+        "clientRuntime": "28f75821-f601-474b-837b-9e39cac12a32",
+        "serverWritten": 264432,
+        "clientWritten": 129021,
+        "errors": 0,
+        "omitted": 0
+      }
+    },
+    "nativeFinalWaits": {
+      "at": "2026-12-05T03:00:46.0722793Z",
+      "processes": [
+        {
+          "role": "bridge",
+          "pid": 72276,
+          "waitingHumanResponse": 0,
+          "waitingMana": 0
+        },
+        {
+          "role": "engine",
+          "pid": 35344,
+          "waitingHumanResponse": 0,
+          "waitingMana": 0
+        }
+      ],
+      "readOnly": true
+    },
+    "environment": {
+      "javac": "javac 21.0.11",
+      "java": [
+        "java 21.0.11 2026-04-21 LTS",
+        "Java(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)",
+        "Java HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)"
+      ],
+      "dotnetSdk": "10.0.302",
+      "cpu": "AMD Ryzen 9 9950X 16-Core Processor            ",
+      "node": "v24.15.0",
+      "at": "2026-12-05T01:01:01.7609070Z",
+      "os": {
+        "caption": "Microsoft Windows 11 Home Insider Preview",
+        "architecture": "64-bit",
+        "build": "26320",
+        "version": "10.0.26320"
+      },
+      "humanGameplayTesting": false,
+      "angular": "21.2.27",
+      "physicalMemoryBytes": 134909579264,
+      "logicalProcessors": 32
+    },
+    "normalServicesRestored": {
+      "client": {
+        "at": "2026-12-05T03:07:23.782Z",
+        "passed": true,
+        "normalSavedLibrary": true,
+        "savedDeckCount": 3,
+        "starterDecksPresent": true,
+        "mockSequence": 1,
+        "nativeStatus": "idle",
+        "publicGeneration": "b646ede7-7e03-41df-8347-56d9b7ea218b",
+        "backendTracing": false,
+        "bridgeTracing": false,
+        "frontendTracing": false,
+        "gameplayPosts": 0,
+        "humanGameplayTesting": false
+      },
+      "listeners": {
+        "at": "2026-12-05T03:09:46.2643856Z",
+        "passed": true,
+        "services": [
+          {
+            "port": 5274,
+            "pid": 77168,
+            "owned": true,
+            "nativeOverlay": false
+          },
+          {
+            "port": 5280,
+            "pid": 63736,
+            "owned": true,
+            "nativeOverlay": false
+          },
+          {
+            "port": 17181,
+            "pid": 69400,
+            "owned": true,
+            "nativeOverlay": false
+          },
+          {
+            "port": 4200,
+            "pid": 25132,
+            "owned": true,
+            "nativeOverlay": false
+          }
+        ],
+        "detailedNativeOverlay": false,
+        "normalSavedPaths": true,
+        "listeners": [
+          {
+            "port": 4200,
+            "pid": 25132,
+            "address": "::1",
+            "loopback": true
+          },
+          {
+            "port": 53603,
+            "pid": 69400,
+            "address": "127.0.0.1",
+            "loopback": true
+          },
+          {
+            "port": 17182,
+            "pid": 69400,
+            "address": "127.0.0.1",
+            "loopback": true
+          },
+          {
+            "port": 17181,
+            "pid": 69400,
+            "address": "127.0.0.1",
+            "loopback": true
+          },
+          {
+            "port": 5280,
+            "pid": 63736,
+            "address": "127.0.0.1",
+            "loopback": true
+          },
+          {
+            "port": 5274,
+            "pid": 77168,
+            "address": "127.0.0.1",
+            "loopback": true
+          }
+        ],
+        "testControls": false
+      }
+    }
+  }
+}

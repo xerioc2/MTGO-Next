@@ -8,4 +8,6 @@ AI-driven checks are not human usability or accessibility research. No human gam
 
 Keep failed runs independently preserved. Short runs, injected failures, repaired sessions and consecutive runs cannot be combined into an uninterrupted 120-minute result. Record measured duration and the actual final state, including incomplete matches. Report the milestone incomplete when its acceptance criteria are not satisfied.
 
+M2.7.1's first required attempt independently passed 7,422.080 continuous seconds, 41 games/17 matches and 4,325 explicit submissions. Artifact/process/generation checks, all-important-callback counts, trace integrity and a final native wait audit passed. These are AI-driven tests of the stated local scenario, not human playtesting or proof of all Magic interactions. [Evidence and limits](M271EnduranceResults.md) retain the earlier failures and their unproven individual attribution.
+
 All development remains local-only. Authentication, player ownership, hidden-information filtering and immutable snapshots are retained. No official MTGO service, account, client modification, public deployment, push or release publication is part of this experiment.
