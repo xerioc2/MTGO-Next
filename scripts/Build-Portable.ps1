@@ -36,6 +36,7 @@ try{
  & javac -encoding UTF-8 -classpath (Join-Path $server 'lib/*') -d $classes $sources
  if($LASTEXITCODE -ne 0){throw 'Production Java bridge compilation failed'}
  & (Join-Path $PSScriptRoot 'Prepare-XMageLimited.ps1') -Classes $classes -SpikeRoot $SpikeRoot
+ & (Join-Path $PSScriptRoot 'Prepare-XMageChoices.ps1') -Classes $classes -SpikeRoot $SpikeRoot
  New-Item -ItemType Directory -Force (Join-Path $runtime 'bridge')|Out-Null
  & jar --create --file (Join-Path $runtime 'bridge/mtgonext-bridge.jar') -C $classes .
  if($LASTEXITCODE -ne 0){throw 'Production Java bridge jar failed'}

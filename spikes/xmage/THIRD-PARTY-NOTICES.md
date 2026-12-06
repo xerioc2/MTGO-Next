@@ -16,3 +16,7 @@ Exact-version dependency evidence inspected:
 Other dependencies and their transitive components still require a complete artifact/license/source-obligation review before packaging. The small JSPF POM does not identify a license; do not infer its terms from XMage's root license. These notes are not redistribution clearance.
 
 Magic card names, rules text, trademarks and artwork have separate rights considerations. No official artwork is fetched or redistributed by this spike; the UI uses original placeholders. No Wizards, Daybreak or XMage endorsement is implied. The independent XMage game has no relationship to an official MTGO account or match.
+# M3.3 native choice delivery correction
+
+The portable bridge jar also contains a narrowly rebuilt `mage.server.game.GameSessionPlayer` from inspected source revision `3094d3759325641498c084f912e33b2149e65143` (normalized original SHA-256 `44e4152411b8a3a029b8a669edefeca394beec163e569a8ff4584c836815a986`). `chooseChoice` uses XMage's existing `ClientCallback(..., false)` uncompressed option. Large compressed choice blobs exceeded the preserved 200,000-element array guard; uncompressed native choices retain the exact engine values under the same depth/reference/array/byte policy. No game rules or original jars are changed. `scripts/Prepare-XMageChoices.ps1` verifies the source and packages `choice-runtime-correction.json`. The original XMage MIT license remains included; this project license does not license Magic artwork or other third-party intellectual property.
+

@@ -36,6 +36,10 @@ A native card-name choice can contain tens of thousands of strings. Publishing a
 
 The 2,000,000-character .NET SSE guard and native serialization quotas are unchanged. Optional cancellation remains available outside the paged result set. Native remember/automatic-answer preferences are not enabled. Specialized `Choice.isChosenSpecial` encodings are not invented as universal empty special actions.
 
+Real Pithing Needle validation exposed an earlier native transport boundary: the actual native database supplied **33,647 names**, producing a **252,073-byte compressed wire message** that was rejected by the unchanged array filter. The same native choice round-tripped uncompressed in **643,423 bytes**. This isolated probe used a copy of the closed owned test's native card database, not simulated game outcomes.
+
+`Prepare-XMageChoices.ps1` verifies the pinned original `GameSessionPlayer.java` SHA-256 `44e4152411b8a3a029b8a669edefeca394beec163e569a8ff4584c836815a986` and changes only `chooseChoice`'s callback constructor to the already-supported `ClientCallback(..., false)` option. Native choices are delivered uncompressed between local Java processes; the bridge still publishes bounded JSON windows. Original jars, legal values, game rules and serialization quotas remain unchanged. `choice-runtime-correction.json` records the exact rebuilt source. `ChoiceTransportChecks` covers the rejected compressed shape and accepted unchanged raw-native values. Final packaged gameplay evidence is recorded separately below/in the validation report.
+
 ## Sideband native consent
 
 `USER_REQUEST_DIALOG` uses `UserRequestMessage`, unlike `GameClientMessage`. The verified native Swing path calls `MageFrame.sendUserReplay`, which dispatches supplied native actions. A null action dismisses the request without an RPC. `GameSessionPlayer.requestPermissionToSeeHandCards` supplies an Accept action and null Reject action; native rollback voting supplies accept/deny actions.

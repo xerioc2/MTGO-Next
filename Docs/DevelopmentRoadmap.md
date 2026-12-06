@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M3.3 feature validation
+
+The generalized decision/collection slice is under targeted packaged validation. Native human defaults are now explicitly manual, large native choices use bounded search windows, and owned hand/rollback consent has a separate request lane. The collection adds persistent filters/sorting, compact lists, top-of-panel printing inspection, keyboard save/find and exact-printing deck drag/drop. [Decision audit](M33DecisionCoverage.md), [collection UX](M33CollectionUX.md), [targeting UX](M33TargetingUX.md) and [executed validation](M33GameplayValidation.md) distinguish contract coverage, actual deck interactions and remaining gaps.
+
+Priorities after this slice are unsupported native variants and broader representative card interactions; improved focus/input diagnostics and keyboard accessibility; additional independently validated Commander/Limited products; and clean-Windows/signing/accessibility release gates. Keep all current format labels partial. Separate X-mana emission, rollback initiation, native client-management requests, remote humans and unsupported tournament variants remain explicit gaps. No renderer rewrite, external artwork enablement or new endurance run is scheduled.
+
 ## M3.2 delivery and next feature priorities
 
 The graphical milestone is delivered as local **0.8.0-alpha.1**. [Executed evidence](M32VisualValidation.md) covers real games, Limited opening/event checks, local media, geometry, performance and recovery. Angular DOM remains the renderer. Original placeholders and authorized local images are available; unresolved Scryfall rights keep remote downloads disabled.

@@ -44,6 +44,12 @@ public interface IEngineStateStream
 
 ## JSON boundary
 
+M3.3 adds optional `IEngineInteractionProvider` operations alongside the existing game-action provider. A decision-browse request carries session/game/player/decision/revision, query and offset; it changes only a bounded window over retained native offers. Choosing an offer still uses the ordinary one-use game command. The native value never becomes a browser-supplied free-text answer.
+
+Owned `UserRequestMessage` consent occupies `EngineContext.Requests`, a separate lane from `GameDecision`. A response carries its own command ID plus session/game/player/request/revision and an offered button ID. The bridge retains the native related-user/action values and permits only verified hand/rollback actions; null means native dismissal without RPC. Unknown management requests have no live controls. Disconnects and new games retire the old lane; uncertainty never triggers replay. The authenticated `/privacy` operation accepts only an optional boolean to allow/block requests, or null to revoke the authenticated player's hand permissions. It cannot carry an arbitrary action or target user.
+
+Controlled native sessions explicitly install manual `UserData` preferences: no automatic targets, trigger ordering, remembered replacement choices, mana spending, first mana ability or skip-step preferences. Allowing hand requests is explicit and preserves those manual settings. Native computer seats retain their own engine behavior. See [decision audit](M33DecisionCoverage.md) for the pinned default correction, X-mana investigation and coverage limits.
+
 The Java process serializes only freshly constructed maps containing approved scalar/array fields. It does not serialize a `Game`, `GameView`, `Player`, arbitrary Java class or callback object with Gson. Java-serialized protocol objects never reach .NET or the browser.
 
 | XMage source | MTGO Next projection |

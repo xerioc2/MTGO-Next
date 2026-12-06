@@ -16,6 +16,13 @@ pass your priority. Choose the currently offered controls for mulligans, spells,
 mana, targets, combat and sideboarding. Unsupported decisions pause explicitly.
 Only the explicit computer opponent controls its own seat.
 
+Native target, trigger, replacement and mana preferences are explicitly manual.
+Large engine choice lists have search and pages; search never answers a game prompt.
+Hand visibility controls let you allow/block requests and revoke earlier grants.
+Allowing requests never grants visibility by itself; approve each request separately.
+Collection adds remembered filters/sorting, compact lists, exact-printing inspection,
+Ctrl+F to find, Ctrl+S to save, and optional deck drag/drop with click alternatives.
+
 Two-player best-of-three workflows are available for Standard, Pioneer, Modern,
 Legacy, Vintage and Pauper. Legality follows the bundled engine's card pool and
 ban lists, not a live rules update. The catalog includes 94,360 engine printings;
