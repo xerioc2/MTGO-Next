@@ -112,10 +112,10 @@ public final class HeadlessBridge {
             connection.setHost("127.0.0.1"); connection.setPort(17181);
             connection.setProxyType(Connection.ProxyType.NONE);
             connection.setUsername(name); connection.setPassword("");
+            if(!harness)connection.setUserData(ManualPreferences.create(false));
             if(!session.connectStart(connection) || !session.isConnected() || !session.isServerReady())
                 throw new IllegalStateException("Could not establish local XMage session: " + name);
             RemotingPolicy.singleAttempt(session);
-            if(!harness&&(!session.isConnected()||!session.updatePreferencesForServer(ManualPreferences.create(false))))throw new IllegalStateException("Cannot establish manual native player preferences");
             mage.mtgonext.NativeCallbackTrace.bridge("bridge.native_session_bound",session.getSessionId(),PROTOCOL.sessionId,null);
             HEARTBEATS.scheduleWithFixedDelay(()->{if(live())session.ping();synchronized(HeadlessBridge.class){saveRecovery(false);}},5,10,TimeUnit.SECONDS);
             log("CONNECTED " + name + " version=" + getVersion());

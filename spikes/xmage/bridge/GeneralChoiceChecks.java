@@ -5,6 +5,7 @@ public final class GeneralChoiceChecks {
     static void check(boolean value){if(!value)throw new AssertionError();}
     public static void main(String[] args){
         var preferences=ManualPreferences.create(false);check(!preferences.isAllowRequestHandToAll());check(!preferences.isAutoOrderTrigger());check(preferences.getAutoTargetLevel()==0);check(!preferences.isManaPoolAutomatic());check(!preferences.isManaPoolAutomaticRestricted());check(!preferences.isUseSameSettingsForReplacementEffects());check(!preferences.isPassPriorityCast());check(!preferences.isPassPriorityActivation());check(!preferences.isUseFirstManaAbility());check(ManualPreferences.create(true).isAllowRequestHandToAll());
+        var connection=new mage.remote.Connection("");connection.setUserData(preferences);check(connection.getUserData()==preferences);check(connection.getUserData().getAutoTargetLevel()==0);
         var items=new ArrayList<ChoiceWindow.Item>();for(int i=0;i<35000;i++)items.add(new ChoiceWindow.Item("choice:"+i,"Native card "+i,"native-exact-key:"+i));
         var window=new ChoiceWindow(items);check(window.page("",0).size()==40);check(window.page("",40).getFirst().value().equals("native-exact-key:40"));
         check(window.page("CARD 34999",0).getFirst().id().equals("choice:34999"));check(window.total==1);check(window.page("nonexistent",0).isEmpty());
