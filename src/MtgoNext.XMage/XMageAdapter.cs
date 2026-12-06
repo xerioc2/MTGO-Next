@@ -8,7 +8,7 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, ILimitedEventProvider, IDisposable
+public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, ILimitedEventProvider, IDraftDecisionProvider, IDisposable
 {
     public void Trace(string stage,GameSnapshot state,string status,string? commandId=null){if(trace?.Enabled==true&&state.Engine is { } e)trace.Write(new(DateTimeOffset.UtcNow,stage,e.SessionId,state.GameId,e.PlayerId,e.Decision?.Id,state.Sequence,commandId,status,state.Actions.Length));}
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);

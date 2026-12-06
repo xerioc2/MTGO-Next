@@ -1,5 +1,20 @@
 # Progress and validation
 
+## M3.1 native Draft and Cube - December 5, 2026 (partial Limited scope)
+
+Built and validated **0.7.0-alpha.1 Windows x64 portable**, 393,209,260 bytes, SHA-256 `95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775`, at `C:\Users\xerio\mtgo2.0\.local\portable\20261206T015543Z-4fce15\MTGO-Next-0.7.0-alpha.1-win-x64-portable.zip`. Retained Angular DOM, .NET, the local Java/XMage boundary, original jars/serialization correction, security/recovery, mock mode, saved decks, Sealed, Commander and constructed workflows.
+
+Added M10 Booster Draft Swiss/Elimination, installed Cube Tutor 360 Pauper Swiss, four/eight-seat setup, explicit native instance picks, private packs/picks, timers/mandatory native outcomes, live-draft restoration, shared construction/sideboarding/standings and separate durable local deck copies/export. Player Mode contains no human pick or gameplay strategy.
+
+The final artifact completed **3 Draft/Cube events: 7 human matches / 16 human games / 2378 explicit gameplay decisions**. Drafting used 134 explicit human picks and 1 observed native timeout selection; 585 AI seat-picks are protocol-derived, not private per-seat telemetry. Tested full-event combinations: eight-seat M10 Swiss, four-seat M10 Elimination and four-seat Pauper Cube Swiss. All-native totals were 19 matches / 45 games. Probe/opening/interrupted recovery outcomes remain separate.
+
+**96 .NET tests, 71 frontend tests and 13 native programs passed**, plus the bounded draft/archive, Sealed/recovery, Modern, two/four-seat Commander, security/lifecycle, default-profile and ordinary-launch checks. Existing 3 saved decks and 58 inventory rows were preserved. [DraftValidation](DraftValidation.md) and its machine evidence record exact counts, native results, independent failures and artifact identity.
+
+The first live-draft recovery test caught a display timer extension; a same-pick conservative bound fixes it without cached authority or native timing changes. Earlier packaged UI receipt waits remain unexplained; final checks passed with bounded diagnostics and no production input fix or uncertain-action replay is claimed. Upstream early-draft-cancellation warnings remain. Other products/cubes, custom uploads, remote humans, cold-engine/API-process event resume, every-card/clean-VM/signing/public-redistribution and human usability remain unvalidated. Native sideboard deadlines and existing X-mana/request-dialog gaps persist. No new multi-hour soak, push or publication occurred.
+
+**Next major priority: the dedicated graphical overhaul before more major gameplay systems**, including attributed artwork caching, playmats, compact multiplayer/battlefield layouts, smooth interactions, adjustable panels/cards and reduced motion; preserve authoritative state, manual priority and Angular DOM.
+
+
 ## M3.0 native Sealed - December 5, 2026 (partial Limited scope)
 
 Built and validated **0.6.0-alpha.1 Windows x64 portable**, 393,178,656 bytes, SHA-256 `31a30dee55b216655091eb19e3e5ff4d769450a3e697e50abf32ad03a4c6d9cd`, at `C:\Users\xerio\mtgo2.0\.local\portable\20261205T213615Z-330e62\MTGO-Next-0.6.0-alpha.1-win-x64-portable.zip`. Angular DOM, .NET 10, the optional local Java adapter, mock mode, Commander/saved roles, native catalog, ownership/authentication/hidden-information boundaries and the bounded serialization correction remain.

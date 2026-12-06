@@ -1,4 +1,4 @@
-MTGO Next 0.6.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.7.0-alpha.1 - Windows x64 portable local alpha
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.
@@ -33,7 +33,18 @@ creates round matches and supplies standings/results. Use the Limited editor
 again for sideboarding. A complete match is distinct from a complete event.
 Keep the application open: saved pool edits cannot restore a stopped engine.
 Native sideboarding has its own server time limit; submit before it expires.
-Draft, cube and remote human matchmaking remain unavailable.
+For Booster Draft or Cube Draft, open Events or "Draft / Cube" from Match,
+choose the Limited format, native product, event structure and pod size.
+Select a card in the current pack, inspect it and explicitly confirm the pick.
+The native pick timer continues while you inspect cards or reload the window;
+XMage can enforce an automatic pick at its deadline. The client never picks
+for you. Construction starts after the native draft completes. Use the same
+Limited editor, validate/submit, and play through the event's native rounds.
+Save a local Limited deck copy to preserve your deck/pool as a separate record;
+that record cannot recreate a stopped event. Cube support uses the installed
+Cube Tutor 360 Pauper definition. Other cubes/custom imports are not offered.
+Native sideboarding can auto-complete/submit at expiry; submit before it ends.
+Remote human matchmaking remains unavailable.
 See "Formats and supported features" and the documented per-workflow evidence.
 
 Saved decks and private session data live in %APPDATA%\MTGO Next, independently

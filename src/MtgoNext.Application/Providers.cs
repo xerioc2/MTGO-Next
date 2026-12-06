@@ -14,6 +14,16 @@ public interface ILimitedEventProvider
     Task<LimitedEvent> ReadEventAsync(CancellationToken cancellationToken);
     Task<LimitedReceipt> ControlEventAsync(LimitedCommand command,CancellationToken cancellationToken);
 }
+public interface IDraftDecisionProvider
+{
+    Task<DraftState> ReadDraftAsync(CancellationToken cancellationToken);
+    Task<DraftReceipt> PickDraftCardAsync(DraftPickCommand command,CancellationToken cancellationToken);
+}
+public interface ILimitedDeckArchive
+{
+    ImmutableArray<LimitedDeckArchive> ReadLimitedDecks();
+    LimitedDeckArchive SaveLimitedDeck(LimitedDeckArchive deck);
+}
 // Optional local match lifecycle. Deck identity is resolved by the application before adapter submission.
 public interface IMatchLifecycleProvider
 {

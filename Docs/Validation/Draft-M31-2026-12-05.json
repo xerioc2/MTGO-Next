@@ -1,0 +1,1506 @@
+{
+  "milestone": "M3.1",
+  "version": "0.7.0-alpha.1",
+  "verifiedAt": "2026-12-06T02:33:02.666Z",
+  "validationFailures": [
+    {
+      "runner": "m31-validation-attempt-2026-12-06T01-58-06-224Z.json",
+      "archiveSha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+      "stage": "draft-persistence",
+      "error": "page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-persistence.mjs:10:22",
+      "checks": [
+        "Exact owned draft printing quantities, basic additions and metadata survive a cold app/engine launch as a separate local deck record",
+        "The archived deck is displayed without fabricating a resumed pod/event, regenerating packs or issuing native decisions"
+      ],
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-09-32-268Z\\persistence-2026-12-06T02-15-28-210Z.json"
+    }
+  ],
+  "artifact": {
+    "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261206T015543Z-4fce15\\MTGO-Next-0.7.0-alpha.1-win-x64-portable.zip",
+    "sha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+    "bytes": 393209260,
+    "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\Draft Extracted\\c2-95f81cf2\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "runtimeFiles": 962,
+    "published": false
+  },
+  "native": {
+    "distribution": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "originalJarCount": 86,
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitRevisionVerified": false,
+    "unlimitedConstructionCorrection": {
+      "sourceSha256": "991c0fb98ac87ae70672738283bcd4fe48ed19e88e3f79c7a2d8a728b1250912",
+      "after": "int remaining = futureTimeout == null ? 0 : (int) futureTimeout.getDelay(TimeUnit.SECONDS);",
+      "before": "int remaining = (int) futureTimeout.getDelay(TimeUnit.SECONDS);",
+      "purpose": "Honor native zero construction-time option without null timeout access or automatic human deck construction",
+      "sourcePath": "Mage.Server/src/main/java/mage/server/tournament/TournamentSession.java",
+      "originalJarsModified": false,
+      "patchedSourceSha256": "5df2b0bc73fb2e602f8b21d37a2d1557a2a42fc4d9379d8f5d424adfe591b865",
+      "sourceRevision": "3094d3759325641498c084f912e33b2149e65143"
+    }
+  },
+  "events": [
+    {
+      "started": "2026-12-06T01:59:50.869Z",
+      "finished": "2026-12-06T02:03:12.095Z",
+      "product": "m10-draft-elimination",
+      "entrants": 4,
+      "rounds": 2,
+      "scheduledRounds": 2,
+      "nativeEventId": "6065e49a-67cb-4788-a529-153004163b98",
+      "completeDraft": true,
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-06T02:03:11.24+00:00",
+      "humanExplicitPicks": 44,
+      "humanNativeSelections": 1,
+      "aiSeatPicks": 135,
+      "aiCountEvidence": "Protocol-derived from 45 completed native all-seats pick barriers and retained pod seats; individual AI choices/private pools are not exposed by the SDK.",
+      "poolCards": 45,
+      "poolFingerprint": "9fac9f6f4e103585b1220159b826c836307d5def00a8e16c05a7239bc074e03d",
+      "humanMatches": 2,
+      "humanGames": 5,
+      "allNativeMatches": 3,
+      "allNativeGames": 7,
+      "decisions": 746,
+      "categories": {
+        "target": 3,
+        "question": 6,
+        "priority": 515,
+        "mana": 110,
+        "attackers": 102,
+        "blockers": 10
+      },
+      "sideboards": 3,
+      "nativeTimeout": {
+        "deadline": "2026-12-06T02:01:49.667+00:00",
+        "observedAt": "2026-12-06T02:01:52.705Z",
+        "picksBefore": 14,
+        "picksAfter": 15,
+        "pickPosts": 0,
+        "engineSelectionsObserved": 1
+      },
+      "passing": [
+        {
+          "pack": 1,
+          "pick": 5,
+          "passing": "left",
+          "remaining": [
+            "926c2c19-4eec-4d19-ba8a-d1043400a4b0",
+            "5db9398d-ed22-4b35-b4c6-0f23d9132fda",
+            "4b0e833a-82bc-4a80-8ed0-05166efa3702",
+            "75bd2c99-31c2-40b2-b249-a4e45c41b0d3",
+            "f10db77d-7afe-4f7f-bac2-bfde44a3b5fc",
+            "f781fb8c-12ec-40ed-98bc-ae931e16ea29",
+            "7b1d4b35-5f44-47fc-baa7-d9ee88ed8dad",
+            "47c243ce-b1fb-4e30-bff5-b60e22a61613",
+            "cd0e1bc5-baa6-496b-916d-3a97c7f68397",
+            "a7988e98-eb62-4c03-a092-6ff6a67d7be9",
+            "994a150e-73ad-4255-a433-0003dd9a5544"
+          ]
+        },
+        {
+          "pack": 2,
+          "pick": 5,
+          "passing": "right",
+          "remaining": [
+            "0e00ece4-dd20-4d18-8a57-c3fd60054021",
+            "4d9912fb-6c1a-4e11-b8c0-4a6a882af888",
+            "47b6c528-0579-4170-97f2-7a6f341662f4",
+            "423728ed-81c5-4c2d-9dd2-639bd12241e5",
+            "fe59fd69-8b50-41fe-9aa4-0b6dd444cc34",
+            "c4629bd8-9b0b-4948-ae91-3abc4747c3fe",
+            "aa4e0f14-8afd-4812-9dfa-f6dfa864598e",
+            "f477b86d-f6a7-4420-a842-31a561c01caa",
+            "762b214b-cb60-4d70-babb-ab836b9ebc18",
+            "6725ac8e-ee88-41ab-b46c-05a34635f1bc",
+            "d9f65011-5eb4-414c-a0dd-0d98c9f1f20b"
+          ]
+        },
+        {
+          "pack": 3,
+          "pick": 5,
+          "passing": "left",
+          "remaining": [
+            "d5b7aa65-bd28-42eb-913a-476e3cbacf35",
+            "7e2ea4d2-7134-43bb-80b3-6012339fcc39",
+            "82cb0cbe-791c-4f7d-a1a2-ba0f34050077",
+            "8667145d-7c71-4c09-8400-4addc2807b92",
+            "d093db25-8a4a-467c-a8b2-57f67ae23a8b",
+            "4a215560-2d1a-4df5-9a6e-de031f517794",
+            "a5940961-f092-4c2d-80a6-decde68fa3a5",
+            "6bebeb04-25e1-490f-a900-87191760c088",
+            "0ad44d74-64e9-4dd5-916f-b04fe1d85bf9",
+            "19322dc5-3888-4536-9cc9-5c693bee5c0e",
+            "552e0f48-98e2-409f-b65a-a42e1ab8c35a"
+          ]
+        }
+      ],
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "combatDeselection": {
+        "gameId": "4764192f-52b9-40f4-9898-e31c04be646b",
+        "turn": 5,
+        "action": "Remove attacker: Runeclaw Bear"
+      },
+      "rejectedDeclarations": [],
+      "localCopyId": "5626babf-3b31-48c7-b71d-187e8e23cdb6",
+      "standings": [
+        {
+          "name": "next_p_6450a3",
+          "state": "Finished (Winner)",
+          "points": 6,
+          "results": "R1 Limited computer 2 [2-1] R2 Limited computer 1 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 1",
+          "state": "Eliminated",
+          "points": 3,
+          "results": "R1 Limited computer 3 [2-0] R2 next_p_6450a3 [0-2] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 3",
+          "state": "Eliminated",
+          "points": 0,
+          "results": "R1 Limited computer 1 [0-2] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 2",
+          "state": "Eliminated",
+          "points": 0,
+          "results": "R1 next_p_6450a3 [1-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "06174ef1-e5ec-4e1a-8118-4e2666c8a674",
+          "gameId": "4764192f-52b9-40f4-9898-e31c04be646b",
+          "tableId": "24b50aa2-bfbf-4bee-a6e0-2cce59dc2bb2",
+          "players": "next_p_6450a3 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "06174ef1-e5ec-4e1a-8118-4e2666c8a674",
+          "gameId": "6f5bd78a-414c-431b-bc99-dae1b99989bd",
+          "tableId": "24b50aa2-bfbf-4bee-a6e0-2cce59dc2bb2",
+          "players": "next_p_6450a3 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player next_p_6450a3 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "06174ef1-e5ec-4e1a-8118-4e2666c8a674",
+          "gameId": "7e4cc9bd-1c38-4727-955b-779120184e2e",
+          "tableId": "24b50aa2-bfbf-4bee-a6e0-2cce59dc2bb2",
+          "players": "Limited computer 2 - next_p_6450a3",
+          "state": "Finished",
+          "result": "Player next_p_6450a3 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "de89bd0e-d431-4d03-b2d9-689f7777bb46",
+          "gameId": "cccec9d6-3279-4901-bce6-78b7be135b31",
+          "tableId": "99ec3147-77a1-4085-b9a3-d6d55014c9ab",
+          "players": "Limited computer 3 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "de89bd0e-d431-4d03-b2d9-689f7777bb46",
+          "gameId": "e7cc7771-454c-4811-9073-e727279f5bee",
+          "tableId": "99ec3147-77a1-4085-b9a3-d6d55014c9ab",
+          "players": "Limited computer 3 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "efa0ae6c-d94a-4e8f-be3b-57077256ed0b",
+          "gameId": "048d2f68-14a8-40a9-994e-3a3c6540df47",
+          "tableId": "ae08fccf-41a8-4e1c-b2ae-12032e67adb3",
+          "players": "Limited computer 1 - next_p_6450a3",
+          "state": "Finished",
+          "result": "Player next_p_6450a3 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "efa0ae6c-d94a-4e8f-be3b-57077256ed0b",
+          "gameId": "79a2a907-582d-4225-87d6-d97b6e6d261f",
+          "tableId": "ae08fccf-41a8-4e1c-b2ae-12032e67adb3",
+          "players": "next_p_6450a3 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player next_p_6450a3 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Snapping Drake",
+        "Serpent of the Endless Sea",
+        "Air Elemental",
+        "Merfolk Sovereign",
+        "Gravedigger",
+        "Illusionary Servant",
+        "Sage Owl",
+        "Zephyr Sprite",
+        "Mirror of Fate",
+        "Royal Assassin",
+        "Llanowar Elves",
+        "Elvish Piper",
+        "Acidic Slime",
+        "Jackal Familiar"
+      ],
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.7.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T01-59-50-868Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T01-59-50-868Z\\native-pick-deadline.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T01-59-50-868Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T01-59-50-868Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T01-59-50-868Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    },
+    {
+      "started": "2026-12-06T02:03:16.434Z",
+      "finished": "2026-12-06T02:09:27.892Z",
+      "product": "m10-draft-swiss",
+      "entrants": 8,
+      "rounds": 3,
+      "scheduledRounds": 3,
+      "nativeEventId": "b43f9662-f4e9-40a5-b492-9ac47b12f571",
+      "completeDraft": true,
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-06T02:09:26.358+00:00",
+      "humanExplicitPicks": 45,
+      "humanNativeSelections": 0,
+      "aiSeatPicks": 315,
+      "aiCountEvidence": "Protocol-derived from 45 completed native all-seats pick barriers and retained pod seats; individual AI choices/private pools are not exposed by the SDK.",
+      "poolCards": 45,
+      "poolFingerprint": "964cd6412481e52e4f389ac20bf7830167c1b01180fa75ec5a0d4430c4cb173b",
+      "humanMatches": 3,
+      "humanGames": 6,
+      "allNativeMatches": 12,
+      "allNativeGames": 27,
+      "decisions": 825,
+      "categories": {
+        "target": 11,
+        "question": 11,
+        "priority": 566,
+        "mana": 122,
+        "attackers": 98,
+        "blockers": 17
+      },
+      "sideboards": 3,
+      "nativeTimeout": null,
+      "passing": [
+        {
+          "pack": 1,
+          "pick": 9,
+          "passing": "left",
+          "remaining": [
+            "d332352d-cd93-403c-bd7e-41d42719c9cc",
+            "be662db9-ecab-41f0-ad9b-74356088466e",
+            "b15e4f32-95d8-4fb8-b6d6-e6f543b8fafa",
+            "bd2c5d34-db0f-47eb-b809-66531962bcb8",
+            "f7302f67-2d00-4dce-9f6a-c55af27bb87f",
+            "b0781d0a-1132-4709-99ef-be86706cb488",
+            "cb971757-fade-477a-bed6-706abb1294d2"
+          ]
+        },
+        {
+          "pack": 2,
+          "pick": 9,
+          "passing": "right",
+          "remaining": [
+            "b72b1682-7b97-46f7-916b-fa64dfd3cbb7",
+            "a0e58fe7-23f9-4edf-8034-f371202f9593",
+            "671e0309-d42b-48ab-a72e-d822025bccdd",
+            "562b1b5f-39c2-4630-bd75-521af7d69d00",
+            "a982a55a-6c2d-4ee3-bf89-a43166a59550",
+            "59216279-05cf-4752-986e-ea57a0ea35de",
+            "da9262e5-e422-46c5-88ca-9aeb9f9abd24"
+          ]
+        },
+        {
+          "pack": 3,
+          "pick": 9,
+          "passing": "left",
+          "remaining": [
+            "888422c5-1bd4-4597-a5f6-d47f6dcd0aa2",
+            "aa89bad1-675e-4116-a6b1-c89af67580e4",
+            "25d24505-74c3-41a0-98c8-d3d0688ac55a",
+            "152a7991-acc5-4296-be6d-fc95e29eece8",
+            "cd288eca-9c21-4078-b1bb-135f3a5fa1d4",
+            "c8a00cd5-423a-48c3-b99a-a5d1d2434d3d",
+            "57a732b2-5596-425c-ad50-1403b03abdfb"
+          ]
+        }
+      ],
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "combatDeselection": {
+        "gameId": "17950409-4d6e-4fa7-bbac-63498628a897",
+        "turn": 7,
+        "action": "Remove attacker: Borderland Ranger"
+      },
+      "rejectedDeclarations": [],
+      "localCopyId": "f854acf1-9b5a-467f-9b70-1d6c2595af4d",
+      "standings": [
+        {
+          "name": "Limited computer 4",
+          "state": "Finished (Winner)",
+          "points": 9,
+          "results": "R1 Limited computer 3 [2-0] R2 Limited computer 5 [2-1] R3 Limited computer 1 [2-1] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 5",
+          "state": "Finished",
+          "points": 6,
+          "results": "R1 next_p_0e8d55 [2-0] R2 Limited computer 4 [1-2] R3 Limited computer 6 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 2",
+          "state": "Finished",
+          "points": 6,
+          "results": "R1 Limited computer 6 [0-2] R2 Limited computer 7 [2-0] R3 next_p_0e8d55 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 1",
+          "state": "Finished",
+          "points": 6,
+          "results": "R1 Limited computer 7 [2-0] R2 Limited computer 6 [2-0] R3 Limited computer 4 [1-2] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 7",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 Limited computer 1 [0-2] R2 Limited computer 2 [0-2] R3 Limited computer 3 [2-1] ",
+          "quit": true
+        },
+        {
+          "name": "next_p_0e8d55",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 Limited computer 5 [0-2] R2 Limited computer 3 [2-0] R3 Limited computer 2 [0-2] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 6",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 Limited computer 2 [2-0] R2 Limited computer 1 [0-2] R3 Limited computer 5 [0-2] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 3",
+          "state": "Finished",
+          "points": 0,
+          "results": "R1 Limited computer 4 [0-2] R2 next_p_0e8d55 [0-2] R3 Limited computer 7 [1-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "f46e3f25-72af-42eb-b4bf-0ba7a81f6e8b",
+          "gameId": "17950409-4d6e-4fa7-bbac-63498628a897",
+          "tableId": "30ac1d55-40a1-465f-81bd-46bf9974cbc5",
+          "players": "Limited computer 5 - next_p_0e8d55",
+          "state": "Finished",
+          "result": "Player Limited computer 5 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "f46e3f25-72af-42eb-b4bf-0ba7a81f6e8b",
+          "gameId": "7be1d364-da13-405f-bec4-1c17ef041aa3",
+          "tableId": "30ac1d55-40a1-465f-81bd-46bf9974cbc5",
+          "players": "Limited computer 5 - next_p_0e8d55",
+          "state": "Finished",
+          "result": "Player Limited computer 5 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "cc94e5af-0801-44eb-b584-720c1b5e3d45",
+          "gameId": "06752aa1-c804-4b65-9157-9826a43c8119",
+          "tableId": "c24cb1a8-5efc-4560-8eea-3b73980b9f3b",
+          "players": "Limited computer 2 - Limited computer 6",
+          "state": "Finished",
+          "result": "Player Limited computer 6 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "cc94e5af-0801-44eb-b584-720c1b5e3d45",
+          "gameId": "706d0cbc-2ee5-4a48-b1c5-4a130f572b25",
+          "tableId": "c24cb1a8-5efc-4560-8eea-3b73980b9f3b",
+          "players": "Limited computer 2 - Limited computer 6",
+          "state": "Finished",
+          "result": "Player Limited computer 6 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "cc83d561-c996-4ccb-abf6-a8a153c0a5fc",
+          "gameId": "56b55352-792e-4e3f-9082-0f949dfcfedd",
+          "tableId": "8be5e69e-6ec6-4cb6-a7f7-4f31b59bfbf8",
+          "players": "Limited computer 3 - Limited computer 4",
+          "state": "Finished",
+          "result": "Player Limited computer 4 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "cc83d561-c996-4ccb-abf6-a8a153c0a5fc",
+          "gameId": "6145f104-b692-41a5-bcd8-f567a6f84eee",
+          "tableId": "8be5e69e-6ec6-4cb6-a7f7-4f31b59bfbf8",
+          "players": "Limited computer 3 - Limited computer 4",
+          "state": "Finished",
+          "result": "Player Limited computer 4 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "ced919aa-abc0-48f8-a2f3-27854d193d65",
+          "gameId": "e633a69b-df78-4cc7-9c3c-b11029661644",
+          "tableId": "b25ee862-46cb-4cff-a800-f797265aad7d",
+          "players": "Limited computer 1 - Limited computer 7",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "ced919aa-abc0-48f8-a2f3-27854d193d65",
+          "gameId": "d18c2259-2297-4ff3-a059-3a4fde24cf0a",
+          "tableId": "b25ee862-46cb-4cff-a800-f797265aad7d",
+          "players": "Limited computer 7 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "5a64b7a6-6fd7-4027-aaac-ebc67b3b6f2e",
+          "gameId": "d3fe0f79-c3fe-4c6d-b2f0-08f4590cd6e8",
+          "tableId": "7889d18c-9a2b-4eac-9f05-31613630058c",
+          "players": "Limited computer 6 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "5a64b7a6-6fd7-4027-aaac-ebc67b3b6f2e",
+          "gameId": "d8d58f9b-c1df-47ca-8348-4c405aeb62a8",
+          "tableId": "7889d18c-9a2b-4eac-9f05-31613630058c",
+          "players": "Limited computer 1 - Limited computer 6",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "704bf063-b37e-4845-8ae8-15e048154335",
+          "gameId": "e5e8af89-ced4-4251-b017-af7780576c49",
+          "tableId": "79c577b4-97f1-4494-a2cc-e4968cfcf580",
+          "players": "Limited computer 4 - Limited computer 5",
+          "state": "Finished",
+          "result": "Player Limited computer 4 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "704bf063-b37e-4845-8ae8-15e048154335",
+          "gameId": "1c6fca66-c90f-4452-847e-d1d64314f8d7",
+          "tableId": "79c577b4-97f1-4494-a2cc-e4968cfcf580",
+          "players": "Limited computer 5 - Limited computer 4",
+          "state": "Finished",
+          "result": "Player Limited computer 5 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "704bf063-b37e-4845-8ae8-15e048154335",
+          "gameId": "7a586a05-f6ca-4ed6-a8ca-b0bf694a0e5c",
+          "tableId": "79c577b4-97f1-4494-a2cc-e4968cfcf580",
+          "players": "Limited computer 5 - Limited computer 4",
+          "state": "Finished",
+          "result": "Player Limited computer 4 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "15ef6692-df93-4c79-a3f7-8a73769dadf8",
+          "gameId": "8b18b258-214e-40d1-ab56-8eecd579c77c",
+          "tableId": "9ec68fd4-5a7b-4044-ac63-e2efae075be0",
+          "players": "Limited computer 7 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "15ef6692-df93-4c79-a3f7-8a73769dadf8",
+          "gameId": "0acf52ec-6958-4d63-996a-cbb08f51e1c1",
+          "tableId": "9ec68fd4-5a7b-4044-ac63-e2efae075be0",
+          "players": "Limited computer 7 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "31941b45-13ec-4b9f-9d2d-b3320afc6c5e",
+          "gameId": "fa03e845-0333-4689-8e8f-2024ed66c17d",
+          "tableId": "a1921428-ab28-4745-a14f-f783e191f19d",
+          "players": "Limited computer 3 - next_p_0e8d55",
+          "state": "Finished",
+          "result": "Player next_p_0e8d55 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "31941b45-13ec-4b9f-9d2d-b3320afc6c5e",
+          "gameId": "5a6ceb62-19f9-4af1-b81c-aa0b8b62c96c",
+          "tableId": "a1921428-ab28-4745-a14f-f783e191f19d",
+          "players": "Limited computer 3 - next_p_0e8d55",
+          "state": "Finished",
+          "result": "Player next_p_0e8d55 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "7bf63769-02fc-4d64-9a2b-8e8cc2f4dbac",
+          "gameId": "14d02025-78c5-4b20-92c7-c4fe11de040e",
+          "tableId": "23add803-10dc-445b-9933-641259b88eaf",
+          "players": "Limited computer 1 - Limited computer 4",
+          "state": "Finished",
+          "result": "Player Limited computer 4 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "7bf63769-02fc-4d64-9a2b-8e8cc2f4dbac",
+          "gameId": "f3672618-9c1f-4338-be19-8c91c653ef7f",
+          "tableId": "23add803-10dc-445b-9933-641259b88eaf",
+          "players": "Limited computer 1 - Limited computer 4",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "7bf63769-02fc-4d64-9a2b-8e8cc2f4dbac",
+          "gameId": "4f6f93f7-7f17-4ab7-bdc7-600f8f1ac66e",
+          "tableId": "23add803-10dc-445b-9933-641259b88eaf",
+          "players": "Limited computer 4 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 4 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "9ac8955c-8d32-48c8-8275-73fa2b47cfbb",
+          "gameId": "21a561ab-e0f1-4781-8a04-3c5cc6219ad6",
+          "tableId": "2bf1dcf9-58ed-4a9d-84ab-62efa53db826",
+          "players": "Limited computer 5 - Limited computer 6",
+          "state": "Finished",
+          "result": "Player Limited computer 5 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "9ac8955c-8d32-48c8-8275-73fa2b47cfbb",
+          "gameId": "3d9725c3-9358-429a-b7cf-4970edfd5bec",
+          "tableId": "2bf1dcf9-58ed-4a9d-84ab-62efa53db826",
+          "players": "Limited computer 6 - Limited computer 5",
+          "state": "Finished",
+          "result": "Player Limited computer 5 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "3ce1da39-ffce-481f-a1fc-174d4991e38f",
+          "gameId": "effa0f5e-d186-416a-a3fb-c97ce5e046ba",
+          "tableId": "4de670ff-9395-4043-bdec-fe21a0de5b01",
+          "players": "next_p_0e8d55 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "3ce1da39-ffce-481f-a1fc-174d4991e38f",
+          "gameId": "34a4e022-506e-4b75-9ead-40160cf0076d",
+          "tableId": "4de670ff-9395-4043-bdec-fe21a0de5b01",
+          "players": "Limited computer 2 - next_p_0e8d55",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "31b1838a-f209-4f45-a0e3-90bd429f3f57",
+          "gameId": "a672f63a-528c-4af4-9d3a-6d7053945043",
+          "tableId": "f6319afe-43ed-4f3d-9755-61d8bfb65c51",
+          "players": "Limited computer 3 - Limited computer 7",
+          "state": "Finished",
+          "result": "Player Limited computer 3 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "31b1838a-f209-4f45-a0e3-90bd429f3f57",
+          "gameId": "6db08944-267e-4d34-ad86-5aa6e86e7b19",
+          "tableId": "f6319afe-43ed-4f3d-9755-61d8bfb65c51",
+          "players": "Limited computer 3 - Limited computer 7",
+          "state": "Finished",
+          "result": "Player Limited computer 7 is the winner"
+        },
+        {
+          "round": 3,
+          "matchId": "31b1838a-f209-4f45-a0e3-90bd429f3f57",
+          "gameId": "c4f3e731-d4f0-4886-abc3-946e79fc86c5",
+          "tableId": "f6319afe-43ed-4f3d-9755-61d8bfb65c51",
+          "players": "Limited computer 3 - Limited computer 7",
+          "state": "Finished",
+          "result": "Player Limited computer 7 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Spellbook",
+        "Razorfoot Griffin",
+        "Rod of Ruin",
+        "Enormous Baloth",
+        "Elite Vanguard",
+        "Mist Leopard",
+        "Soul Warden",
+        "Angel's Feather",
+        "Snapping Drake",
+        "Ajani Goldmane",
+        "Viashino Spearhunter",
+        "Gravedigger",
+        "Raging Goblin",
+        "Sparkmage Apprentice",
+        "Jackal Familiar",
+        "Berserkers of Blood Ridge",
+        "Prodigal Pyromancer",
+        "Stone Giant",
+        "Looming Shade"
+      ],
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.7.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-03-16-433Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-03-16-433Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-03-16-433Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-03-16-433Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    },
+    {
+      "started": "2026-12-06T02:09:32.270Z",
+      "finished": "2026-12-06T02:15:23.785Z",
+      "product": "cube-pauper-swiss",
+      "entrants": 4,
+      "rounds": 2,
+      "scheduledRounds": 2,
+      "nativeEventId": "4566f259-69ec-43a5-b00c-fef70ea58181",
+      "completeDraft": true,
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-06T02:15:22.682+00:00",
+      "humanExplicitPicks": 45,
+      "humanNativeSelections": 0,
+      "aiSeatPicks": 135,
+      "aiCountEvidence": "Protocol-derived from 45 completed native all-seats pick barriers and retained pod seats; individual AI choices/private pools are not exposed by the SDK.",
+      "poolCards": 45,
+      "poolFingerprint": "fc7e06c7644ea5a1062cf20da695619cb288f0ce8cdf8014d293691cae13805b",
+      "humanMatches": 2,
+      "humanGames": 5,
+      "allNativeMatches": 4,
+      "allNativeGames": 11,
+      "decisions": 807,
+      "categories": {
+        "target": 7,
+        "question": 19,
+        "priority": 572,
+        "mana": 113,
+        "attackers": 79,
+        "blockers": 17
+      },
+      "sideboards": 3,
+      "nativeTimeout": null,
+      "passing": [
+        {
+          "pack": 1,
+          "pick": 5,
+          "passing": "left",
+          "remaining": [
+            "bcfb6cac-ed2e-4e28-932a-5e44c88bf459",
+            "2de940b5-3248-4fae-a97e-dd28058ae914",
+            "d0a4adab-73c7-4161-a147-0d4da1b8feca",
+            "75c55f00-58c9-4391-a791-444f07640c7c",
+            "24956f03-fede-46db-bd91-ec29f796f2b1",
+            "534bfa1e-670a-48e6-b586-9b9c4d594d6f",
+            "1545900b-d2a3-4c8f-85bc-7cc7e4a62b87",
+            "1c504cd5-05a0-4c77-988d-d588ac23bb43",
+            "3ea1f647-bce2-44f9-853e-2bf40ddd6150",
+            "457240ca-5b0e-46f5-8319-60111a8014d8",
+            "924748d2-b6a7-47a8-b3e8-735f9c068f3c"
+          ]
+        },
+        {
+          "pack": 2,
+          "pick": 5,
+          "passing": "right",
+          "remaining": [
+            "860c8a0a-5dd2-413d-9c61-aa5794a94b38",
+            "bf1bf7e3-f829-4825-aa56-65e455dbda8f",
+            "42235050-51e2-4a00-877b-6bfc8e183885",
+            "9496e82f-560a-4101-9f54-ab7e51a73ccf",
+            "b24e813c-3809-4cc2-85e1-7ff18757e6e0",
+            "6f985de9-5ec8-4a64-89a6-df6e2e105d87",
+            "1454b5be-ff17-47af-85b5-b16b56f4d17c",
+            "60d29031-6702-48f9-8035-fc4480065848",
+            "4a6c1668-f233-4f8b-9027-7b65e767b280",
+            "e205e23e-5e75-4652-a593-2da4a1e5df16",
+            "557fb00d-56d2-4af0-be7e-c37673d68a0a"
+          ]
+        },
+        {
+          "pack": 3,
+          "pick": 5,
+          "passing": "left",
+          "remaining": [
+            "bf011878-3e85-42cb-aa69-bbbf08c945a2",
+            "dcfb7219-4fc8-4864-ad51-6df2f71d5b76",
+            "74fe02f4-17a7-4eac-8b43-27318afd0101",
+            "a9014b0a-e7b4-4473-9442-9ca0f650fff0",
+            "70aaf603-aa8a-436e-8e9f-432f0aa9eb38",
+            "499a4b44-54e3-4aff-acc4-69961f5da11e",
+            "fd85636f-02a7-479f-9cf5-db6d546726d7",
+            "6714dae7-30f7-4399-9d0f-24b20f543e57",
+            "cdb6f94d-068d-49a5-93a0-793b56ec1215",
+            "ccc67b5b-bdbe-4de1-bb6e-5a310e4b3467",
+            "aa6a3a35-6294-43f6-80f8-76774d90394a"
+          ]
+        }
+      ],
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "combatDeselection": {
+        "gameId": "9deeaca3-1fb8-48f8-864c-2fbe5325be8d",
+        "turn": 7,
+        "action": "Remove attacker: Slaughterhorn"
+      },
+      "rejectedDeclarations": [],
+      "localCopyId": "bb7ac210-e266-4bb3-884f-e12021223028",
+      "standings": [
+        {
+          "name": "Limited computer 1",
+          "state": "Finished (Winner)",
+          "points": 6,
+          "results": "R1 Limited computer 2 [2-1] R2 next_p_37a063 [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "next_p_37a063",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 Limited computer 3 [2-1] R2 Limited computer 1 [0-2] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 3",
+          "state": "Finished",
+          "points": 3,
+          "results": "R1 next_p_37a063 [1-2] R2 Limited computer 2 [2-1] ",
+          "quit": true
+        },
+        {
+          "name": "Limited computer 2",
+          "state": "Finished",
+          "points": 0,
+          "results": "R1 Limited computer 1 [1-2] R2 Limited computer 3 [1-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "0d30cfdd-dd50-4b63-8277-6c16c70724c4",
+          "gameId": "9deeaca3-1fb8-48f8-864c-2fbe5325be8d",
+          "tableId": "b2e4f58c-79fb-4f1e-9db8-d2974a50952f",
+          "players": "Limited computer 3 - next_p_37a063",
+          "state": "Finished",
+          "result": "Player next_p_37a063 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "0d30cfdd-dd50-4b63-8277-6c16c70724c4",
+          "gameId": "a0155b3d-03cf-48f4-a8a5-cdf5910b7c13",
+          "tableId": "b2e4f58c-79fb-4f1e-9db8-d2974a50952f",
+          "players": "Limited computer 3 - next_p_37a063",
+          "state": "Finished",
+          "result": "Player Limited computer 3 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "0d30cfdd-dd50-4b63-8277-6c16c70724c4",
+          "gameId": "d1fa21b6-d04e-4f95-bf50-3119f55eb0c4",
+          "tableId": "b2e4f58c-79fb-4f1e-9db8-d2974a50952f",
+          "players": "Limited computer 3 - next_p_37a063",
+          "state": "Finished",
+          "result": "Player next_p_37a063 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "5ace6371-7e18-4ddc-860c-aaf25d086282",
+          "gameId": "e84c534d-4254-46d0-8354-eb0dd443a03e",
+          "tableId": "cf382acf-aec6-45c7-b09d-4c655e2f9093",
+          "players": "Limited computer 2 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "5ace6371-7e18-4ddc-860c-aaf25d086282",
+          "gameId": "c0186c0d-1de0-4d33-8c19-6123cb042b54",
+          "tableId": "cf382acf-aec6-45c7-b09d-4c655e2f9093",
+          "players": "Limited computer 2 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "5ace6371-7e18-4ddc-860c-aaf25d086282",
+          "gameId": "ea028d4f-dbc7-453e-becf-58ea87c40159",
+          "tableId": "cf382acf-aec6-45c7-b09d-4c655e2f9093",
+          "players": "Limited computer 2 - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "becdf50e-fd27-477c-ae91-3b4cfe00fb34",
+          "gameId": "0831be42-f296-4fae-af13-b23baa33f9c8",
+          "tableId": "50d8d9be-1dbf-4fae-a7f1-974bd6af21f7",
+          "players": "Limited computer 1 - next_p_37a063",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "becdf50e-fd27-477c-ae91-3b4cfe00fb34",
+          "gameId": "2c04c8af-142e-4d68-92de-b11c5e24c605",
+          "tableId": "50d8d9be-1dbf-4fae-a7f1-974bd6af21f7",
+          "players": "Limited computer 1 - next_p_37a063",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "ea2dee70-3895-4501-af14-4ae27d05fe9a",
+          "gameId": "b49296df-41e7-4804-ae0a-61438a8b8e16",
+          "tableId": "40a32ab2-ff7e-43a8-894f-00d4f8c43093",
+          "players": "Limited computer 3 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player Limited computer 2 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "ea2dee70-3895-4501-af14-4ae27d05fe9a",
+          "gameId": "4f00cf62-1cc6-47c7-9659-aa5e82437c92",
+          "tableId": "40a32ab2-ff7e-43a8-894f-00d4f8c43093",
+          "players": "Limited computer 2 - Limited computer 3",
+          "state": "Finished",
+          "result": "Player Limited computer 3 is the winner"
+        },
+        {
+          "round": 2,
+          "matchId": "ea2dee70-3895-4501-af14-4ae27d05fe9a",
+          "gameId": "e6f0f0f2-470b-460a-be77-983bc1cd50d5",
+          "tableId": "40a32ab2-ff7e-43a8-894f-00d4f8c43093",
+          "players": "Limited computer 3 - Limited computer 2",
+          "state": "Finished",
+          "result": "Player Limited computer 3 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Soulcage Fiend",
+        "Dauthi Marauder",
+        "Wretched Anurid",
+        "Gravedigger",
+        "Frostburn Weird",
+        "Driver of the Dead",
+        "Gore-House Chainwalker",
+        "Vampire Lacerator",
+        "Goblin Electromancer",
+        "Halimar Wavewatch",
+        "Mogg War Marshal",
+        "Goblin Token",
+        "Spined Thopter",
+        "Fervent Cathar",
+        "Wingcrafter",
+        "Cloudfin Raptor",
+        "Izzet Chronarch",
+        "Man-o'-War",
+        "Vault Skirge"
+      ],
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.7.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-09-32-268Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-09-32-268Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-09-32-268Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-09-32-268Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    }
+  ],
+  "totals": {
+    "completeDrafts": 3,
+    "completeEvents": 3,
+    "explicitHumanPicks": 134,
+    "nativeHumanSelections": 1,
+    "protocolDerivedAISeatPicks": 585,
+    "humanMatches": 7,
+    "humanGames": 16,
+    "allNativeMatches": 19,
+    "allNativeGames": 45,
+    "gameplayDecisions": 2378
+  },
+  "regressions": {
+    "sealed": {
+      "started": "2026-12-06T02:18:09.927Z",
+      "finished": "2026-12-06T02:19:46.753Z",
+      "product": "m10-six",
+      "entrants": 2,
+      "rounds": 1,
+      "scheduledRounds": 1,
+      "nativeEventId": "8283ee20-cdef-4b39-a235-2077680f1887",
+      "completeDraft": null,
+      "completeEvent": true,
+      "nativeEndedAt": "2026-12-06T02:19:44.448+00:00",
+      "humanExplicitPicks": null,
+      "humanNativeSelections": null,
+      "aiSeatPicks": null,
+      "aiCountEvidence": null,
+      "poolCards": 90,
+      "poolFingerprint": "4851080cbe50743df5111ab68cc83c560852a57b7aabfeef51da17e2ea9c06eb",
+      "humanMatches": 1,
+      "humanGames": 2,
+      "allNativeMatches": 1,
+      "allNativeGames": 2,
+      "decisions": 274,
+      "categories": {
+        "target": 12,
+        "question": 2,
+        "priority": 190,
+        "mana": 33,
+        "attackers": 30,
+        "blockers": 7
+      },
+      "sideboards": 1,
+      "nativeTimeout": null,
+      "passing": [],
+      "nativeInvalidDeck": "Invalid deck for the selected Limited format. \n\nDeck: Must contain at least 40 cards: has only 0 cards\n\n\nAdd enough cards and try again!",
+      "combatDeselection": {
+        "gameId": "8e0f2c61-1d7a-408f-8808-9f34aabf0ed1",
+        "turn": 5,
+        "action": "Remove attacker: Merfolk Looter"
+      },
+      "rejectedDeclarations": [],
+      "localCopyId": null,
+      "standings": [
+        {
+          "name": "Limited computer 1",
+          "state": "Finished (Winner)",
+          "points": 3,
+          "results": "R1 next_p_ed63be [2-0] ",
+          "quit": true
+        },
+        {
+          "name": "next_p_ed63be",
+          "state": "Finished",
+          "points": 0,
+          "results": "R1 Limited computer 1 [0-2] ",
+          "quit": true
+        }
+      ],
+      "roundGames": [
+        {
+          "round": 1,
+          "matchId": "7f4be7d9-c5d9-4987-9c52-406a6b4e59dc",
+          "gameId": "8e0f2c61-1d7a-408f-8808-9f34aabf0ed1",
+          "tableId": "4bd72993-6912-45b3-9e84-7af5d25c6c43",
+          "players": "Limited computer 1 - next_p_ed63be",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        },
+        {
+          "round": 1,
+          "matchId": "7f4be7d9-c5d9-4987-9c52-406a6b4e59dc",
+          "gameId": "52afb1a7-6c6b-44ce-b7bc-4951808727b9",
+          "tableId": "4bd72993-6912-45b3-9e84-7af5d25c6c43",
+          "players": "next_p_ed63be - Limited computer 1",
+          "state": "Finished",
+          "result": "Player Limited computer 1 is the winner"
+        }
+      ],
+      "publicOpponentCardsOutsideHumanPool": [
+        "Vampire Aristocrat",
+        "Phantom Warrior",
+        "Cemetery Reaper"
+      ],
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "shell": {
+        "version": "0.7.0-alpha.1",
+        "packaged": true,
+        "sandbox": true,
+        "nodeIntegration": false,
+        "contextIsolation": true
+      },
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T02-18-09-924Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T02-18-09-924Z\\sealed-deck-construction.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T02-18-09-924Z\\native-event-complete.png"
+      ],
+      "pageErrors": []
+    },
+    "constructed": [
+      {
+        "format": "Modern",
+        "completeMatch": true,
+        "games": 3,
+        "decisions": 314,
+        "categories": {
+          "target": 26,
+          "question": 3,
+          "priority": 225,
+          "mana": 41,
+          "attackers": 11,
+          "ability": 1,
+          "sideboard": 2,
+          "amount": 5
+        }
+      }
+    ],
+    "commander": [
+      {
+        "players": 2,
+        "completeGame": true,
+        "decisions": 237
+      },
+      {
+        "players": 4,
+        "completeGame": true,
+        "decisions": 182
+      }
+    ],
+    "decksPreserved": 3,
+    "inventoryRowsPreserved": 58
+  },
+  "checks": {
+    "draft-recovery": {
+      "passed": true,
+      "checks": [
+        "Bridge crash restores the same living pod/seat/pack/picks and remaining native deadline with fresh session/decision and zero pick replay",
+        "The retired draft generation is rejected before native transport",
+        "A deliberate pick through restored player controls reaches the authoritative native pool",
+        "Explicit owned draft closure reports termination without a fabricated event result"
+      ],
+      "started": "2026-12-06T01:58:06.517Z",
+      "finished": "2026-12-06T01:59:46.555Z",
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\recovery-2026-12-06T01-58-06-516Z\\report.json"
+    },
+    "draft-persistence": {
+      "passed": true,
+      "checks": [
+        "Exact owned draft printing quantities, basic additions and metadata survive a cold app/engine launch as a separate local deck record",
+        "The archived deck is displayed without fabricating a resumed pod/event, regenerating packs or issuing native decisions",
+        "The actual player-facing archive export preserves the same separate record through Electron DownloadItem"
+      ],
+      "started": "2026-12-06T02:17:27.571Z",
+      "finished": "2026-12-06T02:18:05.600Z",
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T02-09-32-268Z\\persistence-2026-12-06T02-17-27-571Z.json"
+    },
+    "sealed-recovery": {
+      "passed": true,
+      "checks": [
+        "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+        "Actual protected event API rejects a stale-generation allocation",
+        "Explicit desktop event restoration preserves the living native game/table/player and engine without replaying a submitted action",
+        "A fresh offered game decision works after event-aware restoration",
+        "Acknowledged owned-event closure reports terminated rather than an invented completed event"
+      ],
+      "started": "2026-12-06T02:19:51.008Z",
+      "finished": "2026-12-06T02:21:27.316Z",
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-06T02-19-51-007Z\\report.json"
+    },
+    "lifecycle": {
+      "passed": true,
+      "checks": [
+        "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+        "35-second idle-lobby regression: no false stream error and no game POSTs",
+        "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+        "Native test controls return 404 even with owned backend authorization; tracing disabled",
+        "New windows and off-origin renderer requests blocked",
+        "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+        "Normal window close releases all five fixed ports and removes its own native credential",
+        "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+      ],
+      "started": "2026-12-06T02:25:33.866Z",
+      "finished": "2026-12-06T02:27:04.375Z",
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-06T02-21-31-546Z\\lifecycle-2026-12-06T02-25-33-866Z.json"
+    },
+    "commander-recovery": {
+      "passed": true,
+      "checks": [
+        "Imported Commander deck starts and plays an engine-offered land through Player Mode",
+        "Same native engine/table/game/player restored with a fresh session and the selected native format; zero replay submissions",
+        "Intentional stale-session and other-seat command attempts are rejected by the actual protected API before native gameplay; no uncertain action is replayed",
+        "A fresh engine-offered decision works through the restored desktop session",
+        "Four-seat 1440x900 desktop has compact command chips, working inspection, native-order panels and opponent collapse without horizontal page overflow"
+      ],
+      "started": "2026-12-06T02:27:04.610Z",
+      "finished": "2026-12-06T02:28:04.483Z",
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T02-22-49-847Z\\recovery-2026-12-06T02-27-04-610Z.json"
+    },
+    "upgrade": {
+      "passed": true,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI"
+      ],
+      "started": "2026-12-06T02:28:04.702Z",
+      "finished": "2026-12-06T02:28:37.044Z",
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\delivery-preserve\\2026-12-06T00-47-43-421Z\\upgrade-result.json"
+    },
+    "ordinary-launch": {
+      "passed": true,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ],
+      "started": "2026-12-06T02:28:37.092Z",
+      "finished": "2026-12-06T02:29:08.299Z",
+      "evidence": null
+    }
+  },
+  "attempts": [
+    {
+      "started": "2026-12-06T01:31:42.826Z",
+      "archiveSha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "product": "m10-draft-swiss",
+      "entrants": 8,
+      "passed": false,
+      "completeDraft": false,
+      "completeEvent": false,
+      "explicitPicks": null,
+      "gameplayDecisions": 0,
+      "checks": [],
+      "error": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at APIResponse.json (C:\\Users\\xerio\\mtgo2.0\\.local\\xmage-browser\\node_modules\\playwright-core\\lib\\coreBundle.js:61436:21)\n    at async draftAll (file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-controls-qa.mjs:14:292)\n    at async file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-player.mjs:31:2",
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T01:34:15.147Z",
+      "archiveSha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "product": "m10-draft-swiss",
+      "entrants": 8,
+      "passed": true,
+      "completeDraft": true,
+      "completeEvent": false,
+      "explicitPicks": 45,
+      "gameplayDecisions": 3,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "error": null,
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T01:39:18.683Z",
+      "archiveSha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "product": "m10-draft-swiss",
+      "entrants": 8,
+      "passed": false,
+      "completeDraft": false,
+      "completeEvent": false,
+      "explicitPicks": null,
+      "gameplayDecisions": 0,
+      "checks": [],
+      "error": "locator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByLabel('Gameplay source') to be visible\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-player.mjs:28:43",
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T01:41:10.647Z",
+      "archiveSha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "product": "m10-draft-swiss",
+      "entrants": 8,
+      "passed": false,
+      "completeDraft": true,
+      "completeEvent": false,
+      "explicitPicks": 45,
+      "gameplayDecisions": 234,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n    at send (C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-player.mjs:24:725)\n    at async file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-player.mjs:64:5",
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T01:59:50.869Z",
+      "archiveSha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+      "product": "m10-draft-elimination",
+      "entrants": 4,
+      "passed": true,
+      "completeDraft": true,
+      "completeEvent": true,
+      "explicitPicks": 44,
+      "gameplayDecisions": 746,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null,
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T02:03:16.434Z",
+      "archiveSha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+      "product": "m10-draft-swiss",
+      "entrants": 8,
+      "passed": true,
+      "completeDraft": true,
+      "completeEvent": true,
+      "explicitPicks": 45,
+      "gameplayDecisions": 825,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null,
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T02:09:32.270Z",
+      "archiveSha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+      "product": "cube-pauper-swiss",
+      "entrants": 4,
+      "passed": true,
+      "completeDraft": true,
+      "completeEvent": true,
+      "explicitPicks": 45,
+      "gameplayDecisions": 807,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "error": null,
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T01:51:38.961Z",
+      "archiveSha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "product": null,
+      "entrants": null,
+      "passed": false,
+      "completeDraft": false,
+      "completeEvent": false,
+      "explicitPicks": null,
+      "gameplayDecisions": 0,
+      "checks": [],
+      "error": "AssertionError [ERR_ASSERTION]: Recovery cannot grant a fresh full native timer\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-recovery.mjs:17:510",
+      "pendingGesture": null,
+      "inputFailure": null
+    },
+    {
+      "started": "2026-12-06T01:58:06.517Z",
+      "archiveSha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+      "product": null,
+      "entrants": null,
+      "passed": true,
+      "completeDraft": false,
+      "completeEvent": false,
+      "explicitPicks": null,
+      "gameplayDecisions": 0,
+      "checks": [
+        "Bridge crash restores the same living pod/seat/pack/picks and remaining native deadline with fresh session/decision and zero pick replay",
+        "The retired draft generation is rejected before native transport",
+        "A deliberate pick through restored player controls reaches the authoritative native pool",
+        "Explicit owned draft closure reports termination without a fabricated event result"
+      ],
+      "error": null,
+      "pendingGesture": null,
+      "inputFailure": null
+    }
+  ],
+  "nativeProbes": [
+    {
+      "evidence": ".local/m31-draft-probe.log",
+      "eventComplete": false,
+      "callbacks": {
+        "START_TOURNAMENT": 1,
+        "CHATMESSAGE": 1,
+        "JOINED_TABLE": 1,
+        "CONSTRUCT": 1,
+        "DRAFT_UPDATE": 48,
+        "DRAFT_OVER": 1,
+        "DRAFT_PICK": 45,
+        "TOURNAMENT_INIT": 1,
+        "DRAFT_INIT": 1,
+        "START_DRAFT": 1
+      },
+      "cube": "M10",
+      "ownedPool": 45,
+      "explicitHumanPicks": 45,
+      "nativeDraftComplete": true,
+      "players": 8
+    },
+    {
+      "evidence": ".local/m31-cube-probe.log",
+      "nativeDraftComplete": true,
+      "players": 4,
+      "eventComplete": false,
+      "callbacks": {
+        "START_TOURNAMENT": 1,
+        "CHATMESSAGE": 1,
+        "JOINED_TABLE": 1,
+        "CONSTRUCT": 1,
+        "DRAFT_UPDATE": 48,
+        "DRAFT_OVER": 1,
+        "DRAFT_PICK": 45,
+        "TOURNAMENT_INIT": 1,
+        "DRAFT_INIT": 1,
+        "START_DRAFT": 1
+      },
+      "cube": "Cube Tutor 360 Pauper",
+      "ownedPool": 45,
+      "explicitHumanPicks": 45
+    }
+  ],
+  "builds": {
+    "executed": {
+      "at": "2026-12-06T02:08:15.668Z",
+      "archiveSha256": "95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775",
+      "dotnet": {
+        "command": "dotnet test --verbosity minimal",
+        "passed": 96,
+        "failed": 0,
+        "initialSandboxRestoreBlocked": true,
+        "approvedRerunPassed": true
+      },
+      "frontend": {
+        "command": "npm.cmd test",
+        "passed": 71,
+        "failed": 0
+      },
+      "native": {
+        "command": "scripts/Test-XMageBridge.ps1",
+        "programs": 13,
+        "passed": true
+      },
+      "build": {
+        "command": "scripts/Build-Portable.ps1",
+        "passed": true
+      }
+    },
+    "dotnetTests": 96,
+    "frontendTests": 71,
+    "nativeChecks": [
+      "ProjectionChecks",
+      "ProtocolChecks",
+      "NativeDecisionChecks",
+      "AmountChecks",
+      "SerializationChecks",
+      "FramePolicyChecks",
+      "MatchChecks",
+      "RecoveryChecks",
+      "SelectionChecks",
+      "TraceChecks",
+      "CommanderChecks",
+      "LimitedChecks",
+      "DraftChecks"
+    ],
+    "angularInitialBytes": 341522
+  },
+  "limits": [
+    "Only offered M10 Draft and Cube Tutor 360 Pauper; not all card/product/seat combinations certified",
+    "One human with native computer seats; no remote humans",
+    "AI pick totals are protocol-derived, not private per-seat telemetry",
+    "Cold app/engine closure cannot resume a cached event",
+    "Native sideboard deadlines retain upstream auto-completion",
+    "Placeholder artwork; signing, clean VM, human usability and public redistribution remain unvalidated",
+    "Separate X-mana callback and user-request dialog gaps remain; unknown decisions pause",
+    "No new multi-hour endurance run; no push/publication"
+  ],
+  "nextMajorMilestone": "Graphical overhaul before further major gameplay systems; retain Angular DOM and authoritative state independent of animations"
+}

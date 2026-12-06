@@ -140,6 +140,13 @@ app.MapPost("/api/decks/{id:guid}/delete",(Guid id,DeckDelete input,LocalStore s
 });
 app.MapGet("/api/xmage/match",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadMatchAsync(ct));
 app.MapGet("/api/xmage/limited",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadEventAsync(ct));
+app.MapGet("/api/xmage/draft",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadDraftAsync(ct));
+app.MapPost("/api/xmage/draft",(DraftPickCommand command,XMageAdapter adapter,CancellationToken ct)=>adapter.PickDraftCardAsync(command,ct));
+app.MapGet("/api/limited-decks",(LocalStore store)=>store.ReadLimitedDecks());
+app.MapPost("/api/limited-decks",async(ArchiveLimitedDeck command,XMageAdapter adapter,LocalStore store,CancellationToken ct)=>{
+    try{return Results.Ok(store.SaveLimitedDeck(LimitedDeckCopies.Create(command,await adapter.ReadEventAsync(ct),DateTimeOffset.UtcNow)));}
+    catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
+});
 app.MapPost("/api/xmage/limited",(LimitedCommand command,XMageAdapter adapter,CancellationToken ct)=>adapter.ControlEventAsync(command,ct));
 app.MapGet("/api/xmage/capabilities",(XMageAdapter adapter,CancellationToken ct)=>adapter.ReadCapabilitiesAsync(ct));
 app.MapPost("/api/xmage/sideboard",(MatchDecision decision,XMageAdapter adapter,CancellationToken ct)=>adapter.SubmitMatchDecisionAsync(decision,ct));

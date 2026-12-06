@@ -48,6 +48,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   ];
   readonly tab = signal("Overview");
   readonly libraryOpened=signal(false);
+  readonly limitedStartMode=signal<'sealed'|'draft'|'cube'>('sealed');
   readonly limitedOpened=signal(false);
   readonly limitedStatus=signal('idle');
   navigate(tab:string){this.tab.set(tab);if(tab==='Events')this.limitedOpened.set(true);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
@@ -344,8 +345,9 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   }
   async dispatch(action: Action) {
     const state = this.state();
-    if (!state || this.busy() || !this.connected()) return;
-    if (this.engine() === 'xmage' && (state.connection !== 'connected' || state.engine?.decision?.status !== 'open' || !state.actions.some(a => a.id === action.id))) return;
+    if (!state) return;
+    if (this.busy() || !this.connected()) {this.deliveryTrace.record('frontend.input_ignored',state,this.busy()?'busy':'disconnected');return;}
+    if (this.engine() === 'xmage' && (state.connection !== 'connected' || state.engine?.decision?.status !== 'open' || !state.actions.some(a => a.id === action.id))) {this.deliveryTrace.record('frontend.input_ignored',state,state.connection !== 'connected'?'state_disconnected':state.engine?.decision?.status !== 'open'?'decision_closed':'action_retired');return;}
     this.busy.set(true);
     this.error.set("");
     try {

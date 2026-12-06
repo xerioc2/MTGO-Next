@@ -49,7 +49,7 @@
     }
     <section class="content">
       @if(engine()==='xmage'&&libraryOpened()){<mtgo-engine-library [hidden]="tab()!=='Collection'&&tab()!=='Deckbuilder'" [mode]="tab()" (saved)="librarySaved($event)" />}
-      @if(engine()==='xmage'&&limitedOpened()){<mtgo-limited-event [hidden]="tab()!=='Events'" (status)="limitedStatus.set($event)" (play)="openLimitedGame()" />}
+      @if(engine()==='xmage'&&limitedOpened()){<mtgo-limited-event [initialMode]="limitedStartMode()" [hidden]="tab()!=='Events'" (status)="limitedStatus.set($event)" (play)="openLimitedGame()" />}
       @if(tab()==='Overview'){
       <div class="eyebrow">YOUR NEXT CHAPTER</div>
       <div class="page-title">
@@ -297,7 +297,7 @@
       </div>
       @if(engine()==='xmage'&&match()?.enabled){
         <section class="match-lifecycle" aria-label="Local match">
-          <p><button (click)="navigate('Events')">{{match()?.format==='Limited'?'Return to Sealed event':'Play Sealed / Limited'}}</button></p>
+          <p><button (click)="navigate('Events')">{{match()?.format==='Limited'?'Return to Limited event':'Play Sealed / Limited'}}</button><button (click)="limitedStartMode.set('draft');navigate('Events')">Draft / Cube</button></p>
           <div class="match-status"><h2>{{match()?.format==='Commander'?'Commander · '+(match()?.playerCount??2)+' players':'Best of three · '+(match()?.format??'Modern')}}</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
           <details><summary (click)="loadCapabilities()">Formats and supported features</summary>
             @if(engineCapabilities();as capabilities){

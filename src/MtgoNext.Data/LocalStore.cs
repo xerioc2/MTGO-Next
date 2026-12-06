@@ -35,6 +35,7 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
             CREATE INDEX IF NOT EXISTS ix_inventory_oracle ON inventory(oracle_id);
             CREATE TABLE IF NOT EXISTS decks(id TEXT PRIMARY KEY, revision INTEGER NOT NULL, data TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS limited_deck_archives(id TEXT PRIMARY KEY,saved_at TEXT NOT NULL,data TEXT NOT NULL);
             PRAGMA user_version=1;
             """;
         command.ExecuteNonQuery();

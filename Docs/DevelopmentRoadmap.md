@@ -25,7 +25,9 @@ M3.0 now provides native Sealed Swiss setup, owned generated pools, a Limited ed
 
 Retain the bounded input/request diagnostics for intermittent automated command-receipt waits seen in earlier Modern/Pauper checks. Final isolated checks passed, but the cause remains unproven; keyboard activation alone did not establish a fix. Investigate a fresh occurrence with its recorded context rather than replaying an uncertain command or starting an endurance run.
 
-Next deliver one complete native **Booster Draft pod and resulting event**, followed by an installed Cube Draft configuration under the [Limited plan](LimitedImplementationPlan.md). Preserve event ownership, private packs/pools, explicit human picks and construction, authoritative standings, and no uncertain-action replay. Cold engine closure cannot be repaired from cached pools. Improve Commander mulligan settings, damage/face presentation, alternate variants and computer-deck selection alongside feature work. Remote humans require a separate secure session/server design.
+M3.1 implements native Booster Draft and installed Cube workflows under the [Limited plan](LimitedImplementationPlan.md). [Draft validation](DraftValidation.md) distinguishes actual completed pods/events from configured or probed capabilities. Preserve private packs/pools, explicit human picks and construction, native standings and no uncertain-action replay. Cold engine closure cannot be repaired from cached pools. Remote humans still require a separate secure session/server design.
+
+**After Draft/Cube, the next major milestone is the dedicated graphical overhaul.** Prioritize the requested visual requirements below before adding more major gameplay systems. The development-dashboard appearance is not the finished design. Improve card inspection/readability, compact priority/stack/phase controls and actual desktop interaction first; keep authoritative state independent of presentation. Continue with Angular DOM unless new measured evidence requires a renderer change.
 
 ## Future visual requirements
 
