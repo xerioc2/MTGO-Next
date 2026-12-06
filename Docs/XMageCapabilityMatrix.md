@@ -1,5 +1,11 @@
 # XMage native capability matrix
 
+## M3.3 generalized interactions
+
+The 0.9.0 slice adds a separate owned-game consent lane, explicitly manual native player preferences and bounded native choice search/paging. Real packaged Vintage gameplay delivered a **33,647-name** choice through the UI. Search retained the same native decision and published only the matching offered subset. A pinned one-constructor native delivery correction uses the supported uncompressed choice option; no resource budget, game rule or original jar changed. Before-login preferences use the verified connection contract, including recovery. Screenshot-driven sizing corrections preserve readable inspection and target rows. See the [decision audit](M33DecisionCoverage.md) and [validation report](M33GameplayValidation.md) for exact candidate/artifact identities, completed match counts, failure evidence and per-deck limits.
+
+The separate X-mana callback remains implemented but unobserved; actual X-amount/mana prompts must not be counted as that callback. Native rollback voting has a constrained response contract, with no rollback-initiation workflow or real rollback certification. Management dialogs, remote humans and previously unavailable format/tournament variants remain unavailable. All offered formats remain partial.
+
 ## M3.2 presentation and manual-control boundary
 
 Local **0.8.0-alpha.1** preserves the M3.1 format/product/seat availability below. This is a presentation milestone, not additional format or all-card certification. [Exact build and test evidence](M32VisualValidation.md) and the [current native inventory](Validation/XMage-Capabilities-M32-2026-12-05.json) distinguish tested new-build cases from historical complete matches/events.
@@ -21,14 +27,14 @@ Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3
 
 - **Implemented and desktop-validated flow:** extract/launch, select/import a supported deck, native computer opponent, opening hand/mulligan, land/creature/instant, mana, targets, manual priority, combat selections, temporary sideboard and authoritative full-match result. External QA clicks current UI controls; no player automation is shipped.
 - **Partial decision support:** ten generic native decision families have normalized DTOs and validated native responses. Existing modal/trigger/search/replacement/numeric fixtures cover additional variants but do not certify arbitrary cards through Player Mode. The final desktop sweep exercised question, priority, mana, target, amount, ability, choice, triggerOrder, pile, attackers, blockers and sideboard categories. The separately implemented X-mana callback remains unobserved.
-- **Unavailable:** user-request dialogs, remote-human multiplayer, other seat-count/Commander-variant setup, unoffered tournament variants/products/custom cubes, spectating/replay and remote human matchmaking. Every unhandled native DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
+- **Unavailable:** native client-management requests, remote-human multiplayer, other seat-count/Commander-variant setup, unoffered tournament variants/products/custom cubes, spectating/replay and remote human matchmaking. Every unhandled native rules DIALOG is paused, rather than skipped. Unknown workflow callbacks are not implemented or enabled.
 - **Catalog and certification:** 94,360 printings / 32,832 implemented native classes across 595 sets are searchable/importable through the desktop library, with original placeholder art. This is metadata coverage, not every-card gameplay certification. Existing sample inventory and saved IDs are preserved. Native validation remains authoritative; unknown printings and unsupported variants are explained. See [library and contracts](MultiFormatAlpha.md).
 
 The current public machine inventory is [stored beside this report](Validation/XMage-Capabilities-M31-2026-12-05.json); M3.0 and M2.9 inventories remain historical evidence. A successful specialized fixture does not promote a row to full product support. No new multi-hour endurance run was started.
 
 ## Callback-by-callback audit
 
-The registry classifies all native DIALOG methods using their native type. Ten have generic response decoders; the remaining USER_REQUEST_DIALOG pauses. GAME_ERROR and unsupported SIDEBOARD paths also clear controls. Informational updates preserve pending decisions. Every reply remains bound to the current server/player/game/decision/revision; metadata is never treated as a legal action.
+The registry classifies all native DIALOG methods using their native type. Ten have generic response decoders; USER_REQUEST_DIALOG uses the separate bounded consent lane. GAME_ERROR and unsupported SIDEBOARD paths also clear controls. Informational updates preserve pending decisions. Every reply remains bound to its current server/player/game/decision or request/revision; metadata is never treated as a legal action.
 
 | Native callback | Type | Availability | Contract and limitation |
 | --- | --- | --- | --- |
@@ -51,7 +57,7 @@ The registry classifies all native DIALOG methods using their native type. Ten h
 | WATCHGAME | TABLE_CHANGE | unavailable | No spectator authorization/projection workflow. |
 | VIEW_LIMITED_DECK | MESSAGE | unavailable | No limited-deck viewing workflow. |
 | VIEW_SIDEBOARD | MESSAGE | unavailable | No separate native sideboard-view dialog; constructed editor uses SIDEBOARD. |
-| USER_REQUEST_DIALOG | DIALOG | unavailable | No request/approval workflow; unhandled native dialogs explicitly pause in the generalized registry. |
+| USER_REQUEST_DIALOG | DIALOG | partial | Owned-game hand/rollback consent buttons in a separate manual lane. Native hand rejection preserves the active rules decision. Hand allow/block/revoke controls are explicit; client-management requests remain unavailable. Rollback initiation/recovery is not certified. |
 | GAME_REDRAW_GUI | CLIENT_SIDE_EVENT | unavailable | Native desktop-only event; Angular renders immutable snapshots independently. |
 | START_GAME | TABLE_CHANGE | partial | Verifies owned table/player, joins game/chat and preserves a newer restored same-game query. |
 | GAME_INIT | TABLE_CHANGE | partial | Player-specific GameView whitelist; hidden opponent identities excluded. |

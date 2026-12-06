@@ -56,7 +56,7 @@ XMage retains its [original license](https://github.com/magefree/mage/blob/maste
 
 ## Current Progress
 
-The latest locally validated Windows x64 portable alpha is **0.8.0-alpha.1**, playing against local XMage computers. **All format support remains partial**; representative matches and events do not certify every card, decision or variant.
+The current Windows x64 portable feature slice is **0.9.0-alpha.1**, playing against local XMage computers. **All format support remains partial**; representative matches and events do not certify every card, decision or variant. [M3.3 validation](Docs/M33GameplayValidation.md) identifies the exact delivery ZIP and separates its checks from earlier candidates.
 
 | Area | What has been demonstrated |
 | --- | --- |
@@ -65,15 +65,15 @@ The latest locally validated Windows x64 portable alpha is **0.8.0-alpha.1**, pl
 | Sealed | Completed M10 Swiss events with two/four entrants and M15 Swiss with two entrants; native pools and manual deckbuilding |
 | Booster Draft | Completed eight-seat M10 Swiss and four-seat M10 Elimination events, from manual picks through final results |
 | Cube | A completed four-seat Swiss event using **Cube Tutor 360 Pauper** |
-| Cards and decks | **94,360 searchable native printings**, persistent deckbuilding, supported import/export and saved-deck selection; inventory is local, separate from engine availability |
+| Cards and decks | **94,360 searchable native printings**, persistent deckbuilding/import/export, saved filters/sorting, compact lists, exact-printing inspection and deck drag/drop; simulated inventory is separate from engine availability |
 | Player Mode | Manual mulligans, cards, spells, mana, targets, priority/hold priority, combat and sideboarding; automated player strategies stay in the separate QA harness |
 | Presentation | Compact two/four-player DOM battlefields, native card/stack inspection, local image caching, custom playmats and motion controls; [visual evidence](Docs/M32VisualValidation.md) |
 
-XMage's mandatory deadlines still apply, including native draft timeout picks. Other decisions are not silently automated for the player. M3.2 revalidated Modern, Commander and M10 Sealed, plus Draft/Cube opening flows; other table rows retain earlier milestone evidence.
+XMage's mandatory deadlines still apply, including native draft timeout picks. Other decisions are not silently automated for the player. M3.3 adds bounded native choice search, separate hand-consent/privacy controls and explicitly manual native preferences. Different aggro, control, combo, mill, graveyard and artifact lists exercise more gameplay; Commander and Limited regressions retain distinct opening/game/event evidence tiers. Other table rows retain earlier milestone evidence.
 
 Major limits remain: remote-human play, matchmaking and custom cube imports are unavailable; some native decisions and format/product variants are unsupported; artwork uses original placeholders or authorized local imports, while remote Scryfall downloads remain disabled pending a clear permission basis. Legality follows the bundled engine's rules and format data. Reconnection can recover tested sessions while the engine is still running, but stopping it loses the active game or event. The alpha is unsigned; human usability and clean Windows installation remain unvalidated.
 
-See the [capability matrix](Docs/XMageCapabilityMatrix.md) for availability, [current validation](Docs/M32VisualValidation.md) for tested configurations and [progress](Docs/Progress.md) for development history and unresolved issues.
+See the [capability matrix](Docs/XMageCapabilityMatrix.md) for availability, [current validation](Docs/M33GameplayValidation.md) for tested configurations and [progress](Docs/Progress.md) for development history and unresolved issues.
 
 ## Getting Started
 

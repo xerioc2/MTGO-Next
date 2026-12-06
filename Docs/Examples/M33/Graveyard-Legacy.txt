@@ -1,0 +1,12 @@
+24 Swamp
+4 Stitcher's Supplier
+4 Reanimate
+4 Animate Dead
+4 Exhume
+4 Dark Ritual
+4 Putrid Imp
+4 Buried Alive
+4 Gray Merchant of Asphodel
+4 Grave Titan
+Sideboard
+15 Swamp

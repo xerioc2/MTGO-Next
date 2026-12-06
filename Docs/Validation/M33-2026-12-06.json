@@ -1,0 +1,2534 @@
+{
+  "generatedAt": "2026-12-06T21:36:19.714Z",
+  "version": "0.9.0-alpha.1",
+  "artifact": {
+    "archive": ".local/portable/20261206T211104Z-60731e/MTGO-Next-0.9.0-alpha.1-win-x64-portable.zip",
+    "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+    "bytes": 393271071
+  },
+  "fastChecks": {
+    "dotnet": 110,
+    "frontend": 92,
+    "nativePrograms": 15
+  },
+  "decks": [
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 3,
+      "decisions": 240,
+      "result": "next_p_be38d0 [2-1], XMage computer 1 [1-2]",
+      "error": null,
+      "categories": {
+        "attackers": 7,
+        "mana": 42,
+        "priority": 168,
+        "question": 5,
+        "sideboard": 2,
+        "target": 16
+      },
+      "nativeMethods": {
+        "GAME_ASK": 5,
+        "GAME_PLAY_MANA": 42,
+        "GAME_SELECT": 175,
+        "GAME_TARGET": 16,
+        "SIDEBOARD": 2
+      },
+      "selectedCards": [
+        "Mountain",
+        "Monastery Swiftspear",
+        "Searing Blaze",
+        "Lightning Bolt",
+        "Skewer the Critics",
+        "Rift Bolt",
+        "Lava Spike",
+        "Eidolon of the Great Revel",
+        "Goblin Guide"
+      ],
+      "naming": null,
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 2,
+      "decisions": 473,
+      "result": "XMage computer 1 [2-0], next_p_be38d0 [0-2]",
+      "error": null,
+      "categories": {
+        "amount": 14,
+        "attackers": 38,
+        "blockers": 3,
+        "mana": 102,
+        "priority": 248,
+        "question": 6,
+        "sideboard": 1,
+        "target": 61
+      },
+      "nativeMethods": {
+        "GAME_ASK": 6,
+        "GAME_GET_AMOUNT": 12,
+        "GAME_GET_MULTI_AMOUNT": 2,
+        "GAME_PLAY_MANA": 102,
+        "GAME_SELECT": 289,
+        "GAME_TARGET": 61,
+        "SIDEBOARD": 1
+      },
+      "selectedCards": [
+        "Mountain",
+        "Goblin Guide",
+        "Monastery Swiftspear",
+        "Fireball",
+        "Arc Lightning",
+        "Dragon Fodder",
+        "Rift Bolt",
+        "Mogg War Marshal",
+        "Forked Bolt",
+        "Young Pyromancer"
+      ],
+      "naming": null,
+      "targetRevision": {
+        "before": [
+          "2a829046-c6ec-4622-bf69-77fbc4f0a494"
+        ],
+        "after": [],
+        "verified": true
+      },
+      "targetLayout": {
+        "buttons": 4,
+        "minHeight": 50.984375,
+        "maxOverflow": 0,
+        "overlap": false
+      },
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    },
+    {
+      "name": "Artifacts",
+      "format": "Vintage",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 3,
+      "decisions": 553,
+      "result": "next_p_be38d0 [1-2], XMage computer 1 [2-1]",
+      "error": null,
+      "categories": {
+        "ability": 33,
+        "amount": 10,
+        "attackers": 24,
+        "blockers": 2,
+        "choice": 5,
+        "mana": 109,
+        "priority": 341,
+        "question": 6,
+        "sideboard": 2,
+        "target": 21
+      },
+      "nativeMethods": {
+        "GAME_ASK": 6,
+        "GAME_CHOOSE_ABILITY": 33,
+        "GAME_CHOOSE_CHOICE": 5,
+        "GAME_GET_AMOUNT": 10,
+        "GAME_PLAY_MANA": 109,
+        "GAME_SELECT": 367,
+        "GAME_TARGET": 21,
+        "SIDEBOARD": 2
+      },
+      "selectedCards": [
+        "Mountain",
+        "Chromatic Star",
+        "Memnite",
+        "Pithing Needle",
+        "Steel Overseer",
+        "Arcbound Ravager",
+        "Foundry Inspector",
+        "Mishra's Factory",
+        "Walking Ballista",
+        "Arc Lightning"
+      ],
+      "naming": {
+        "nativeTotal": 33647,
+        "query": "Forest",
+        "offered": [
+          {
+            "id": "choice:6755",
+            "label": "Deep Forest Hermit"
+          },
+          {
+            "id": "choice:10485",
+            "label": "Forest"
+          },
+          {
+            "id": "choice:10486",
+            "label": "Forest Bear"
+          },
+          {
+            "id": "choice:12224",
+            "label": "Great Forest Druid"
+          },
+          {
+            "id": "choice:13083",
+            "label": "Hei Bai, Forest Guardian"
+          },
+          {
+            "id": "choice:13345",
+            "label": "Highland Forest"
+          },
+          {
+            "id": "choice:14819",
+            "label": "Jaheira, Friend of the Forest"
+          },
+          {
+            "id": "choice:15291",
+            "label": "Karplusan Forest"
+          },
+          {
+            "id": "choice:18404",
+            "label": "Misty Rainforest"
+          },
+          {
+            "id": "choice:24242",
+            "label": "Sapseep Forest"
+          },
+          {
+            "id": "choice:26097",
+            "label": "Skyshroud Forest"
+          },
+          {
+            "id": "choice:26363",
+            "label": "Snow-Covered Forest"
+          },
+          {
+            "id": "choice:29694",
+            "label": "Through the Forest Gate"
+          }
+        ],
+        "decisionPreserved": true
+      },
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-16-48-031Z/report.json",
+      "completeMatch": false,
+      "openingOnly": true,
+      "games": 1,
+      "decisions": 6,
+      "result": null,
+      "error": null,
+      "categories": {
+        "mana": 2,
+        "priority": 2,
+        "question": 1,
+        "target": 1
+      },
+      "nativeMethods": {
+        "GAME_ASK": 1,
+        "GAME_PLAY_MANA": 2,
+        "GAME_SELECT": 2,
+        "GAME_TARGET": 1
+      },
+      "selectedCards": [
+        "Mountain",
+        "Rift Bolt"
+      ],
+      "naming": null,
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": false,
+        "granted": true,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:17:43,539 Logging: as username consent_3cc27f to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:17:44,554 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    },
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 3,
+      "decisions": 240,
+      "result": "next_p_be38d0 [2-1], XMage computer 1 [1-2]",
+      "error": null,
+      "categories": {
+        "attackers": 7,
+        "mana": 42,
+        "priority": 168,
+        "question": 5,
+        "sideboard": 2,
+        "target": 16
+      },
+      "nativeMethods": {
+        "GAME_ASK": 5,
+        "GAME_PLAY_MANA": 42,
+        "GAME_SELECT": 175,
+        "GAME_TARGET": 16,
+        "SIDEBOARD": 2
+      },
+      "selectedCards": [
+        "Mountain",
+        "Monastery Swiftspear",
+        "Searing Blaze",
+        "Lightning Bolt",
+        "Skewer the Critics",
+        "Rift Bolt",
+        "Lava Spike",
+        "Eidolon of the Great Revel",
+        "Goblin Guide"
+      ],
+      "naming": null,
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 2,
+      "decisions": 473,
+      "result": "XMage computer 1 [2-0], next_p_be38d0 [0-2]",
+      "error": null,
+      "categories": {
+        "amount": 14,
+        "attackers": 38,
+        "blockers": 3,
+        "mana": 102,
+        "priority": 248,
+        "question": 6,
+        "sideboard": 1,
+        "target": 61
+      },
+      "nativeMethods": {
+        "GAME_ASK": 6,
+        "GAME_GET_AMOUNT": 12,
+        "GAME_GET_MULTI_AMOUNT": 2,
+        "GAME_PLAY_MANA": 102,
+        "GAME_SELECT": 289,
+        "GAME_TARGET": 61,
+        "SIDEBOARD": 1
+      },
+      "selectedCards": [
+        "Mountain",
+        "Goblin Guide",
+        "Monastery Swiftspear",
+        "Fireball",
+        "Arc Lightning",
+        "Dragon Fodder",
+        "Rift Bolt",
+        "Mogg War Marshal",
+        "Forked Bolt",
+        "Young Pyromancer"
+      ],
+      "naming": null,
+      "targetRevision": {
+        "before": [
+          "2a829046-c6ec-4622-bf69-77fbc4f0a494"
+        ],
+        "after": [],
+        "verified": true
+      },
+      "targetLayout": {
+        "buttons": 4,
+        "minHeight": 50.984375,
+        "maxOverflow": 0,
+        "overlap": false
+      },
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    },
+    {
+      "name": "Artifacts",
+      "format": "Vintage",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 3,
+      "decisions": 553,
+      "result": "next_p_be38d0 [1-2], XMage computer 1 [2-1]",
+      "error": null,
+      "categories": {
+        "ability": 33,
+        "amount": 10,
+        "attackers": 24,
+        "blockers": 2,
+        "choice": 5,
+        "mana": 109,
+        "priority": 341,
+        "question": 6,
+        "sideboard": 2,
+        "target": 21
+      },
+      "nativeMethods": {
+        "GAME_ASK": 6,
+        "GAME_CHOOSE_ABILITY": 33,
+        "GAME_CHOOSE_CHOICE": 5,
+        "GAME_GET_AMOUNT": 10,
+        "GAME_PLAY_MANA": 109,
+        "GAME_SELECT": 367,
+        "GAME_TARGET": 21,
+        "SIDEBOARD": 2
+      },
+      "selectedCards": [
+        "Mountain",
+        "Chromatic Star",
+        "Memnite",
+        "Pithing Needle",
+        "Steel Overseer",
+        "Arcbound Ravager",
+        "Foundry Inspector",
+        "Mishra's Factory",
+        "Walking Ballista",
+        "Arc Lightning"
+      ],
+      "naming": {
+        "nativeTotal": 33647,
+        "query": "Forest",
+        "offered": [
+          {
+            "id": "choice:6755",
+            "label": "Deep Forest Hermit"
+          },
+          {
+            "id": "choice:10485",
+            "label": "Forest"
+          },
+          {
+            "id": "choice:10486",
+            "label": "Forest Bear"
+          },
+          {
+            "id": "choice:12224",
+            "label": "Great Forest Druid"
+          },
+          {
+            "id": "choice:13083",
+            "label": "Hei Bai, Forest Guardian"
+          },
+          {
+            "id": "choice:13345",
+            "label": "Highland Forest"
+          },
+          {
+            "id": "choice:14819",
+            "label": "Jaheira, Friend of the Forest"
+          },
+          {
+            "id": "choice:15291",
+            "label": "Karplusan Forest"
+          },
+          {
+            "id": "choice:18404",
+            "label": "Misty Rainforest"
+          },
+          {
+            "id": "choice:24242",
+            "label": "Sapseep Forest"
+          },
+          {
+            "id": "choice:26097",
+            "label": "Skyshroud Forest"
+          },
+          {
+            "id": "choice:26363",
+            "label": "Snow-Covered Forest"
+          },
+          {
+            "id": "choice:29694",
+            "label": "Through the Forest Gate"
+          }
+        ],
+        "decisionPreserved": true
+      },
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      }
+    }
+  ],
+  "priorBuildDecks": [
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "sha256": "cb0b4192b4be62113d1ce5de089bd8ba1e44a27a029cde1823d5bf0b5179a41f",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-00-12-482Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 312,
+      "error": null
+    },
+    {
+      "name": "Control",
+      "format": "Legacy",
+      "sha256": "cb0b4192b4be62113d1ce5de089bd8ba1e44a27a029cde1823d5bf0b5179a41f",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-02-34-893Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 426,
+      "error": null
+    },
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-14-15-590Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 271,
+      "error": null
+    },
+    {
+      "name": "Control",
+      "format": "Legacy",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-14-15-590Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 397,
+      "error": null
+    },
+    {
+      "name": "Combo",
+      "format": "Modern",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-14-15-590Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 446,
+      "error": null
+    },
+    {
+      "name": "Mill",
+      "format": "Modern",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-14-15-590Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 291,
+      "error": null
+    },
+    {
+      "name": "Graveyard",
+      "format": "Legacy",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-19-52-812Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 261,
+      "error": null
+    },
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-05-07-283Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 206,
+      "error": null
+    },
+    {
+      "name": "Artifacts",
+      "format": "Vintage",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-09-13-333Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 583,
+      "error": null
+    },
+    {
+      "name": "Control",
+      "format": "Legacy",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-13-09-811Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 484,
+      "error": null
+    },
+    {
+      "name": "Combo",
+      "format": "Modern",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-13-09-811Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 784,
+      "error": null
+    },
+    {
+      "name": "Mill",
+      "format": "Modern",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-19-36-183Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 336,
+      "error": null
+    },
+    {
+      "name": "Graveyard",
+      "format": "Legacy",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-19-36-183Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 325,
+      "error": null
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-52-11-695Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 505,
+      "error": null
+    },
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-59-41-160Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 210,
+      "error": null
+    },
+    {
+      "name": "Control",
+      "format": "Legacy",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-59-41-160Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 247,
+      "error": null
+    },
+    {
+      "name": "Combo",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 828,
+      "error": null
+    },
+    {
+      "name": "Mill",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 368,
+      "error": null
+    },
+    {
+      "name": "Graveyard",
+      "format": "Legacy",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 220,
+      "error": null
+    }
+  ],
+  "priorFailures": [
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "sha256": "cb0b4192b4be62113d1ce5de089bd8ba1e44a27a029cde1823d5bf0b5179a41f",
+      "source": ".local/m33-gameplay-qa/2026-12-06T18-57-49-827Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 0,
+      "error": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-request-choice=\"button:2\"]') to be visible\u001b[22m\n"
+    },
+    {
+      "name": "Combo",
+      "format": "Modern",
+      "sha256": "cb0b4192b4be62113d1ce5de089bd8ba1e44a27a029cde1823d5bf0b5179a41f",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-02-34-893Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 1400,
+      "error": "Match exceeded bounded decision budget"
+    },
+    {
+      "name": "Graveyard",
+      "format": "Legacy",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-14-15-590Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 0,
+      "error": "Native validation/start failure: You (next_p_76200e) have an invalid deck for the selected Constructed - Legacy Format. \n\nEntomb: Banned\n\n\nSelect a deck that is appropriate for the selected format and try again!"
+    },
+    {
+      "name": "Artifacts",
+      "format": "Vintage",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-19-52-812Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 1400,
+      "error": "Match exceeded bounded decision budget"
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-23-15-836Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 353,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "name": "Artifacts",
+      "format": "Vintage",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-27-47-738Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 414,
+      "error": "Unusable native decision: Engine confirmation timed out; synchronize. Do not automatically retry. unknown"
+    },
+    {
+      "name": "Control",
+      "format": "Legacy",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-05-07-283Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 152,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "name": "Mill",
+      "format": "Modern",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-13-09-811Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 37,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-26-03-472Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 294,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "name": "Combo",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-59-41-160Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 187,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": false,
+      "games": 0,
+      "decisions": 92,
+      "error": "Native target labels must remain readable without overlap"
+    }
+  ],
+  "workflows": [
+    {
+      "kind": "Commander",
+      "source": ".local/commander-qa/2026-12-06T19-35-06-718Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 2,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 173
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-35-06-718Z\\commander-deck-roles.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-35-06-718Z\\2-players-turn-1.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-35-06-718Z\\2-players-turn-3.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-35-06-718Z\\2-players-native-result.png"
+      ]
+    },
+    {
+      "kind": "Commander",
+      "source": ".local/commander-qa/2026-12-06T19-36-17-680Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 4,
+          "completeGame": true,
+          "openingOnly": false,
+          "decisions": 446
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-36-17-680Z\\commander-deck-roles.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-36-17-680Z\\4-players-turn-1.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-36-17-680Z\\4-players-turn-5.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T19-36-17-680Z\\4-players-native-result.png"
+      ]
+    },
+    {
+      "kind": "Commander",
+      "source": ".local/commander-qa/2026-12-06T20-54-17-995Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 4,
+          "completeGame": false,
+          "openingOnly": true,
+          "decisions": 88
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T20-54-17-995Z\\commander-deck-roles.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T20-54-17-995Z\\4-players-turn-1.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T20-54-17-995Z\\4-players-turn-3.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T20-54-17-995Z\\4-commander-cast.png"
+      ]
+    },
+    {
+      "kind": "Commander",
+      "source": ".local/commander-qa/2026-12-06T21-06-52-520Z/report.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 4,
+          "completeGame": false,
+          "openingOnly": true,
+          "decisions": 65
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-06-52-520Z\\commander-deck-roles.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-06-52-520Z\\4-players-turn-2.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-06-52-520Z\\4-players-turn-6.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-06-52-520Z\\4-commander-cast.png"
+      ]
+    },
+    {
+      "kind": "Commander",
+      "source": ".local/commander-qa/2026-12-06T21-26-26-721Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "passed": false,
+      "error": "Command-zone cast not demonstrated",
+      "runs": [
+        {
+          "players": 4,
+          "completeGame": false,
+          "openingOnly": true,
+          "decisions": 235
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-26-26-721Z\\commander-deck-roles.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-26-26-721Z\\4-players-turn-1.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-26-26-721Z\\4-players-turn-5.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-26-26-721Z\\failure.png"
+      ]
+    },
+    {
+      "kind": "Commander",
+      "source": ".local/commander-qa/2026-12-06T21-34-39-692Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "passed": true,
+      "error": null,
+      "runs": [
+        {
+          "players": 4,
+          "completeGame": false,
+          "openingOnly": true,
+          "decisions": 93
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-34-39-692Z\\commander-deck-roles.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-34-39-692Z\\4-players-turn-1.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-34-39-692Z\\4-players-turn-5.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T21-34-39-692Z\\4-commander-cast.png"
+      ]
+    },
+    {
+      "kind": "Sealed",
+      "source": ".local/sealed-qa/2026-12-06T19-38-29-375Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "passed": true,
+      "error": null,
+      "product": "m10-six",
+      "players": 2,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 3,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T19-38-29-375Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T19-38-29-375Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Sealed",
+      "source": ".local/sealed-qa/2026-12-06T20-55-30-808Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "passed": true,
+      "error": null,
+      "product": "m10-six",
+      "players": 2,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 5,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T20-55-30-808Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T20-55-30-808Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Sealed",
+      "source": ".local/sealed-qa/2026-12-06T21-07-54-107Z/report.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "passed": true,
+      "error": null,
+      "product": "m10-six",
+      "players": 2,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 3,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T21-07-54-107Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T21-07-54-107Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Sealed",
+      "source": ".local/sealed-qa/2026-12-06T21-28-00-878Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "passed": true,
+      "error": null,
+      "product": "m10-six",
+      "players": 2,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 5,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T21-28-00-878Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T21-28-00-878Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Draft/Cube",
+      "source": ".local/draft-qa/2026-12-06T19-54-47-062Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "passed": true,
+      "error": null,
+      "product": "m10-draft-swiss",
+      "players": 8,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 3,
+      "picks": 45,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T19-54-47-062Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T19-54-47-062Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T19-54-47-062Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Draft/Cube",
+      "source": ".local/draft-qa/2026-12-06T19-58-41-803Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "passed": true,
+      "error": null,
+      "product": "cube-pauper-swiss",
+      "players": 8,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 6,
+      "picks": 45,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T19-58-41-803Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T19-58-41-803Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T19-58-41-803Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Draft/Cube",
+      "source": ".local/draft-qa/2026-12-06T21-08-50-016Z/report.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "passed": true,
+      "error": null,
+      "product": "m10-draft-swiss",
+      "players": 8,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 6,
+      "picks": 45,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-08-50-016Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-08-50-016Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-08-50-016Z\\sealed-deck-construction.png"
+      ]
+    },
+    {
+      "kind": "Draft/Cube",
+      "source": ".local/draft-qa/2026-12-06T21-18-04-960Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "passed": false,
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Limited product', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <select _ngcontent-ng-c964171505=\"\" aria-label=\"Limited product\" class=\"ng-untouched ng-pristine ng-valid\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - did not find some options\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-player.mjs:31:368",
+      "product": "pauper-cube-swiss",
+      "players": 8,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 0,
+      "checks": [],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-18-04-960Z\\failure.png"
+      ]
+    },
+    {
+      "kind": "Draft/Cube",
+      "source": ".local/draft-qa/2026-12-06T21-29-00-406Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "passed": true,
+      "error": null,
+      "product": "cube-pauper-swiss",
+      "players": 8,
+      "completeEvent": false,
+      "openingOnly": true,
+      "commands": 6,
+      "picks": 45,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-29-00-406Z\\native-first-pack.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-29-00-406Z\\native-pool.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T21-29-00-406Z\\sealed-deck-construction.png"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "m33-library",
+      "source": ".local/m33-library-qa/2026-12-06T21-22-06-581Z/report.json",
+      "passed": true,
+      "error": null,
+      "checks": [
+        "Ctrl+F, native search and inspection show a readable exact printing above the saved deck without scrolling through it",
+        "Native HTML drag/drop and click addition preserve exact printing IDs; main/side quantities save through Ctrl+S",
+        "Qualified export remains accessible after keyboard save",
+        "Cold restart preserves browsing filters, compact view and exact saved deck edits",
+        "Escape closes inspection without changing the deck"
+      ],
+      "inspectorTop": 269.1875,
+      "inspectorHeight": 362.8125,
+      "compactRowHeight": 86,
+      "distinctPrintings": 36,
+      "searchToResponseMs": 41,
+      "gameplayPosts": 0,
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m33-library-qa\\2026-12-06T21-22-06-581Z\\collection-inspection.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m33-library-qa\\2026-12-06T21-22-06-581Z\\compact-printings.png"
+      ]
+    },
+    {
+      "name": "m33-recovery",
+      "source": ".local/m33-recovery-qa/2026-12-06T21-23-17-071Z/recovery-2026-12-06T21-23-17-477Z.json",
+      "passed": true,
+      "error": null,
+      "checks": [
+        "Imported Modern deck starts and plays an engine-offered land through Player Mode",
+        "Same native engine/table/game/player restored with a fresh session and the selected native format; zero replay submissions",
+        "A fresh engine-offered decision works through the restored desktop session"
+      ]
+    },
+    {
+      "name": "m33-lifecycle",
+      "source": ".local/m33-recovery-qa/2026-12-06T21-23-17-071Z/lifecycle-2026-12-06T21-24-26-443Z.json",
+      "passed": true,
+      "error": null,
+      "checks": [
+        "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+        "35-second idle-lobby regression: no false stream error and no game POSTs",
+        "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+        "Native test controls return 404 even with owned backend authorization; tracing disabled",
+        "New windows and off-origin renderer requests blocked",
+        "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+        "Normal window close releases all five fixed ports and removes its own native credential",
+        "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+      ],
+      "screenshots": "Gameplay screenshots recorded separately; hidden lifecycle window is not captured"
+    },
+    {
+      "name": "m33-media",
+      "source": ".local/m33/media-2026-12-06T21-32-55-974Z/report.json",
+      "passed": true,
+      "error": null,
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ],
+      "gameplayPosts": 0,
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m33\\media-2026-12-06T21-32-55-974Z\\authorized-local-artwork.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m33\\media-2026-12-06T21-32-55-974Z\\printed-face-inspection.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m33\\media-2026-12-06T21-32-55-974Z\\local-playmat-on-table.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m33\\media-2026-12-06T21-32-55-974Z\\table-appearance-settings.png"
+      ]
+    },
+    {
+      "name": "multiformat-upgrade",
+      "source": ".local/delivery-preserve/2026-12-06T18-54-13-393Z/upgrade-result.json",
+      "passed": true,
+      "error": null,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ],
+      "gameplayPosts": 0,
+      "decksPreserved": 3,
+      "inventoryRowsPreserved": 58
+    },
+    {
+      "name": "desktop-normal-launch",
+      "source": ".local/desktop-normal-launch-current.json",
+      "passed": true,
+      "error": null,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-16-48-031Z/native-library-editor.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-16-48-031Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-16-48-031Z/native-hand-consent.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-16-48-031Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/native-library-editor.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/native-hand-consent.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/Aggro-match-result.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/multiple-native-targets.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/Targeting-match-result.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/Artifacts-native-name-search.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    },
+    {
+      "file": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/Artifacts-match-result.png",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z"
+    }
+  ],
+  "capabilities": {
+    "protocolVersion": 1,
+    "sessionId": "73e28a36-4d5e-4e2a-9e1c-d1d1da880e15",
+    "playerMode": true,
+    "callbackCount": 43,
+    "callbacks": [
+      {
+        "method": "CHATMESSAGE",
+        "nativeType": "MESSAGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "SHOW_USERMESSAGE",
+        "nativeType": "MESSAGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "SERVER_MESSAGE",
+        "nativeType": "MESSAGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "JOINED_TABLE",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "START_TOURNAMENT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "TOURNAMENT_INIT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "TOURNAMENT_UPDATE",
+        "nativeType": "UPDATE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": true
+      },
+      {
+        "method": "TOURNAMENT_OVER",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "START_DRAFT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "SIDEBOARD",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "CONSTRUCT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "DRAFT_OVER",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "DRAFT_INIT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "DRAFT_PICK",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "DRAFT_UPDATE",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "SHOW_TOURNAMENT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "WATCHGAME",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "VIEW_LIMITED_DECK",
+        "nativeType": "MESSAGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "VIEW_SIDEBOARD",
+        "nativeType": "MESSAGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "USER_REQUEST_DIALOG",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Owned-game hand/rollback consent buttons in a separate manual lane; unsupported client-management actions stay unavailable",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_REDRAW_GUI",
+        "nativeType": "CLIENT_SIDE_EVENT",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": true
+      },
+      {
+        "method": "START_GAME",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_INIT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_UPDATE_AND_INFORM",
+        "nativeType": "UPDATE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": true
+      },
+      {
+        "method": "GAME_INFORM_PERSONAL",
+        "nativeType": "MESSAGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_ERROR",
+        "nativeType": "MESSAGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_UPDATE",
+        "nativeType": "UPDATE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": true
+      },
+      {
+        "method": "GAME_TARGET",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_CHOOSE_ABILITY",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_CHOOSE_PILE",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_CHOOSE_CHOICE",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_ASK",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_SELECT",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_PLAY_MANA",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_PLAY_XMANA",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_GET_AMOUNT",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_GET_MULTI_AMOUNT",
+        "nativeType": "DIALOG",
+        "availability": "partial",
+        "reason": "Generic engine-offered UUID/boolean/mana/choice/amount responses; uncommon variants remain unsupported",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "GAME_OVER",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "END_GAME_INFO",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "partial",
+        "reason": "Implemented for the documented constructed, Commander or Sealed workflow; individual variants retain coverage limits",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "REPLAY_GAME",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "REPLAY_INIT",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      },
+      {
+        "method": "REPLAY_UPDATE",
+        "nativeType": "UPDATE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": true,
+        "ignoreOutdated": true
+      },
+      {
+        "method": "REPLAY_DONE",
+        "nativeType": "TABLE_CHANGE",
+        "availability": "unavailable",
+        "reason": "No player-facing handler; associated workflow is not offered",
+        "canComeInAnyOrder": false,
+        "ignoreOutdated": false
+      }
+    ],
+    "formats": [
+      {
+        "name": "Block Constructed - Amonkhet",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Battle for Zendikar",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Innistrad",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Ixalan",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Kaladesh",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Kamigawa",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Khans of Tarkir",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Lorwyn",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Return to Ravnica",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Scars of Mirrodin",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Shadowmoor",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Shadows over Innistrad",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Shards of Alara",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Theros",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed - Zendikar",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Block Constructed Custom - Star Wars",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Australian Highlander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Canadian Highlander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Eternal",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - European Highlander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Extended",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Freeform",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Freeform Unlimited",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Frontier",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Historic",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Historical Type 2",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Legacy",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Constructed - Modern",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Constructed - Modern - No Banned List",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Old School 93/94",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Old School 93/94 - Channel Fireball Rules",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Old School 93/94 - EC Rules",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Old School 93/94 - EudoGames Rules",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Old School 93/94 - Italian Rules",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Pauper",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Constructed - Pioneer",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Constructed - Premodern",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Standard",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Constructed - Super Type 2",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Constructed - Vintage",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Limited",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Variant Magic - Brawl",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Centurion Commander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Commander",
+        "availability": "partial",
+        "reason": "Saved constructed/Commander or event-scoped Limited setup and native validation implemented; consult per-workflow executed gameplay evidence. Unsupported variants still pause."
+      },
+      {
+        "name": "Variant Magic - Duel Commander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Freeform Commander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Freeform Unlimited Commander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - MTGO 1v1 Commander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Momir Basic",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Oathbreaker",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Penny Dreadful Commander",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      },
+      {
+        "name": "Variant Magic - Tiny Leaders",
+        "availability": "unavailable",
+        "reason": "Advertised by the engine; client setup and full workflow unavailable"
+      }
+    ],
+    "gameTypes": [
+      {
+        "name": "Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "partial"
+      },
+      {
+        "name": "Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Commander Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "partial"
+      },
+      {
+        "name": "Commander Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "partial"
+      },
+      {
+        "name": "Tiny Leaders Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Canadian Highlander Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Penny Dreadful Commander Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Freeform Commander Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Freeform Commander Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Freeform Unlimited Commander",
+        "minPlayers": 2,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Oathbreaker Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Oathbreaker Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Brawl Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Brawl Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Momir Basic Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Momir Basic Free For All",
+        "minPlayers": 3,
+        "maxPlayers": 10,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Custom Pillar of the Paruns Two Player Duel",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "teams": 0,
+        "playersPerTeam": 0,
+        "availability": "unavailable"
+      }
+    ],
+    "tournaments": [
+      {
+        "name": "Constructed Elimination",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": false,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Constructed Swiss",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": false,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Elimination",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "partial"
+      },
+      {
+        "name": "Booster Draft Elimination (Cube)",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Elimination (Random)",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Elimination (Reshuffled)",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Elimination (Rich Man)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Elimination (Rich Man Cube)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Swiss",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "partial"
+      },
+      {
+        "name": "Booster Draft Swiss (Cube)",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "partial"
+      },
+      {
+        "name": "Booster Draft Swiss (Random)",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Swiss (Reshuffled)",
+        "minPlayers": 4,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Swiss (Rich Man)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Booster Draft Swiss (Rich Man Cube)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": true,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Sealed Elimination",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Sealed Elimination (Cube)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Sealed Swiss",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "partial"
+      },
+      {
+        "name": "Sealed Swiss (Cube)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Jumpstart Elimination",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Jumpstart Swiss",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "unavailable"
+      },
+      {
+        "name": "Jumpstart Elimination (Custom)",
+        "minPlayers": 2,
+        "maxPlayers": 16,
+        "draft": false,
+        "limited": true,
+        "availability": "unavailable"
+      }
+    ],
+    "draftCubes": [
+      "Cube From Deck (your custom cube)",
+      "MTGO Legacy Cube (2021 August)",
+      "MTGO Vintage Cube (2025 October)",
+      "Legendary Cube",
+      "Legendary Cube April 2016",
+      "Modern Cube 2017",
+      "MTGO Khans Expanded Cube",
+      "MTGO Cube March 2014",
+      "MTGA Cube 2020 April",
+      "SCG Con Cube 2018 December",
+      "The Peasant's Toolbox",
+      "www.mtgcube.com",
+      "The Pauper Cube (2025 May)",
+      "Ben's Cube",
+      "Cube Tutor 360 Pauper",
+      "Cube Tutor 720",
+      "Eric Klug's Pro Tour Cube",
+      "Guillaume Matignon's Jenny's/Johnny's Cube",
+      "Jim Davis's Cube",
+      "Jospeh Vasoli's Peasant Cube",
+      "Sam Black's No Search Cube",
+      "Timothee Simonot's Twisted Color Pie Cube",
+      "elmikkino's Mono Blue Cube"
+    ]
+  },
+  "completedGames": 8,
+  "explicitDecisions": 1266,
+  "representativeCoverage": [
+    {
+      "name": "Aggro",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 3,
+      "decisions": 240,
+      "result": "next_p_be38d0 [2-1], XMage computer 1 [1-2]",
+      "error": null,
+      "categories": {
+        "attackers": 7,
+        "mana": 42,
+        "priority": 168,
+        "question": 5,
+        "sideboard": 2,
+        "target": 16
+      },
+      "nativeMethods": {
+        "GAME_ASK": 5,
+        "GAME_PLAY_MANA": 42,
+        "GAME_SELECT": 175,
+        "GAME_TARGET": 16,
+        "SIDEBOARD": 2
+      },
+      "selectedCards": [
+        "Mountain",
+        "Monastery Swiftspear",
+        "Searing Blaze",
+        "Lightning Bolt",
+        "Skewer the Critics",
+        "Rift Bolt",
+        "Lava Spike",
+        "Eidolon of the Great Revel",
+        "Goblin Guide"
+      ],
+      "naming": null,
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      },
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f"
+    },
+    {
+      "name": "Control",
+      "format": "Legacy",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-59-41-160Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 247,
+      "error": null
+    },
+    {
+      "name": "Combo",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": true,
+      "games": 3,
+      "decisions": 828,
+      "error": null
+    },
+    {
+      "name": "Mill",
+      "format": "Modern",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 368,
+      "error": null
+    },
+    {
+      "name": "Graveyard",
+      "format": "Legacy",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "completeMatch": true,
+      "games": 2,
+      "decisions": 220,
+      "error": null
+    },
+    {
+      "name": "Artifacts",
+      "format": "Vintage",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 3,
+      "decisions": 553,
+      "result": "next_p_be38d0 [1-2], XMage computer 1 [2-1]",
+      "error": null,
+      "categories": {
+        "ability": 33,
+        "amount": 10,
+        "attackers": 24,
+        "blockers": 2,
+        "choice": 5,
+        "mana": 109,
+        "priority": 341,
+        "question": 6,
+        "sideboard": 2,
+        "target": 21
+      },
+      "nativeMethods": {
+        "GAME_ASK": 6,
+        "GAME_CHOOSE_ABILITY": 33,
+        "GAME_CHOOSE_CHOICE": 5,
+        "GAME_GET_AMOUNT": 10,
+        "GAME_PLAY_MANA": 109,
+        "GAME_SELECT": 367,
+        "GAME_TARGET": 21,
+        "SIDEBOARD": 2
+      },
+      "selectedCards": [
+        "Mountain",
+        "Chromatic Star",
+        "Memnite",
+        "Pithing Needle",
+        "Steel Overseer",
+        "Arcbound Ravager",
+        "Foundry Inspector",
+        "Mishra's Factory",
+        "Walking Ballista",
+        "Arc Lightning"
+      ],
+      "naming": {
+        "nativeTotal": 33647,
+        "query": "Forest",
+        "offered": [
+          {
+            "id": "choice:6755",
+            "label": "Deep Forest Hermit"
+          },
+          {
+            "id": "choice:10485",
+            "label": "Forest"
+          },
+          {
+            "id": "choice:10486",
+            "label": "Forest Bear"
+          },
+          {
+            "id": "choice:12224",
+            "label": "Great Forest Druid"
+          },
+          {
+            "id": "choice:13083",
+            "label": "Hei Bai, Forest Guardian"
+          },
+          {
+            "id": "choice:13345",
+            "label": "Highland Forest"
+          },
+          {
+            "id": "choice:14819",
+            "label": "Jaheira, Friend of the Forest"
+          },
+          {
+            "id": "choice:15291",
+            "label": "Karplusan Forest"
+          },
+          {
+            "id": "choice:18404",
+            "label": "Misty Rainforest"
+          },
+          {
+            "id": "choice:24242",
+            "label": "Sapseep Forest"
+          },
+          {
+            "id": "choice:26097",
+            "label": "Skyshroud Forest"
+          },
+          {
+            "id": "choice:26363",
+            "label": "Snow-Covered Forest"
+          },
+          {
+            "id": "choice:29694",
+            "label": "Through the Forest Gate"
+          }
+        ],
+        "decisionPreserved": true
+      },
+      "targetRevision": null,
+      "targetLayout": null,
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      },
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f"
+    },
+    {
+      "name": "Targeting",
+      "format": "Modern",
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-19-20-327Z/report.json",
+      "completeMatch": true,
+      "openingOnly": false,
+      "games": 2,
+      "decisions": 473,
+      "result": "XMage computer 1 [2-0], next_p_be38d0 [0-2]",
+      "error": null,
+      "categories": {
+        "amount": 14,
+        "attackers": 38,
+        "blockers": 3,
+        "mana": 102,
+        "priority": 248,
+        "question": 6,
+        "sideboard": 1,
+        "target": 61
+      },
+      "nativeMethods": {
+        "GAME_ASK": 6,
+        "GAME_GET_AMOUNT": 12,
+        "GAME_GET_MULTI_AMOUNT": 2,
+        "GAME_PLAY_MANA": 102,
+        "GAME_SELECT": 289,
+        "GAME_TARGET": 61,
+        "SIDEBOARD": 1
+      },
+      "selectedCards": [
+        "Mountain",
+        "Goblin Guide",
+        "Monastery Swiftspear",
+        "Fireball",
+        "Arc Lightning",
+        "Dragon Fodder",
+        "Rift Bolt",
+        "Mogg War Marshal",
+        "Forked Bolt",
+        "Young Pyromancer"
+      ],
+      "naming": null,
+      "targetRevision": {
+        "before": [
+          "2a829046-c6ec-4622-bf69-77fbc4f0a494"
+        ],
+        "after": [],
+        "verified": true
+      },
+      "targetLayout": {
+        "buttons": 4,
+        "minHeight": 50.984375,
+        "maxOverflow": 0,
+        "overlap": false
+      },
+      "holdPriority": null,
+      "unsentGestures": [],
+      "consent": {
+        "passed": true,
+        "native": true,
+        "declined": true,
+        "granted": false,
+        "mainDecisionPreserved": true,
+        "probe": "                                                                      =>[SwingWorker-pool-1-thread-1] SessionImpl$5.work \r\nINFO  2026-12-06 15:20:13,454 Logging: as username consent_60e4ee to server 127.0.0.1:17181                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nINFO  2026-12-06 15:20:14,468 Logging: DONE                                                                              =>[SwingWorker-pool-1-thread-2] SessionImpl$4.work \r\nNATIVE_CONSENT_REQUEST_SENT\r\n",
+        "revokeSent": true
+      },
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f"
+    }
+  ]
+}

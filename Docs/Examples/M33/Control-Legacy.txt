@@ -1,0 +1,12 @@
+24 Island
+4 Delver of Secrets
+4 Cloudfin Raptor
+4 Force of Will
+4 Counterspell
+4 Fact or Fiction
+4 Ponder
+4 Brainstorm
+4 Mulldrifter
+4 Control Magic
+Sideboard
+15 Island

@@ -1,0 +1,364 @@
+{
+  "generatedAt": "2026-12-06T21:36:19.714Z",
+  "note": "Failed attempts stay failed. Completed runs inside an incomplete aggregate remain separate; no uncertain commands are replayed.",
+  "attempts": [
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T18-57-49-827Z/report.json",
+      "sha256": "cb0b4192b4be62113d1ce5de089bd8ba1e44a27a029cde1823d5bf0b5179a41f",
+      "started": "2026-12-06T18:57:49.828Z",
+      "finished": "2026-12-06T18:59:10.366Z",
+      "error": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-request-choice=\"button:2\"]') to be visible\u001b[22m\n",
+      "completedRuns": [],
+      "failedRuns": [
+        {
+          "name": "Aggro",
+          "error": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-request-choice=\"button:2\"]') to be visible\u001b[22m\n",
+          "decisions": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-02-34-893Z/report.json",
+      "sha256": "cb0b4192b4be62113d1ce5de089bd8ba1e44a27a029cde1823d5bf0b5179a41f",
+      "started": "2026-12-06T19:02:34.895Z",
+      "finished": "2026-12-06T19:05:23.091Z",
+      "error": "Match exceeded bounded decision budget",
+      "completedRuns": [
+        {
+          "name": "Control",
+          "games": 2,
+          "decisions": 426
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Combo",
+          "error": "Match exceeded bounded decision budget",
+          "decisions": 1400,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-14-15-590Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "started": "2026-12-06T19:14:15.591Z",
+      "finished": "2026-12-06T19:17:38.297Z",
+      "error": "Native validation/start failure: You (next_p_76200e) have an invalid deck for the selected Constructed - Legacy Format. \n\nEntomb: Banned\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+      "completedRuns": [
+        {
+          "name": "Aggro",
+          "games": 3,
+          "decisions": 271
+        },
+        {
+          "name": "Control",
+          "games": 2,
+          "decisions": 397
+        },
+        {
+          "name": "Combo",
+          "games": 2,
+          "decisions": 446
+        },
+        {
+          "name": "Mill",
+          "games": 2,
+          "decisions": 291
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Graveyard",
+          "error": "Native validation/start failure: You (next_p_76200e) have an invalid deck for the selected Constructed - Legacy Format. \n\nEntomb: Banned\n\n\nSelect a deck that is appropriate for the selected format and try again!",
+          "decisions": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-19-52-812Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "started": "2026-12-06T19:19:52.813Z",
+      "finished": "2026-12-06T19:21:50.952Z",
+      "error": "Match exceeded bounded decision budget",
+      "completedRuns": [
+        {
+          "name": "Graveyard",
+          "games": 2,
+          "decisions": 261
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Artifacts",
+          "error": "Match exceeded bounded decision budget",
+          "decisions": 1400,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-23-15-836Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "started": "2026-12-06T19:23:15.837Z",
+      "finished": "2026-12-06T19:25:06.132Z",
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "completedRuns": [],
+      "failedRuns": [
+        {
+          "name": "Targeting",
+          "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+          "decisions": 353,
+          "postsAtFailure": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T19-27-47-738Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "started": "2026-12-06T19:27:47.739Z",
+      "finished": "2026-12-06T19:29:19.640Z",
+      "error": "Unusable native decision: Engine confirmation timed out; synchronize. Do not automatically retry. unknown",
+      "completedRuns": [],
+      "failedRuns": [
+        {
+          "name": "Artifacts",
+          "error": "Unusable native decision: Engine confirmation timed out; synchronize. Do not automatically retry. unknown",
+          "decisions": 414,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-05-07-283Z/lifecycle-2026-12-06T20-28-32-951Z.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "started": "2026-12-06T20:28:32.951Z",
+      "finished": "2026-12-06T20:32:13.088Z",
+      "error": "electron.launch: Timeout 220000ms exceeded.\nCall log:\n\u001b[2m  - <launching> \"C:\\Users\\xerio\\mtgo2.0\\.local\\M33 Extracted\\d5f4038c00f0\\MTGO Next-win32-x64\\MTGO Next.exe\" \"--inspect=0\" \"--remote-debugging-port=0\" \"--qa-data-root=.local/m33-gameplay-qa/2026-12-06T20-05-07-283Z\"\u001b[22m\n\u001b[2m  - <launched> pid=35292\u001b[22m\n\u001b[2m  - [pid=35292][out]\u001b[22m\n\u001b[2m  - [pid=35292][err] Debugger listening on ws://127.0.0.1:52557/553128f0-8824-46bd-a837-957a6c703f39\u001b[22m\n\u001b[2m  - [pid=35292][err] For help, see: https://nodejs.org/learn/getting-started/debugging\u001b[22m\n\u001b[2m  - <ws connecting> ws://127.0.0.1:52557/553128f0-8824-46bd-a837-957a6c703f39\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:52557/553128f0-8824-46bd-a837-957a6c703f39\u001b[22m\n\u001b[2m  - [pid=35292][err] Debugger attached.\u001b[22m\n"
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-05-07-283Z/recovery-2026-12-06T20-27-55-819Z.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "started": "2026-12-06T20:27:55.819Z",
+      "finished": "2026-12-06T20:28:32.734Z",
+      "error": "electronApplication.firstWindow: Timeout 30000ms exceeded while waiting for event \"window\""
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-05-07-283Z/recovery-2026-12-06T20-35-35-064Z.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "started": "2026-12-06T20:35:35.064Z",
+      "finished": "2026-12-06T20:50:31.336Z",
+      "error": "Bounded owned bridge restoration"
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-05-07-283Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "started": "2026-12-06T20:05:07.283Z",
+      "finished": "2026-12-06T20:06:58.104Z",
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "completedRuns": [
+        {
+          "name": "Aggro",
+          "games": 2,
+          "decisions": 206
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Control",
+          "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+          "decisions": 152,
+          "postsAtFailure": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-13-09-811Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "started": "2026-12-06T20:13:09.812Z",
+      "finished": "2026-12-06T20:16:04.637Z",
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "completedRuns": [
+        {
+          "name": "Control",
+          "games": 3,
+          "decisions": 484
+        },
+        {
+          "name": "Combo",
+          "games": 3,
+          "decisions": 784
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Mill",
+          "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+          "decisions": 37,
+          "postsAtFailure": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-26-03-472Z/report.json",
+      "sha256": "d5f4038c00f0967d653420aa75c3a01d8eac23440566b6d23e2c8db099bb1053",
+      "started": "2026-12-06T20:26:03.473Z",
+      "finished": "2026-12-06T20:27:53.551Z",
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "completedRuns": [],
+      "failedRuns": [
+        {
+          "name": "Targeting",
+          "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+          "decisions": 294,
+          "postsAtFailure": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T20-59-41-160Z/report.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "started": "2026-12-06T20:59:41.161Z",
+      "finished": "2026-12-06T21:02:03.190Z",
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "completedRuns": [
+        {
+          "name": "Aggro",
+          "games": 2,
+          "decisions": 210
+        },
+        {
+          "name": "Control",
+          "games": 2,
+          "decisions": 247
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Combo",
+          "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+          "decisions": 187,
+          "postsAtFailure": 0,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-gameplay-qa/2026-12-06T21-12-45-450Z/report.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "started": "2026-12-06T21:12:45.453Z",
+      "finished": "2026-12-06T21:16:45.759Z",
+      "error": "Native target labels must remain readable without overlap",
+      "completedRuns": [
+        {
+          "name": "Combo",
+          "games": 3,
+          "decisions": 828
+        },
+        {
+          "name": "Mill",
+          "games": 2,
+          "decisions": 368
+        },
+        {
+          "name": "Graveyard",
+          "games": 2,
+          "decisions": 220
+        }
+      ],
+      "failedRuns": [
+        {
+          "name": "Targeting",
+          "error": "Native target labels must remain readable without overlap",
+          "decisions": 92,
+          "unsentGestures": []
+        }
+      ]
+    },
+    {
+      "source": ".local/m33-library-qa/2026-12-06T19-31-49-810Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "started": "2026-12-06T19:31:49.811Z",
+      "finished": "2026-12-06T19:33:00.074Z",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Browse all printings', exact: true })\u001b[22m\n"
+    },
+    {
+      "source": ".local/m33-library-qa/2026-12-06T19-33-54-722Z/report.json",
+      "sha256": "492fe2dc6de87059774ffa0a0cd60ef7ef377938d6c1ac78b1f182162fa2e7ef",
+      "started": "2026-12-06T19:33:54.723Z",
+      "finished": "2026-12-06T19:35:06.499Z",
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "source": ".local/commander-qa/2026-12-06T05-15-04-402Z/recovery-2026-12-06T05-32-12-797Z.json",
+      "sha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "started": "2026-12-06T05:32:12.797Z",
+      "finished": "2026-12-06T05:33:54.882Z",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Collapse opponents', exact: true })\u001b[22m\n"
+    },
+    {
+      "source": ".local/commander-qa/2026-12-06T21-26-26-721Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "started": "2026-12-06T21:26:26.722Z",
+      "finished": "2026-12-06T21:27:57.646Z",
+      "error": "Command-zone cast not demonstrated",
+      "completedRuns": [],
+      "failedRuns": []
+    },
+    {
+      "source": ".local/draft-qa/2026-12-06T01-31-42-824Z/report.json",
+      "sha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "started": "2026-12-06T01:31:42.826Z",
+      "finished": "2026-12-06T01:32:28.819Z",
+      "error": "SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at APIResponse.json (C:\\Users\\xerio\\mtgo2.0\\.local\\xmage-browser\\node_modules\\playwright-core\\lib\\coreBundle.js:61436:21)\n    at async draftAll (file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-controls-qa.mjs:14:292)\n    at async file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-player.mjs:31:2"
+    },
+    {
+      "source": ".local/draft-qa/2026-12-06T01-39-18-682Z/report.json",
+      "sha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "started": "2026-12-06T01:39:18.683Z",
+      "finished": "2026-12-06T01:39:27.569Z",
+      "error": "locator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByLabel('Gameplay source') to be visible\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-player.mjs:28:43"
+    },
+    {
+      "source": ".local/draft-qa/2026-12-06T01-41-10-646Z/report.json",
+      "sha256": "0b111087799bde2fca405d37fff5f3044a86282861630ed9519588d47a642e57",
+      "started": "2026-12-06T01:41:10.647Z",
+      "finished": "2026-12-06T01:47:16.652Z",
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n    at send (C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-player.mjs:24:725)\n    at async file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-player.mjs:64:5"
+    },
+    {
+      "source": ".local/draft-qa/2026-12-06T05-20-47-076Z/report.json",
+      "sha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "started": "2026-12-06T05:20:47.078Z",
+      "finished": "2026-12-06T05:22:49.169Z",
+      "error": "locator.waitFor: Error: strict mode violation: getByLabel('Draft card inspection', { exact: true }).getByText('Loyal Cathar', { exact: true }) resolved to 2 elements:\n    1) <h2 _ngcontent-ng-c2404894660=\"\">Loyal Cathar</h2> aka getByRole('region', { name: 'Draft card inspection' }).getByRole('heading', { name: 'Loyal Cathar' })\n    2) <option value=\"0: 0\" _ngcontent-ng-c2404894660=\"\">Loyal Cathar</option> aka getByLabel('Inspect printed card face')\n\nCall log:\n\u001b[2m  - waiting for getByLabel('Draft card inspection', { exact: true }).getByText('Loyal Cathar', { exact: true }) to be visible\u001b[22m\n\n    at draftAll (C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-controls-qa.mjs:19:182)\n    at async file:///C:/Users/xerio/mtgo2.0/spikes/xmage/draft-player.mjs:32:2"
+    },
+    {
+      "source": ".local/draft-qa/2026-12-06T21-18-04-960Z/report.json",
+      "sha256": "7ac6ae8a1e4bd00186028ffa713c0a797f79fd1bc0bba9e34a3a80a2f35c669f",
+      "started": "2026-12-06T21:18:04.961Z",
+      "finished": "2026-12-06T21:19:15.828Z",
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Limited product', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <select _ngcontent-ng-c964171505=\"\" aria-label=\"Limited product\" class=\"ng-untouched ng-pristine ng-valid\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - did not find some options\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\draft-player.mjs:31:368"
+    },
+    {
+      "source": ".local/m33/media-2026-12-06T21-04-41-962Z/report.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "started": "2026-12-06T21:04:41.963Z",
+      "finished": "2026-12-06T21:05:51.270Z",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'custom' !== 'night'\n\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/m33-media-player.mjs:37:289"
+    },
+    {
+      "source": ".local/m33/failed-upgrade-c4.json",
+      "sha256": "5c5458093d636a6839206119bda50c1b39ed0cdec3888191d1b8a9d9839bf24c",
+      "started": "2026-12-06T21:05:55.510Z",
+      "finished": "2026-12-06T21:06:23.750Z",
+      "error": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Inspect Fact or Fiction', exact: true }) resolved to 36 elements:\n    1) <button class=\"catalog-inspect\" _ngcontent-ng-c1414646302=\"\" aria-label=\"Inspect Fact or Fiction\">…</button> aka getByText('{3}{U}Fact or Fiction✧InstantBRC · 84 · uncommonEngine definition available · 0')\n    2) <button class=\"catalog-inspect\" _ngcontent-ng-c1414646302=\"\" aria-label=\"Inspect Fact or Fiction\">…</button> aka getByText('{3}{U}Fact or Fiction✧InstantC15 · 94 · uncommonEngine definition available · 0')\n    3) <button class=\"catalog-inspect\" _ngcontent-ng-c1414646302=\"\" aria-label=\"Inspect Fact or Fiction\">…</button> aka getByText('{3}{U}Fact or Fiction✧InstantC19 · 85 · uncommonEngine definition available · 0')\n    4) <button class=\"catalog-inspect\" _ngcontent-ng-c1414646302=\"\" aria-label=\"Inspect Fact or Fiction\">…</button> aka getByText('{3}{U}Fact or Fiction✧InstantCLB · 720 · uncommonEngine definition available ·')\n    5) <button class=\"catalog-inspect\" _ngcontent-ng-c1414646302=\"\" aria-label=\"Inspect Fact or Fiction\">…</button> aka getByText('{3}{U}Fact or Fiction✧InstantCM2 · 42 · uncommonEngine definition available · "
+    }
+  ]
+}

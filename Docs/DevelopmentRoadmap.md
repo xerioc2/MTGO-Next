@@ -1,8 +1,8 @@
 # Development roadmap
 
-## M3.3 feature validation
+## M3.3 delivered feature slice
 
-The generalized decision/collection slice is under targeted packaged validation. Native human defaults are now explicitly manual, large native choices use bounded search windows, and owned hand/rollback consent has a separate request lane. The collection adds persistent filters/sorting, compact lists, top-of-panel printing inspection, keyboard save/find and exact-printing deck drag/drop. [Decision audit](M33DecisionCoverage.md), [collection UX](M33CollectionUX.md), [targeting UX](M33TargetingUX.md) and [executed validation](M33GameplayValidation.md) distinguish contract coverage, actual deck interactions and remaining gaps.
+Local 0.9.0-alpha.1 completes the generalized decision/collection slice with exact-artifact gameplay and targeted packaged regressions. Native human defaults are now explicitly manual, large native choices use bounded search windows, and owned hand/rollback consent has a separate request lane. The collection adds persistent filters/sorting, compact lists, top-of-panel printing inspection, keyboard save/find and exact-printing deck drag/drop. [Decision audit](M33DecisionCoverage.md), [collection UX](M33CollectionUX.md), [targeting UX](M33TargetingUX.md) and [executed validation](M33GameplayValidation.md) distinguish contract coverage, actual deck interactions and remaining gaps.
 
 Priorities after this slice are unsupported native variants and broader representative card interactions; improved focus/input diagnostics and keyboard accessibility; additional independently validated Commander/Limited products; and clean-Windows/signing/accessibility release gates. Keep all current format labels partial. Separate X-mana emission, rollback initiation, native client-management requests, remote humans and unsupported tournament variants remain explicit gaps. No renderer rewrite, external artwork enablement or new endurance run is scheduled.
 

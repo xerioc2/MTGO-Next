@@ -1,6 +1,6 @@
 # M3.3 — General player decisions
 
-Work in progress. This report will be completed with exact portable-build evidence after the targeted desktop checks. Passing a contract test does not certify arbitrary cards.
+The portable 0.9.0-alpha.1 slice implements generalized native choices and a separate consent lane. [Executed gameplay validation](M33GameplayValidation.md) binds results to exact artifacts. Passing a contract test does not certify arbitrary cards.
 
 ## Boundary and native inventory
 
@@ -36,7 +36,7 @@ A native card-name choice can contain tens of thousands of strings. Publishing a
 
 The 2,000,000-character .NET SSE guard and native serialization quotas are unchanged. Optional cancellation remains available outside the paged result set. Native remember/automatic-answer preferences are not enabled. Specialized `Choice.isChosenSpecial` encodings are not invented as universal empty special actions.
 
-Real Pithing Needle validation exposed an earlier native transport boundary: the actual native database supplied **33,647 names**, producing a **252,073-byte compressed wire message** that was rejected by the unchanged array filter. The same native choice round-tripped uncompressed in **643,423 bytes**. This isolated probe used a copy of the closed owned test's native card database, not simulated game outcomes.
+Real Pithing Needle validation exposed an earlier native transport boundary: the actual native database supplied **33,647 names**, producing a **252,073-byte compressed probe message** that was rejected by the unchanged array filter. The same native choice round-tripped uncompressed in **643,423 bytes**. This isolated metadata probe used a copy of the closed owned test's native card database and omitted a live GameView; those are probe sizes, not complete live callback sizes.
 
 `Prepare-XMageChoices.ps1` verifies the pinned original `GameSessionPlayer.java` SHA-256 `44e4152411b8a3a029b8a669edefeca394beec163e569a8ff4584c836815a986` and changes only `chooseChoice`'s callback constructor to the already-supported `ClientCallback(..., false)` option. Native choices are delivered uncompressed between local Java processes; the bridge still publishes bounded JSON windows. Original jars, legal values, game rules and serialization quotas remain unchanged. `choice-runtime-correction.json` records the exact rebuilt source. `ChoiceTransportChecks` covers the rejected compressed shape and accepted unchanged raw-native values. Final packaged gameplay evidence is recorded separately below/in the validation report.
 
@@ -54,4 +54,4 @@ Rollback consent support does not implement initiating a rollback, certify rollb
 
 Recursive class-reference scanning of the installed server's jars, including plugins, found `firePlayXManaEvent` / `playXManaEvent` references only in `Game`, `GameImpl`, `PlayerQueryEvent` and `PlayerQueryEventSource` in `mage-1.4.63.jar`. No installed card/cost caller was found by this scan. The native delivery path exists: GameController → GameSessionPlayer → GAME_PLAY_XMANA → native GamePanel. This is evidence of a dormant-looking emitter in this pinned binary, not proof about every XMage release or reflective path.
 
-Targeted real X-cost gameplay results will be recorded separately. An observed GET_AMOUNT → PLAY_MANA path will not be relabeled GAME_PLAY_XMANA. No fabricated emitter or local rules simulation is used to claim coverage.
+Actual Fireball gameplay delivered GET_AMOUNT followed by PLAY_MANA. That is not GAME_PLAY_XMANA coverage. No fabricated emitter or local rules simulation is used to claim coverage.

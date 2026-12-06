@@ -1,5 +1,7 @@
 # XMage integration plan and spike runbook
 
+For the M3.3 portable lane, [current validation](M33GameplayValidation.md) and [decision contracts](M33DecisionCoverage.md) supersede the historical spike examples below. `Build-Portable.ps1` and the development `RunServer.ps1` apply both pinned narrow source corrections: zero-timeout Limited construction and uncompressed native choice callbacks. No original engine jars or resource limits are changed. `RunBridge.ps1` compiles the generalized choice/consent/manual-preference and existing Limited/Draft lanes. Debug instrumentation remains separate from normal Player Mode.
+
 M2.2 startup requires browser pairing via `scripts/Open-Client.ps1`; all API routes now authenticate requests. For the optional owned server/bridge supervisor, use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Run-LocalEngine.ps1`. See [current lifecycle/run instructions](XMageSessionLifecycle.md) and [security findings](M22TransportSecurity.md). Existing Node smoke scripts use the protected local automation helper and never forward its token to Angular.
 
 For current M2.1 validation, authenticated lifecycle and the `smoke`/`triggers`/`combat` profiles, use [M21XMage.md](M21XMage.md). The launcher now creates a protected ephemeral credential consumed by .NET. Direct anonymous HTTP calls to port 5280 are rejected. Use the .NET routes and authenticated StopBridge helper; no token is supplied to Angular.
