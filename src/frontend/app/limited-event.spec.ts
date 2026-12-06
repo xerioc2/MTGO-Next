@@ -8,7 +8,7 @@ describe('native Limited editor',()=>{
  afterEach(()=>{TestBed.resetTestingModule();vi.unstubAllGlobals();});
  it('loads and inspects the owned pool without submitting or building the human deck',async()=>{
   const f=TestBed.createComponent(LimitedEventComponent);f.detectChanges();const app=f.componentInstance;await vi.waitFor(()=>expect(app.event()?.pool.length).toBe(1));f.detectChanges();
-  expect(app.mainCount()).toBe(0);expect(vi.mocked(fetch).mock.calls.every(c=>!c[1])).toBe(true);f.nativeElement.querySelector('[aria-label="Inspect pool card Grizzly Bears"]').click();f.detectChanges();expect(f.nativeElement.querySelector('[aria-label="Sealed card inspection"]').textContent).toContain('2 / 2');expect(vi.mocked(fetch).mock.calls.every(c=>!c[1])).toBe(true);f.destroy();
+  expect(app.mainCount()).toBe(0);expect(vi.mocked(fetch).mock.calls.every(c=>!c[1]?.method||c[1].method==='GET')).toBe(true);f.nativeElement.querySelector('[aria-label="Inspect pool card Grizzly Bears"]').click();f.detectChanges();expect(f.nativeElement.querySelector('[aria-label="Sealed card inspection"]').textContent).toContain('2 / 2');expect(vi.mocked(fetch).mock.calls.every(([url,options])=>!options?.method||options.method==='GET'||url==='/api/cards/inspect'&&options.method==='POST'&&JSON.parse(String(options.body)).id==='xmage:m10:186')).toBe(true);f.destroy();
  });
  it('keeps edits within generated quantities and never restores a draft for another pool',()=>{
   const f=TestBed.createComponent(LimitedEventComponent),app=f.componentInstance;app.connected.set(true);app.apply(native());app.quantity(bear,3);expect(app.mainCount()).toBe(0);app.quantity(bear,2);expect(app.mainCount()).toBe(2);app.land(native().basics[0],17);expect(app.mainCount()).toBe(19);

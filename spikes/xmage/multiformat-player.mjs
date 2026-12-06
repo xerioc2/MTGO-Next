@@ -1,4 +1,5 @@
 // External QA only. Never packaged. Every player command clicks a current native-offered control.
+import {observeVisual} from './visual-observer.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import path from 'node:path';
 import {_electron} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
@@ -32,11 +33,18 @@ async function send(s,a,run,amounts=[]){assert.ok(a,'No engine-offered action se
  // move during stack/target layout updates between mouse-down and mouse-up.
  const control=page.locator('button[data-action-id="'+a.id+'"]');await control.focus();await control.press('Enter');let response;
  try{response=await receipt;}catch(error){run.inputFailure={posts:posts-beforePosts,dom:await page.evaluate(()=>({events:window.__qaInputEvents,trace:window.__mtgoDecisionTrace?.(),controls:document.querySelector('.decision-controls')?.outerHTML.slice(0,12000),active:document.activeElement?.outerHTML.slice(0,1000)})),native:await get('/xmage/state')};throw error;}
- const r=await response.json();assert.equal(r.accepted,true,r.error);run.gameplayInput='focused button / Enter';run.pendingGesture=null;
+ const r=await response.json();assert.equal(r.accepted,true,r.error);const payload=response.request().postDataJSON();if(payload.holdPriority)run.holdPriorityTransport={id:payload.id,decisionId:payload.engine.decisionId,actionId:payload.actionId,holdPriority:true};run.gameplayInput='focused button / Enter';run.pendingGesture=null;
  run.commands.push({game:s.engine.match.gameNumber,turn:s.turn,phase:s.phase,category:s.engine.decision.category,prompt:s.scenario,action:a.label,hand:s.cards.filter(c=>c.zone==='hand'&&c.owner===s.engine.playerId).map(c=>c.name),stack:s.stack.map(c=>c.label),board:s.cards.filter(c=>c.zone==='battlefield').map(c=>c.name),groups:s.engine.decision.groups?.map(g=>({id:g.id,names:g.cards.map(c=>c.name)}))});commands++;
  if(commands%50===0)console.log(JSON.stringify({type:'progress',format:run.format,commands:run.commands.length,game:s.engine.match.gameNumber,turn:s.turn,category:s.engine.decision.category}));
  return ready(r.snapshot.sequence);
 }
+const originalSend=send;send=async(...args)=>{
+ const [s,a,run]=args;await observeVisual(page,desktop,s,report,run.format);
+ if(process.env.MTGONEXT_VISUAL_PHASE==='after'&&run.format==='Modern'&&!run.holdPriority){const card=s.cards.find(c=>'uuid:'+c.id===a.id&&c.zone==='hand'&&c.types?.includes('CREATURE'));if(s.engine.decision.category==='priority'&&card){await page.getByLabel('Hold priority after this play',{exact:true}).check();run.holdPriority={gameId:s.gameId,card:card.name,turn:s.turn,requested:true};}}
+ const next=await originalSend(...args);
+ if(run.holdPriority&&!run.holdPriority.verified&&next.gameId===run.holdPriority.gameId&&next.engine.decision.category==='priority'&&next.priorityPlayer===next.engine.playerId&&next.stack.some(c=>c.label===run.holdPriority.card)){run.holdPriority.verified=true;run.holdPriority.sequence=next.sequence;}
+ return next;
+};
 try{
  desktop=await _electron.launch({executablePath:pkg.executable,args:['--qa-data-root='+root],env,timeout:240000});page=await desktop.firstWindow();
  await desktop.evaluate(({BrowserWindow})=>{const window=BrowserWindow.getAllWindows()[0];window.webContents.setBackgroundThrottling(false);window.hide();});

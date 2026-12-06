@@ -1,5 +1,20 @@
 # Progress and validation
 
+## M3.2 battlefield and presentation — December 5, 2026
+
+Built and validated **0.8.0-alpha.1 Windows x64 portable**, 393,232,922 bytes, SHA-256 `d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b`, at `C:\Users\xerio\mtgo2.0\.local\portable\20261206T050603Z-be7431\MTGO-Next-0.8.0-alpha.1-win-x64-portable.zip`. [Before/after screenshots and full results](M32VisualValidation.md) bind the checks to this exact archive.
+
+Added a viewport-sized Angular DOM table, compact active/priority/phase HUD, two/four-player layouts, scrolling zones and decision rail, native visible-card/stack inspection, exact-printing local artwork, original playmat themes and validated PNG/JPG/WebP imports, persistent sizes/panels/motion settings, reduced motion, inert decorative transitions and a sender-bound desktop fullscreen control. Manual hold priority uses the native player-action contract; no extra legal actions or local rules are invented. Remote Scryfall remains disabled because rights for this standalone client are unresolved.
+
+**104 .NET tests, 84 frontend tests and 13 native programs passed**, plus **12 packaged feature/regression flows**. Final native evidence: a 2-game Modern match (178 decisions); complete two/four-player Commander games (234/164); complete M10 Sealed event (2 human games, 269 decisions); and M10 Draft/Pauper Cube 45 explicit picks each, construction and opening play. These Draft/Cube regressions are not complete 0.8 events. Full 0.7 events remain historical. Four-player checks passed at 1920×1080, 2560×1440, 3440×1440, 1280×800 and 125% zoom without whole-page overflow; lane/rail scrolling remains.
+
+Actual image imports/credits/two-face selection, cold restart, bounded cache eviction, clearing/reset, native live recovery, security/pairing, mock replay, no-QA ordinary launch and cleanup passed. Existing **3 saved deck records and 58 inventory rows**, plus tested menu/scale/table preferences, were preserved. The original development SQLite hash is unchanged. The original jars, serialization budgets/correction, authenticated ownership/recovery and hidden-information protections remain.
+
+Failed candidates exposed guarded-lookup, lazy-load and fullscreen integration defects; focused corrections and harness failures are preserved in [machine evidence](Validation/M32-2026-12-05.json). Earlier intermittent input-response waits remain unexplained; no root-cause fix is claimed. Burst-rendering/warm-up limits, some internal zone scrolling, offscreen collection inspection, token/face coverage and unavailable native/remote workflows remain documented. No new multi-hour soak, push or publication occurred.
+
+Next: fill native decision/card gaps, improve collection/keyboard/targeting ergonomics and validate more representative cards/products; retain DOM and defer public distribution/signing until separately authorized and reviewed.
+
+
 ## M3.1 native Draft and Cube - December 5, 2026 (partial Limited scope)
 
 Built and validated **0.7.0-alpha.1 Windows x64 portable**, 393,209,260 bytes, SHA-256 `95f81cf2ce1570283fafe2ba30f1d46783f938db0bdf5a366937d22188811775`, at `C:\Users\xerio\mtgo2.0\.local\portable\20261206T015543Z-4fce15\MTGO-Next-0.7.0-alpha.1-win-x64-portable.zip`. Retained Angular DOM, .NET, the local Java/XMage boundary, original jars/serialization correction, security/recovery, mock mode, saved decks, Sealed, Commander and constructed workflows.

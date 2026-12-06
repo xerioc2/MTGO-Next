@@ -1,5 +1,18 @@
 # XMage native capability matrix
 
+## M3.2 presentation and manual-control boundary
+
+Local **0.8.0-alpha.1** preserves the M3.1 format/product/seat availability below. This is a presentation milestone, not additional format or all-card certification. [Exact build and test evidence](M32VisualValidation.md) and the [current native inventory](Validation/XMage-Capabilities-M32-2026-12-05.json) distinguish tested new-build cases from historical complete matches/events.
+
+- Native callback families and explicit unsupported pauses remain. No human strategy, inferred legal action or replacement rules engine was added.
+- An offered priority UUID may carry an explicit one-play hold preference, dispatched using native HOLD_PRIORITY/UNHOLD_PRIORITY. A real owned priority decision with the cast spell still on the stack was verified.
+- Player-filtered card views add printing/colors/loyalty/defense/token/face presentation fields. Visible stack objects can be inspected; ownership/controller is not guessed from their labels. Hidden inspection/art identities are rejected at the boundary. Live phased-out/transform/token variants are not universally certified.
+- Native current choices remain in the compact rail; card/player targeting, mana, combat, mulligan and sideboard controls retain their contracts. Two/four-player layouts have actual gameplay evidence; three-player geometry is synthetic only.
+- Artwork is original placeholders or separately authorized local files, with exact printing/face keys. Remote Scryfall is disabled. Rendered animation and inspection never confer authority on a card or cache record.
+
+Modern, two/four-player Commander and M10 Sealed completed on this build. M10 Draft and Pauper Cube completed 45 explicit picks, construction and opening play, followed by explicit owned-event closure; these are not full 0.8 tournaments. Other previously tested formats and full Draft/Cube event combinations retain their historical evidence and partial status.
+
+
 The 0.7.0 portable alpha adds native Booster Draft Swiss/Elimination and Cube Draft Swiss to Sealed, two/four-seat Commander and two-player Standard, Pioneer, Modern, Legacy, Vintage and Pauper. All workflows remain partially supported. This is an exhaustive inventory, not an all-format/card certification. Runtime metadata reports **43 callback methods, 52 deck validators, 17 game types and 21 tournament types**. Seven saved-deck validators and the Limited validator have player workflows. [Draft validation](DraftValidation.md) records exact current-artifact pod/event results and regressions; historical [Sealed evidence](SealedValidation.md) and constructed/Commander results remain separately dated. Other tournament variants remain unavailable.
 
 Source contracts: [ClientCallbackMethod](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackMethod.java), [ClientCallbackType](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/interfaces/callback/ClientCallbackType.java), [CallbackClientImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/mage/client/remote/CallbackClientImpl.java), [SessionImpl](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/remote/SessionImpl.java). Binary APIs were compiled against pinned 1.4.63-V2 / 2026-11-17 17:59; the distribution's Git SHA remains unknown. The separately inspected source revision is not misrepresented as a verified binary SHA.

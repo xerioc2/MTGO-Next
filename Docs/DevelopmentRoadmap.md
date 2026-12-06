@@ -1,5 +1,17 @@
 # Development roadmap
 
+## M3.2 delivery and next feature priorities
+
+The graphical milestone is delivered as local **0.8.0-alpha.1**. [Executed evidence](M32VisualValidation.md) covers real games, Limited opening/event checks, local media, geometry, performance and recovery. Angular DOM remains the renderer. Original placeholders and authorized local images are available; unresolved Scryfall rights keep remote downloads disabled.
+
+1. Expand real player-facing native decision/card coverage, especially explicitly paused request dialogs and unobserved variants. Retain exact engine offers and fully manual choices.
+2. Improve collection-inspector placement, keyboard navigation, targeting discoverability and dense mixed-lane/large-hand ergonomics. Measure actual use before introducing a renderer migration.
+3. Validate additional representative cards and Limited products/variants independently. Keep three-seat rendering geometry separate from a supported three-seat match workflow; retain existing partial format labels.
+4. Advance clean-Windows installation, accessibility and release-readiness checks. Public redistribution, signing, publishing, remote transport and any later endurance gate remain distinct decisions; do not restart infrastructure-first multi-hour testing during feature work.
+
+Preserve the compact battlefield, additive preferences, saved records, serialization correction and local security/recovery boundary while pursuing these features. Earlier milestone sections below remain development history, not a request to repeat completed work.
+
+
 ## Current direction: playable desktop delivery
 
 The owner's priority change supersedes earlier infrastructure-first sequencing and historical restrictions that deferred packaging or broader engine workflows. Preserve M2.7.1's completed evidence and corrections. During early feature work use short targeted tests; another multi-hour soak requires a specific critical-defect reproduction need. AI performs implementation, installation validation and player-facing automation without owner technical work or claimed human playtesting.

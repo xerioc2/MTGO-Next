@@ -60,11 +60,14 @@ public sealed class XMageProjectionTests
     });
     [Theory]
     [InlineData("cost")][InlineData("type")][InlineData("rules")][InlineData("types")][InlineData("attachment")][InlineData("counters")]
+    [InlineData("printing")][InlineData("colors")][InlineData("loyalty")][InlineData("defense")][InlineData("token")][InlineData("transformed")][InlineData("flipped")][InlineData("phased")]
     public void HiddenInspectionMetadataRejected(string field) {
         var card=new Card("hidden",null,"them","them","battlefield",false);
         card=field switch {
             "cost"=>card with{ManaCost="{3}"}, "type"=>card with{TypeLine="Creature"}, "rules"=>card with{Rules=["Secret"]},
             "types"=>card with{Types=["CREATURE"]},"attachment"=>card with{AttachedTo="target"},
+            "printing"=>card with{PrintingId="xmage:M10:146"},"colors"=>card with{Colors=["R"]},"loyalty"=>card with{Loyalty="3"},"defense"=>card with{Defense="7"},
+            "token"=>card with{Token=true},"transformed"=>card with{Transformed=true},"flipped"=>card with{Flipped=true},"phased"=>card with{PhasedOut=true},
             _=>card with{Counters=ImmutableDictionary<string,int>.Empty.Add("private",1)}
         };
         Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Cards=[card]}));

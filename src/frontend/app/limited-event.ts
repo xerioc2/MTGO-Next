@@ -1,6 +1,7 @@
 import {Component,OnInit,OnDestroy,OnChanges,input,signal,computed,output} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {NativeDraftComponent} from './native-draft';
+import {CardArtwork} from './card-artwork';import {CardInspection} from './card-inspection';import {limitedCard} from './limited-card';
 
 export interface PoolCard {id:string;name:string;set:string;number:string;manaCost:string;manaValue:number;colors:string[];types:string[];typeLine:string;rarity:string;rules:string[];quantity:number;main:number;power?:string;toughness?:string;}
 export interface SealedConfiguration {id:string;name:string;setCode:string;boosters:number;minimumDeckSize:number;playerCounts:number[];opponents:string[];collation:string;kind?:'sealed'|'draft'|'cube';structure?:string;cube?:string;}
@@ -12,8 +13,9 @@ export interface LimitedEventState {
 }
 interface Draft {event:string;fingerprint:string;player:string;table:string;phase:string;main:Record<string,number>;extra:Record<string,number>;}
 interface LimitedDeckCopy {id:string;name:string;savedAt:string;configuration:string;eventId:string;poolFingerprint:string;pool:PoolCard[];basics:PoolCard[];}
-@Component({selector:'mtgo-limited-event',standalone:true,imports:[FormsModule,NativeDraftComponent],templateUrl:'./limited-event.html',styleUrl:'./limited-event.css'})
+@Component({selector:'mtgo-limited-event',standalone:true,imports:[FormsModule,NativeDraftComponent,CardArtwork,CardInspection],templateUrl:'./limited-event.html',styleUrl:'./limited-event.css'})
 export class LimitedEventComponent implements OnInit,OnDestroy,OnChanges {
+ readonly previewCard=limitedCard;
  readonly initialMode=input<'sealed'|'draft'|'cube'>('sealed');readonly mode=signal<'sealed'|'draft'|'cube'>('sealed');readonly structure=signal('Swiss');
  readonly copies=signal<LimitedDeckCopy[]>([]);readonly copyName=signal('Limited deck copy');readonly copyBusy=signal(false);readonly selectedCopy=signal<LimitedDeckCopy|null>(null);
  readonly structures=computed(()=>[...new Set((this.event()?.configurations??[]).filter(c=>(c.kind??'sealed')===this.mode()).map(c=>c.structure??'Swiss'))]);

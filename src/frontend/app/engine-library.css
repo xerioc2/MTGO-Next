@@ -3,3 +3,5 @@
 .library-editor fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;flex-direction:column;gap:14px}.library-editor fieldset:disabled{opacity:.7}
 
 .role-picker{width:105px;font-size:10px;padding:7px}.deck-row .row-inspect{min-width:0}.card-add{flex-wrap:wrap}.card-add button{min-width:65px}
+
+.original-art{position:relative}.original-art mtgo-card-artwork{position:absolute;inset:0;aspect-ratio:auto}.original-art mtgo-card-artwork:not(.has-image),.library-artwork mtgo-card-artwork:not(.has-image){display:none}.library-artwork{max-width:270px;margin:auto}.library-artwork:has(.has-image){padding-bottom:36px}

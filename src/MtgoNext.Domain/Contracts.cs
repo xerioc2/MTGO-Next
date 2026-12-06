@@ -6,7 +6,8 @@ public record Player(string Id, string Name, int Life, int ClockSeconds, Immutab
 public record Card(string Id, string? Name, string Owner, string Controller, string Zone, bool Visible,
  bool Tapped = false, bool Transformed = false, bool Flipped = false, bool PhasedOut = false,
  string? AttachedTo = null, ImmutableDictionary<string, int>? Counters = null, string? Power = null, string? Toughness = null, int Damage = 0,
- string? ManaCost = null, string? TypeLine = null, ImmutableArray<string>? Rules = null, ImmutableArray<string>? Types = null);
+ string? ManaCost = null, string? TypeLine = null, ImmutableArray<string>? Rules = null, ImmutableArray<string>? Types = null,
+ string? PrintingId=null,ImmutableArray<string>? Colors=null,string? Loyalty=null,string? Defense=null,bool Token=false);
 public record Zone(string Owner, string Name, int Count);
 public record Choice(string Id, string Label);
 public record AvailableAction(string Id, string Label, string Kind, ImmutableArray<Choice> Choices, int MinChoices = 0, int MaxChoices = 0);
@@ -19,7 +20,7 @@ public record CombatGroup(ImmutableArray<string> Attackers, ImmutableArray<strin
 public record AmountInput(string Label, int Min, int Max);
 public record DecisionCardGroup(string Id,string Label,ImmutableArray<Card> Cards);
 public record GameCommand(Guid Id, string GameId, long ExpectedSequence, string ActionId, ImmutableArray<string> Choices,
- EngineCommandContext? Engine = null);
+ EngineCommandContext? Engine = null,bool HoldPriority=false);
 public record EngineCommandContext(int ProtocolVersion, string SessionId, string PlayerId, string DecisionId);
 public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null,string? Notice=null);
 public record GameDecision(string Id, string Category, string Status, long Revision, int MinSelections, int MaxSelections,

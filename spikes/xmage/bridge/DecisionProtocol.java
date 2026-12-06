@@ -31,6 +31,10 @@ final class DecisionProtocol {
         if(input.get("expectedSequence").getAsLong()!=revision)return "Stale state revision";
         boolean payload=(amount!=null&&input.get("actionId").getAsString().equals("amount")) || (category.equals("sideboard")&&input.get("actionId").getAsString().equals("sideboard"));
         if((!payload && input.getAsJsonArray("choices").size()!=0) || !allowed.contains(input.get("actionId").getAsString()))return "Unavailable decision response";
+        if(input.has("holdPriority")){
+            if(!input.get("holdPriority").isJsonPrimitive()||!input.get("holdPriority").getAsJsonPrimitive().isBoolean())return "Hold priority must be an explicit boolean";
+            if(input.get("holdPriority").getAsBoolean()&&(!category.equals("priority")||!input.get("actionId").getAsString().startsWith("uuid:")))return "Hold priority applies only to an offered play/activation";
+        }
         return null;
     }
     void submitted(String id){commandId=id;submittedDecision=decisionId;status="submitted";submissionStatus="queued";observedRevision=null;}

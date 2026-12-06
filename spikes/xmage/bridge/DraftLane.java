@@ -21,7 +21,7 @@ final class DraftLane {
     static Map<String,Object> card(SimpleCardView value){
         if(value.getId()==null)throw new IllegalArgumentException("Native draft card lacks instance identity");
         var row=LimitedLane.row(value.getExpansionSetCode(),value.getCardNumber(),1,false);var result=new LinkedHashMap<>(row.metadata());
-        result.remove("quantity");result.put("printingId",row.id());result.put("id",value.getId().toString());return result;
+        result.remove("quantity");result.put("printingId","xmage:"+value.getExpansionSetCode().toLowerCase(Locale.ROOT)+":"+value.getCardNumber());result.put("id",value.getId().toString());return result;
     }
     static LinkedHashMap<UUID,Map<String,Object>> cards(SimpleCardsView values){
         if(values==null||values.size()>500)throw new IllegalArgumentException("Native private draft card bounds exceeded");

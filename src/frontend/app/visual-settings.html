@@ -1,0 +1,40 @@
+<section class="visual-settings" aria-label="Table appearance">
+ <header><div><small>YOUR TABLE</small><h2>Make room for Magic.</h2><p>These settings change presentation. The engine and manual decisions stay in control.</p></div><button (click)="reset()">Reset table appearance</button></header>
+ @if(error()){<p role="alert" class="visual-error">{{error()}}</p>}@if(message()){<p role="status">{{message()}}</p>}
+ <div class="settings-grid">
+  <fieldset><legend>Playmat</legend>
+   <label>Original table theme<select aria-label="Playmat theme" [ngModel]="settings.value().playmat" (ngModelChange)="change('playmat',$event)"><option value="night">Midnight felt</option><option value="slate">Slate geometry</option><option value="ember">Ember dusk</option><option value="parchment">Warm linen</option><option value="custom" [disabled]="!settings.value().customId">Imported playmat</option></select></label>
+   <label class="file-control">Import your playmat<input aria-label="Import playmat image" type="file" accept="image/png,image/jpeg,image/webp" [disabled]="busy()" (change)="importMat($event)" /></label>
+   <p>PNG, JPG or still WebP · up to 12 MB / 20 megapixels. Stored only on this computer. Use images you have permission to use.</p>
+   @for(mat of stats().playmats;track mat.key){<div class="saved-mat"><button (click)="useMat(mat.key)" [attr.aria-label]="'Use playmat '+mat.name">{{mat.name}}</button><button (click)="removeMat(mat.key)" [disabled]="busy()" [attr.aria-label]="'Remove playmat '+mat.name">Remove</button></div>}
+   <label>Background fit<select aria-label="Playmat fit" [ngModel]="settings.value().fit" (ngModelChange)="change('fit',$event)"><option value="cover">Fill table</option><option value="contain">Fit whole image</option><option value="repeat">Tile</option></select></label>
+   <label>Horizontal position<input aria-label="Playmat horizontal position" type="range" min="0" max="100" [value]="settings.value().x" (input)="number('x',$any($event.target).value)" /></label>
+   <label>Vertical position<input aria-label="Playmat vertical position" type="range" min="0" max="100" [value]="settings.value().y" (input)="number('y',$any($event.target).value)" /></label>
+   <label>Dimming · {{settings.value().dim}}%<input aria-label="Playmat dimming" type="range" min="0" max="85" [value]="settings.value().dim" (input)="number('dim',$any($event.target).value)" /></label>
+   <label>Background blur · {{settings.value().blur}}px<input aria-label="Playmat blur" type="range" min="0" max="6" [value]="settings.value().blur" (input)="number('blur',$any($event.target).value)" /></label>
+   <p>Background adjustments apply only to the table, never to card images. Your menu theme is independent.</p>
+  </fieldset>
+  <fieldset><legend>Cards and motion</legend>
+   <label>Battlefield card size · {{settings.value().boardSize}}%<input aria-label="Battlefield card size" type="range" min="75" max="135" [value]="settings.value().boardSize" (input)="number('boardSize',$any($event.target).value)" /></label>
+   <label>Hand card size · {{settings.value().handSize}}%<input aria-label="Hand card size" type="range" min="80" max="140" [value]="settings.value().handSize" (input)="number('handSize',$any($event.target).value)" /></label>
+   <label>Control panel width · {{settings.value().railWidth}}px<input aria-label="Gameplay panel width" type="range" min="260" max="400" [value]="settings.value().railWidth" (input)="number('railWidth',$any($event.target).value)" /></label>
+   <label>Animations<select aria-label="Gameplay animations" [ngModel]="settings.value().motion" (ngModelChange)="change('motion',$event)"><option value="system">Follow reduced-motion setting</option><option value="on">Enabled</option><option value="off">Disabled</option></select></label>
+   <label>Animation duration<select aria-label="Animation speed" [ngModel]="settings.value().speed" (ngModelChange)="number('speed',$event)"><option [ngValue]="0.5">Fast</option><option [ngValue]="1">Normal</option><option [ngValue]="2">Relaxed</option></select></label>
+   <label>Visual effects<select aria-label="Visual effect quality" [ngModel]="settings.value().quality" (ngModelChange)="change('quality',$event)"><option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option></select></label>
+   <p>Visual transitions never delay new engine state or lock the legal controls.</p>
+  </fieldset>
+  <fieldset class="artwork-settings"><legend>Optional card artwork</legend>
+   <label>Artwork provider<select aria-label="Artwork provider" [ngModel]="settings.value().artwork" (ngModelChange)="change('artwork',$event)"><option value="off">Original placeholders</option><option value="local">Authorized local images</option></select></label>
+   <p>Scryfall downloads are disabled. Permission for this standalone game-client use has not been established. No remote image requests are made.</p>
+   <label>Exact engine printing<input aria-label="Artwork printing identity" placeholder="xmage:M10:146" maxlength="120" [ngModel]="artId()" (ngModelChange)="artId.set($event)" /></label>
+   <label>Printed face<select aria-label="Artwork printed face" [ngModel]="face()" (ngModelChange)="face.set(+$event)"><option [ngValue]="0">First face</option><option [ngValue]="1">Second face</option></select></label>
+   <label>Artist / credit<input aria-label="Artwork artist attribution" maxlength="200" [ngModel]="artist()" (ngModelChange)="artist.set($event)" /></label>
+   <label>Source / permission note<input aria-label="Artwork source attribution" maxlength="240" [ngModel]="source()" (ngModelChange)="source.set($event)" /></label>
+   <label>Import authorized card image<input aria-label="Import card artwork" type="file" accept="image/png,image/jpeg,image/webp" [disabled]="busy()||!artId()" (change)="importArt($event)" /></label>
+   <p>Up to 8 MB. Full proportions, copyright and artist notices are preserved. A card name alone never identifies a printing. Hidden objects never request artwork.</p>
+   <p>{{stats().artwork}} cached faces · {{(stats().artworkBytes/1024/1024).toFixed(1)}} MB. Local images work offline.</p>
+   <label>Artwork cache limit · {{settings.value().cacheMb}} MB<input aria-label="Artwork cache size" type="range" min="16" max="512" step="16" [value]="settings.value().cacheMb" (input)="number('cacheMb',$any($event.target).value)" /></label>
+   <div class="cache-actions"><button (click)="applyBudget()" [disabled]="busy()">Apply cache limit</button><button (click)="clearArt()" [disabled]="busy()">Clear cached artwork</button></div>
+  </fieldset>
+ </div>
+</section>

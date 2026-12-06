@@ -22,7 +22,7 @@ async function startProxy(){
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
   try{
    const url=new URL(req.url,ORIGIN);let file=within(root,'.'+decodeURIComponent(url.pathname));if(file===root)file=path.join(root,'index.html');
-   const bytes=await fsp.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:bytes);
+   const bytes=await fsp.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:bytes);
   }catch{res.writeHead(404).end();}
  });await new Promise((resolve,reject)=>{proxy.once('error',reject);proxy.listen(4200,'127.0.0.1',resolve);});
 }
@@ -58,6 +58,7 @@ app.whenReady().then(async()=>{
   window.webContents.session.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(details,callback)=>callback({cancel:!details.url.startsWith(ORIGIN+'/')}));
   await window.loadFile(path.join(__dirname,'startup.html'));
   ipcMain.handle('desktop:reconnect',async event=>{if(event.sender!==window.webContents||event.senderFrame!==window.webContents.mainFrame||!event.senderFrame.url.startsWith(ORIGIN+'/'))throw Error('Invalid desktop sender');await pairAndLoad();});
+  ipcMain.handle('desktop:fullscreen',event=>{if(event.sender!==window.webContents||event.senderFrame!==window.webContents.mainFrame||!event.senderFrame.url.startsWith(ORIGIN+'/'))throw Error('Invalid desktop sender');window.setFullScreen(!window.isFullScreen());});
   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'MTGO Next',submenu:[{label:'Reconnect',click:()=>{if(ready)pairAndLoad().catch(e=>fatal(e.message));}},{type:'separator'},{role:'quit',label:'Exit'}]},{label:'View',submenu:[{role:'togglefullscreen'},{role:'resetzoom'},{role:'zoomin'},{role:'zoomout'}]}]));
   window.on('close',event=>{if(quitting)return;event.preventDefault();void(async()=>{const active=ready&&await isPlaying();if(active){const result=await dialog.showMessageBox(window,{type:'question',buttons:['Keep playing','Exit and end local game'],defaultId:0,cancelId:0,title:'Leave this table?',message:'Closing MTGO Next stops your local engine. Active games and Sealed events cannot be resumed after the engine exits.'});if(result.response===0)return;}quitting=true;app.quit();})();});
   launchStatus('starting');await startProxy();await launchRuntime();await pairAndLoad();launchStatus('ready');

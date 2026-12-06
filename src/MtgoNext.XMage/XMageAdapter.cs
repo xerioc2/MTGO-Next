@@ -117,8 +117,9 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
             (state.Engine is not {Decision:{Category:"sideboard"},Match:{Status:"sideboarding"}}||state.Actions.Any(a=>a.Id!="sideboard")))
             throw new InvalidDataException("Live game actions for an eliminated player are not allowed");
         if (state.Cards.Any(c => (!c.Visible && (c.Name is not null || c.Power is not null || c.Toughness is not null || c.Damage != 0 ||
-            c.ManaCost is not null || c.TypeLine is not null || c.Rules is { Length: > 0 } || c.Types is { Length: > 0 } || c.Counters is { Count: > 0 } || c.AttachedTo is not null)) || (c.Zone == "hand" && c.Owner != viewer)))
+            c.ManaCost is not null || c.TypeLine is not null || c.Rules is { Length: > 0 } || c.Types is { Length: > 0 } || c.Counters is { Count: > 0 } || c.AttachedTo is not null || c.PrintingId is not null || c.Colors is {Length:>0} || c.Loyalty is not null || c.Defense is not null || c.Token || c.Transformed || c.Flipped || c.PhasedOut)) || (c.Zone == "hand" && c.Owner != viewer)))
             throw new InvalidDataException("Bridge exposed a forbidden hidden-card projection.");
+        if(state.Cards.Any(c=>c.PrintingId is { } printing&&(!printing.StartsWith("xmage:",StringComparison.Ordinal)||printing.Length>160||printing.Any(char.IsControl))||c.Colors is { } colors&&(colors.Length>5||colors.Any(color=>color is not ("W" or "U" or "B" or "R" or "G")))||c.Loyalty?.Length>30||c.Defense?.Length>30))throw new InvalidDataException("Invalid public card presentation metadata");
         if (state.Cards.Any(c => c.Zone == "library")) throw new InvalidDataException("Library identities are not supported by the spike.");
         if (state.Engine is { } engine)
         {

@@ -1,70 +1,117 @@
 # MTGO Next
 
-The current local portable alpha is **0.7.0-alpha.1 for Windows x64**. It adds native Booster Draft Swiss/Elimination and Cube Draft Swiss with manual pack selection, real native computer drafters, Limited deckbuilding, matches and event standings. Sealed, six partially supported constructed formats and local two/four-player Commander remain available. Extract the complete portable ZIP and open **MTGO Next.exe**; the distribution bundles its runtimes.
+*Can AI build a better Magic client? MTGO Next is an experiment to find out.*
 
-Start drafting from **Match → Draft / Cube**, choose the offered product, structure and four/eight-seat pod, then explicitly select and confirm each pick. M10 Draft and Cube Tutor 360 Pauper are offered; [Draft validation](Docs/DraftValidation.md) distinguishes completed configurations from untested combinations. **Play Sealed / Limited** retains M10/M15 six-booster Sealed. Local deck copies can be saved/exported separately. Keep the app open for an active event: a cached pool cannot restore a stopped native engine. Remote-human matchmaking remains unavailable. Player decisions stay manual, apart from mandatory native timeout outcomes; external QA is separate.
+MTGO Next is an independent, community-inspired effort to build a modern, downloadable **Magic: The Gathering** client using existing open-source technology. The owner supplies prompts and direction; AI performs the software engineering.
 
-See [desktop instructions](Docs/DesktopDelivery.md), [current progress](Docs/Progress.md), [capability tiers](Docs/XMageCapabilityMatrix.md), [Draft contracts](Docs/DraftIntegration.md), [Cube contracts](Docs/CubeIntegration.md) and the [Limited plan](Docs/LimitedImplementationPlan.md). The next major priority is the dedicated graphical overhaul. The M2.7.1 callback serialization correction and historical evidence are retained; no new multi-hour endurance run or human usability certification is claimed. Nothing is pushed or published without authorization.
+## Why Does This Exist?
 
-## Historical milestone notes
+The project began with a Twitch chat discussion sparked by [**The slow decline of Magic Online**](https://x.com/MoggedC/status/2128308442091958781), an article by **Mogged (Charis Kikidis)** published December 2, 2026.
 
-**M2.7 is partially complete.** Optional bounded decision tracing now covers Java, .NET, SSE and Angular, with real native delivery/mana/recovery regressions and read-only stall diagnostics. The fresh required attempt failed at **54.85 minutes, 16 certified games/seven matches and 1,871 UI decisions**. A separate short run captured a native priority-query gap before bridge reception. The original missing mana callback remains unresolved; **no two-hour pass or human usability approval is claimed**. See [decision evidence](Docs/M27DecisionDelivery.md), [independent run outcomes](Docs/M27EnduranceValidation.md), [memory/latency analysis](Docs/M27MemoryProfile.md), [owner playtest checklist](Docs/M27HumanPlaytest.md) and [current progress](Docs/Progress.md).
+Mogged discusses Magic Online's aging client, performance problems and competitive appeal. He suggests a small team familiar with Magic might build a working alternative in roughly a month using AI, and points to XMage's existing rules engine. That prompted a further question:
 
-**M2.6 reliability work** adds immediate owner-bound Java-bridge restoration of an existing local XMage match, fresh session/decision generations, recovered sideboarding and authorized search/ordering card inspection. Engine-process restart remains match loss; uncertain commands are never replayed. See [recovery/startup](Docs/M26SessionRecovery.md), [soak method/results](Docs/M26SoakTesting.md), [decision coverage](Docs/M26DecisionCoverage.md), [player review](Docs/M26PlayerExperience.md) and [current validation status](Docs/Progress.md). The optional supervisor retains the original local server during bounded bridge restoration attempts. `-DisableBridgeRecovery` selects the earlier fail-stop behavior. Keep the engine local-only.
+**What if AI performed essentially all the software engineering?**
 
-The earlier M2.6 endurance attempt completed **25 games in nine matches over 85.73 minutes**, then stalled on native mana-decision delivery. Native recovery preserved that game without replay, but the **continuous two-hour target did not pass**. The missing-delivery cause and human usability validation remain open.
+Mogged inspired the discussion; he is not involved with, endorsing or sponsoring MTGO Next. That timeline is inspiration, not a project deadline.
 
-The optional **M2.5 playable alpha** now supports complete local best-of-three Modern matches through XMage, saved deck selection, London mulligans, temporary sideboarding and authoritative results. Angular DOM rendering and the separate mock collection/deck/replay remain. See the [alpha launch/play instructions](Docs/M25PlayableAlpha.md), [match lifecycle](Docs/M25MatchLifecycle.md), [recovery limits](Docs/M25SessionReliability.md) and [validation](Docs/Progress.md). `scripts/Run-LocalEngine.ps1` defaults to the idle `play` lobby; select XMage in Match and explicitly start a saved deck. No official MTGO or public-server connection is made.
+## The Challenge
 
-M2.2 authenticates the entire API, hardens local XMage launch settings and adds owned-process supervision. Read [transport findings and validation](Docs/M22TransportSecurity.md), [session lifecycle](Docs/XMageSessionLifecycle.md) and [desktop security design](Docs/DesktopSecurityDesign.md). After starting backend/frontend, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Open-Client.ps1` to pair the browser. Opening the shell URL alone does not authenticate a new browser session.
+**Can AI independently design, develop, debug, test, package and deliver a better modern Magic client using existing open-source technology, with human involvement limited to prompts and relaying results?**
 
-M2.1 now adds authenticated bridge HTTP, versioned player decisions, stale/duplicate ownership checks, real trigger/combat scenarios and tested view recovery. See [current validation and startup profiles](Docs/M21XMage.md). Session restoration and production/shared-machine security remain unfinished.
+The human owner provides objectives and prompts, relays results between AI systems, and grants required permissions. The owner does not personally write, debug or test application code.
 
-M2 now includes an optional local XMage rules-engine vertical slice: real hand, land, mana payment, creature, priority and targeted-instant resolution in the Angular battlefield. See [M2 validation and limits](Docs/M2XMage.md) and [local startup instructions](Docs/XMageIntegrationPlan.md). Mock replay remains the default.
+AI agents handle research and architecture, implementation and integration, automated gameplay testing, debugging, performance analysis, packaging, validation and documentation.
 
-A local research foundation for a modern Magic Online client. **Mock mode by default:** no MTGO installation or account is required. Official MTGO integration is disabled; an independent local XMage engine is optional.
+## What Is MTGO Next?
 
-An **optional XMage local-engine spike** is now available from Match → Gameplay source. The default remains mock replay. XMage is an independent game server with its own rules engine; it does not connect to MTGO accounts or matches. See [feasibility and recommendation](Docs/XMageFeasibility.md), [architecture](Docs/XMageArchitecture.md), and [repeatable setup/tests](Docs/XMageIntegrationPlan.md).
+The long-term goal is to preserve Magic Online's depth and precise player control while improving presentation and usability. We want a client with:
 
-Prepare and run its isolated server and Java bridge in separate terminals, using the runbook. The bridge then serves localhost:5280; the existing .NET host and Angular app remain the frontend. The verified spike covers real player-visible hands/battlefield, a legal land play and priority exchange. More complex decisions and recovery remain incomplete. No upstream binaries or card images are committed.
+- Broad format support, competitive workflows and tournaments, with precise control over priority, mana, targets, combat and stack responses.
+- Readable cards and an immersive battlefield, downloadable artwork where permitted, custom playmats, smooth animations and responsive interactions.
+- Useful deckbuilding, deck import/export and collection management.
+- Commander and multiplayer, alongside Draft, Sealed and Cube events.
+- Reliable gameplay and session recovery, with continuing performance and stability improvements.
 
-Requires .NET SDK 10.0.302 (or later 10.0 patch) and Node 24.15+ with npm. From the repository root:
+These are goals, not a list of completed features. The current interface is not the finished design.
 
-```powershell
-dotnet restore MtgoNext.sln
-dotnet test MtgoNext.sln -c Release
-dotnet run --project src/MtgoNext.Host
-```
+## Powered by XMage
 
-In a second terminal:
+[**XMage — Magic, Another Game Engine**](https://github.com/magefree/mage) is developed and maintained by community contributors. Its open-source card implementations, rules enforcement, multiplayer infrastructure and game systems make this experiment possible without rebuilding Magic's comprehensive rules.
 
-```powershell
-cd src/frontend
-npm.cmd ci
-npm.cmd start
-```
+**MTGO Next's AI agents did not create XMage's rules engine.** The contributors' work is fundamental to this project.
 
-Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Open-Client.ps1` from the repository root. It opens and pairs http://localhost:4200 using a one-time grant. The backend listens at http://127.0.0.1:5274; the Angular proxy provides same-origin authenticated API/SSE access. Stop both terminals with Ctrl+C. Re-pair after a backend restart; Java bridge credentials never enter Angular.
+Our application builds around that foundation:
 
-With both services running and a fresh backend session, `node scripts/smoke.mjs` from the repository root runs the HTTP integration checks. It advances the replay to completion; restart the backend afterward for interactive exploration.
+| Component | Role |
+| --- | --- |
+| XMage | Authoritative Magic rules, legal decisions and game results |
+| Java bridge | Connects the application to a separate local XMage server |
+| .NET 10 | Application services, saved data and engine integration |
+| Angular 21 | Navigation, collection/deck management and the battlefield interface |
+| Windows desktop host (Electron) | Packages the interface, services and required runtimes into a portable app |
 
-Browse 24 real card names in Collection using search, color/type filters, sorting and 12-card pages. Ownership is mock data. In Deckbuilder, name the draft, add/remove cards, move copies between mainboard/sideboard, and save locally. Saved decks survive backend restarts in `.local/deck.json`. Only one draft is stored; unsaved changes remain in the editor until refresh.
+The interface presents player-specific state and submits choices; the engine decides what is legal. Animations never determine outcomes. See the [desktop](Docs/DesktopDelivery.md#architecture-and-security) and [Limited](Docs/LimitedArchitecture.md) architecture documentation.
 
-Expand Import / export deck to paste quantity/name lines, such as `4 Lightning Bolt`, with a `Sideboard` heading or `SB:` prefix. Import replaces the editor draft only when the entire text validates against the local catalog and inventory. Export generates text or downloads a `.txt` file. This does not validate format legality or select specific printings.
+XMage retains its [original license](https://github.com/magefree/mage/blob/master/LICENSE.txt) and attribution requirements. Its copyright notice and dependency notes are preserved in the repository's [third-party notices](spikes/xmage/THIRD-PARTY-NOTICES.md).
 
-In Match, advance fixture-provided actions through twelve scripted scenarios. Select an explicit choice when targeting/ordering is presented. The deliberate sequence gap is safe because events carry complete snapshots. The disconnected fixture offers only a mock reconnect. Service restart resets replay, while saved decks remain. Settings persist theme/card scale in browser storage.
+## Current Progress
 
-For isolated smoke checks, launch the backend with `dotnet run --project src/MtgoNext.Host -- --DeckPath C:/Users/xerio/mtgo2.0/.local/smoke/deck.json`. The smoke script saves a test draft, so use this isolated path to preserve your regular draft. Persistence uses atomic file replacement for one backend process; corrupt saved data is reported without being overwritten.
+The latest locally validated Windows x64 portable alpha is **0.8.0-alpha.1**, playing against local XMage computers. **All format support remains partial**; representative matches and events do not certify every card, decision or variant.
 
-```powershell
-dotnet build MtgoNext.sln -c Release
-cd src/frontend
-npm.cmd test
-npm.cmd run build
-```
+| Area | What has been demonstrated |
+| --- | --- |
+| Constructed | Standard, Pioneer, Modern, Legacy, Vintage and Pauper workflows; native deck validation and representative match evidence |
+| Commander | Two/four-seat games, deck roles, command-zone interaction and native completion |
+| Sealed | Completed M10 Swiss events with two/four entrants and M15 Swiss with two entrants; native pools and manual deckbuilding |
+| Booster Draft | Completed eight-seat M10 Swiss and four-seat M10 Elimination events, from manual picks through final results |
+| Cube | A completed four-seat Swiss event using **Cube Tutor 360 Pauper** |
+| Cards and decks | **94,360 searchable native printings**, persistent deckbuilding, supported import/export and saved-deck selection; inventory is local, separate from engine availability |
+| Player Mode | Manual mulligans, cards, spells, mana, targets, priority/hold priority, combat and sideboarding; automated player strategies stay in the separate QA harness |
+| Presentation | Compact two/four-player DOM battlefields, native card/stack inspection, local image caching, custom playmats and motion controls; [visual evidence](Docs/M32VisualValidation.md) |
 
-Read [feasibility](Docs/FeasibilityStudy.md), [architecture](Docs/Architecture.md), [capability matrix](Docs/SDKCapabilityMatrix.md), [roadmap](Docs/DevelopmentRoadmap.md), and [validation/progress](Docs/Progress.md).
+XMage's mandatory deadlines still apply, including native draft timeout picks. Other decisions are not silently automated for the player. M3.2 revalidated Modern, Commander and M10 Sealed, plus Draft/Cube opening flows; other table rows retain earlier milestone evidence.
 
-Layout: `src/MtgoNext.Domain`, `Application`, `Mock`, `Sdk` and `Host`; `src/frontend` Angular application; `fixtures/match.json`; `tests/MtgoNext.Tests`; `Docs/Decisions`.
+Major limits remain: remote-human play, matchmaking and custom cube imports are unavailable; some native decisions and format/product variants are unsupported; artwork uses original placeholders or authorized local imports, while remote Scryfall downloads remain disabled pending a clear permission basis. Legality follows the bundled engine's rules and format data. Reconnection can recover tested sessions while the engine is still running, but stopping it loses the active game or event. The alpha is unsigned; human usability and clean Windows installation remain unvalidated.
 
-No project-wide distribution license has been chosen by the owner. No SDK code is included. Card names refer to real Magic cards; collection ownership and replay fixtures are mock data. Optional XMage gameplay and rules text come from the separately prepared local engine. CSS artwork remains original placeholders; no official card artwork is bundled. MTGO and Magic trademarks belong to their respective owners; this research application is unaffiliated.
+See the [capability matrix](Docs/XMageCapabilityMatrix.md) for availability, [current validation](Docs/M32VisualValidation.md) for tested configurations and [progress](Docs/Progress.md) for development history and unresolved issues.
+
+## Getting Started
+
+**There is currently no published GitHub release.** The alpha was generated and validated locally; those artifacts are not public downloads. Check the [Releases page](https://github.com/xerioc2/MTGO-Next/releases) for published packages.
+
+If you have been provided a complete Windows portable ZIP separately:
+
+1. Extract the **entire package**, keeping its folders together.
+2. Open **MTGO Next.exe** and wait for **XMage ready**. No developer tools are needed to run it.
+3. In **Deckbuilder**, create or import a supported deck and save it. Try an [example list](Docs/Examples/Constructed/Modern.txt) for an initial game.
+4. Open **Match → Deck library and new match**, choose your deck, format and **XMage computer**, then select **Validate deck and start match**. Play using the engine-offered controls.
+
+For Limited, use **Match → Draft / Cube** or **Play Sealed / Limited**, then choose an offered product and player count. Keep the application open while an event is active.
+
+For source compilation, follow the [desktop build guide](Docs/DesktopDelivery.md#build-and-repeatable-validation) and [local engine setup](Docs/XMageIntegrationPlan.md).
+
+## Roadmap
+
+The [graphical milestone](Docs/M32VisualOverhaul.md) now provides compact multiplayer layouts, reusable inspection, custom playmats, authorized local artwork and nonblocking feedback. Native gameplay and authoritative state remain independent of presentation. Angular DOM remains the renderer.
+
+Next priorities are broader native decision/card coverage, collection and keyboard/targeting ergonomics, additional independently validated products, and Windows release readiness. Remote artwork permission, public redistribution and publishing remain unresolved or separately authorized work. See the [roadmap](Docs/DevelopmentRoadmap.md).
+
+## Experiment Transparency
+
+AI operates automated tests through the packaged interface. QA choices are separate from Player Mode and the native computer opponents.
+
+**Automated validation is not genuine human usability testing.** A passing case does not prove universal correctness, accessibility or a better experience than the official client. Failed attempts and unresolved issues remain documented.
+
+The [experiment notes](Docs/AIExperiment.md), [validation](Docs/DraftValidation.md) and [progress record](Docs/Progress.md) explain the methods and limits.
+
+## Credits, License and Disclaimer
+
+- **Mogged (Charis Kikidis):** the [article](https://x.com/MoggedC/status/2128308442091958781) that inspired the Twitch discussion and this experiment.
+- **XMage contributors:** the [engine and community work](https://github.com/magefree/mage) that supply the rules and game systems beneath MTGO Next.
+- **Michael Blythe:** project owner, providing prompts, direction and required permissions.
+
+Project code uses the [MIT License](https://github.com/xerioc2/MTGO-Next/blob/main/LICENSE), **Copyright (c) 2026 Michael Blythe**. XMage and other dependencies retain their original licenses, notices and attribution requirements. The bundled runtime's redistribution review remains [unfinished](Docs/DesktopDelivery.md#distribution-and-remaining-product-work).
+
+MTGO Next is an independent, unofficial community experiment. It is not affiliated with or endorsed by Wizards of the Coast, Daybreak Game Company or XMage. It does not currently connect to official MTGO accounts, collections or tournaments.
+
+Magic names, card artwork, symbols and trademarks belong to their respective rights holders. This project's MIT license does not grant rights to proprietary third-party content or permission to redistribute card artwork. No official card artwork is bundled in the current alpha.

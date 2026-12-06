@@ -1,10 +1,11 @@
 import {Component,OnInit,input,output,signal,computed} from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {CardArtwork} from './card-artwork';
 import {LibraryDeck} from './models';
 
 export interface EngineCatalogCard {id:string;name:string;manaCost:string;manaValue:number;colors:string[];colorIdentity?:string[];typeLine:string;oracleText:string;setCode:string;collectorNumber:string;rarity:string;source:string;owned:number;faces:{name:string;typeLine:string;oracleText:string}[];}
 interface Row {cardId:string;name:string;manaCost?:string;typeLine?:string;oracleText?:string;setCode?:string;collectorNumber?:string;colorIdentity?:string[];quantity:number;sideboard:boolean;}
-@Component({selector:'mtgo-engine-library',standalone:true,imports:[FormsModule],templateUrl:'./engine-library.html',styleUrl:'./engine-library.css'})
+@Component({selector:'mtgo-engine-library',standalone:true,imports:[FormsModule,CardArtwork],templateUrl:'./engine-library.html',styleUrl:'./engine-library.css'})
 export class EngineLibrary implements OnInit {
  readonly mode=input('Collection');readonly saved=output<string>();
  readonly cards=signal<EngineCatalogCard[]>([]);readonly total=signal(0);readonly offset=signal(0);readonly query=signal('');readonly color=signal('');readonly type=signal('');readonly set=signal('');readonly rarity=signal('');readonly inventory=signal(false);
@@ -46,7 +47,8 @@ export class EngineLibrary implements OnInit {
  async remove(){const deck=this.draft();if(!deck||!this.deleteConfirmed()||this.busy())return;this.busy.set(true);try{await this.api('/decks/'+deck.id+'/delete',{revision:deck.revision});localStorage.removeItem('mtgo-library-draft:'+deck.id);this.selected.set('');this.draft.set(null);await this.reload();this.saved.emit(this.selected());}catch(e){this.error.set((e as Error).message);}finally{this.busy.set(false);}}
  async importDeck(){if(this.busy())return;this.busy.set(true);this.error.set('');try{const deck=await this.api<LibraryDeck>('/decks/import',{name:this.importName(),format:this.importFormat(),text:this.importText()});await this.reload(deck.id);this.saved.emit(deck.id);this.note.set('Imported as a new saved deck. Existing decks are preserved.');}catch(e){this.error.set((e as Error).message);}finally{this.busy.set(false);}}
  async exportDeck(){if(!this.selected())return;try{const data=await this.api<{text:string}>('/decks/'+this.selected()+'/export');this.exportText.set(data.text);}catch(e){this.error.set((e as Error).message);}}
- async inspect(card:EngineCatalogCard){this.inspected.set(card);}
+ readonly artworkFace=signal(0);
+ async inspect(card:EngineCatalogCard){this.artworkFace.set(0);this.inspected.set(card);}
  async readFile(event:Event){const file=(event.target as HTMLInputElement).files?.[0];if(!file)return;if(file.size>50000){this.error.set('Deck files must be 50 KB or smaller.');return;}this.importText.set(await file.text());if(!this.importName()||this.importName()==='Imported deck')this.importName.set(file.name.replace(/\.[^.]+$/,''));}
  download(){const text=this.exportText();if(!text)return;const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=(this.draft()?.name??'deck')+'.txt';anchor.click();URL.revokeObjectURL(url);}
  async inspectRow(id:string){try{this.inspected.set(await this.api<EngineCatalogCard>('/cards/inspect',{id}));}catch(e){this.error.set((e as Error).message);}}

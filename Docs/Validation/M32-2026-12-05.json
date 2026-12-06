@@ -1,0 +1,1406 @@
+{
+  "milestone": "M3.2",
+  "version": "0.8.0-alpha.1",
+  "verifiedAt": "2026-12-06T05:47:34.133Z",
+  "artifact": {
+    "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261206T050603Z-be7431\\MTGO-Next-0.8.0-alpha.1-win-x64-portable.zip",
+    "directory": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261206T050603Z-be7431\\distribution\\MTGO Next-win32-x64",
+    "at": "2026-12-06T05:07:09.8114327Z",
+    "publicRedistributionReview": "Pending; local alpha build only; no upload or publication authorized",
+    "sha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+    "playerMode": true,
+    "bytes": 393232922,
+    "stage": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261206T050603Z-be7431",
+    "runtimeFiles": 962
+  },
+  "native": {
+    "version": "1.4.63-V2",
+    "sourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryRevision": "unknown; archive/jars pinned in existing native manifest",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "originalPinnedJars": 86
+  },
+  "checks": {
+    "dotnet": 104,
+    "frontend": 84,
+    "nativePrograms": 13,
+    "packagedFlows": 12
+  },
+  "cases": {
+    "media": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\media-2026-12-06T05-23-56-073Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:23:56.074Z",
+      "finished": "2026-12-06T05:25:12.791Z",
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ]
+    },
+    "modern": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-06T05-11-33-246Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:11:33.247Z",
+      "finished": "2026-12-06T05:12:45.884Z",
+      "completeMatch": true,
+      "decisions": 178
+    },
+    "commander2": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T05-12-48-133Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:12:48.134Z",
+      "finished": "2026-12-06T05:15:01.121Z",
+      "completeGame": true,
+      "decisions": 234
+    },
+    "commander4": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T05-15-04-402Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:15:04.403Z",
+      "finished": "2026-12-06T05:16:47.366Z",
+      "completeGame": true,
+      "decisions": 164
+    },
+    "draft": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T05-16-50-632Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:16:50.633Z",
+      "finished": "2026-12-06T05:20:42.797Z",
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "completeEvent": false,
+      "openingOnly": true,
+      "decisions": 5,
+      "humanExplicitPicks": 45,
+      "nativeSelections": 0
+    },
+    "cube": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\draft-qa\\2026-12-06T05-25-17-027Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:25:17.028Z",
+      "finished": "2026-12-06T05:29:08.836Z",
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "completeEvent": false,
+      "openingOnly": true,
+      "decisions": 3,
+      "humanExplicitPicks": 45,
+      "nativeSelections": 0
+    },
+    "sealed": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\2026-12-06T05-29-13-098Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:29:13.099Z",
+      "finished": "2026-12-06T05:30:36.530Z",
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "Native tournament games, Limited sideboarding, complete matches and final native event standings displayed with saved decks unchanged"
+      ],
+      "completeEvent": true,
+      "openingOnly": false,
+      "decisions": 269
+    },
+    "security": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\multiformat-qa\\2026-12-06T05-11-33-246Z\\lifecycle-2026-12-06T05-30-40-797Z.json",
+      "passed": true,
+      "started": "2026-12-06T05:30:40.797Z",
+      "finished": "2026-12-06T05:32:12.536Z",
+      "checks": [
+        "Saved imported deck persists; fresh engine stays idle without automatic game creation/replay",
+        "35-second idle-lobby regression: no false stream error and no game POSTs",
+        "Unauthenticated capability reads, foreign Origin/Host, static traversal and private bootstrap URLs rejected",
+        "Native test controls return 404 even with owned backend authorization; tracing disabled",
+        "New windows and off-origin renderer requests blocked",
+        "Expired pairing repaired through the actual Synchronize button and narrow desktop IPC with zero gameplay replay",
+        "Normal window close releases all five fixed ports and removes its own native credential",
+        "A second cold launch preserves the library; forced GUI exit still cleans owned children through parent monitoring"
+      ]
+    },
+    "recovery": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\commander-qa\\2026-12-06T05-15-04-402Z\\recovery-2026-12-06T05-34-38-543Z.json",
+      "passed": true,
+      "started": "2026-12-06T05:34:38.543Z",
+      "finished": "2026-12-06T05:36:05.750Z",
+      "checks": [
+        "Imported Commander deck starts and plays an engine-offered land through Player Mode",
+        "Same native engine/table/game/player restored with a fresh session and the selected native format; zero replay submissions",
+        "Intentional stale-session and other-seat command attempts are rejected by the actual protected API before native gameplay; no uncertain action is replayed",
+        "A fresh engine-offered decision works through the restored desktop session",
+        "Four-seat 1440x900 desktop has compact command chips, working inspection, native-order panels and opponent collapse without horizontal page overflow"
+      ]
+    },
+    "sealed-recovery": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\sealed-qa\\recovery-2026-12-06T05-39-09-565Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:39:09.567Z",
+      "finished": "2026-12-06T05:41:11.946Z",
+      "checks": [
+        "Bridge-only crash restores the same native construction event/seat/pool and saved allocations with a fresh generation and zero gameplay replay",
+        "Actual protected event API rejects a stale-generation allocation",
+        "Explicit desktop event restoration preserves the living native game/table/player and engine without replaying a submitted action",
+        "A fresh offered game decision works after event-aware restoration",
+        "Acknowledged owned-event closure reports terminated rather than an invented completed event"
+      ],
+      "completeEvent": false
+    },
+    "upgrade": {
+      "evidence": "C:\\Users\\xerio\\mtgo2.0\\.local\\delivery-preserve\\2026-12-06T03-48-06-485Z\\upgrade-result.json",
+      "passed": true,
+      "started": "2026-12-06T05:41:16.311Z",
+      "finished": "2026-12-06T05:41:49.985Z",
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ]
+    },
+    "ordinary-launch": {
+      "evidence": ".local\\m32\\validation-2026-12-06T05-39-09-238Z\\report.json",
+      "passed": true,
+      "started": "2026-12-06T05:41:50.055Z",
+      "finished": "2026-12-06T05:42:28.777Z",
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ]
+    }
+  },
+  "gameplay": {
+    "modernGames": 2,
+    "modernDecisions": 178,
+    "holdPriority": {
+      "gameId": "df4da7f8-884d-45ca-b0fc-690e5ee22191",
+      "card": "Eidolon of the Great Revel",
+      "turn": 4,
+      "requested": true,
+      "verified": true,
+      "sequence": 218
+    },
+    "commander2Decisions": 234,
+    "commander4Decisions": 164,
+    "sealedGames": 2,
+    "sealedDecisions": 269,
+    "categories": [
+      "ability",
+      "attackers",
+      "blockers",
+      "mana",
+      "priority",
+      "question",
+      "sideboard",
+      "target",
+      "triggerOrder"
+    ]
+  },
+  "geometry": {
+    "before": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "pageHeight": 2126,
+        "bodyScroll": true,
+        "battlefield": {
+          "x": 274,
+          "y": -426.015625,
+          "width": 1589,
+          "height": 1416.0625
+        },
+        "decision": {
+          "x": 1553,
+          "y": 12,
+          "width": 310,
+          "height": 169.375
+        },
+        "hand": {
+          "x": 275,
+          "y": 651.046875,
+          "width": 1258.984375,
+          "height": 190
+        },
+        "cards": 9,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 2Priority: YouSnapshot #111",
+        "heap": {
+          "used": 8114494,
+          "total": 14106970
+        }
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1,
+        "pageHeight": 2126,
+        "bodyScroll": true,
+        "battlefield": {
+          "x": 530.5,
+          "y": -66.015625,
+          "width": 1716,
+          "height": 1416.0625
+        },
+        "decision": {
+          "x": 1936.5,
+          "y": 12,
+          "width": 310,
+          "height": 169.375
+        },
+        "hand": {
+          "x": 531.5,
+          "y": 1011.046875,
+          "width": 1386,
+          "height": 190
+        },
+        "cards": 9,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 2Priority: YouSnapshot #111",
+        "heap": {
+          "used": 8388596,
+          "total": 14108164
+        }
+      },
+      {
+        "width": 3440,
+        "height": 1440,
+        "dpr": 1,
+        "pageHeight": 2126,
+        "bodyScroll": true,
+        "battlefield": {
+          "x": 970.5,
+          "y": -66.015625,
+          "width": 1716,
+          "height": 1416.0625
+        },
+        "decision": {
+          "x": 2376.5,
+          "y": 12,
+          "width": 310,
+          "height": 169.375
+        },
+        "hand": {
+          "x": 971.5,
+          "y": 1011.046875,
+          "width": 1386,
+          "height": 190
+        },
+        "cards": 9,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 2Priority: YouSnapshot #111",
+        "heap": {
+          "used": 8545636,
+          "total": 14108164
+        }
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1,
+        "pageHeight": 2255,
+        "bodyScroll": true,
+        "battlefield": {
+          "x": 274,
+          "y": -426.015625,
+          "width": 949,
+          "height": 1545.0625
+        },
+        "decision": {
+          "x": 913,
+          "y": 12,
+          "width": 310,
+          "height": 169.375
+        },
+        "hand": {
+          "x": 275,
+          "y": 725.046875,
+          "width": 618.984375,
+          "height": 201
+        },
+        "cards": 9,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 2Priority: YouSnapshot #111",
+        "heap": {
+          "used": 8863412,
+          "total": 14108164
+        }
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "dpr": 1.25,
+        "pageHeight": 2135,
+        "bodyScroll": true,
+        "battlefield": {
+          "x": 274,
+          "y": -427.6000061035156,
+          "width": 1208,
+          "height": 1426.300048828125
+        },
+        "decision": {
+          "x": 1172,
+          "y": 12,
+          "width": 310,
+          "height": 169.60000610351562
+        },
+        "hand": {
+          "x": 274.8000183105469,
+          "y": 637.1000366210938,
+          "width": 878.4000244140625,
+          "height": 190
+        },
+        "cards": 9,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 2Priority: YouSnapshot #111",
+        "heap": {
+          "used": 8341828,
+          "total": 14108164
+        },
+        "zoom": 1.25
+      }
+    ],
+    "after": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "pageHeight": 1080,
+        "bodyScroll": false,
+        "battlefield": {
+          "x": 71,
+          "y": 88,
+          "width": 1840,
+          "height": 983
+        },
+        "decision": {
+          "x": 1611,
+          "y": 88,
+          "width": 300,
+          "height": 162.84375
+        },
+        "hand": {
+          "x": 72,
+          "y": 830.8125,
+          "width": 1528,
+          "height": 211.1875
+        },
+        "cards": 10,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 1Priority: YouSnapshot #105",
+        "heap": {
+          "used": 9334395,
+          "total": 16720591
+        }
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1,
+        "pageHeight": 1440,
+        "bodyScroll": false,
+        "battlefield": {
+          "x": 71,
+          "y": 88,
+          "width": 2480,
+          "height": 1343
+        },
+        "decision": {
+          "x": 2251,
+          "y": 88,
+          "width": 300,
+          "height": 162.84375
+        },
+        "hand": {
+          "x": 72,
+          "y": 1190.8125,
+          "width": 2168,
+          "height": 211.1875
+        },
+        "cards": 10,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 1Priority: YouSnapshot #105",
+        "heap": {
+          "used": 9602067,
+          "total": 16720591
+        }
+      },
+      {
+        "width": 3440,
+        "height": 1440,
+        "dpr": 1,
+        "pageHeight": 1440,
+        "bodyScroll": false,
+        "battlefield": {
+          "x": 71,
+          "y": 88,
+          "width": 3360,
+          "height": 1343
+        },
+        "decision": {
+          "x": 3131,
+          "y": 88,
+          "width": 300,
+          "height": 162.84375
+        },
+        "hand": {
+          "x": 72,
+          "y": 1190.8125,
+          "width": 3048,
+          "height": 211.1875
+        },
+        "cards": 10,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 1Priority: YouSnapshot #105",
+        "heap": {
+          "used": 9745427,
+          "total": 16720591
+        }
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1,
+        "pageHeight": 800,
+        "bodyScroll": false,
+        "battlefield": {
+          "x": 69,
+          "y": 77,
+          "width": 1204,
+          "height": 716
+        },
+        "decision": {
+          "x": 973,
+          "y": 77,
+          "width": 300,
+          "height": 161.484375
+        },
+        "hand": {
+          "x": 70,
+          "y": 584,
+          "width": 895,
+          "height": 180
+        },
+        "cards": 10,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 1Priority: YouSnapshot #105",
+        "heap": {
+          "used": 9888815,
+          "total": 16720591
+        }
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "dpr": 1.25,
+        "pageHeight": 864,
+        "bodyScroll": false,
+        "battlefield": {
+          "x": 71,
+          "y": 88,
+          "width": 1456,
+          "height": 767
+        },
+        "decision": {
+          "x": 1227,
+          "y": 88,
+          "width": 300,
+          "height": 161.4499969482422
+        },
+        "hand": {
+          "x": 71.80000305175781,
+          "y": 615,
+          "width": 1144.4000244140625,
+          "height": 211.1999969482422
+        },
+        "cards": 10,
+        "priority": "Turn 2 · Precombat MainActive: XMage computer 1Priority: YouSnapshot #105",
+        "heap": {
+          "used": 8619542,
+          "total": 17076918
+        },
+        "zoom": 1.25
+      }
+    ],
+    "maxBeforePermanents": 77,
+    "maxAfterPermanents": 53
+  },
+  "performance": {
+    "modern": {
+      "frameSample": {
+        "frames": 60,
+        "elapsedMs": 248.3000000000029,
+        "fps": 241.64317358034353,
+        "p95FrameMs": 4.30000000000291
+      },
+      "inputToFetch": {
+        "samples": 177,
+        "medianMs": 0.2999999523162842,
+        "p95Ms": 0.40000009536743164,
+        "maxMs": 0.7000000476837158
+      },
+      "inputToNextFrame": {
+        "samples": 177,
+        "medianMs": 1.5,
+        "p95Ms": 3.5999999046325684,
+        "maxMs": 424.40000009536743
+      },
+      "inputToFreshDecision": {
+        "samples": 177,
+        "medianMs": 27.200000047683716,
+        "p95Ms": 85.10000014305115,
+        "maxMs": 1040.9000000953674
+      },
+      "inputsDuringMotion": 29,
+      "electronMemory": {
+        "at": "2026-12-06T05:12:32.362Z",
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 119360,
+              "peakWorkingSetSize": 131456,
+              "privateBytes": 78060
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 201428,
+              "peakWorkingSetSize": 218116,
+              "privateBytes": 436508
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 53648,
+              "peakWorkingSetSize": 53668,
+              "privateBytes": 13720
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 213344,
+              "peakWorkingSetSize": 213344,
+              "privateBytes": 125696
+            }
+          }
+        ]
+      }
+    },
+    "commander": {
+      "frameSample": {
+        "frames": 60,
+        "elapsedMs": 250.20000000000073,
+        "fps": 239.80815347721753,
+        "p95FrameMs": 4.299999999999272
+      },
+      "inputToFetch": {
+        "samples": 163,
+        "medianMs": 0.2999999523162842,
+        "p95Ms": 0.40000009536743164,
+        "maxMs": 0.7000000476837158
+      },
+      "inputToNextFrame": {
+        "samples": 163,
+        "medianMs": 0.8999998569488525,
+        "p95Ms": 1.9000000953674316,
+        "maxMs": 6.700000047683716
+      },
+      "inputToFreshDecision": {
+        "samples": 163,
+        "medianMs": 72.29999995231628,
+        "p95Ms": 346.2000000476837,
+        "maxMs": 4500.600000143051
+      },
+      "inputsDuringMotion": 7,
+      "electronMemory": {
+        "at": "2026-12-06T05:16:01.324Z",
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 116652,
+              "peakWorkingSetSize": 143112,
+              "privateBytes": 75116
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 212528,
+              "peakWorkingSetSize": 234740,
+              "privateBytes": 670864
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 53288,
+              "peakWorkingSetSize": 53312,
+              "privateBytes": 13480
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 212076,
+              "peakWorkingSetSize": 212076,
+              "privateBytes": 128172
+            }
+          }
+        ]
+      }
+    },
+    "synthetic": {
+      "kind": "synthetic-renderer-only",
+      "started": "2026-12-06T05:43:57.005Z",
+      "assets": [
+        {
+          "file": "main-MLBKIA6L.js",
+          "sha256": "b1478f6228c566857896b917b3ed9ea7d47313174d6da68fdd81e557e374d516"
+        },
+        {
+          "file": "styles-PKKTNOCZ.css",
+          "sha256": "7d280373c24f3de385082cfeacc09dc8b6fb3ee4c030661c8dba0c3b27539ee2"
+        }
+      ],
+      "screenshots": [
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\renderer-2026-12-06T05-43-56-998Z\\1920x1080.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\renderer-2026-12-06T05-43-56-998Z\\2560x1440.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\renderer-2026-12-06T05-43-56-998Z\\3440x1440.png",
+        "C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\renderer-2026-12-06T05-43-56-998Z\\1280x800.png"
+      ],
+      "sizes": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "scrollHeight": 1080,
+          "grid": {
+            "x": 72,
+            "y": 117,
+            "width": 1528,
+            "height": 703.984375,
+            "top": 117,
+            "right": 1600,
+            "bottom": 820.984375,
+            "left": 72
+          },
+          "table": {
+            "x": 71,
+            "y": 88,
+            "width": 1530,
+            "height": 983,
+            "top": 88,
+            "right": 1601,
+            "bottom": 1071,
+            "left": 71
+          },
+          "hand": {
+            "x": 72,
+            "y": 839.984375,
+            "width": 1528,
+            "height": 202.015625,
+            "top": 839.984375,
+            "right": 1600,
+            "bottom": 1042,
+            "left": 72
+          },
+          "controls": {
+            "x": 1611,
+            "y": 88,
+            "width": 300,
+            "height": 110,
+            "top": 88,
+            "right": 1911,
+            "bottom": 198,
+            "left": 1611
+          },
+          "fields": [
+            {
+              "x": 79,
+              "y": 124,
+              "width": 500.65625,
+              "height": 341.984375,
+              "top": 124,
+              "right": 579.65625,
+              "bottom": 465.984375,
+              "left": 79
+            },
+            {
+              "x": 585.65625,
+              "y": 124,
+              "width": 500.671875,
+              "height": 341.984375,
+              "top": 124,
+              "right": 1086.328125,
+              "bottom": 465.984375,
+              "left": 585.65625
+            },
+            {
+              "x": 1092.328125,
+              "y": 124,
+              "width": 500.65625,
+              "height": 341.984375,
+              "top": 124,
+              "right": 1592.984375,
+              "bottom": 465.984375,
+              "left": 1092.328125
+            },
+            {
+              "x": 79,
+              "y": 471.984375,
+              "width": 1513.984375,
+              "height": 342,
+              "top": 471.984375,
+              "right": 1592.984375,
+              "bottom": 813.984375,
+              "left": 79
+            }
+          ]
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "scrollHeight": 1440,
+          "grid": {
+            "x": 72,
+            "y": 117,
+            "width": 2168,
+            "height": 1063.984375,
+            "top": 117,
+            "right": 2240,
+            "bottom": 1180.984375,
+            "left": 72
+          },
+          "table": {
+            "x": 71,
+            "y": 88,
+            "width": 2170,
+            "height": 1343,
+            "top": 88,
+            "right": 2241,
+            "bottom": 1431,
+            "left": 71
+          },
+          "hand": {
+            "x": 72,
+            "y": 1199.984375,
+            "width": 2168,
+            "height": 202.015625,
+            "top": 1199.984375,
+            "right": 2240,
+            "bottom": 1402,
+            "left": 72
+          },
+          "controls": {
+            "x": 2251,
+            "y": 88,
+            "width": 300,
+            "height": 110,
+            "top": 88,
+            "right": 2551,
+            "bottom": 198,
+            "left": 2251
+          },
+          "fields": [
+            {
+              "x": 79,
+              "y": 124,
+              "width": 714,
+              "height": 521.984375,
+              "top": 124,
+              "right": 793,
+              "bottom": 645.984375,
+              "left": 79
+            },
+            {
+              "x": 799,
+              "y": 124,
+              "width": 714,
+              "height": 521.984375,
+              "top": 124,
+              "right": 1513,
+              "bottom": 645.984375,
+              "left": 799
+            },
+            {
+              "x": 1519,
+              "y": 124,
+              "width": 714,
+              "height": 521.984375,
+              "top": 124,
+              "right": 2233,
+              "bottom": 645.984375,
+              "left": 1519
+            },
+            {
+              "x": 79,
+              "y": 651.984375,
+              "width": 2154,
+              "height": 522,
+              "top": 651.984375,
+              "right": 2233,
+              "bottom": 1173.984375,
+              "left": 79
+            }
+          ]
+        },
+        {
+          "width": 3440,
+          "height": 1440,
+          "scrollHeight": 1440,
+          "grid": {
+            "x": 72,
+            "y": 117,
+            "width": 3048,
+            "height": 1063.984375,
+            "top": 117,
+            "right": 3120,
+            "bottom": 1180.984375,
+            "left": 72
+          },
+          "table": {
+            "x": 71,
+            "y": 88,
+            "width": 3050,
+            "height": 1343,
+            "top": 88,
+            "right": 3121,
+            "bottom": 1431,
+            "left": 71
+          },
+          "hand": {
+            "x": 72,
+            "y": 1199.984375,
+            "width": 3048,
+            "height": 202.015625,
+            "top": 1199.984375,
+            "right": 3120,
+            "bottom": 1402,
+            "left": 72
+          },
+          "controls": {
+            "x": 3131,
+            "y": 88,
+            "width": 300,
+            "height": 110,
+            "top": 88,
+            "right": 3431,
+            "bottom": 198,
+            "left": 3131
+          },
+          "fields": [
+            {
+              "x": 79,
+              "y": 124,
+              "width": 1007.328125,
+              "height": 521.984375,
+              "top": 124,
+              "right": 1086.328125,
+              "bottom": 645.984375,
+              "left": 79
+            },
+            {
+              "x": 1092.328125,
+              "y": 124,
+              "width": 1007.328125,
+              "height": 521.984375,
+              "top": 124,
+              "right": 2099.65625,
+              "bottom": 645.984375,
+              "left": 1092.328125
+            },
+            {
+              "x": 2105.65625,
+              "y": 124,
+              "width": 1007.328125,
+              "height": 521.984375,
+              "top": 124,
+              "right": 3112.984375,
+              "bottom": 645.984375,
+              "left": 2105.65625
+            },
+            {
+              "x": 79,
+              "y": 651.984375,
+              "width": 3033.984375,
+              "height": 522,
+              "top": 651.984375,
+              "right": 3112.984375,
+              "bottom": 1173.984375,
+              "left": 79
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "scrollHeight": 800,
+          "grid": {
+            "x": 70,
+            "y": 106,
+            "width": 895,
+            "height": 459,
+            "top": 106,
+            "right": 965,
+            "bottom": 565,
+            "left": 70
+          },
+          "table": {
+            "x": 69,
+            "y": 77,
+            "width": 897,
+            "height": 716,
+            "top": 77,
+            "right": 966,
+            "bottom": 793,
+            "left": 69
+          },
+          "hand": {
+            "x": 70,
+            "y": 584,
+            "width": 895,
+            "height": 180,
+            "top": 584,
+            "right": 965,
+            "bottom": 764,
+            "left": 70
+          },
+          "controls": {
+            "x": 973,
+            "y": 77,
+            "width": 300,
+            "height": 110,
+            "top": 77,
+            "right": 1273,
+            "bottom": 187,
+            "left": 973
+          },
+          "fields": [
+            {
+              "x": 77,
+              "y": 113,
+              "width": 289.65625,
+              "height": 219.5,
+              "top": 113,
+              "right": 366.65625,
+              "bottom": 332.5,
+              "left": 77
+            },
+            {
+              "x": 372.65625,
+              "y": 113,
+              "width": 289.671875,
+              "height": 219.5,
+              "top": 113,
+              "right": 662.328125,
+              "bottom": 332.5,
+              "left": 372.65625
+            },
+            {
+              "x": 668.328125,
+              "y": 113,
+              "width": 289.65625,
+              "height": 219.5,
+              "top": 113,
+              "right": 957.984375,
+              "bottom": 332.5,
+              "left": 668.328125
+            },
+            {
+              "x": 77,
+              "y": 338.5,
+              "width": 880.984375,
+              "height": 219.5,
+              "top": 338.5,
+              "right": 957.984375,
+              "bottom": 558,
+              "left": 77
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "loads": [
+        {
+          "permanents": 100,
+          "fps": 239.66446974236055,
+          "p95FrameMs": 4.300000000000182,
+          "heap": 7903523,
+          "cards": 107,
+          "pageHeight": 1080
+        },
+        {
+          "permanents": 250,
+          "fps": 219.61932650073203,
+          "p95FrameMs": 8.300000000000182,
+          "heap": 8251071,
+          "cards": 257,
+          "pageHeight": 1080
+        },
+        {
+          "permanents": 500,
+          "fps": 219.61932650073203,
+          "p95FrameMs": 8.300000000000182,
+          "heap": 13024138,
+          "cards": 507,
+          "pageHeight": 1080
+        }
+      ],
+      "threePlayerLayout": {
+        "players": 3,
+        "height": 1080,
+        "pageHeight": 1080
+      },
+      "activeAnimations": {
+        "frames": 184,
+        "fps": 60.43054285119886,
+        "p95FrameMs": 29.299999999999272,
+        "maxGhosts": 4,
+        "heap": 10323496,
+        "inputs": [
+          {
+            "at": 4159.199999809265,
+            "ghosts": 0,
+            "inputToNextFrameMs": 3.5
+          },
+          {
+            "at": 4449.199999809265,
+            "ghosts": 0,
+            "inputToNextFrameMs": 9.600000143051147
+          },
+          {
+            "at": 4816.599999904633,
+            "ghosts": 1,
+            "inputToNextFrameMs": 7.400000095367432
+          },
+          {
+            "at": 5097.099999904633,
+            "ghosts": 1,
+            "inputToNextFrameMs": 6.200000047683716
+          },
+          {
+            "at": 5405.599999904633,
+            "ghosts": 2,
+            "inputToNextFrameMs": 4.5
+          },
+          {
+            "at": 5854.399999856949,
+            "ghosts": 2,
+            "inputToNextFrameMs": 85.60000014305115
+          },
+          {
+            "at": 6175.299999952316,
+            "ghosts": 1,
+            "inputToNextFrameMs": 6.299999952316284
+          },
+          {
+            "at": 6488.399999856949,
+            "ghosts": 0,
+            "inputToNextFrameMs": 8.100000143051147
+          },
+          {
+            "at": 6915.399999856949,
+            "ghosts": 1,
+            "inputToNextFrameMs": 6.900000095367432
+          },
+          {
+            "at": 7288.5,
+            "ghosts": 1,
+            "inputToNextFrameMs": 6.5
+          },
+          {
+            "at": 7713.5,
+            "ghosts": 0,
+            "inputToNextFrameMs": 5.099999904632568
+          },
+          {
+            "at": 8193.899999856949,
+            "ghosts": 0,
+            "inputToNextFrameMs": 4
+          },
+          {
+            "at": 8496.899999856949,
+            "ghosts": 1,
+            "inputToNextFrameMs": 7.1000001430511475
+          },
+          {
+            "at": 8920.799999952316,
+            "ghosts": 1,
+            "inputToNextFrameMs": 4.599999904632568
+          },
+          {
+            "at": 9354.199999809265,
+            "ghosts": 0,
+            "inputToNextFrameMs": 6.400000095367432
+          },
+          {
+            "at": 9839.799999952316,
+            "ghosts": 0,
+            "inputToNextFrameMs": 6.3999998569488525
+          },
+          {
+            "at": 10255.699999809265,
+            "ghosts": 0,
+            "inputToNextFrameMs": 6.400000095367432
+          },
+          {
+            "at": 10698,
+            "ghosts": 0,
+            "inputToNextFrameMs": 6.299999952316284
+          },
+          {
+            "at": 11091.5,
+            "ghosts": 0,
+            "inputToNextFrameMs": 6.299999952316284
+          },
+          {
+            "at": 11668.599999904633,
+            "ghosts": 0,
+            "inputToNextFrameMs": 7.099999904632568
+          }
+        ]
+      },
+      "passed": true,
+      "finished": "2026-12-06T05:44:09.297Z"
+    }
+  },
+  "media": {
+    "checks": [
+      "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+      "SVG import is rejected without altering accepted files or preferences",
+      "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+      "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+      "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+      "A cold portable restart preserves local images and table preferences without a migration or deck write",
+      "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+      "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+    ],
+    "gameplayPosts": 0,
+    "externalRequests": [],
+    "cacheBefore": {
+      "bytes": 24533650,
+      "faces": 8
+    },
+    "cacheAfter": [
+      {
+        "key": "410ffd11-0d91-4034-abc8-6ec92a62b5a9",
+        "bytes": 16944,
+        "kind": "playmat"
+      },
+      {
+        "key": "4fb2934f-216e-4a60-963c-52c9161dab0b",
+        "bytes": 38107,
+        "kind": "playmat"
+      },
+      {
+        "key": "art:xmage:m10:148:face:0",
+        "bytes": 4066283,
+        "kind": "artwork"
+      },
+      {
+        "key": "art:xmage:m10:149:face:0",
+        "bytes": 4066283,
+        "kind": "artwork"
+      },
+      {
+        "key": "art:xmage:m10:150:face:0",
+        "bytes": 4066283,
+        "kind": "artwork"
+      },
+      {
+        "key": "art:xmage:m10:151:face:0",
+        "bytes": 4066283,
+        "kind": "artwork"
+      },
+      {
+        "key": "c1873975-1066-4618-aa9d-51c1e642a53c",
+        "bytes": 42791,
+        "kind": "playmat"
+      }
+    ]
+  },
+  "preservation": {
+    "decks": 3,
+    "inventory": 58,
+    "preferencesBefore": {
+      "mtgo-theme": null,
+      "mtgo-scale": null,
+      "mtgo-visual-v1": null
+    },
+    "preferencesAfter": {
+      "mtgo-theme": null,
+      "mtgo-scale": null,
+      "mtgo-visual-v1": null
+    },
+    "developmentDatabaseSha256": "c62335c519d6cf73ebe2dcb83ba53eda836e82873ffe84a665767f42e2f8e1e4"
+  },
+  "screenshots": [
+    {
+      "scene": "Two-player Modern",
+      "before": "Images/M32/before-modern.png",
+      "after": "Images/M32/after-modern.png"
+    },
+    {
+      "scene": "Four-player Commander",
+      "before": "Images/M32/before-commander.png",
+      "after": "Images/M32/after-commander.png"
+    },
+    {
+      "scene": "Large native battlefield",
+      "before": "Images/M32/before-large.png",
+      "after": "Images/M32/after-large.png"
+    },
+    {
+      "scene": "Stack interaction",
+      "before": "Images/M32/before-stack.png",
+      "after": "Images/M32/after-stack.png"
+    },
+    {
+      "scene": "Target selection",
+      "before": "Images/M32/before-target.png",
+      "after": "Images/M32/after-target.png"
+    },
+    {
+      "scene": "Card inspection",
+      "before": "Images/M32/before-inspection.png",
+      "after": "Images/M32/after-inspection.png"
+    },
+    {
+      "scene": "Draft pack",
+      "before": "Images/M32/before-draft.png",
+      "after": "Images/M32/after-draft.png"
+    },
+    {
+      "scene": "Sealed construction",
+      "before": "Images/M32/before-sealed.png",
+      "after": "Images/M32/after-sealed.png"
+    }
+  ],
+  "extraImages": {
+    "stack": "Images/M32/stack-inspection.png",
+    "playmat": "Images/M32/custom-playmat.png",
+    "faces": "Images/M32/printed-faces.png",
+    "settings": "Images/M32/appearance-settings.png"
+  },
+  "failedMediaAttempts": [
+    {
+      "evidence": ".local\\m32\\media-2026-12-06T04-46-27-521Z\\report.json",
+      "archiveSha256": "5f8bda3e6b74d1f36df80cca6f4c9c43f10c581380643f03be4cae344042fb39",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n403 !== 200\n\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/visual-media-player.mjs:26:111",
+      "completedChecks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences"
+      ]
+    },
+    {
+      "evidence": ".local\\m32\\media-2026-12-06T04-52-34-314Z\\report.json",
+      "archiveSha256": "6f9b73346e58840233a381d7844a0865f9d501a43b2838ab6cd42d9174a7dcc3",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Library card inspection', { exact: true }).locator('img') to be visible\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\visual-media-player.mjs:27:221",
+      "completedChecks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences"
+      ]
+    },
+    {
+      "evidence": ".local\\m32\\media-2026-12-06T04-59-12-811Z\\report.json",
+      "archiveSha256": "72aea47096f78527500519cc5a2483a3bb5a079c5c3c08329f679cb4b96f212e",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Library card inspection', { exact: true }).locator('img') to be visible\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\visual-media-player.mjs:27:221",
+      "completedChecks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences"
+      ]
+    },
+    {
+      "evidence": ".local\\m32\\media-2026-12-06T05-01-29-388Z\\report.json",
+      "archiveSha256": "72aea47096f78527500519cc5a2483a3bb5a079c5c3c08329f679cb4b96f212e",
+      "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Gameplay source', { exact: true })\u001b[22m\n\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\visual-media-player.mjs:31:123",
+      "completedChecks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command"
+      ]
+    },
+    {
+      "evidence": ".local\\m32\\media-2026-12-06T05-03-17-992Z\\report.json",
+      "archiveSha256": "72aea47096f78527500519cc5a2483a3bb5a079c5c3c08329f679cb4b96f212e",
+      "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at C:\\Users\\xerio\\mtgo2.0\\spikes\\xmage\\visual-media-player.mjs:31:447",
+      "completedChecks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command"
+      ]
+    },
+    {
+      "evidence": ".local\\m32\\media-2026-12-06T05-08-41-995Z\\report.json",
+      "archiveSha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(bounded.filter(e=>e.kind==='artwork').length<4)\n\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/visual-media-player.mjs:36:230",
+      "completedChecks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write"
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "evidence": ".local\\m32\\validation-2026-12-06T05-08-41-762Z\\report.json",
+      "archiveSha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "passed": false,
+      "error": "Error: media validation failed; see C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\validation-2026-12-06T05-08-41-762Z\\media.log\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/m32-validation.mjs:19:990\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "evidence": ".local\\m32\\validation-2026-12-06T05-11-33-018Z\\report.json",
+      "archiveSha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "passed": false,
+      "error": "Error: cube validation failed; see C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\validation-2026-12-06T05-11-33-018Z\\cube.log\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/m32-validation.mjs:19:990\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "evidence": ".local\\m32\\validation-2026-12-06T05-23-55-837Z\\report.json",
+      "archiveSha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "passed": false,
+      "error": "Error: recovery validation failed; see C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\validation-2026-12-06T05-23-55-837Z\\recovery.log\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/m32-validation.mjs:19:990\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "evidence": ".local\\m32\\validation-2026-12-06T05-34-38-202Z\\report.json",
+      "archiveSha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "passed": false,
+      "error": "Error: sealed-recovery validation failed; see C:\\Users\\xerio\\mtgo2.0\\.local\\m32\\validation-2026-12-06T05-34-38-202Z\\sealed-recovery.log\n    at file:///C:/Users/xerio/mtgo2.0/spikes/xmage/m32-validation.mjs:19:990\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "evidence": ".local\\m32\\validation-2026-12-06T05-39-09-238Z\\report.json",
+      "archiveSha256": "d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Remote artwork disabled; licensing unresolved",
+    "Three-player geometry is synthetic only",
+    "Different native game states in before/after screenshots",
+    "Only representative formats/cards revalidated; historical full Draft/Cube events remain separate",
+    "Collection inspector may require scrolling below the deck editor",
+    "Dense mixed lanes and enlarged hands may require internal scrolling",
+    "Some engine ID changes get entry feedback rather than continuous motion",
+    "Input timings are software timestamps, not click-to-photon or human usability results",
+    "Clean Windows VM, signing/public redistribution and all-card certification remain unvalidated"
+  ]
+}

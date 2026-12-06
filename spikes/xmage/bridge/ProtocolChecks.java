@@ -11,6 +11,13 @@ public final class ProtocolChecks {
     public static void main(String[] args){
         var p=new DecisionProtocol(UUID.randomUUID().toString());p.open("game","viewer",10,"target",false);
         var c=command(p);check(p.reject(c,7,Set.of("offered"))==null,"Offered decision accepted");
+        c.addProperty("holdPriority",true);check(p.reject(c,7,Set.of("offered"))!=null,"Hold priority rejected outside a native priority play");c.remove("holdPriority");
+        var hold=new DecisionProtocol(UUID.randomUUID().toString());hold.open("game","viewer",10,"priority",false);
+        var play=command(hold);play.addProperty("actionId","uuid:card");play.addProperty("holdPriority",true);
+        check(hold.reject(play,7,Set.of("uuid:card"))==null,"Hold attaches to an explicitly offered priority play");
+        check(hold.reject(play,8,Set.of("uuid:card"))!=null,"Hold cannot bypass stale state");
+        play.addProperty("holdPriority","true");check(hold.reject(play,7,Set.of("uuid:card"))!=null,"Hold requires a JSON boolean");
+        play.addProperty("holdPriority",false);check(hold.reject(play,7,Set.of("uuid:card"))==null,"Explicit unhold accepted");
         var remove=command(p);remove.addProperty("actionId","remove:authorized-target");
         check(p.reject(remove,7,Set.of("offered"))!=null,"Unprovided target removal rejected");
         check(p.reject(remove,7,Set.of("remove:authorized-target"))==null,"Explicit removal allowlist honored");

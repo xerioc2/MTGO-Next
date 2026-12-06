@@ -15,6 +15,14 @@ export interface Card {
   typeLine?: string | null;
   rules?: string[] | null;
   types?: string[] | null;
+  printingId?:string|null;
+  colors?:string[]|null;
+  loyalty?:string|null;
+  defense?:string|null;
+  token?:boolean;
+  transformed?:boolean;
+  flipped?:boolean;
+  phasedOut?:boolean;
 }
 export interface Action {
   id: string;

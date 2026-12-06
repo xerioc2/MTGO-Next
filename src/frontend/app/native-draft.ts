@@ -1,12 +1,14 @@
 import {Component,OnInit,OnDestroy,input,signal,computed} from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {CardArtwork} from './card-artwork';import {CardInspection} from './card-inspection';import {limitedCard} from './limited-card';
 export interface DraftCard {id:string;printingId:string;name:string;set:string;number:string;manaCost:string;manaValue:number;colors:string[];types:string[];typeLine:string;rarity:string;rules:string[];power?:string;toughness?:string;}
 export interface NativeDraftState {
  protocolVersion:number;sessionId:string;revision:number;status:string;eventId?:string;tableId?:string;playerId?:string;draftId?:string;configuration:string;pack:number;pick:number;packCount:number;passing?:string;seats:string[];setNames:string[];
  decisionId?:string;decisionRevision:number;reportedSeconds:number;deadlineUtc?:string;pending:boolean;authority:boolean;booster:DraftCard[];picks:DraftCard[];manualPicksObserved:number;engineSelectionsObserved:number;submission:string;commandId?:string;requestedCardId?:string;error?:string;
 }
-@Component({selector:'mtgo-native-draft',standalone:true,imports:[FormsModule],templateUrl:'./native-draft.html',styleUrl:'./native-draft.css'})
+@Component({selector:'mtgo-native-draft',standalone:true,imports:[FormsModule,CardArtwork,CardInspection],templateUrl:'./native-draft.html',styleUrl:'./native-draft.css'})
 export class NativeDraftComponent implements OnInit,OnDestroy {
+ readonly previewCard=limitedCard;
  readonly eventId=input.required<string>();readonly state=signal<NativeDraftState|null>(null);readonly selected=signal<string|null>(null);readonly inspected=signal<DraftCard|null>(null);readonly error=signal('');readonly busy=signal(false);readonly connected=signal(false);readonly now=signal(Date.now());readonly search=signal('');readonly color=signal('');readonly mana=signal('');
  readonly remaining=computed(()=>{const s=this.state(),deadline=s?.deadlineUtc;return deadline?Math.max(0,Math.min(s!.reportedSeconds,Math.ceil((Date.parse(deadline)-this.now())/1000))):null;});
  readonly canPick=computed(()=>this.connected()&&!this.busy()&&this.state()?.status==='picking'&&!this.state()?.pending&&!!this.state()?.decisionId);

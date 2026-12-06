@@ -7,6 +7,7 @@ import {
   computed,
   AfterViewChecked,
   HostListener,
+  inject,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { parseDeck, exportDeck } from "./deck-tools";
@@ -25,16 +26,27 @@ import {GameCard} from './game-card';
 import {DecisionGroups} from './decision-groups';
 import {EngineLibrary} from './engine-library';
 import {LimitedEventComponent} from './limited-event';
+import {BattlefieldZones} from './battlefield-zones';
+import {CardInspection} from './card-inspection';
+import {VisualSettings} from './visual-settings';
+import {VisualPreferencesStore} from './visual-preferences';
+import {LocalMediaStore} from './local-media';
+import {BattlefieldFeedback} from './battlefield-feedback';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,GameCard,DecisionGroups,EngineLibrary,LimitedEventComponent],
+  imports: [FormsModule,GameCard,DecisionGroups,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
 export class App implements OnInit, OnDestroy, AfterViewChecked {
+  readonly visual=inject(VisualPreferencesStore);readonly media=inject(LocalMediaStore);readonly feedback=new BattlefieldFeedback();
+  readonly inGame=computed(()=>this.tab()==='Match'&&!!this.state()&&(this.engine()==='mock'||!['idle','failed','finished','terminated'].includes(this.match()?.status??'')));
+  readonly offeredIds=computed(()=>this.state()?.engine?.decision?.status==='open'?this.state()!.engine!.decision!.selectableObjects:[]);
+  readonly selectedIds=computed(()=>this.state()?.engine?.decision?.selectedObjects??[]);
+  async fullscreen(){try{if(window.mtgoDesktop?.toggleFullscreen){await window.mtgoDesktop.toggleFullscreen();return;}if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{this.notice.set('Use View → Toggle Full Screen in the desktop menu.');}}
   private readonly deliveryTrace=new ClientDecisionTrace();
   private presentedTrace='';
   readonly tabs = [
@@ -101,6 +113,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly engine = signal<"mock" | "xmage">("mock");
   readonly switchingEngine = signal(false);
   readonly busy = signal(false);
+  readonly holdPriority=signal(false);
   readonly initializing = signal(true);
   readonly match=signal<MatchInfo|null>(null);
   readonly library=signal<LibraryDeck[]>([]);
@@ -130,7 +143,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly commanderAnnotations=computed(()=>(this.state()?.cards??[]).filter(c=>c.visible&&c.rules?.some(r=>/^Commander\b/.test(r))).map(c=>({id:c.id,name:c.name,rules:c.rules!.filter(r=>/^Commander\b/.test(r))})));
   readonly orderedPlayers=computed(()=>{const s=this.state(),order=s?.seatOrder??s?.players.map(p=>p.id)??[];return [...(s?.players??[])].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));});
   readonly decisionPrompt=computed(()=>this.state()?.scenario.replace(/^GAME_[A-Z_]+:\s*/,'')??'Waiting for game');
-  readonly boardPlayers=computed(()=>[...(this.state()?.players??[])].reverse().map(player=>{
+  readonly boardPlayers=computed(()=>this.scenePlayers().map(player=>{
     const cards=(this.state()?.cards??[]).filter(c=>c.zone==='battlefield'&&c.controller===player.id);
     return {player,command:(this.state()?.cards??[]).filter(c=>c.zone==='command'&&c.controller===player.id),groups:[
       {name:'Creatures',cards:cards.filter(c=>c.types?.includes('CREATURE'))},
@@ -139,6 +152,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     ]};
   }));
   readonly relations=signal<{path:string;kind:string}[]>([]);
+  private scenePlayers(){const s=this.state();if(!s)return [];const me=s.players[0],order=(s.seatOrder??s.players.map(p=>p.id)).map(id=>s.players.find(p=>p.id===id)!).filter(Boolean),at=order.findIndex(p=>p.id===me.id);return [...order.slice(at+1),...order.slice(0,at),me];}
+  attachmentNames(id:string){return this.attachments(id).map(c=>c.name??'Card');}
   readonly relationSize=signal({width:1,height:1});
   readonly stackExits=signal<string[]>([]);
   private geometryDirty=true;
@@ -191,6 +206,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   private retiredEngineSessions = new Set<string>();
   private abort = new AbortController();
   async ngOnInit() {
+    void this.media.restorePlaymat();
     document.addEventListener('scroll',this.onScroll,true);
     this.applyTheme();
     try {
@@ -288,6 +304,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }
   }
   ngOnDestroy() {
+    this.feedback.clear();
     this.deliveryTrace.close();
     if(this.matchTimer)clearInterval(this.matchTimer);
     document.removeEventListener('scroll',this.onScroll,true);this.stageObserver?.disconnect();cancelAnimationFrame(this.geometryFrame);
@@ -314,13 +331,14 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         if(next.engine.decision?.category==='sideboard'&&current?.engine?.decision?.id!==next.engine.decision.id)
           this.sideboardMain.set(Object.fromEntries(next.engine.match.sideboard.map(r=>[r.id,r.main])));
       }
+      this.feedback.prepare(current,next,this.visual.value());
       this.state.set(next);
       this.deliveryTrace.record('frontend.snapshot_applied',next,'current');
       this.geometryDirty=true;
-      if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) this.choices.set({});
+      if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) {this.choices.set({});this.holdPriority.set(false);}
       if (this.engine() === 'xmage') {
         this.connected.set(next.connection === 'connected');
-        if (next.engine?.submission?.status === 'callbackObserved') this.notice.set('A later authoritative engine view was received.');
+        if (next.engine?.submission?.status === 'callbackObserved'&&this.notice().startsWith('Response queued.')) this.notice.set('');
       }
     }else this.deliveryTrace.record('frontend.snapshot_filtered',next,'older_or_equal');
   }
@@ -352,6 +370,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     this.error.set("");
     try {
       const selected = this.choices()[action.id];
+      const hold=this.engine()==='xmage'&&this.holdPriority()&&state.engine?.decision?.category==='priority'&&action.id.startsWith('uuid:');
       const commandId=crypto.randomUUID();this.deliveryTrace.record('frontend.player_submitted',state,'explicit',commandId);
       const result = await this.request<{
         accepted: boolean;
@@ -362,10 +381,12 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         gameId: state.gameId,
         expectedSequence: state.sequence,
         actionId: action.id,
+        ...(this.engine()==='xmage'?{holdPriority:hold}:{}),
         choices: action.id==='sideboard'?(state.engine?.match?.sideboard??[]).map(r=>r.id+':'+this.sideboardMain()[r.id]):action.id === 'amount' ? (state.engine?.decision?.amounts??[]).map((_,i)=>this.choices()['amount:'+i]??'') : selected ? [selected] : [],
         ...(this.engine() === 'xmage' ? { engine: decisionContext(state) } : {}),
       });
       this.apply(result.snapshot);
+      if(result.accepted&&hold)this.holdPriority.set(false);
       this.deliveryTrace.record('frontend.receipt_received',result.snapshot,result.accepted?'bridge_queued_unconfirmed':'rejected',commandId);
       if (!result.accepted) this.error.set(result.error ?? "Command rejected");
       else if (this.engine() === 'xmage' && this.state()?.engine?.submission?.status !== 'callbackObserved') this.notice.set('Response queued. Waiting for an authoritative engine update; no automatic retry.');
@@ -403,6 +424,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   @HostListener('window:resize') resizeBoard(){this.queueRelations();}
   @HostListener('document:click') presentationClick(){this.geometryDirty=true;}
   ngAfterViewChecked(){
+    this.feedback.flush();
     if(this.deliveryTrace.enabled){const s=this.state(),el=document.querySelector<HTMLElement>('.match-meta');if(s?.engine&&el?.dataset.sessionId===s.engine.sessionId&&el?.dataset.gameId===s.gameId&&el.textContent?.includes('Snapshot #'+s.sequence)){const key=s.engine.sessionId+'/'+s.sequence;if(key!==this.presentedTrace){this.presentedTrace=key;this.deliveryTrace.record('frontend.ui_presented',s,'dom_committed');}}}
     const stage=document.querySelector('.battlefield-stage');
     if(stage!==this.observedStage){
@@ -416,6 +438,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   isBlocking(id:string){return this.state()?.combat?.some(g=>g.blockers.includes(id))??false;}
   attachments(id:string){return this.state()?.cards.filter(c=>c.visible&&c.attachedTo===id)??[];}
   counterEntries(card:Card){return Object.entries(card.counters??{});}
+  inspectable(id:string){return this.state()?.cards.some(card=>card.id===id&&card.visible)??false;}
   private queueRelations(){
     if(this.geometryFrame)return;
     this.geometryFrame=requestAnimationFrame(()=>{this.geometryFrame=0;this.measureRelations();});
@@ -639,6 +662,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   }
   setScale(value: string) {
     this.scale.set(Number(value));
+    this.visual.update({boardSize:Number(value)});
     localStorage.setItem("mtgo-scale", value);
   }
   fail(e: unknown) {

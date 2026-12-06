@@ -1,4 +1,4 @@
 declare global {
-  interface Window {mtgoDesktop?:Readonly<{playerMode:boolean;version:string;repairSession:()=>Promise<void>}>;}
+  interface Window {mtgoDesktop?:Readonly<{playerMode:boolean;version:string;repairSession:()=>Promise<void>;toggleFullscreen?:()=>Promise<void>}>;}
 }
 export function pairingHelp(){return window.mtgoDesktop?'Use Reconnect in the MTGO Next application menu.':'Run scripts/Open-Client.ps1 to pair this browser.';}

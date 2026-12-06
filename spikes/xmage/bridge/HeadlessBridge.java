@@ -441,11 +441,14 @@ public final class HeadlessBridge {
         boolean visible=!c.isFaceDown()&&!c.hideInfo();
         Map<String,Integer> counters=new LinkedHashMap<>();
         if(visible&&c.getCounters()!=null)c.getCounters().forEach(counter->counters.put(counter.getName(),counter.getCount()));
+        var colors=new ArrayList<String>();if(visible&&c.getColor()!=null){if(c.getColor().isWhite())colors.add("W");if(c.getColor().isBlue())colors.add("U");if(c.getColor().isBlack())colors.add("B");if(c.getColor().isRed())colors.add("R");if(c.getColor().isGreen())colors.add("G");}
+        String printing=visible&&c.getExpansionSetCode()!=null&&!c.getExpansionSetCode().isBlank()&&c.getCardNumber()!=null&&!c.getCardNumber().isBlank()?"xmage:"+c.getExpansionSetCode().toLowerCase(Locale.ROOT)+":"+c.getCardNumber():null;
         return map("id",c.getId().toString(),"name",visible?c.getName():null,"owner",owner,"controller",owner,
             "zone",zone,"visible",visible,"tapped",tapped,"power",visible&&c.getCardTypes().contains(CardType.CREATURE)?c.getPower():null,"toughness",visible&&c.getCardTypes().contains(CardType.CREATURE)?c.getToughness():null,"damage",visible&&c instanceof PermanentView p?p.getDamage():0,
             "attachedTo",visible&&c instanceof PermanentView p&&p.isAttachedTo()?p.getAttachedTo():null,
             "counters",counters,"manaCost",visible?plain(c.getManaCostStr()):null,"typeLine",visible?plain(c.getTypeText()):null,
-            "types",visible?c.getCardTypes().stream().map(Enum::name).toList():List.of(),"rules",visible&&c.getRules()!=null?c.getRules().stream().map(HeadlessBridge::plain).toList():List.of());
+            "types",visible?c.getCardTypes().stream().map(Enum::name).toList():List.of(),"rules",visible&&c.getRules()!=null?c.getRules().stream().map(HeadlessBridge::plain).toList():List.of(),
+            "printingId",printing,"colors",colors,"loyalty",visible?c.getLoyalty():null,"defense",visible?c.getDefense():null,"token",visible&&c.isToken(),"transformed",visible&&c.isTransformed(),"flipped",visible&&c instanceof PermanentView p&&p.isFlipped());
     }
     private static String plain(String value){return value==null?null:value.replaceAll("(?i)<br\\s*/?>","\n").replaceAll("<[^>]*>","").replace("&nbsp;"," ").replace("&lt;","<").replace("&gt;",">").replace("&amp;","&");}
     private static synchronized void publish(){
@@ -485,7 +488,12 @@ public final class HeadlessBridge {
         Set<UUID> exiled=new HashSet<>();
         for(ExileView zone:v.getExile())for(SimpleCardView c:zone.values())if(c instanceof CardView full&&exiled.add(c.getId()))cards.add(card(full,"","exile",false));
         zones.add(map("owner","","name","exile","count",exiled.size()));
-        for(SimpleCardView c:v.getStack().values())if(c instanceof CardView full)stack.add(map("id",c.getId().toString(),"label",full.isFaceDown()||full.hideInfo()?"Face-down object":full.getName(),"controller","","kind","engine","targets",full.getTargets()==null?List.of():full.getTargets()));
+        for(SimpleCardView c:v.getStack().values())if(c instanceof CardView full){
+            stack.add(map("id",c.getId().toString(),"label",full.isFaceDown()||full.hideInfo()?"Face-down object":full.getName(),"controller","","kind","engine","targets",full.getTargets()==null?List.of():full.getTargets()));
+            // The player-filtered native stack view supplies its own inspection metadata.
+            // No ownership/controller is inferred from a label or a previous zone.
+            if(cards.stream().noneMatch(existing->c.getId().toString().equals(((Map<?,?>)existing).get("id"))))cards.add(card(full,"","stack",false));
+        }
         if(!inFlight && viewer.live())for(String id:ALLOWED.keySet())actions.add(map("id",id,"label",LABELS.getOrDefault(id,id),"kind","xmage","choices",List.of(),"minChoices",id.equals("amount")?PROTOCOL.amount.inputs.size():0,"maxChoices",id.equals("amount")?PROTOCOL.amount.inputs.size():0));
         String priority=ordered.stream().filter(PlayerView::hasPriority).map(p->p.getPlayerId().toString()).findFirst().orElse(null);
         List<Object> choices=new ArrayList<>();List<String> objects=new ArrayList<>();
@@ -787,13 +795,13 @@ public final class HeadlessBridge {
     }
     private static synchronized String command(JsonObject input){
         if(currentJson==null)return JSON.toJson(map("accepted",false,"error","Game not ready","snapshot",null));
-        if(!input.keySet().equals(Set.of("id","gameId","expectedSequence","actionId","choices","engine")))throw new IllegalArgumentException("Invalid command fields");
+        var fields=new HashSet<>(input.keySet());fields.remove("holdPriority");if(!fields.equals(Set.of("id","gameId","expectedSequence","actionId","choices","engine")))throw new IllegalArgumentException("Invalid command fields");
         input.get("expectedSequence").getAsBigDecimal().longValueExact();
         input.getAsJsonObject("engine").get("protocolVersion").getAsBigDecimal().intValueExact();
         String receipt=input.get("id").getAsString();
         if(UUID.fromString(receipt).equals(new UUID(0,0)))throw new IllegalArgumentException("Command ID is required");
         JsonObject context=input.getAsJsonObject("engine");
-        String payload=input.get("gameId").getAsString()+"|"+input.get("expectedSequence").getAsLong()+"|"+input.get("actionId").getAsString()+"|"+input.get("choices")+"|"+context.get("protocolVersion")+"|"+context.get("sessionId")+"|"+context.get("playerId")+"|"+context.get("decisionId");
+        String payload=input.get("gameId").getAsString()+"|"+input.get("expectedSequence").getAsLong()+"|"+input.get("actionId").getAsString()+"|"+input.get("choices")+"|"+context.get("protocolVersion")+"|"+context.get("sessionId")+"|"+context.get("playerId")+"|"+context.get("decisionId")+"|"+input.get("holdPriority");
         if(RECEIPTS.containsKey(receipt)){
             if(!payload.equals(RECEIPT_PAYLOADS.get(receipt)))return JSON.toJson(map("accepted",false,"error","Command ID reused with a different payload","snapshot",JsonParser.parseString(currentJson)));
             return RECEIPTS.get(receipt);
@@ -813,6 +821,8 @@ public final class HeadlessBridge {
             catch(IllegalArgumentException invalid){return JSON.toJson(map("accepted",false,"error",invalid.getMessage(),"snapshot",JsonParser.parseString(currentJson)));}
         }
         final Reply dispatch=new Reply(reply.kind,answer,reply.gameId);
+        final boolean priorityPlay=PROTOCOL.category.equals("priority")&&reply.kind.equals("uuid");
+        final boolean hold=input.has("holdPriority")&&input.get("holdPriority").getAsBoolean();
         TRACE.record("bridge.submission_received",PROTOCOL.sessionId,viewer.gameId,viewer.playerId,PROTOCOL.decisionId,SEQUENCE.get(),receipt,PROTOCOL.callbackId,"validated",ALLOWED.size());
         // Receipt acknowledges submission, never resolution. Only a later server callback establishes the resulting state.
         inFlight=true;nativeNotice=null;submittedAt=System.nanoTime();PROTOCOL.submitted(receipt);ALLOWED.clear();saveRecovery(true);publish();
@@ -821,7 +831,8 @@ public final class HeadlessBridge {
         if(RECEIPTS.size()>256){String oldest=RECEIPTS.keySet().iterator().next();RECEIPTS.remove(oldest);RECEIPT_PAYLOADS.remove(oldest);}
         RESPONSES.execute(()->{
             TRACE.record("native.send_started",PROTOCOL.sessionId,dispatch.gameId,viewer.playerId,context.get("decisionId").getAsString(),expected,receipt,null,"unconfirmed",0);
-            boolean sent=switch(dispatch.kind){
+            boolean preferenceSent=!priorityPlay||viewer.session.sendPlayerAction(hold?PlayerAction.HOLD_PRIORITY:PlayerAction.UNHOLD_PRIORITY,dispatch.gameId,null);
+            boolean sent=preferenceSent&&switch(dispatch.kind){
                 case "boolean" -> viewer.session.sendPlayerBoolean(dispatch.gameId,(Boolean)dispatch.value);
                 case "integer" -> viewer.session.sendPlayerInteger(dispatch.gameId,(Integer)dispatch.value);
                 case "string" -> viewer.session.sendPlayerString(dispatch.gameId,(String)dispatch.value);
