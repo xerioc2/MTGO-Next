@@ -19,6 +19,18 @@ public sealed class XMageTransportTests
     }
     private static HttpResponseMessage Response<T>(T value) => new(HttpStatusCode.OK) { Content = JsonContent.Create(value, options: Json) };
     private static XMageAdapter Adapter(Handler handler) => new(new HttpClient(handler) { BaseAddress = new("http://127.0.0.1:5280/") }, () => Credential);
+    [Fact] public async Task GeneralChoiceBrowseUsesAuthenticatedTypedTransportAndFreshSnapshot()
+    {
+        using var adapter=Adapter(new Handler((request,_)=>{Assert.Equal("/choices",request.RequestUri!.AbsolutePath);Assert.Equal(HttpMethod.Post,request.Method);Assert.Equal(Credential.Token,request.Headers.Authorization!.Parameter);return Task.FromResult(Response(new CommandResult(true,null,State(8))));}));
+        var result=await adapter.BrowseDecisionAsync(new(1,Credential.SessionId,"transport-contract","me","decision",7,"Island",0),default);Assert.True(result.Accepted);Assert.Equal(8,adapter.Snapshot.Sequence);
+    }
+    [Fact] public async Task ConsentAndPrivacyAreSeparateOwnedOperationsAndForeignPlayerIsNotForwarded()
+    {
+        var posts=0;using var adapter=Adapter(new Handler((request,_)=>{if(request.Method==HttpMethod.Get)return Task.FromResult(Response(State(2)));posts++;Assert.Contains(request.RequestUri!.AbsolutePath,new[]{"/requests","/privacy"});return Task.FromResult(Response(new CommandResult(true,null,State(3))));}));await adapter.ReadAsync(default);
+        Assert.False((await adapter.ReplyToRequestAsync(new(Guid.NewGuid(),1,Credential.SessionId,"transport-contract","other","request",2,"button:1"),default)).Accepted);Assert.Equal(0,posts);
+        await adapter.ReplyToRequestAsync(new(Guid.NewGuid(),1,Credential.SessionId,"transport-contract","me","request",2,"button:1"),default);
+        await adapter.RevokeHandPermissionsAsync(new(Guid.NewGuid(),1,Credential.SessionId,"transport-contract","me",3),default);Assert.Equal(2,posts);
+    }
 
     [Fact] public async Task CapabilityReadUsesAuthenticatedTypedMetadataWithoutChangingGameplay()
     {

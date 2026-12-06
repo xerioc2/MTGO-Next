@@ -33,5 +33,22 @@ public sealed class EngineCatalogTests : IDisposable
         Assert.Throws<InvalidDataException>(()=>store.ImportEngineCatalog(Export("bad",Card("4") with{Images=new(){{"normal","https://unapproved.invalid/art"}}})));
         Assert.Equal(3,store.Search(new(Source:"xmage")).Total);Assert.Null(store.Get("xmage:vis:4"));
     }
+    [Fact] public void ManaAndRaritySortingRespectDeduplicationAndBounds()
+    {
+        var store=Store();store.ImportEngineCatalog(Export("sorting",Card("1","Low") with{ManaValue=1,Rarity="rare"},Card("2","High") with{ManaValue=8,Rarity="common"},Card("3","Middle") with{ManaValue=3,Rarity="uncommon"},Card("4","Low") with{ManaValue=1,Rarity="rare"}));
+        Assert.Equal(new[]{"High","Middle","Low"},store.Search(new(Source:"xmage",UniqueNames:true,Sort:"mana",Descending:true)).Items.Select(c=>c.Name));
+        Assert.Equal(new[]{"High","Middle","Low"},store.Search(new(Source:"xmage",UniqueNames:true,Sort:"rarity")).Items.Select(c=>c.Name));
+        Assert.Equal("Middle",Assert.Single(store.Search(new(Source:"xmage",MinMana:2,MaxMana:4)).Items).Name);
+        Assert.Throws<ArgumentException>(()=>store.Search(new(MinMana:5,MaxMana:1)));
+        Assert.Throws<ArgumentException>(()=>store.Search(new(MinMana:double.NaN)));
+        Assert.Throws<ArgumentException>(()=>store.Search(new(MaxMana:double.PositiveInfinity)));
+        Assert.Equal(4,store.Search(new(Source:"xmage",Sort:"mana; DROP TABLE cards")).Total);
+    }
+    [Fact] public void QuantitySortingWorksForDeduplicatedNativeCatalogWithoutInventingOwnership()
+    {
+        var store=Store();store.Seed([new("xmage:vis:1","Fireblast","Instant","Red",5)]);store.ImportEngineCatalog(Export("counts",Card("1"),Card("2"),Card("3","Lightning Bolt")));
+        var page=store.Search(new(Source:"xmage",UniqueNames:true,Sort:"quantity",Descending:true));
+        Assert.Equal("Fireblast",page.Items[0].Name);Assert.Equal(5,page.Items[0].Owned);Assert.Equal(0,page.Items[1].Owned);
+    }
     public void Dispose(){if(Directory.Exists(root))Directory.Delete(root,true);}
 }

@@ -123,6 +123,12 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
         if (state.Cards.Any(c => c.Zone == "library")) throw new InvalidDataException("Library identities are not supported by the spike.");
         if (state.Engine is { } engine)
         {
+            if(engine.Requests is {} requests&&(requests.IsDefault||requests.Length>4||requests.Select(r=>r.Id).Distinct().Count()!=requests.Length||requests.Any(r=>
+                !Guid.TryParse(r.Id,out _)||r.Revision!=state.Sequence||r.Kind is not ("handPermission" or "rollback" or "unsupported")||r.Title is null||r.Title.Length>200||r.Message is null||r.Message.Length>3000||
+                r.Status is not ("open" or "queued" or "sent" or "dismissed" or "unknown" or "unsupported" or "disconnected")||r.Choices.IsDefault||r.Choices.Length>3||r.Choices.Select(c=>c.Id).Distinct().Count()!=r.Choices.Length||
+                r.Choices.Any(c=>c.Id is not ("button:1" or "button:2" or "button:3")||c.Label is null||c.Label.Length>200)||r.Status!="open"&&r.Choices.Length>0)))throw new InvalidDataException("Invalid native consent projection");
+            if(engine.Decision is {} presentation&&(presentation.NativeMethod?.Length>80||presentation.Detail?.Length>2000||presentation.ChoicePage is {} page&&
+                (presentation.Category!="choice"||page.Query is null||page.Query.Length>160||page.Total<0||page.Total>100000||page.Offset<0||page.Offset>page.Total||page.PageSize is <1 or >40||state.Actions.Count(a=>a.Id.StartsWith("choice:",StringComparison.Ordinal)&&a.Id!="choice:empty")>page.PageSize)))throw new InvalidDataException("Invalid native choice window");
             if (engine.ProtocolVersion != 1 || engine.PlayerId != viewer || string.IsNullOrWhiteSpace(engine.SessionId)) throw new InvalidDataException("Invalid engine ownership/version.");
             if (engine.Decision is { } decision && (decision.Revision != state.Sequence || decision.MinSelections != 1 || decision.MaxSelections != 1 || decision.Choices.IsDefault || decision.SelectableObjects.IsDefault ||
                 decision.Category is not ("priority" or "target" or "question" or "mana" or "ability" or "choice" or "amount" or "sideboard" or "triggerOrder" or "attackers" or "blockers" or "pile" or "unsupported") ||

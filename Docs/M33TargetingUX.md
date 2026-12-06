@@ -1,0 +1,15 @@
+# M3.3 — Targeting and decision ergonomics
+
+Angular DOM remains the battlefield renderer. Native state and commands remain authoritative; inspection, grouping, layout and animations do not create legal actions.
+
+The reusable option rail groups current native target offers into players, battlefield, hand, graveyard, exile, command, stack and authorized selection-zone cards. Unknown object labels remain engine options rather than guessed identities. Existing selectable-card borders and player highlights use only native selectable IDs. Selected players now receive the same selected-state emphasis as cards. Authorized hidden-zone candidates stay in their separate decision panel; opponent hand and library objects are never copied into physical zones.
+
+The current native target prompt and selected-object count remain visible with the stack and priority HUD. Each click is one engine response; a subsequent native query determines the next stage. `MinSelections=MaxSelections=1` is response cardinality, not a claim about the total target count. Removal chips dispatch only offered native removal actions. Their duplicate rail buttons are suppressed. Optional skip/finish and payment cancellation remain explicit and appear only when verified native contracts permit them. There is no invented universal Back button.
+
+Search reduces scanning in long option lists. Card-name decisions use bounded native windows with explicit search/previous/next. Search never answers the engine. Arrow Down focuses the first available offered control; normal Tab/Enter/Space button semantics remain. A clock-only snapshot does not erase typed search. Decision-generation changes reset it. Native submessages give additional context without arbitrary HTML.
+
+Native hand/rollback consent is a separate bounded panel. A consent button cannot replace or submit the active spell/priority/target query. Hand requests start blocked. Allow/block-request preferences and revoking earlier grants are explicit privacy controls, separate from Magic actions. Uncertain replies are not automatically replayed. Unsupported management requests remain unavailable.
+
+Drag/drop is currently confined to adding an exact offered catalog printing to a deck section. Gameplay dragging is deferred: dragging a card to a player cannot reliably encode casting mode, alternative cost, target groups and mana choices. Current card/action clicks remain precise and work with keyboard activation; no gesture silently submits a chain of decisions.
+
+Measured packaged interaction counts, target screenshots and observed gaps belong in [gameplay validation](M33GameplayValidation.md). This change does not promise fewer rules-required responses. The intended reductions are fewer scanned options, no duplicate target-removal control and no need to scroll past a long saved deck to inspect a card. Large mixed battlefield lanes and large hands still use independent scrolling. AI screenshot checks do not establish human satisfaction or comprehensive accessibility.

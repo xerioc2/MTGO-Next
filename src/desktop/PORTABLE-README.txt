@@ -1,4 +1,4 @@
-MTGO Next 0.8.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.9.0-alpha.1 - Windows x64 portable local alpha
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.

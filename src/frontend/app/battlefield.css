@@ -39,3 +39,5 @@ body:has(.shell.table-focus){overflow:hidden}
 @media(max-height:850px){.table-focus main{grid-template-rows:34px minmax(0,1fr)}.table-focus main>header{height:34px}.match-experience.playing{grid-template-rows:43px minmax(0,1fr)}.table-focus .match-controls{gap:5px!important}.table-focus .match-controls>section{padding:8px}.table-focus .match-controls .stack-panel{max-height:20%}.table-focus .match-controls .decision-controls{max-height:65%}}
 @media(prefers-reduced-motion:reduce){.table-focus .game-card,.table-focus .stack-item,.table-focus .stack-exit,.table-focus .table-activity span{animation:none!important;transition:none!important}.card-motion-ghost{display:none!important}}
 .table-focus .hold-priority{flex-direction:row!important;align-items:center;gap:6px;font-size:11px}.table-focus .hold-priority input{width:auto}
+
+.table-focus .decision-controls mtgo-decision-options{display:block;min-height:0;overflow:auto;flex:1}.table-focus .native-decision-detail{font-size:11px;white-space:pre-wrap}.player-strip.selected-target{outline:2px solid #e7c37e}

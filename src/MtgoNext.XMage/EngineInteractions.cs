@@ -1,0 +1,34 @@
+using System.Net.Http.Json;
+using MtgoNext.Application;
+using MtgoNext.Domain;
+namespace MtgoNext.XMage;
+
+public sealed partial class XMageAdapter : IEngineInteractionProvider
+{
+    public Task<CommandResult> BrowseDecisionAsync(DecisionBrowse query,CancellationToken ct)
+    {
+        if(query.Query is null||query.Query.Length>160||query.Offset<0)throw new ArgumentException("Invalid native choice search");
+        return InteractionAsync("choices",query,query.ProtocolVersion,query.SessionId,query.PlayerId,ct);
+    }
+    public Task<CommandResult> ReplyToRequestAsync(EngineRequestReply reply,CancellationToken ct)
+    {
+        if(reply.Id==Guid.Empty||string.IsNullOrEmpty(reply.RequestId)||string.IsNullOrEmpty(reply.ChoiceId))throw new ArgumentException("Native request identity is required");
+        return InteractionAsync("requests",reply,reply.ProtocolVersion,reply.SessionId,reply.PlayerId,ct);
+    }
+    public Task<CommandResult> RevokeHandPermissionsAsync(HandPrivacyCommand command,CancellationToken ct)
+    {
+        if(command.Id==Guid.Empty)throw new ArgumentException("Privacy command identity is required");
+        return InteractionAsync("privacy",command,command.ProtocolVersion,command.SessionId,command.PlayerId,ct);
+    }
+    private async Task<CommandResult> InteractionAsync<T>(string route,T body,int version,string session,string player,CancellationToken ct)
+    {
+        var credential=credentials();
+        if(version!=1||session!=credential.SessionId||(snapshot?.Engine is {} owner&&owner.SessionId==session&&owner.PlayerId!=player))
+            return new(false,"Invalid session/player interaction context",snapshot?.Engine?.SessionId==credential.SessionId?snapshot:await ReadAsync(ct));
+        using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        using var request=Request(HttpMethod.Post,route,credential);request.Content=JsonContent.Create(body,options:Json);
+        using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
+        var result=await response.Content.ReadFromJsonAsync<CommandResult>(Json,timeout.Token)??throw new InvalidDataException("Missing native interaction receipt");
+        if(result.Snapshot is null)throw new InvalidDataException("Missing authoritative interaction snapshot");Remember(result.Snapshot,credential.SessionId);return result;
+    }
+}

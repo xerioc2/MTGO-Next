@@ -10,7 +10,7 @@ public record CatalogCard(string Id, string? OracleId, string Name, string ManaC
     string Source, int Owned = 0);
 public record CatalogQuery(string Search = "", string Color = "", string Type = "", string Set = "",
     string Rarity = "", string Format = "", bool OwnedOnly = false, string Sort = "name", int Offset = 0, int Limit = 100,
-    string OracleId = "",string Source="",bool UniqueNames=false);
+    string OracleId = "",string Source="",bool UniqueNames=false,double? MinMana=null,double? MaxMana=null,bool Descending=false);
 public record CatalogPage(CatalogCard[] Items, int Total, int Offset, int Limit);
 public record CatalogStatus(int Cards, int OwnedCards, string Source, string? UpdatedAt);
 public record LibraryDeck(Guid Id, string Name, string Format, string Description, bool Favorite,

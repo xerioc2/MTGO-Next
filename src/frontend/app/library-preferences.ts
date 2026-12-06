@@ -1,0 +1,7 @@
+export interface LibraryFilters {query:string;color:string;type:string;set:string;rarity:string;inventory:boolean;allPrintings:boolean;sort:string;descending:boolean;minMana:string;maxMana:string;view:'grid'|'list';pageSize:number;}
+export const libraryDefaults:LibraryFilters={query:'',color:'',type:'',set:'',rarity:'',inventory:false,allPrintings:false,sort:'name',descending:false,minMana:'',maxMana:'',view:'grid',pageSize:36};
+export function libraryFilters(value:Partial<LibraryFilters>):LibraryFilters {
+ const text=(v:unknown,n:number)=>typeof v==='string'?v.slice(0,n):'';const mana=(v:unknown)=>typeof v==='string'&&/^(?:100|[0-9]{1,2})(?:\.[0-9]{1,2})?$/.test(v)&&Number(v)<=100?v:'';
+ return {query:text(value.query,160),color:['','W','U','B','R','G','C'].includes(value.color??'')?value.color!:'',type:text(value.type,30),set:text(value.set,10),rarity:['','common','uncommon','rare','mythic','special','bonus'].includes(value.rarity??'')?value.rarity!:'',inventory:value.inventory===true,allPrintings:value.allPrintings===true,sort:['name','mana','set','rarity','quantity'].includes(value.sort??'')?value.sort!:'name',descending:value.descending===true,minMana:mana(value.minMana),maxMana:mana(value.maxMana),view:value.view==='list'?'list':'grid',pageSize:[36,72,144].includes(value.pageSize??0)?value.pageSize!:36};
+}
+export function loadLibraryFilters(){try{return libraryFilters(JSON.parse(localStorage.getItem('mtgo-library-browse-v1')??'{}'));}catch{return {...libraryDefaults};}}

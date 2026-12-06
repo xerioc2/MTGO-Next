@@ -73,6 +73,7 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (query.Offset < 0 || query.Limit is < 1 or > 200 || query.Search.Length > 160) throw new ArgumentException("Invalid catalog query range.");
+        if(query.MinMana is {} min&&(!double.IsFinite(min)||min<0||min>100)||query.MaxMana is {} max&&(!double.IsFinite(max)||max<0||max>100)||query.MinMana>query.MaxMana)throw new ArgumentException("Invalid mana-value range.");
         using var db = Open(); using var count = db.CreateCommand();
         var where = new List<string> { "c.active=1" };
         void Filter(string sql, string key, object value) { where.Add(sql); count.Parameters.AddWithValue(key, value); }
@@ -88,6 +89,8 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
         if (query.Set.Length > 0) Filter("c.set_code=$set", "$set", query.Set.ToLowerInvariant());
         if (query.Rarity.Length > 0) Filter("c.rarity=$rarity", "$rarity", query.Rarity);
         if (query.OracleId.Length > 0) Filter("c.oracle_id=$oracle", "$oracle", query.OracleId);
+        if(query.MinMana is {} minimum)Filter("c.mana_value >= $minimum","$minimum",minimum);
+        if(query.MaxMana is {} maximum)Filter("c.mana_value <= $maximum","$maximum",maximum);
         if (query.Format.Length > 0)
         {
             if (!Regex.IsMatch(query.Format, "^[a-z_]{1,30}$")) throw new ArgumentException("Invalid format.");
@@ -103,7 +106,9 @@ public sealed partial class LocalStore : ICardCatalog, IInventoryProvider, IDeck
         var total = Convert.ToInt32(count.ExecuteScalar());
         using var page = db.CreateCommand();
         foreach (SqliteParameter parameter in count.Parameters) page.Parameters.AddWithValue(parameter.ParameterName, parameter.Value);
-        var order = query.Sort switch { "mana" => "c.mana_value,c.name,c.id", "set" => "c.set_code,c.name,c.id", _ => "c.name,c.id" };
+        var direction=query.Descending?" DESC":" ASC";
+        var primary=query.Sort switch {"mana"=>"c.mana_value","set"=>"c.set_code","rarity"=>"CASE c.rarity WHEN 'common' THEN 0 WHEN 'uncommon' THEN 1 WHEN 'rare' THEN 2 WHEN 'mythic' THEN 3 ELSE 4 END","quantity"=>OwnedSql,_=>"c.name COLLATE NOCASE"};
+        var order=primary+direction+",c.name COLLATE NOCASE,c.id";
         page.CommandText = query.UniqueNames
             ? $"WITH matched AS (SELECT c.*,{OwnedSql} AS owned_count FROM cards c WHERE {predicate}), ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY name COLLATE NOCASE ORDER BY id) AS rank FROM matched) SELECT c.data,c.owned_count FROM ranked c WHERE c.rank=1 ORDER BY {order} LIMIT $limit OFFSET $offset"
             : $"SELECT c.data,{OwnedSql} FROM cards c WHERE {predicate} ORDER BY {order} LIMIT $limit OFFSET $offset";

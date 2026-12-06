@@ -3,6 +3,7 @@ import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {EngineLibrary,EngineCatalogCard} from './engine-library';
 import {DecisionGroups} from './decision-groups';
 import {LibraryDeck} from './models';
+import {libraryFilters,loadLibraryFilters} from './library-preferences';
 
 const deck=(id='deck',revision=1):LibraryDeck=>({id,name:id,format:'Pauper',description:'',favorite:false,entries:[],revision,updatedAt:'2026-12-04T00:00:00Z'});
 const card:EngineCatalogCard={id:'xmage:vis:239',name:'Fireblast',manaCost:'{4}{R}{R}',manaValue:6,colors:['R'],typeLine:'Instant',oracleText:'You may sacrifice two Mountains rather than pay this spell’s mana cost.',setCode:'vis',collectorNumber:'239',rarity:'COMMON',source:'xmage',owned:0,faces:[]};
@@ -10,6 +11,17 @@ const ok=(data:unknown)=>({ok:true,json:async()=>data});
 describe('engine library player workflows',()=>{
  beforeEach(()=>localStorage.clear());
  afterEach(()=>{TestBed.resetTestingModule();vi.unstubAllGlobals();});
+ it('bounds persisted browsing preferences without changing decks or artwork preferences',()=>{
+  localStorage.setItem('mtgo-library-browse-v1',JSON.stringify({query:'Fireblast',sort:'mana',descending:true,view:'list',minMana:'3',pageSize:144}));localStorage.setItem('mtgo-library-draft:deck','preserved');
+  expect(loadLibraryFilters()).toMatchObject({query:'Fireblast',sort:'mana',descending:true,view:'list',pageSize:144});expect(libraryFilters({sort:'DROP',minMana:'NaN',pageSize:10000})).toMatchObject({sort:'name',minMana:'',pageSize:36});expect(localStorage.getItem('mtgo-library-draft:deck')).toBe('preserved');
+ });
+ it('debounces live search and sends bounded sorting, printing and mana filters',async()=>{
+  const f=await setup(url=>ok(url==='/api/decks'?{decks:[],activeId:null}:{items:[card],total:1}));f.detectChanges();await f.whenStable();vi.mocked(fetch).mockClear();vi.useFakeTimers();try{const c=f.componentInstance;c.query.set('Fireblast');c.sort.set('mana');c.descending.set(true);c.minMana.set('2');c.maxMana.set('6');c.pageSize.set(144);c.allPrintings.set(true);c.scheduleSearch();c.scheduleSearch();expect(fetch).not.toHaveBeenCalled();await vi.advanceTimersByTimeAsync(200);expect(fetch).toHaveBeenCalledTimes(1);expect(JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body))).toMatchObject({sort:'mana',descending:true,minMana:2,maxMana:6,limit:144,uniqueNames:false});f.destroy();}finally{vi.useRealTimers();}
+ });
+ it('accepts an offered exact-printing drop and ignores foreign or retired drag data',async()=>{
+  const f=await setup(()=>ok({})),c=f.componentInstance;c.draft.set(deck());c.cards.set([card]);const event=(id:string)=>({preventDefault:()=>{},dataTransfer:{getData:()=>id}} as unknown as DragEvent);
+  c.drop(event('unoffered'),'main');expect(c.draft()?.entries).toEqual([]);c.drop(event(card.id),'sideboard');expect(c.draft()?.entries).toEqual([{cardId:card.id,quantity:1,sideboard:true}]);c.cards.set([]);c.drop(event(card.id),'main');expect(c.draft()?.entries).toHaveLength(1);
+ });
  async function setup(handler:(url:string,body:any)=>unknown|Promise<unknown>){
   vi.stubGlobal('fetch',vi.fn(async(url:string,init?:RequestInit)=>handler(url,init?.body?JSON.parse(String(init.body)):undefined)));
   await TestBed.configureTestingModule({imports:[EngineLibrary]}).compileComponents();

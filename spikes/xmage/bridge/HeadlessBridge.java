@@ -53,6 +53,8 @@ public final class HeadlessBridge {
     private static final String SCENARIO=Optional.ofNullable(System.getenv("MTGONEXT_BRIDGE_SCENARIO")).orElse("default");
     private static final boolean PLAYABLE=SCENARIO.equals("play");
     private static final MatchLane MATCH=new MatchLane();
+    private static final UserRequests REQUESTS=new UserRequests();
+    private static final Map<String,String> REQUEST_RECEIPTS=new LinkedHashMap<>(),REQUEST_PAYLOADS=new LinkedHashMap<>();
     private static final LimitedLane LIMITED=new LimitedLane();
     private static final DraftLane DRAFT=new DraftLane();
     private static final Map<String,String> DRAFT_RECEIPTS=new LinkedHashMap<>(),DRAFT_PAYLOADS=new LinkedHashMap<>();
@@ -113,6 +115,7 @@ public final class HeadlessBridge {
             if(!session.connectStart(connection) || !session.isConnected() || !session.isServerReady())
                 throw new IllegalStateException("Could not establish local XMage session: " + name);
             RemotingPolicy.singleAttempt(session);
+            if(!harness&&(!session.isConnected()||!session.updatePreferencesForServer(ManualPreferences.create(false))))throw new IllegalStateException("Cannot establish manual native player preferences");
             mage.mtgonext.NativeCallbackTrace.bridge("bridge.native_session_bound",session.getSessionId(),PROTOCOL.sessionId,null);
             HEARTBEATS.scheduleWithFixedDelay(()->{if(live())session.ping();synchronized(HeadlessBridge.class){saveRecovery(false);}},5,10,TimeUnit.SECONDS);
             log("CONNECTED " + name + " version=" + getVersion());
@@ -163,7 +166,7 @@ public final class HeadlessBridge {
                     if(harness){RESPONSES.execute(()->session.submitDeck(side.getCurrentTableId(),matchDeck.copy()));return;}
                     if(side.getFlag()){ALLOWED.clear();PROTOCOL.invalidate("unsupported");MATCH.error="Limited construction is outside the constructed alpha";publish();return;}
                     MATCH.sideboard(side.getDeck());ALLOWED.clear();LABELS.clear();inFlight=false;
-                    PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"sideboard",false);
+                    PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"sideboard",false);PROTOCOL.nativeMethod=method;
                     allow("sideboard","Confirm sideboard",new Reply("deck",MATCH.tableId,gameId));prompt="Sideboard before the next game";publish();return;
                 }
                 if(method.equals("START_GAME")) {
@@ -196,6 +199,10 @@ public final class HeadlessBridge {
                         if(!harness)session.getGameChatId(joining).ifPresent(id->{chatId=id;session.joinChat(id);});
                     });
                     log("START_GAME " + name + " " + gameId);return;
+                }
+                if(method.equals("USER_REQUEST_DIALOG")){
+                    if(!harness&&data instanceof UserRequestMessage request&&Objects.equals(gameId,callback.getObjectId())){REQUESTS.receive(request,gameId,callback.getMessageId());publish();}
+                    return; // Consent is a separate native lane; never retire a game query.
                 }
                 GameView candidate=data instanceof GameView v?v:data instanceof GameClientMessage m?m.getGameView():data instanceof AbilityPickerView p?p.getGameView():null;
                 if(candidate!=null && gameId!=null && !gameId.equals(callback.getObjectId())){if(!harness)trace("native.callback_filtered","foreign_game",callback.getMessageId(),0);return;}
@@ -303,7 +310,7 @@ public final class HeadlessBridge {
                         if(!Objects.equals(gameId,callback.getObjectId()))throw new IllegalStateException("Decision for another game");
                         if(method.equals("GAME_CHOOSE_PILE")&&data instanceof GameClientMessage piles){
                             ALLOWED.clear();LABELS.clear();inFlight=false;prompt="Choose a pile: "+plain(piles.getMessage());
-                            PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"pile",false);
+                            PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"pile",false);PROTOCOL.nativeMethod=method;
                             if(piles.getCardsView1()==null||piles.getCardsView2()==null)throw new IllegalArgumentException("Missing native piles");
                             PROTOCOL.groups=List.of(map("id","pile:1","label","Pile 1","cards",choiceCards(piles.getCardsView1())),map("id","pile:2","label","Pile 2","cards",choiceCards(piles.getCardsView2())));
                             allow("pile:1","Choose pile 1",new Reply("boolean",true,gameId));allow("pile:2","Choose pile 2",new Reply("boolean",false,gameId));
@@ -316,25 +323,29 @@ public final class HeadlessBridge {
                             prompt=method+": "+Objects.toString(text,"Choose amounts").replaceAll("<[^>]*>","");
                             boolean choice=method.equals("GAME_CHOOSE_CHOICE");
                             if(choice)prompt=method+": "+m.getChoice().getMessage().replaceAll("<[^>]*>","");
-                            PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),choice?"choice":"amount",choice?!m.getChoice().isRequired():m.getOptions()!=null&&Boolean.TRUE.equals(m.getOptions().get("canCancel")));
+                            PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),choice?"choice":"amount",choice?!m.getChoice().isRequired():m.getOptions()!=null&&Boolean.TRUE.equals(m.getOptions().get("canCancel")));PROTOCOL.nativeMethod=method;
                             if(choice){
-                                var c=m.getChoice();int index=0;
-                                if(c.isKeyChoice())for(var item:c.getKeyChoices().entrySet())allow("choice:"+(index++),item.getValue().replaceAll("<[^>]*>",""),new Reply("string",item.getKey(),gameId));
-                                else for(String item:c.getChoices())allow("choice:"+(index++),item.replaceAll("<[^>]*>",""),new Reply("string",item,gameId));
+                                var c=m.getChoice();int index=0;var choices=new ArrayList<ChoiceWindow.Item>();
+                                if(c.isKeyChoice())for(var item:c.getKeyChoices().entrySet())choices.add(new ChoiceWindow.Item("choice:"+(index++),plain(item.getValue()),item.getKey()));
+                                else for(String item:c.getChoices())choices.add(new ChoiceWindow.Item("choice:"+(index++),plain(item),item));
+                                if(choices.size()>ChoiceWindow.SIZE){PROTOCOL.choiceWindow=new ChoiceWindow(choices);showChoicePage("",0);}
+                                else for(var item:choices)allow(item.id(),item.label(),new Reply("string",item.value(),gameId));
+                                PROTOCOL.detail=UserRequests.plain(c.getSubMessage(),2000);
                                 if(!c.isRequired())allow("cancel","Cancel selection",new Reply("string","",gameId));
+                                // Native remember/auto-answer preferences are not enabled for later human choices.
                             }else{
                                 boolean scalar=method.equals("GAME_GET_AMOUNT");
                                 PROTOCOL.amount=new AmountAnswer(scalar?List.of(new mage.util.MultiAmountMessage(prompt,m.getMin(),m.getMax())):m.getMessages(),m.getMin(),m.getMax(),scalar);
                                 allow("amount","Confirm amounts",new Reply(scalar?"integer":"string",null,gameId));
                                 if(PROTOCOL.optional)allow("boolean:false","Cancel selection",new Reply("boolean",false,gameId));
                             }
-                            publish();return;
+                            PROTOCOL.nativeMethod=method;publish();return;
                         }
                         if(data instanceof AbilityPickerView picker){
                             prompt=method+": "+picker.getMessage().replaceAll("<[^>]*>","");
                             ALLOWED.clear();LABELS.clear();inFlight=false;
                             picker.getChoices().forEach((id,label)->allow("uuid:"+id,label.replaceAll("<[^>]*>",""),new Reply("uuid",id,gameId)));
-                            PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"ability",false);
+                            PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"ability",false);PROTOCOL.nativeMethod=method;
                             log("PROMPT "+prompt+" allowed="+ALLOWED.size());publish();return;
                         }
                         GameClientMessage message=(GameClientMessage)data;
@@ -343,7 +354,7 @@ public final class HeadlessBridge {
                         if(method.equals("GAME_SELECT") && ((message.getOptions()!=null&&message.getOptions().containsKey(Constants.Option.POSSIBLE_ATTACKERS))||message.getMessage().equals("Select attackers")))category="attackers";
                         if(method.equals("GAME_SELECT") && ((message.getOptions()!=null&&message.getOptions().containsKey(Constants.Option.POSSIBLE_BLOCKERS))||message.getMessage().equals("Select blockers")))category="blockers";
                         if(method.equals("GAME_TARGET") && message.getMessage().startsWith("Pick triggered ability"))category="triggerOrder";
-                        PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),category,method.equals("GAME_TARGET")&&!message.isFlag());
+                        PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),category,method.equals("GAME_TARGET")&&!message.isFlag());PROTOCOL.nativeMethod=method;
                         Object selected=message.getOptions()==null?null:message.getOptions().get("chosenTargets");
                         if(selected instanceof Collection<?> ids)PROTOCOL.selected=ids.stream().filter(UUID.class::isInstance).map(Object::toString).toList();
                         if(method.equals("GAME_ASK")) {
@@ -398,7 +409,7 @@ public final class HeadlessBridge {
                     }
                     else if(unsupported){
                         prompt="Unsupported engine decision: "+method;ALLOWED.clear();
-                        if(gameId!=null&&playerId!=null)PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"unsupported",false);
+                        if(gameId!=null&&playerId!=null){PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),"unsupported",false);PROTOCOL.nativeMethod=method;}
                         else if(PLAYABLE){MATCH.error=prompt;MATCH.state("unknown");}
                         PROTOCOL.invalidate("unsupported");LABELS.clear();inFlight=false;log(prompt);
                     }
@@ -416,6 +427,41 @@ public final class HeadlessBridge {
 
     private static final Map<String,String> LABELS=new HashMap<>();
     private static void allow(String id,String label,Reply reply){ALLOWED.put(id,reply);LABELS.put(id,label);}
+    private static void showChoicePage(String query,int offset){
+        ALLOWED.keySet().removeIf(k->k.matches("choice:[0-9]+"));LABELS.keySet().removeIf(k->k.matches("choice:[0-9]+"));
+        for(var item:PROTOCOL.choiceWindow.page(query,offset))allow(item.id(),item.label(),new Reply("string",item.value(),viewer.gameId));
+    }
+    private static synchronized String browseChoices(JsonObject input){
+        if(!input.keySet().equals(Set.of("protocolVersion","sessionId","gameId","playerId","decisionId","expectedSequence","query","offset")))throw new IllegalArgumentException("Invalid browse fields");
+        if(!interactionOwner(input)||!PROTOCOL.status.equals("open")||PROTOCOL.choiceWindow==null||!PROTOCOL.category.equals("choice")||!Objects.equals(PROTOCOL.decisionId,input.get("decisionId").getAsString()))return interactionResult(false,"Choice decision changed; review the current native choices");
+        showChoicePage(input.get("query").getAsString(),input.get("offset").getAsBigDecimal().intValueExact());publish();return interactionResult(true,null);
+    }
+    private static boolean gameInteractive(){return viewer!=null&&viewer.live()&&viewer.gameId!=null&&(!PLAYABLE||MATCH.status.equals("playing"));}
+    private static boolean interactionOwner(JsonObject input){return gameInteractive()&&input.get("protocolVersion").getAsBigDecimal().intValueExact()==1&&PROTOCOL.sessionId.equals(input.get("sessionId").getAsString())&&viewer.gameId.toString().equals(input.get("gameId").getAsString())&&viewer.playerId.toString().equals(input.get("playerId").getAsString())&&input.get("expectedSequence").getAsBigDecimal().longValueExact()==SEQUENCE.get();}
+    private static String interactionResult(boolean accepted,String error){return JSON.toJson(map("accepted",accepted,"error",error,"snapshot",currentJson==null?null:JsonParser.parseString(currentJson)));}
+    private static synchronized String answerRequest(JsonObject input){
+        if(!input.keySet().equals(Set.of("id","protocolVersion","sessionId","gameId","playerId","requestId","expectedSequence","choiceId")))throw new IllegalArgumentException("Invalid request fields");
+        String id=input.get("id").getAsString();if(UUID.fromString(id).equals(new UUID(0,0)))throw new IllegalArgumentException("Request command identity required");
+        String payload=String.join("|",input.get("protocolVersion").toString(),input.get("sessionId").getAsString(),input.get("gameId").getAsString(),input.get("playerId").getAsString(),input.get("requestId").getAsString(),input.get("expectedSequence").toString(),input.get("choiceId").getAsString());
+        if(REQUEST_RECEIPTS.containsKey(id))return Objects.equals(REQUEST_PAYLOADS.get(id),payload)?REQUEST_RECEIPTS.get(id):interactionResult(false,"Response ID reused with a different payload");
+        if(!interactionOwner(input))return interactionResult(false,"Stale or foreign native request context");
+        var entry=REQUESTS.find(input.get("requestId").getAsString(),viewer.gameId);if(!entry.status.equals("open"))return interactionResult(false,"Native request already answered or unavailable");
+        var button=entry.buttons.stream().filter(b->b.id().equals(input.get("choiceId").getAsString())).findFirst().orElseThrow(()->new IllegalArgumentException("Unoffered request response"));
+        entry.status="queued";publish();String receipt=interactionResult(true,null);REQUEST_RECEIPTS.put(id,receipt);REQUEST_PAYLOADS.put(id,payload);if(REQUEST_RECEIPTS.size()>256){String oldest=REQUEST_RECEIPTS.keySet().iterator().next();REQUEST_RECEIPTS.remove(oldest);REQUEST_PAYLOADS.remove(oldest);}
+        Peer owner=viewer;RESPONSES.execute(()->{boolean sent=false;try{sent=button.action()==null||owner.session.sendPlayerAction(button.action(),entry.game,entry.user);}catch(RuntimeException failure){log("Native consent response outcome unknown");}finally{synchronized(HeadlessBridge.class){entry.status=sent?(button.action()==null?"dismissed":"sent"):"unknown";publish();}}});return receipt;
+    }
+    private static synchronized String revokeHandPermissions(JsonObject input){
+        if(!input.keySet().equals(Set.of("id","protocolVersion","sessionId","gameId","playerId","expectedSequence","allowRequests")))throw new IllegalArgumentException("Invalid privacy fields");
+        String id=input.get("id").getAsString();if(UUID.fromString(id).equals(new UUID(0,0)))throw new IllegalArgumentException("Privacy command identity required");
+        String payload="revokeHands|"+input.toString();
+        if(REQUEST_RECEIPTS.containsKey(id))return Objects.equals(REQUEST_PAYLOADS.get(id),payload)?REQUEST_RECEIPTS.get(id):interactionResult(false,"Command identity reused");
+        if(!interactionOwner(input))return interactionResult(false,"Stale or foreign privacy context");
+        if(!input.get("allowRequests").isJsonNull()&&(!input.get("allowRequests").isJsonPrimitive()||!input.get("allowRequests").getAsJsonPrimitive().isBoolean()))throw new IllegalArgumentException("Privacy preference must be boolean or null");
+        Peer owner=viewer;UUID game=owner.gameId;Boolean allowRequests=input.get("allowRequests").isJsonNull()?null:input.get("allowRequests").getAsBoolean();
+        String receipt=interactionResult(true,null);REQUEST_RECEIPTS.put(id,receipt);REQUEST_PAYLOADS.put(id,payload);
+        if(REQUEST_RECEIPTS.size()>256){String oldest=REQUEST_RECEIPTS.keySet().iterator().next();REQUEST_RECEIPTS.remove(oldest);REQUEST_PAYLOADS.remove(oldest);}
+        RESPONSES.execute(()->{boolean sent=false;try{sent=allowRequests==null?owner.session.sendPlayerAction(PlayerAction.REVOKE_PERMISSIONS_TO_SEE_HAND_CARDS,game,null):owner.live()&&owner.session.updatePreferencesForServer(ManualPreferences.create(allowRequests));}catch(RuntimeException failure){log("Native hand privacy outcome unknown");}finally{synchronized(HeadlessBridge.class){if(viewer==owner)nativeNotice=sent?(allowRequests==null?"Hand-visibility revocation sent to XMage.":allowRequests?"Allow-hand-requests preference sent to XMage. Each request still needs your approval.":"Block-hand-requests preference sent to XMage.")+" No engine confirmation is available.":"Hand privacy outcome uncertain. No automatic replay.";publish();}}});return receipt;
+    }
     private static String labelFor(UUID id,GameView view){
         if(view!=null){
             for(PlayerView p:view.getPlayers())if(p.getPlayerId().equals(id))return "Select " + p.getName();
@@ -711,7 +757,7 @@ public final class HeadlessBridge {
     }
     private static List<String> visibleLog(){var lines=new ArrayList<String>();if(PLAYABLE&&logOmitted>0)lines.add("Adapter: "+logOmitted+" earlier log entries omitted (bounded history).");lines.addAll(LOG);return lines;}
     private static Map<String,Object> engineContext(long revision,List<Object> choices,List<String> objects){
-        var context=PROTOCOL.context(revision,choices,objects);context.put("notice",nativeNotice);if(PLAYABLE)context.put("match",matchProjection());return context;
+        var context=PROTOCOL.context(revision,choices,objects);context.put("notice",nativeNotice);context.put("requests",REQUESTS.projection(viewer.gameId,revision,gameInteractive()));if(PLAYABLE)context.put("match",matchProjection());return context;
     }
     private static synchronized String matchControl(JsonObject input){
         Set<String> fields=Set.of("id","protocolVersion","sessionId","expectedRevision","operation","deckId","deckRevision","opponent","tableId","gameId","playerId","deck");
@@ -958,6 +1004,9 @@ public final class HeadlessBridge {
             try{byte[] body=e.getRequestBody().readNBytes(131073);if(body.length>131072){json(e,413,"{}");return;}json(e,200,matchControl(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}
             catch(Exception error){json(e,400,JSON.toJson(map("accepted",false,"error","Invalid match request")));}
         });
+        context("/choices",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,browseChoices(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native choice query\"}");}});
+        context("/requests",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,answerRequest(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native request response\"}");}});
+        context("/privacy",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,revokeHandPermissions(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native privacy command\"}");}});
         context("/commands",e->{
             if(state()==null){json(e,503,"{\"error\":\"Game not ready\"}");return;}
             // No CORS and only JSON mutation. This spike is a local development service, not an account API.

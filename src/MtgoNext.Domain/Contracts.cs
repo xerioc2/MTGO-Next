@@ -22,10 +22,16 @@ public record DecisionCardGroup(string Id,string Label,ImmutableArray<Card> Card
 public record GameCommand(Guid Id, string GameId, long ExpectedSequence, string ActionId, ImmutableArray<string> Choices,
  EngineCommandContext? Engine = null,bool HoldPriority=false);
 public record EngineCommandContext(int ProtocolVersion, string SessionId, string PlayerId, string DecisionId);
-public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null,string? Notice=null);
+public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null,string? Notice=null,ImmutableArray<EngineRequest>? Requests=null);
 public record GameDecision(string Id, string Category, string Status, long Revision, int MinSelections, int MaxSelections,
  bool Optional, ImmutableArray<Choice> Choices, ImmutableArray<string> SelectableObjects,
- ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null,ImmutableArray<DecisionCardGroup>? Groups=null);
+ ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null,ImmutableArray<DecisionCardGroup>? Groups=null,
+ string? NativeMethod=null,string? Detail=null,DecisionChoicePage? ChoicePage=null);
+public record DecisionChoicePage(int Total,int Offset,int PageSize,string Query);
+public record DecisionBrowse(int ProtocolVersion,string SessionId,string GameId,string PlayerId,string DecisionId,long ExpectedSequence,string Query,int Offset);
+public record EngineRequest(string Id,long Revision,string Kind,string Title,string Message,string Status,ImmutableArray<Choice> Choices);
+public record EngineRequestReply(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,string RequestId,long ExpectedSequence,string ChoiceId);
+public record HandPrivacyCommand(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,long ExpectedSequence,bool? AllowRequests=null);
 public record EngineSubmission(string CommandId, string DecisionId, string Status, string EngineAcceptance, long? ObservedRevision);
 public record CommandResult(bool Accepted, string? Error, GameSnapshot Snapshot);
 public record CollectionCard(string Id, string Name, string Type, string Color, int Quantity);

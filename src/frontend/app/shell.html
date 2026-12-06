@@ -376,12 +376,12 @@
               <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [pinned]="pinnedId()===card.id" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
             }</div>}
             @if(s.engine?.decision;as decision){
-              <p [class.compact-native-status]="decision.status==='open'">{{decision.category}} · {{decision.status}}</p>
+              @if(s.engine?.decision?.detail){<p class="native-decision-detail">{{s.engine?.decision?.detail}}</p>}<p [class.compact-native-status]="decision.status==='open'">{{decision.category}} · {{decision.status}}</p>
               @if(decision.category==='priority'&&decision.status==='open'){<label class="hold-priority"><input type="checkbox" aria-label="Hold priority after this play" [ngModel]="holdPriority()" (ngModelChange)="holdPriority.set($event)" [disabled]="busy()||!connected()" />Hold priority after this play</label>}
               @if(decision.status!=='open'){<p>Waiting for the engine or opponent. No automatic replay.</p>}
               @if(decision.category==='target'){
                 <p class="target-progress">{{decision.optional?'You may finish this selection.':'A selection is required by this prompt.'}} {{decision.selectedObjects?.length??0}} selected in this target group.</p>
-                @for(id of decision.selectedObjects??[];track id){<span class="selected-chip">{{objectName(id)}} @if(canRemoveSelection(id)){<button [disabled]="busy()||!connected()" [attr.aria-label]="'Remove target '+objectName(id)" (click)="removeSelection(id)">Remove</button>}</span>}
+                @for(id of decision.selectedObjects??[];track id){<span class="selected-chip">{{objectName(id)}} @if(canRemoveSelection(id)){<button [disabled]="busy()||!connected()" [attr.data-action-id]="'remove:'+id" [attr.aria-label]="'Remove target '+objectName(id)" (click)="removeSelection(id)">Remove</button>}</span>}
               }
               @for(input of decision.amounts??[];track $index){
                 <label>{{input.label}} ({{input.min}}–{{input.max}})
@@ -401,15 +401,9 @@
             @for(action of s.actions;track action.id){@if(action.id==='boolean:false'){
               <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{action.label}}</button>
             }}
-            <div class="engine-action-list">
-              @for(action of s.actions;track action.id){@if(action.id!=='boolean:false'&&!groupedAction(action.id)){
-                @if(action.choices.length){<label>{{action.kind}}<select [ngModel]="choices()[action.id]??''" (ngModelChange)="choose(action.id,$event)">
-                  <option value="">Select a choice</option>@for(choice of action.choices;track choice.id){<option [value]="choice.id">{{choice.label}}</option>}
-                </select></label>}
-                <button class="primary" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()||(action.id==='sideboard'?!sideboardReady():action.id==='amount'?!amountReady():action.minChoices>0&&!choices()[action.id])" (click)="dispatch(action)">{{action.label}}</button>
-              }}@empty{<p>{{engine()==='xmage'?'Waiting for a server decision.':'Replay complete.'}}</p>}
-            </div>
+            <mtgo-decision-options [state]="s" [actions]="s.actions" [excluded]="groupedActionIds()" [disabled]="busy()||!connected()" [values]="choices()" [amountReady]="amountReady()" [sideboardReady]="sideboardReady()" (dispatch)="dispatch($event)" (choose)="choose($event.id,$event.value)" (browse)="browseNative($event)" />
           </section>
+          <mtgo-native-requests [requests]="s.engine?.requests??[]" [busyId]="requestBusy()" [uncertain]="uncertainRequests()" [connected]="connected()" [privacyAvailable]="engine()==='xmage'&&match()?.status==='playing'" [privacyBusy]="privacyBusy()" (revoke)="revokeHandPermissions()" (allowRequests)="revokeHandPermissions($event)" (reply)="replyNativeRequest($event)" />
           @if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="!!pinnedId()" [ownerName]="playerName(card.controller)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}
           <section class="stack-panel">
             <details open><summary>Stack · {{s.stack.length}}</summary>

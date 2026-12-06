@@ -6,10 +6,11 @@ New-Item -ItemType Directory -Force $classes | Out-Null
 $libs=Join-Path $SpikeRoot 'server/lib/*'
 $sources=(Get-ChildItem -LiteralPath (Join-Path $workspace 'spikes/xmage/bridge') -Filter '*.java').FullName
 $sources+=Join-Path $workspace 'spikes/xmage/native/NativeCallbackTrace.java'
+$sources+=Join-Path $workspace 'spikes/xmage/native/ConsentProbe.java'
 & javac -encoding UTF-8 -classpath $libs -d $classes $sources
 if($LASTEXITCODE -ne 0){throw 'Bridge check compilation failed.'}
 & (Join-Path $PSScriptRoot 'Prepare-XMageLimited.ps1') -Classes $classes -SpikeRoot $SpikeRoot
-$checks=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks')
+$checks=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks')
 if($WithServer){$checks+=@('RemotingChecks','RestoreChecks','CrashRestoreChecks')}
 foreach($check in $checks){
     & java '--add-opens=java.base/java.io=ALL-UNNAMED' '-Djava.awt.headless=true' '-Djdk.serialFilter=maxdepth=128;maxrefs=200000;maxarray=200000;maxbytes=16777216' '-Dorg.apache.commons.collections.enableUnsafeSerialization=false' -cp ($classes+';'+$libs) $check

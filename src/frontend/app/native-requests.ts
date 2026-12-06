@@ -1,0 +1,14 @@
+import {ChangeDetectionStrategy,Component,input,output} from '@angular/core';import {EngineRequest} from './models';
+@Component({selector:'mtgo-native-requests',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,template:`
+ @if(privacyAvailable()){<details><summary>Hand visibility</summary><p>Requests are blocked at connection. Allowing requests never grants access by itself; approve each native request separately.</p><button [disabled]="privacyBusy()||!connected()" (click)="allowRequests.emit(true)">Allow hand requests</button><button [disabled]="privacyBusy()||!connected()" (click)="allowRequests.emit(false)">Block hand requests</button><button aria-label="Revoke hand visibility permissions" [disabled]="privacyBusy()||!connected()" (click)="revoke.emit()">Revoke hand permissions</button></details>}
+ @for(request of requests();track request.id){<section class="native-request" [attr.data-request-id]="request.id" [attr.aria-label]="'Native request '+request.title"><h3>{{request.title}}</h3><p>{{request.message}}</p>
+ @if(uncertain().includes(request.id)){<small>Response outcome uncertain. Synchronize; this response will not be replayed.</small>}
+ @else if(request.status==='open'){@for(choice of request.choices;track choice.id){<button [attr.data-request-choice]="choice.id" [disabled]="!connected()||busyId()===request.id" (click)="reply.emit({request,choiceId:choice.id})">{{choice.label}}</button>}}
+ @else{<small>{{status(request.status)}}</small>}</section>}
+ `,styles:`:host{display:block;flex:none;max-height:24dvh;overflow:auto}.native-request{padding:9px;background:#23362e;border:1px solid #a8be7277;border-radius:6px;margin-bottom:5px}h3{font-size:12px;margin:0 0 6px}p{white-space:pre-wrap;font-size:11px;line-height:1.5}button{font:inherit;font-size:11px;background:#cadaaa;border:1px solid #9cb67a;color:#142519;border-radius:4px;margin:3px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5}small{font-size:10px;color:#cad4bb}`})
+export class NativeRequests {
+ readonly requests=input<EngineRequest[]>([]);readonly busyId=input<string|null>(null);readonly uncertain=input<string[]>([]);readonly connected=input(false);readonly reply=output<{request:EngineRequest;choiceId:string}>();
+ readonly privacyAvailable=input(false);readonly privacyBusy=input(false);readonly revoke=output<void>();
+ readonly allowRequests=output<boolean>();
+ status(value:string){return ({queued:'Response queued; no automatic replay.',sent:'Response sent. Engine outcome is unconfirmed.',dismissed:'Request dismissed. The current game choice is unchanged.',unsupported:'This native request is not supported. No response was sent.',unknown:'Response outcome uncertain. Synchronize; do not repeat automatically.',disconnected:'This request is no longer active.'} as Record<string,string>)[value]??value;}
+}

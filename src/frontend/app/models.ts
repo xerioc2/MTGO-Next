@@ -52,14 +52,16 @@ export interface Snapshot {
   log: string[];
 }
 export interface EngineContext {
+  requests?:EngineRequest[];
   notice?: string | null;
   match?: MatchInfo | null;
   protocolVersion: number;
   sessionId: string;
   playerId: string;
-  decision: { id: string; category: string; status: string; revision: number; minSelections: number; maxSelections: number; optional: boolean; choices: {id:string;label:string}[]; selectableObjects: string[]; selectedObjects?: string[]; candidates?:Card[]; groups?:{id:string;label:string;cards:Card[]}[]; amounts?: {label:string;min:number;max:number}[]; totalMin?:number; totalMax?:number } | null;
+  decision: { id: string; category: string; status: string; revision: number; minSelections: number; maxSelections: number; optional: boolean; choices: {id:string;label:string}[]; selectableObjects: string[]; selectedObjects?: string[]; candidates?:Card[]; groups?:{id:string;label:string;cards:Card[]}[]; amounts?: {label:string;min:number;max:number}[]; totalMin?:number; totalMax?:number;nativeMethod?:string;detail?:string;choicePage?:{total:number;offset:number;pageSize:number;query:string} } | null;
   submission: { commandId: string; decisionId: string; status: string; engineAcceptance: string; observedRevision?: number | null } | null;
 }
+export interface EngineRequest {id:string;revision:number;kind:string;title:string;message:string;status:string;choices:{id:string;label:string}[];}
 export interface MatchInfo {
  enabled:boolean;sessionId:string;revision:number;status:string;formats:string[];opponents:string[];tableId:string|null;
  gameNumber:number;gameIds:string[];result:string|null;lastGameResult:string|null;deckId:string|null;deckRevision:number;error:string|null;

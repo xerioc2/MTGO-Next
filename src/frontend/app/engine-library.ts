@@ -1,14 +1,17 @@
-import {Component,OnInit,input,output,signal,computed} from '@angular/core';
+import {Component,OnInit,OnDestroy,HostListener,input,output,signal,computed} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {CardArtwork} from './card-artwork';
 import {LibraryDeck} from './models';
+import {LibraryFilters,libraryDefaults,loadLibraryFilters} from './library-preferences';
 
-export interface EngineCatalogCard {id:string;name:string;manaCost:string;manaValue:number;colors:string[];colorIdentity?:string[];typeLine:string;oracleText:string;setCode:string;collectorNumber:string;rarity:string;source:string;owned:number;faces:{name:string;typeLine:string;oracleText:string}[];}
+export interface EngineCatalogCard {id:string;name:string;manaCost:string;manaValue:number;colors:string[];colorIdentity?:string[];typeLine:string;oracleText:string;setCode:string;collectorNumber:string;rarity:string;source:string;owned:number;legalities?:Record<string,string>;faces:{name:string;typeLine:string;oracleText:string}[];}
 interface Row {cardId:string;name:string;manaCost?:string;typeLine?:string;oracleText?:string;setCode?:string;collectorNumber?:string;colorIdentity?:string[];quantity:number;sideboard:boolean;}
 @Component({selector:'mtgo-engine-library',standalone:true,imports:[FormsModule,CardArtwork],templateUrl:'./engine-library.html',styleUrl:'./engine-library.css'})
-export class EngineLibrary implements OnInit {
+export class EngineLibrary implements OnInit,OnDestroy {
+ private readonly initial=loadLibraryFilters();
  readonly mode=input('Collection');readonly saved=output<string>();
- readonly cards=signal<EngineCatalogCard[]>([]);readonly total=signal(0);readonly offset=signal(0);readonly query=signal('');readonly color=signal('');readonly type=signal('');readonly set=signal('');readonly rarity=signal('');readonly inventory=signal(false);
+ readonly cards=signal<EngineCatalogCard[]>([]);readonly total=signal(0);readonly offset=signal(0);readonly query=signal(this.initial.query);readonly color=signal(this.initial.color);readonly type=signal(this.initial.type);readonly set=signal(this.initial.set);readonly rarity=signal(this.initial.rarity);readonly inventory=signal(this.initial.inventory);
+ readonly sort=signal(this.initial.sort);readonly descending=signal(this.initial.descending);readonly minMana=signal(this.initial.minMana);readonly maxMana=signal(this.initial.maxMana);readonly view=signal(this.initial.view);readonly pageSize=signal(this.initial.pageSize);readonly editingFromCollection=signal(false);
  readonly library=signal<LibraryDeck[]>([]);readonly selected=signal('');readonly draft=signal<LibraryDeck|null>(null);readonly rows=signal<Row[]>([]);readonly original=signal('');readonly inspected=signal<EngineCatalogCard|null>(null);
  readonly formats=['Standard','Pioneer','Modern','Legacy','Vintage','Pauper','Commander'];readonly regions=['commander','background','companion','main','sideboard'];readonly busy=signal(false);readonly searching=signal(false);readonly error=signal('');readonly note=signal('');readonly importText=signal('');readonly importName=signal('Imported deck');readonly importFormat=signal('Modern');readonly exportText=signal('');readonly deleteConfirmed=signal(false);
  readonly dirty=computed(()=>!!this.draft()&&JSON.stringify(this.draft())!==this.original());
@@ -17,15 +20,27 @@ export class EngineLibrary implements OnInit {
  readonly totals=computed(()=>({main:this.draft()?.entries.filter(e=>this.region(e)==='main').reduce((n,e)=>n+e.quantity,0)??0,side:this.draft()?.entries.filter(e=>this.region(e)==='sideboard').reduce((n,e)=>n+e.quantity,0)??0}));
  readonly leaders=computed(()=>this.draft()?.entries.filter(e=>['commander','background'].includes(this.region(e)))??[]);
  identity(id:string){return this.rows().find(r=>r.cardId===id)?.colorIdentity?.join(' ')||'Colorless / metadata unavailable';}
- readonly allPrintings=signal(false);
+ readonly allPrintings=signal(this.initial.allPrintings);
+ readonly editorVisible=computed(()=>this.mode()==='Deckbuilder'||this.editingFromCollection());
+ private searchTimer?:ReturnType<typeof setTimeout>;private searchAbort?:AbortController;
+ ngOnDestroy(){clearTimeout(this.searchTimer);this.searchAbort?.abort();}
+ private filters():LibraryFilters{return {query:this.query(),color:this.color(),type:this.type(),set:this.set(),rarity:this.rarity(),inventory:this.inventory(),allPrintings:this.allPrintings(),sort:this.sort(),descending:this.descending(),minMana:this.minMana(),maxMana:this.maxMana(),view:this.view(),pageSize:this.pageSize()};}
+ remember(){localStorage.setItem('mtgo-library-browse-v1',JSON.stringify(this.filters()));}
+ scheduleSearch(){clearTimeout(this.searchTimer);this.searchTimer=setTimeout(()=>void this.search(),200);}
+ resetFilters(run=true){const d=libraryDefaults;this.query.set(d.query);this.color.set(d.color);this.type.set(d.type);this.set.set(d.set);this.rarity.set(d.rarity);this.inventory.set(false);this.allPrintings.set(false);this.minMana.set('');this.maxMana.set('');if(run)void this.search();}
+ allVersions(card:EngineCatalogCard){this.resetFilters(false);this.query.set(card.name);this.allPrintings.set(true);void this.search();}
+ legality(card:EngineCatalogCard){const key=(this.draft()?.format??'Modern').toLowerCase(),value=card.legalities?.[key];return value?key+': '+value:'Individual format legality not supplied. XMage validates the complete deck at match creation.';}
+ @HostListener('keydown',['$event']) shortcuts(event:KeyboardEvent){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'&&this.editorVisible()){event.preventDefault();if(this.dirty())void this.save();}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='f'){event.preventDefault();(event.currentTarget as HTMLElement)?.querySelector<HTMLInputElement>('[aria-label="Search engine cards"]')?.focus();}if(event.key==='Escape')this.inspected.set(null);}
+ drag(event:DragEvent,card:EngineCatalogCard){event.dataTransfer?.setData('application/x-mtgonext-printing',card.id);if(event.dataTransfer)event.dataTransfer.effectAllowed='copy';}
+ drop(event:DragEvent,role:string){event.preventDefault();if(!this.regions.includes(role))return;const id=event.dataTransfer?.getData('application/x-mtgonext-printing'),card=this.cards().find(c=>c.id===id);if(card&&!this.busy()&&this.draft())this.add(card,role==='sideboard',role);}
  private searchRevision=0;private selectionRevision=0;
  async ngOnInit(){await Promise.all([this.search(),this.reload()]);}
- private async api<T>(route:string,body?:unknown):Promise<T>{const response=await fetch('/api'+route,body===undefined?undefined:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error??'The local service is unavailable. Reconnect from the application menu.');return data as T;}
- async search(reset=true){const revision=++this.searchRevision;if(reset)this.offset.set(0);this.searching.set(true);this.error.set('');try{
-   const result=await this.api<{items:EngineCatalogCard[];total:number}>('/cards/search',{search:this.query(),color:this.color(),type:this.type(),set:this.set(),rarity:this.rarity(),source:this.inventory()?'':'xmage',ownedOnly:this.inventory(),uniqueNames:!this.allPrintings(),offset:this.offset(),limit:36});
+ private async api<T>(route:string,body?:unknown,signal?:AbortSignal):Promise<T>{const response=await fetch('/api'+route,body===undefined?undefined:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),...(signal?{signal}:{})});const data=await response.json().catch(()=>({}));if(!response.ok)throw Error(data.error??'The local service is unavailable. Reconnect from the application menu.');return data as T;}
+ async search(reset=true){clearTimeout(this.searchTimer);this.searchAbort?.abort();const abort=new AbortController();this.searchAbort=abort;const revision=++this.searchRevision;if(reset)this.offset.set(0);this.remember();this.searching.set(true);this.error.set('');try{
+   const result=await this.api<{items:EngineCatalogCard[];total:number}>('/cards/search',{search:this.query(),color:this.color(),type:this.type(),set:this.set(),rarity:this.rarity(),source:this.inventory()?'':'xmage',ownedOnly:this.inventory(),uniqueNames:!this.allPrintings(),sort:this.sort(),descending:this.descending(),minMana:!this.minMana()||this.minMana()==='null'?null:Number(this.minMana()),maxMana:!this.maxMana()||this.maxMana()==='null'?null:Number(this.maxMana()),offset:this.offset(),limit:this.pageSize()},abort.signal);
    if(revision===this.searchRevision){this.cards.set(result.items);this.total.set(result.total);}
- }catch(e){if(revision===this.searchRevision)this.error.set((e as Error).message);}finally{if(revision===this.searchRevision)this.searching.set(false);}}
- async next(delta:number){this.offset.update(n=>Math.max(0,n+delta*36));await this.search(false);}
+ }catch(e){if(revision===this.searchRevision&&!abort.signal.aborted)this.error.set((e as Error).message);}finally{if(revision===this.searchRevision)this.searching.set(false);}}
+ async next(delta:number){this.offset.update(n=>Math.max(0,n+delta*this.pageSize()));await this.search(false);}
  async reload(id=this.selected()){try{const result=await this.api<{decks:LibraryDeck[];activeId:string|null}>('/decks');this.library.set(result.decks);const selected=result.decks.find(d=>d.id===id)?.id??result.activeId??result.decks[0]?.id;if(selected)await this.select(selected);}catch(e){this.error.set((e as Error).message);}}
  async select(id:string){const revision=++this.selectionRevision;this.error.set('');this.deleteConfirmed.set(false);this.exportText.set('');this.note.set('');try{
    const result=await this.api<{deck:LibraryDeck;cards:Row[]}>('/decks/'+id);if(revision!==this.selectionRevision)return;

@@ -169,6 +169,9 @@ app.MapPost("/api/xmage/match",async(MatchControl control,LocalStore store,XMage
 });
 app.MapGet("/api/xmage/state", (XMageAdapter adapter, CancellationToken ct) => adapter.ReadAsync(ct));
 app.MapPost("/api/xmage/commands", (GameCommand command, XMageAdapter adapter, CancellationToken ct) => adapter.DispatchAsync(command, ct));
+app.MapPost("/api/xmage/choices",(DecisionBrowse query,XMageAdapter adapter,CancellationToken ct)=>adapter.BrowseDecisionAsync(query,ct));
+app.MapPost("/api/xmage/requests",(EngineRequestReply reply,XMageAdapter adapter,CancellationToken ct)=>adapter.ReplyToRequestAsync(reply,ct));
+app.MapPost("/api/xmage/privacy",(HandPrivacyCommand command,XMageAdapter adapter,CancellationToken ct)=>adapter.RevokeHandPermissionsAsync(command,ct));
 app.MapGet("/api/xmage/events", async (HttpContext context, XMageAdapter adapter) =>
 {
     context.Response.ContentType = "text/event-stream";

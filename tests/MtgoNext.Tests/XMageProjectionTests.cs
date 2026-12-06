@@ -10,6 +10,21 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void NativeConsentDoesNotRequireOrReplaceAnOpenGameDecision()
+    {
+        var request=new EngineRequest(Guid.NewGuid().ToString(),1,"handPermission","Native title","Native message","open",[new("button:1","Accept"),new("button:2","Decline")]);
+        var state=State() with{Engine=new(1,"session","me",null,null,Requests:[request])};XMageAdapter.ValidateProjection(state);
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Requests=[request with{Revision=0}]}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Requests=[request with{Status="sent"}]}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Requests=[request with{Choices=[new("arbitrary-action","Unsafe")] }]}}));
+    }
+    [Fact] public void LargeNativeChoiceWindowsAreBoundedAndCannotMasqueradeAsTargets()
+    {
+        var decision=new GameDecision("decision","choice","open",1,1,1,false,[new("choice:80","Named card")],[],NativeMethod:"GAME_CHOOSE_CHOICE",ChoicePage:new(35000,80,40,""));
+        var state=State() with{Actions=[new("choice:80","Named card","xmage",[])],Engine=new(1,"session","me",decision,null)};XMageAdapter.ValidateProjection(state);
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{ChoicePage=new(35000,80,41,"")}}}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{Category="target"}}}));
+    }
     [Fact] public void APlayerWhoLostAGameMaySideboardOnlyInTheOwnedMatchPhase()
     {
         var match=new MatchInfo(true,"session",1,"sideboarding",["Modern"],["computer"],"table",1,["engine-game"],null,"Native game loss",Guid.NewGuid(),1,null,[],[],[],StartCommandId:"start");

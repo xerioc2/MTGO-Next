@@ -1,5 +1,11 @@
 # Progress and validation
 
+## M3.3 in progress — December 6, 2026
+
+Saved work survived the workstation restart. The generalized-decision/collection candidate adds bounded native choice search, separate native consent, explicit manual native preferences, collection sorting/filter persistence/list view, a higher inspection panel and exact-printing deck drag/drop. Current fast checks pass: **110 .NET, 92 frontend, 14 native programs**, plus the production Angular/Java/self-contained backend and Electron build. These counts do not establish milestone completion. The extracted 0.9 candidate is undergoing targeted real-engine desktop validation; the final build, exact gameplay coverage and limitations will be recorded in [M3.3 gameplay validation](M33GameplayValidation.md).
+
+The remote MIT-license commit `5f7e5ab` was fetched and merged locally in `d2e54b7`; refreshed README content is preserved. No push/publication occurred. A fresh read-only preservation baseline contains the existing three saved decks and 58 inventory rows. M3.2 remains the previous completed milestone below. No new endurance run was started.
+
 ## M3.2 battlefield and presentation — December 5, 2026
 
 Built and validated **0.8.0-alpha.1 Windows x64 portable**, 393,232,922 bytes, SHA-256 `d9efdf2c59368e251ff3d204372bc181d06268958e52fac34a87d073c650332b`, at `C:\Users\xerio\mtgo2.0\.local\portable\20261206T050603Z-be7431\MTGO-Next-0.8.0-alpha.1-win-x64-portable.zip`. [Before/after screenshots and full results](M32VisualValidation.md) bind the checks to this exact archive.

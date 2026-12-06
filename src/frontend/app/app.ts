@@ -18,12 +18,13 @@ import {
   Deck,
   Action,
   Card,
-  MatchInfo,LibraryDeck,DeckLibrary,DeckDetails,
+  MatchInfo,LibraryDeck,DeckLibrary,DeckDetails,EngineRequest,
   acceptSnapshot,
   decisionContext,
 } from "./models";
 import {GameCard} from './game-card';
 import {DecisionGroups} from './decision-groups';
+import {DecisionOptions} from './decision-options';import {NativeRequests} from './native-requests';
 import {EngineLibrary} from './engine-library';
 import {LimitedEventComponent} from './limited-event';
 import {BattlefieldZones} from './battlefield-zones';
@@ -37,7 +38,7 @@ import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,GameCard,DecisionGroups,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings],
+  imports: [FormsModule,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
@@ -113,6 +114,21 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly engine = signal<"mock" | "xmage">("mock");
   readonly switchingEngine = signal(false);
   readonly busy = signal(false);
+  readonly requestBusy=signal<string|null>(null);readonly uncertainRequests=signal<string[]>([]);
+    readonly privacyBusy=signal(false);
+    async revokeHandPermissions(allowRequests:boolean|null=null){
+      const s=this.state(),e=s?.engine;if(!s||!e||this.privacyBusy()||!this.connected()||this.match()?.status!=='playing')return;
+      this.privacyBusy.set(true);try{const result=await this.request<{accepted:boolean;error:string|null;snapshot:Snapshot}>('/xmage/privacy',{id:crypto.randomUUID(),protocolVersion:e.protocolVersion,sessionId:e.sessionId,gameId:s.gameId,playerId:e.playerId,expectedSequence:s.sequence,allowRequests});this.apply(result.snapshot);if(!result.accepted)this.error.set(result.error??'Privacy context changed; review the current game.');}catch(error){this.error.set('Hand permission outcome uncertain. No automatic replay. '+(error as Error).message);}finally{this.privacyBusy.set(false);}
+    }
+  readonly groupedActionIds=computed(()=>this.state()?.actions.filter(a=>this.groupedAction(a.id)).map(a=>a.id)??[]);
+  async browseNative(query:{query:string;offset:number}){
+    const s=this.state(),e=s?.engine,d=e?.decision;if(!s||!e||!d?.choicePage||d.status!=='open'||this.busy()||!this.connected())return;
+    this.busy.set(true);try{const result=await this.request<{accepted:boolean;error:string|null;snapshot:Snapshot}>('/xmage/choices',{protocolVersion:e.protocolVersion,sessionId:e.sessionId,gameId:s.gameId,playerId:e.playerId,decisionId:d.id,expectedSequence:s.sequence,...query});this.apply(result.snapshot);if(!result.accepted)this.error.set(result.error??'The native choice changed. Review the current options.');}catch(error){this.error.set((error as Error).message);}finally{this.busy.set(false);}
+  }
+  async replyNativeRequest(value:{request:EngineRequest;choiceId:string}){
+    const s=this.state(),e=s?.engine,r=value.request;if(!s||!e||this.requestBusy()||!this.connected()||this.uncertainRequests().includes(r.id)||!e.requests?.some(v=>v.id===r.id&&v.status==='open'&&v.choices.some(c=>c.id===value.choiceId)))return;
+    this.requestBusy.set(r.id);try{const result=await this.request<{accepted:boolean;error:string|null;snapshot:Snapshot}>('/xmage/requests',{id:crypto.randomUUID(),protocolVersion:e.protocolVersion,sessionId:e.sessionId,gameId:s.gameId,playerId:e.playerId,requestId:r.id,expectedSequence:s.sequence,choiceId:value.choiceId});this.apply(result.snapshot);if(!result.accepted)this.error.set(result.error??'The native request changed. Review the current request.');}catch(error){this.uncertainRequests.update(ids=>[...ids,r.id].slice(-32));this.error.set('Native request outcome uncertain. No automatic replay. '+(error as Error).message);}finally{this.requestBusy.set(null);}
+  }
   readonly holdPriority=signal(false);
   readonly initializing = signal(true);
   readonly match=signal<MatchInfo|null>(null);
