@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MtgoNext.XMage", "src\MtgoN
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MtgoNext.Desktop.Runtime", "src\MtgoNext.Desktop.Runtime\MtgoNext.Desktop.Runtime.csproj", "{C9E01FA8-A4A2-47B1-8C4A-05E93BF5E7E3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MtgoNext.Multiplayer.Server", "src\MtgoNext.Multiplayer.Server\MtgoNext.Multiplayer.Server.csproj", "{363A5562-3388-4678-A5AF-86082D73A28A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -143,6 +145,18 @@ Global
 		{C9E01FA8-A4A2-47B1-8C4A-05E93BF5E7E3}.Release|x64.Build.0 = Release|Any CPU
 		{C9E01FA8-A4A2-47B1-8C4A-05E93BF5E7E3}.Release|x86.ActiveCfg = Release|Any CPU
 		{C9E01FA8-A4A2-47B1-8C4A-05E93BF5E7E3}.Release|x86.Build.0 = Release|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Debug|x64.Build.0 = Debug|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Debug|x86.Build.0 = Debug|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Release|x64.ActiveCfg = Release|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Release|x64.Build.0 = Release|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Release|x86.ActiveCfg = Release|Any CPU
+		{363A5562-3388-4678-A5AF-86082D73A28A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -157,5 +171,6 @@ Global
 		{416397A4-0310-4B64-BADD-44081B92241C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{0E65DB81-3923-4F27-AB52-FA4850E54409} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{C9E01FA8-A4A2-47B1-8C4A-05E93BF5E7E3} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{363A5562-3388-4678-A5AF-86082D73A28A} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

@@ -1,4 +1,16 @@
-MTGO Next 0.9.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.10.0-alpha.1 - Windows x64 portable local alpha
+
+PRIVATE HUMAN MULTIPLAYER (controlled same-computer alpha)
+Open MTGO Next Server.exe and keep its window running. Close the offline engine
+first. Issue a separate personal player access code for each human, then open
+MTGO Next Multiplayer.exe. A second player can use New Player Window. Each profile
+has its own library and credentials; use the Players menu to reopen a profile.
+Connect with the personal code, import/select your own deck, create a private game
+or join its separate game invitation, mark Ready, then the owner selects Start Match.
+All Magic decisions remain manual. Closing a player window preserves the shared
+game while its service and native clocks continue. Stopping the service loses active
+games. This alpha uses pinned TLS over loopback; cross-machine/public hosting is
+not enabled. MTGO Next.exe retains the existing offline mode.
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.

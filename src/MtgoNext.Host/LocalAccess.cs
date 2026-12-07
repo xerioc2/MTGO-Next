@@ -42,13 +42,17 @@ public sealed class LocalAccess(TimeProvider? time = null) : IDisposable
     public static bool Allowed(string? host,string? origin,string? fetchSite) =>
         (host=="127.0.0.1:5274"||host=="localhost:4200") &&
         (origin is null||origin=="http://localhost:4200"||origin=="http://127.0.0.1:5274") && fetchSite!="cross-site";
-    public void Publish(string root)
+    public static bool AllowedDesktop(string? host,string? origin,string? fetchSite,string desktopOrigin,int apiPort){
+        var expected=new Uri(desktopOrigin);if(expected.Scheme!="http"||expected.Host!="localhost"||expected.Port<1024||expected.AbsolutePath!="/"||!string.IsNullOrEmpty(expected.Query+expected.Fragment+expected.UserInfo))return false;
+        return (host==expected.Authority||host=="127.0.0.1:"+apiPort)&&(origin is null||origin==desktopOrigin||origin=="http://127.0.0.1:"+apiPort)&&fetchSite!="cross-site";
+    }
+    public void Publish(string root,string? api=null)
     {
         if(!OperatingSystem.IsWindows())throw new PlatformNotSupportedException("Local credential ACL setup currently requires Windows.");
-        PublishWindows(root);
+        PublishWindows(root,api);
     }
     [SupportedOSPlatform("windows")]
-    private void PublishWindows(string root)
+    private void PublishWindows(string root,string? api)
     {
         Directory.CreateDirectory(root);
         if((File.GetAttributes(root)&FileAttributes.ReparsePoint)!=0)throw new IOException("Refusing a reparse-point credential directory.");
@@ -57,7 +61,7 @@ public sealed class LocalAccess(TimeProvider? time = null) : IDisposable
         new DirectoryInfo(root).SetAccessControl(acl);
         var path=Path.Combine(root,"access.json");
         if(File.Exists(path)){if((File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)throw new IOException("Refusing a reparse-point credential file.");File.Delete(path);}
-        File.WriteAllText(path,JsonSerializer.Serialize(new {appSessionId=appId,automationToken=automation}),new UTF8Encoding(false));
+        File.WriteAllText(path,JsonSerializer.Serialize(new {appSessionId=appId,automationToken=automation,processId=Environment.ProcessId,api}),new UTF8Encoding(false));
         publishedPath=path;
     }
     public void Dispose()

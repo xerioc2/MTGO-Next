@@ -17,7 +17,7 @@
       >}
     </nav>
     <div class="sidebar-foot">
-      <span class="status-dot"></span> {{engine()==='xmage'?'LOCAL XMAGE ENGINE':'LOCAL MOCK ADAPTER'}}
+      <span class="status-dot"></span> {{multiplayerMode()?'PRIVATE MULTIPLAYER':engine()==='xmage'?'LOCAL XMAGE ENGINE':'LOCAL MOCK ADAPTER'}}
       <p>Independent thinking.<br />Precise play.</p>
       <small>Local Magic · Player Mode alpha</small>
     </div>
@@ -49,6 +49,7 @@
     </div>
     }
     <section class="content">
+      @if(tab()==='Multiplayer'){<mtgo-multiplayer [clientMode]="multiplayerMode()" (local)="navigate('Match')" (deckbuilder)="navigate('Deckbuilder')" (connected)="multiplayerConnected()" (play)="openMultiplayerGame()" />}
       @if(engine()==='xmage'&&libraryOpened()){<mtgo-engine-library [hidden]="tab()!=='Collection'&&tab()!=='Deckbuilder'" [mode]="tab()" (saved)="librarySaved($event)" />}
       @if(engine()==='xmage'&&limitedOpened()){<mtgo-limited-event [initialMode]="limitedStartMode()" [hidden]="tab()!=='Events'" (status)="limitedStatus.set($event)" (play)="openLimitedGame()" />}
       @if(tab()==='Overview'){
@@ -302,7 +303,8 @@
       @if(engine()==='xmage'&&match()?.enabled){
         <details class="match-management" [open]="!inGame()"><summary>Match controls</summary>
         <section class="match-lifecycle" aria-label="Local match">
-          <p><button (click)="navigate('Events')">{{match()?.format==='Limited'?'Return to Limited event':'Play Sealed / Limited'}}</button><button (click)="limitedStartMode.set('draft');navigate('Events')">Draft / Cube</button></p>
+          @if(multiplayerMode()){<button (click)="navigate('Multiplayer')">Return to Multiplayer Lobby</button>}
+          <p [hidden]="multiplayerMode()"><button (click)="navigate('Events')">{{match()?.format==='Limited'?'Return to Limited event':'Play Sealed / Limited'}}</button><button (click)="limitedStartMode.set('draft');navigate('Events')">Draft / Cube</button></p>
           <div class="match-status"><h2>{{match()?.format==='Commander'?'Commander · '+(match()?.playerCount??2)+' players':'Best of three · '+(match()?.format??'Modern')}}</h2><span role="status">{{match()?.status}} · Game {{match()?.gameNumber??0}}</span><button (click)="refreshMatch()">Refresh match status</button></div>
           <details><summary (click)="loadCapabilities()">Formats and supported features</summary>
             @if(engineCapabilities();as capabilities){
@@ -318,7 +320,7 @@
           @if(match()?.lastGameResult){<p class="game-result">{{match()?.lastGameResult}}</p>}
           @if(match()?.result){<p class="match-result" role="status">{{match()?.result}}</p>}
           @if(match()?.scores?.length){<p>@for(score of match()?.scores??[];track score.playerId){<span>{{playerName(score.playerId)}}: {{score.wins}} wins · </span>}</p>}
-          <details [open]="['idle','failed','finished','terminated'].includes(match()?.status??'')"><summary>Deck library and new match</summary>
+          <details [hidden]="multiplayerMode()" [open]="['idle','failed','finished','terminated'].includes(match()?.status??'')"><summary>Deck library and new match</summary>
             <div class="match-setup">
               <label>Match format<select aria-label="Match format" [ngModel]="matchFormat()" (ngModelChange)="matchFormat.set($event)" [disabled]="matchBusy()">@for(format of match()?.formats??[];track format){<option [value]="format">{{format}}</option>}</select></label>
               @if(matchFormat()==='Commander'){<label>Players<select aria-label="Player count" [ngModel]="matchPlayerCount()" (ngModelChange)="matchPlayerCount.set(+$event)" [disabled]="matchBusy()"><option [value]="2">2 - you and one computer</option><option [value]="4">4 - you and three computers</option></select></label>}
@@ -337,7 +339,7 @@
           @if(['playing','eliminated','gameOver'].includes(match()?.status??'')){
             <div class="concede-controls"><label><input type="checkbox" [ngModel]="concedeConfirmed()" (ngModelChange)="concedeConfirmed.set($event)" /> Confirm concession</label>
               <button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending||match()?.status!=='playing'" (click)="controlMatch('concede')">Concede this game</button>
-              @if(match()?.format!=='Limited'){<button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('terminate')">Leave this match</button>}
+              @if(!multiplayerMode()&&match()?.format!=='Limited'){<button [disabled]="!concedeConfirmed()||matchBusy()||match()?.controlPending" (click)="controlMatch('terminate')">Leave this match</button>}
             </div>
           }
         </section></details>

@@ -1,0 +1,56 @@
+using System.Net;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Authentication;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
+using MtgoNext.Domain;
+using MtgoNext.Multiplayer.Server;
+using MtgoNext.Sdk.Multiplayer;
+
+var builder=WebApplication.CreateBuilder(args);builder.Logging.ClearProviders();
+var data=Path.GetFullPath(builder.Configuration["data"]??throw new ArgumentException("Missing owned service run directory"));
+var assets=Path.GetFullPath(builder.Configuration["assets"]??throw new ArgumentException("Missing runtime assets"));
+var certificates=Path.GetFullPath(builder.Configuration["certificate-root"]??throw new ArgumentException("Missing private certificate directory"));
+var material=ServiceCertificates.Load(certificates);using var certificate=material.Leaf;
+var address=new Uri("https://127.0.0.1:5443/");var fingerprint=Convert.ToHexString(SHA256.HashData(certificate.RawData)).ToLowerInvariant();
+builder.WebHost.ConfigureKestrel(options=>{options.Listen(IPAddress.Loopback,5443,listen=>listen.UseHttps(https=>{https.ServerCertificate=certificate;https.SslProtocols=SslProtocols.Tls12|SslProtocols.Tls13;}));options.Limits.MaxConcurrentConnections=64;options.Limits.MaxRequestBodySize=131072;options.Limits.MaxRequestHeadersTotalSize=16384;options.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(10);options.Limits.KeepAliveTimeout=TimeSpan.FromSeconds(30);});
+builder.Services.ConfigureHttpJsonOptions(o=>{o.SerializerOptions.UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow;o.SerializerOptions.MaxDepth=32;});
+builder.Services.AddRateLimiter(o=>{o.RejectionStatusCode=429;o.GlobalLimiter=PartitionedRateLimiter.Create<HttpContext,string>(_=>RateLimitPartition.GetFixedWindowLimiter("controlled-loopback",_=>new(){PermitLimit=200,Window=TimeSpan.FromSeconds(1),QueueLimit=0}));o.AddFixedWindowLimiter("bootstrap",x=>{x.PermitLimit=30;x.Window=TimeSpan.FromMinutes(1);x.QueueLimit=0;});});
+var state=new ServiceState(data);using var peers=new NativePeers(state,assets);var lobby=new LobbyService(state,peers);var app=builder.Build();
+var playerLimits=new System.Collections.Concurrent.ConcurrentDictionary<Guid,TokenBucketRateLimiter>();
+app.Lifetime.ApplicationStarted.Register(()=>PrivateMultiplayerFiles.Write(Path.Combine(data,"control.json"),JsonSerializer.Serialize(new{api=address.AbsoluteUri,fingerprint,certificatePem=material.AuthorityPem,operatorToken=state.Database.OperatorToken,pid=Environment.ProcessId,protocolVersion=1})));
+app.UseRateLimiter();
+app.Use(async(context,next)=>{
+    context.Response.Headers.CacheControl="no-store";context.Response.Headers["X-Content-Type-Options"]="nosniff";
+    if(!context.Request.IsHttps||context.Request.Host.Value!="127.0.0.1:5443"||context.Request.QueryString.HasValue||context.Request.Headers.ContainsKey("Origin")||context.Request.Headers.Authorization.Count>1){context.Response.StatusCode=403;return;}
+    if(context.Request.Method!="GET"&&!context.Request.HasJsonContentType()){context.Response.StatusCode=415;return;}
+    var path=context.Request.Path.Value??"";var auth=context.Request.Headers.Authorization.ToString();var token=auth.StartsWith("Bearer ",StringComparison.Ordinal)?auth[7..]:null;
+    if(path.StartsWith("/control/",StringComparison.Ordinal)){if(!state.Operator(token)){context.Response.StatusCode=401;return;}}
+    else if(path!="/v1/session"&&path!="/v1/health"){
+        var p=state.Authenticate(token);if(p is null){context.Response.StatusCode=401;await context.Response.WriteAsJsonAsync(new{code="player_authentication_required",error="Player access is missing or expired"});return;}using var admission=playerLimits.GetOrAdd(p.Id,_=>new(new TokenBucketRateLimiterOptions{TokenLimit=40,TokensPerPeriod=20,ReplenishmentPeriod=TimeSpan.FromSeconds(1),AutoReplenishment=true,QueueLimit=0})).AttemptAcquire();if(!admission.IsAcquired){context.Response.StatusCode=429;return;}context.Items["player"]=p;
+    }
+    try{await next(context);}catch(UnauthorizedAccessException){if(!context.Response.HasStarted)context.Response.StatusCode=404;}
+    catch(HttpRequestException e)when(e.StatusCode==System.Net.HttpStatusCode.NotFound){if(!context.Response.HasStarted){context.Response.StatusCode=404;await context.Response.WriteAsJsonAsync(new{code="game_not_started",error="No authorized native game view is available yet"});}}
+    catch(ArgumentException){if(!context.Response.HasStarted){context.Response.StatusCode=400;await context.Response.WriteAsJsonAsync(new{error="Invalid multiplayer request"});}}
+    catch(Exception e)when(e is HttpRequestException or IOException or JsonException or InvalidOperationException or OperationCanceledException){if(!context.Response.HasStarted&&!context.RequestAborted.IsCancellationRequested){context.Response.StatusCode=503;await context.Response.WriteAsJsonAsync(new{error="Shared service or native player unavailable. Synchronize; no uncertain command was replayed."});}}
+});
+PlayerLease Player(HttpContext c)=>(PlayerLease)c.Items["player"]!;
+app.MapGet("/v1/health",()=>new{protocolVersion=1,controlledLoopback=true,serviceRunId=Path.GetFileName(data)});
+app.MapGet("/v1/presence",()=>new{connected=true});
+app.MapPost("/control/code",(AccessCodeRequest request)=>new{connectionCode=PlayerConnection.Encode(address,fingerprint,state.IssueCode(request.Seconds)),expiresInSeconds=request.Seconds});
+app.MapGet("/control/status",()=>new{protocolVersion=1,players=state.Database.Players.Count,tables=state.Database.Tables.Select(t=>new{t.Id,t.Status,t.Format,t.PlayerCount}),pid=Environment.ProcessId});
+app.MapPost("/v1/session",async(PlayerAccess request,CancellationToken ct)=>{
+    if(request.ProtocolVersion!=1)throw new ArgumentException();await state.Mutations.WaitAsync(ct);try{var issued=state.Redeem(request.Code,request.DisplayName);await peers.GetAsync(issued.Player,ct);return Results.Ok(new{protocolVersion=1,accessToken=issued.Token,identity=new MultiplayerIdentity(1,issued.Player.Id,issued.Player.DisplayName,issued.Player.ExpiresUtc,Path.GetFileName(data))});}finally{state.Mutations.Release();}
+}).RequireRateLimiting("bootstrap");
+app.MapGet("/v1/lobby",async(HttpContext c)=>{var p=Player(c);await lobby.Refresh(p,c.RequestAborted);return state.Lobby(p);});
+app.MapGet("/v1/tables/{id:guid}",(Guid id,HttpContext c)=>{state.OwnedTable(Player(c),id);return state.Lobby(Player(c));});
+app.MapPost("/v1/tables/create",(MultiplayerCreate request,HttpContext c)=>lobby.Create(Player(c),request,c.RequestAborted));
+app.MapPost("/v1/tables/join",(MultiplayerJoin request,HttpContext c)=>lobby.Join(Player(c),request,c.RequestAborted));
+app.MapPost("/v1/tables/control",(MultiplayerControl request,HttpContext c)=>lobby.Control(Player(c),request,c.RequestAborted));
+EngineEndpoints.Map(app,state,peers);
+await app.RunAsync();
+record AccessCodeRequest(int Seconds=600);
+record PlayerAccess(int ProtocolVersion,string Code,string DisplayName);

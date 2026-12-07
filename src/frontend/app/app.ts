@@ -22,6 +22,7 @@ import {
   acceptSnapshot,
   decisionContext,
 } from "./models";
+import {MultiplayerComponent} from './multiplayer';
 import {GameCard} from './game-card';
 import {DecisionGroups} from './decision-groups';
 import {DecisionOptions} from './decision-options';import {NativeRequests} from './native-requests';
@@ -38,7 +39,7 @@ import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings],
+  imports: [FormsModule,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
@@ -50,7 +51,11 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   async fullscreen(){try{if(window.mtgoDesktop?.toggleFullscreen){await window.mtgoDesktop.toggleFullscreen();return;}if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{this.notice.set('Use View → Toggle Full Screen in the desktop menu.');}}
   private readonly deliveryTrace=new ClientDecisionTrace();
   private presentedTrace='';
+  readonly multiplayerMode=signal(false);
+  async multiplayerConnected(){await this.selectEngine('xmage');}
+  async openMultiplayerGame(){await this.selectEngine('xmage');this.navigate('Match');await this.refreshMatch();await this.synchronize();}
   readonly tabs = [
+    "Multiplayer",
     "Overview",
     "Collection",
     "Deckbuilder",
@@ -64,7 +69,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly limitedStartMode=signal<'sealed'|'draft'|'cube'>('sealed');
   readonly limitedOpened=signal(false);
   readonly limitedStatus=signal('idle');
-  navigate(tab:string){this.tab.set(tab);if(tab==='Events')this.limitedOpened.set(true);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
+  navigate(tab:string){if(this.multiplayerMode()&&tab==='Events'){this.notice.set('Human Limited events are not enabled in this private multiplayer slice. Existing Sealed, Draft and Cube workflows remain in Local Play.');return;}this.tab.set(tab);if(tab==='Events')this.limitedOpened.set(true);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
   async enableLimited(){await this.selectEngine('xmage');this.navigate('Events');}
   async openLimitedGame(){this.navigate('Match');await this.refreshMatch();await this.synchronize();}
   async librarySaved(id:string){this.selectedDeck.set(id);await this.loadLibrary();}
@@ -247,6 +252,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     } finally {
       this.initializing.set(false);
     }
+    try{const network=await this.request<{clientMode:boolean;lobby:{connected:boolean}}>('/multiplayer');if(network.clientMode){this.multiplayerMode.set(true);this.events?.close();this.engine.set('xmage');this.state.set(null);this.tab.set('Multiplayer');await this.loadLibrary();if(network.lobby.connected)await this.selectEngine('xmage');return;}}catch{}
     if(localStorage.getItem('mtgo-game-source')==='xmage'||window.mtgoDesktop?.playerMode) {this.tab.set('Match');await this.selectEngine('xmage');}
   }
   private enginePath(path: string) {

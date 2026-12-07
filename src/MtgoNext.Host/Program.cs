@@ -5,9 +5,14 @@ using MtgoNext.XMage;
 using MtgoNext.Data;
 using MtgoNext.Host.Security;
 using MtgoNext.Application;
+using MtgoNext.Host.Multiplayer;
 var builder = WebApplication.CreateBuilder(args);
 var storage=new ApplicationStorage(builder.Environment.ContentRootPath,builder.Configuration["AppDataRoot"]);
-builder.WebHost.UseUrls("http://127.0.0.1:5274");
+var multiplayerClient=string.Equals(builder.Configuration["RemoteClient"],"true",StringComparison.OrdinalIgnoreCase);
+var desktopOrigin=multiplayerClient?builder.Configuration["DesktopOrigin"]??throw new ArgumentException("Missing desktop origin"):"http://localhost:4200";
+builder.WebHost.UseUrls(multiplayerClient?"http://127.0.0.1:0":"http://127.0.0.1:5274");
+builder.Services.AddSingleton(new MultiplayerClient(Path.GetDirectoryName(storage.Resolve("library.sqlite"))!,multiplayerClient));
+builder.Services.AddHostedService<MultiplayerPresence>();
 builder.WebHost.ConfigureKestrel(options=>{options.Limits.MaxConcurrentConnections=64;options.Limits.MaxRequestBodySize=65536;options.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(10);options.Limits.KeepAliveTimeout=TimeSpan.FromSeconds(30);});
 builder.Logging.ClearProviders(); builder.Logging.AddJsonConsole();
 builder.Services.AddProblemDetails();
@@ -28,7 +33,7 @@ builder.Services.AddSingleton(services=>new XMageAdapter(new HttpClient { BaseAd
 var app = builder.Build();
 using var access = new LocalAccess();
 var accessDirectory=storage.Resolve("app-private");
-app.Lifetime.ApplicationStarted.Register(()=>access.Publish(accessDirectory));
+app.Lifetime.ApplicationStarted.Register(()=>access.Publish(accessDirectory,app.Urls.Single()));
 var streams=new SemaphoreSlim(8);
 app.Use(async (context, next) =>
 {
@@ -38,7 +43,7 @@ app.Use(async (context, next) =>
     if(context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is {IsReadOnly:false} size)size.MaxRequestBodySize=bodyLimit;
     if(context.Request.ContentLength>bodyLimit){context.Response.StatusCode=413;return;}
     var origin=context.Request.Headers.Origin.Count==0?null:context.Request.Headers.Origin.ToString();
-    if(!LocalAccess.Allowed(context.Request.Host.Value,origin,context.Request.Headers["Sec-Fetch-Site"])||context.Request.QueryString.HasValue){context.Response.StatusCode=403;return;}
+    if(!(multiplayerClient?LocalAccess.AllowedDesktop(context.Request.Host.Value,origin,context.Request.Headers["Sec-Fetch-Site"],desktopOrigin,context.Connection.LocalPort):LocalAccess.Allowed(context.Request.Host.Value,origin,context.Request.Headers["Sec-Fetch-Site"]))||context.Request.QueryString.HasValue){context.Response.StatusCode=403;return;}
     var automation=access.Automation(context.Request.Headers.Authorization);
     if(context.Request.Path=="/api/auth/pair"){
         if(context.Request.Method!="POST"||!context.Request.HasJsonContentType()||origin is null){context.Response.StatusCode=403;return;}
@@ -88,9 +93,14 @@ app.Use(async (context, next) =>
 // Mutations are same-origin JSON only. No credentials, CORS grants or remote bindings.
 app.Use(async (context, next) =>
 {
-    if (context.Request.Method == "POST" && (!context.Request.HasJsonContentType() || (context.Request.Headers.Origin.Count > 0 && context.Request.Headers.Origin != "http://localhost:4200" && context.Request.Headers.Origin != "http://127.0.0.1:5274"))) { context.Response.StatusCode = 403; return; }
+    if (context.Request.Method == "POST" && (!context.Request.HasJsonContentType() || (context.Request.Headers.Origin.Count > 0 && !(multiplayerClient?LocalAccess.AllowedDesktop(context.Request.Host.Value,context.Request.Headers.Origin,context.Request.Headers["Sec-Fetch-Site"],desktopOrigin,context.Connection.LocalPort):LocalAccess.Allowed(context.Request.Host.Value,context.Request.Headers.Origin,context.Request.Headers["Sec-Fetch-Site"]))))) { context.Response.StatusCode = 403; return; }
     await next(context);
 });
+app.Use(async(context,next)=>{
+    try{if(multiplayerClient&&context.Request.Path.StartsWithSegments("/api/xmage")){await context.RequestServices.GetRequiredService<MultiplayerClient>().ForwardEngine(context);return;}await next(context);}
+    catch(Exception error)when(context.Request.Path.StartsWithSegments("/api/multiplayer")&&error is ArgumentException or InvalidOperationException or HttpRequestException or IOException){if(!context.Response.HasStarted){context.Response.StatusCode=error is ArgumentException?400:503;await context.Response.WriteAsJsonAsync(new{error=error is ArgumentException or InvalidOperationException?error.Message:"Private service unavailable. Reconnect without replaying uncertain commands."});}}
+});
+MultiplayerClientEndpoints.Map(app);
 app.MapGet("/api/state", (ReplayAdapter a) => a.Snapshot);
 app.MapGet("/api/session", (ReplayAdapter a) => a.Status);
 app.MapGet("/api/collection", (ReplayAdapter a) => a.Collection);

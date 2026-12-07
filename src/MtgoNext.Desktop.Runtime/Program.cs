@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
 
-internal static class Program
+internal static partial class Program
 {
     private static readonly List<Process> Children=[];
     private static readonly HttpClient Http=new(){Timeout=TimeSpan.FromSeconds(5)};
@@ -19,6 +19,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         if(!OperatingSystem.IsWindows())return 2;
+        if(args.Contains("--client-only"))return RunClientAsync(args).GetAwaiter().GetResult();
         using var mutex=new Mutex(false,"Local\\MTGONextXMageBridge");bool owned=false;
         // Windows mutex ownership is thread-affine. Hold it on this blocked entry thread.
         try{
@@ -29,6 +30,7 @@ internal static class Program
     }
     private static async Task<int> RunAsync(string[] args)
     {
+        if(args.Contains("--shared-server"))return await RunSharedAsync(args);
         using var job=new OwnedProcessJob();
         byte[]? recovery=null;
         try{

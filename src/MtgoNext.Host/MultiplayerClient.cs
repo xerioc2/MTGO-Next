@@ -1,0 +1,57 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using MtgoNext.Domain;
+using MtgoNext.Data;
+using MtgoNext.Sdk.Multiplayer;
+
+namespace MtgoNext.Host.Multiplayer;
+
+public sealed class MultiplayerClient : IDisposable
+{
+    public bool ClientMode {get;}private readonly string file;private readonly object gate=new();private HttpClient? client;private PlayerCredential? credential;
+    private static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web);
+    private sealed record PlayerCredential(string Address,string Fingerprint,string AccessToken,MultiplayerIdentity Identity);
+    public MultiplayerClient(string root,bool mode){ClientMode=mode;file=Path.Combine(root,"multiplayer-private","player.json");if(!mode)return;PrivateMultiplayerFiles.Secure(Path.GetDirectoryName(file)!);PrivateMultiplayerFiles.NoLinks(file);if(File.Exists(file)){var stored=JsonSerializer.Deserialize<PlayerCredential>(File.ReadAllText(file),Json);if(stored is not null&&stored.Identity.ExpiresUtc>DateTimeOffset.UtcNow)Install(stored);}}
+    private void Install(PlayerCredential value){var checkedCode=PlayerConnection.Parse(PlayerConnection.Encode(new Uri(value.Address),value.Fingerprint,value.AccessToken));var next=PlayerConnection.CreateClient(checkedCode.Address,checkedCode.Fingerprint);next.DefaultRequestHeaders.Authorization=new AuthenticationHeaderValue("Bearer",value.AccessToken);lock(gate){client?.Dispose();credential=value;client=next;}}
+    public async Task<MultiplayerLobby> Connect(string code,string name,CancellationToken ct){
+        if(!ClientMode)throw new ArgumentException("Open a Multiplayer desktop window first");var connection=PlayerConnection.Parse(code);using var candidate=PlayerConnection.CreateClient(connection.Address,connection.Fingerprint);using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(90));
+        using var response=await candidate.PostAsJsonAsync("v1/session",new{protocolVersion=1,code=connection.PairingCode,displayName=name},timeout.Token);if(!response.IsSuccessStatusCode)throw new InvalidOperationException("Player access code was rejected, used, expired, or the private service is unavailable");
+        var result=await response.Content.ReadFromJsonAsync<PlayerAccessResult>(Json,timeout.Token)??throw new InvalidDataException();if(result.ProtocolVersion!=1||!PlayerConnection.Token(result.AccessToken)||result.Identity.ProtocolVersion!=1||result.Identity.PlayerId==Guid.Empty)throw new InvalidDataException("Invalid player identity");
+        var saved=new PlayerCredential(connection.Address.AbsoluteUri,connection.Fingerprint,result.AccessToken,result.Identity);PrivateMultiplayerFiles.Write(file,JsonSerializer.Serialize(saved,Json));Install(saved);return await Lobby(ct);
+    }
+    public async Task<MultiplayerLobby> Lobby(CancellationToken ct){
+        HttpClient? active;lock(gate)active=client;if(active is null)return new(1,null,null,[],false,ClientMode?"Connect using a personal player access code":"Open a Multiplayer desktop window for shared play");
+        try{using var response=await active.GetAsync("v1/lobby",ct);if(response.StatusCode==System.Net.HttpStatusCode.Unauthorized)return new(1,null,null,[],false,"The player session expired. A new player code cannot impersonate the previous seat.");response.EnsureSuccessStatusCode();return await response.Content.ReadFromJsonAsync<MultiplayerLobby>(Json,ct)??throw new InvalidDataException();}
+        catch(Exception e)when(e is HttpRequestException or IOException or OperationCanceledException){MultiplayerIdentity? identity;lock(gate)identity=credential?.Identity;return new(1,identity,null,[],false,"Private service disconnected. Reconnect to the same living service; no action was replayed.");}
+    }
+    public async Task<T> Post<T>(string route,object body,CancellationToken ct){HttpClient active;lock(gate)active=client??throw new InvalidOperationException("Connect a player identity first");using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(20));using var response=await active.PostAsJsonAsync(route,body,timeout.Token);if(response.StatusCode==System.Net.HttpStatusCode.NotFound)throw new ArgumentException("Private invitation or table access is invalid, expired, or unauthorized for this player.");if(response.StatusCode==System.Net.HttpStatusCode.Unauthorized)throw new InvalidOperationException("The authenticated player session expired. A fresh code cannot impersonate its old seat.");response.EnsureSuccessStatusCode();return await response.Content.ReadFromJsonAsync<T>(Json,timeout.Token)??throw new InvalidDataException();}
+    public async Task Presence(CancellationToken ct){HttpClient? active;lock(gate)active=client;if(active is null)return;using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));using var response=await active.GetAsync("v1/presence",timeout.Token);}
+    public async Task ForwardEngine(HttpContext context){
+        var route=context.Request.Path.Value!["/api/xmage/".Length..];var reads=new[]{"state","match","session","events","capabilities","diagnostics","limited","draft"};var writes=new[]{"commands","match","sideboard","choices","requests","privacy"};
+        if(!(context.Request.Method=="GET"?reads:writes).Contains(route)){context.Response.StatusCode=404;return;}
+        HttpClient? active;lock(gate)active=client;if(active is null){context.Response.StatusCode=404;await context.Response.WriteAsJsonAsync(new{code="game_not_started",error="Connect to a private service and join a table first"});return;}
+        using var request=new HttpRequestMessage(new HttpMethod(context.Request.Method),"v1/engine/"+route);if(context.Request.Method=="POST"){using var memory=new MemoryStream();await context.Request.Body.CopyToAsync(memory,context.RequestAborted);request.Content=new ByteArrayContent(memory.ToArray());request.Content.Headers.ContentType=new("application/json");}
+        using var response=await active.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,context.RequestAborted);context.Response.StatusCode=(int)response.StatusCode;context.Response.ContentType=response.Content.Headers.ContentType?.ToString()??"application/json";await response.Content.CopyToAsync(context.Response.Body,context.RequestAborted);
+    }
+    public void Dispose(){lock(gate)client?.Dispose();}
+    private sealed record PlayerAccessResult(int ProtocolVersion,string AccessToken,MultiplayerIdentity Identity);
+}
+public record ConnectPlayer(int ProtocolVersion,string Code,string DisplayName);
+public record LocalPrivateCreate(Guid Id,int ProtocolVersion,string Format,int PlayerCount,Guid DeckId,long DeckRevision);
+public record LocalPrivateJoin(Guid Id,int ProtocolVersion,string Invite,Guid DeckId,long DeckRevision);
+public sealed class MultiplayerPresence(MultiplayerClient client) : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken){using var timer=new PeriodicTimer(TimeSpan.FromSeconds(5));while(await timer.WaitForNextTickAsync(stoppingToken)){try{if(client.ClientMode)await client.Presence(stoppingToken);}catch(Exception e)when(e is HttpRequestException or IOException or OperationCanceledException or ObjectDisposedException){}}}
+}
+public static class MultiplayerClientEndpoints
+{
+    private static MultiplayerDeck Deck(LocalStore store,Guid id,long revision){var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==id&&d.Revision==revision)??throw new ArgumentException("The selected saved deck changed. Reload it before submitting.");return new(deck.Id,deck.Revision,deck.Entries.Select(e=>{var c=store.Get(e.CardId)??throw new InvalidDataException("Saved printing missing");return new EngineDeckEntry(c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard,DeckRoles.Region(e));}).ToArray());}
+    public static void Map(WebApplication app){
+        app.MapGet("/api/multiplayer",async(MultiplayerClient remote,CancellationToken ct)=>new{clientMode=remote.ClientMode,lobby=await remote.Lobby(ct)});
+        app.MapPost("/api/multiplayer/connect",(ConnectPlayer request,MultiplayerClient remote,CancellationToken ct)=>{if(request.ProtocolVersion!=1)throw new ArgumentException("Unsupported player protocol");return remote.Connect(request.Code,request.DisplayName,ct);});
+        app.MapPost("/api/multiplayer/create",(LocalPrivateCreate request,LocalStore store,MultiplayerClient remote,CancellationToken ct)=>remote.Post<MultiplayerResult>("v1/tables/create",new MultiplayerCreate(request.Id,request.ProtocolVersion,request.Format,request.PlayerCount,Deck(store,request.DeckId,request.DeckRevision)),ct));
+        app.MapPost("/api/multiplayer/join",(LocalPrivateJoin request,LocalStore store,MultiplayerClient remote,CancellationToken ct)=>remote.Post<MultiplayerResult>("v1/tables/join",new MultiplayerJoin(request.Id,request.ProtocolVersion,request.Invite,Deck(store,request.DeckId,request.DeckRevision)),ct));
+        app.MapPost("/api/multiplayer/control",(MultiplayerControl request,MultiplayerClient remote,CancellationToken ct)=>remote.Post<MultiplayerResult>("v1/tables/control",request,ct));
+    }
+}
