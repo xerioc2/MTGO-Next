@@ -1,7 +1,7 @@
 // Owned default-profile upgrade validation; never edits or replaces the saved library.
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
 import {_electron} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
-const pkg=JSON.parse(fs.readFileSync('.local/multiformat-package.json','utf8').replace(/^\uFEFF/,'')),preserved=JSON.parse(fs.readFileSync('.local/library-preservation-current.json','utf8')),baseline=JSON.parse(fs.readFileSync(preserved.baseline));
+import {qaPackage} from './qa-package.mjs';const pkg=qaPackage('.local/multiformat-package.json'),preserved=JSON.parse(fs.readFileSync('.local/library-preservation-current.json','utf8')),baseline=JSON.parse(fs.readFileSync(preserved.baseline));
 const env={...process.env};for(const key of Object.keys(env))if(/^(PATH|JAVA_HOME|JDK_HOME|DOTNET_ROOT.*|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|MTGONEXT_.*)$/i.test(key))delete env[key];env.Path=path.join(process.env.SystemRoot,'System32')+';'+process.env.SystemRoot;
 const report={started:new Date().toISOString(),archiveSha256:pkg.sha256,checks:[],errors:[]};let app,page,gameplayPosts=0;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));

@@ -11,6 +11,7 @@ export interface MultiplayerLobby{protocolVersion:number;identity:PlayerIdentity
   <div class="network-panel"><h2>Choose your play mode</h2><button class="primary" (click)="local.emit()">Local Play</button><button (click)="openWindow()">Open Multiplayer Window</button><p>Local Play keeps your existing offline library and computer opponents. A Multiplayer window uses its own player profile.</p><p>To host this controlled alpha, open <b>MTGO Next Server.exe</b>. Its window issues personal player access codes. Close this machine's offline engine before starting that private service.</p></div>
  }@else{
   @if(error()){<p class="error" role="alert">{{error()}}</p>}
+  @if(lobby()?.error&&!lobby()?.identity){<p class="error" role="alert">{{lobby()!.error}}</p>}
   @if(message()){<p role="status">{{message()}}</p>}
   @if(!lobby()?.identity){
    <div class="network-panel"><h2>Connect to a private service</h2><label>Your display name<input aria-label="Multiplayer display name" maxlength="32" [(ngModel)]="name" autocomplete="nickname" /></label><label>Personal player access code<input aria-label="Player access code" type="password" maxlength="2048" [(ngModel)]="code" autocomplete="off" /></label><button class="primary" [disabled]="busy()||!name.trim()||!code.trim()" (click)="connect()">Connect Multiplayer</button><p>The private service window supplies a separate, expiring, one-use access code for each player. A game invite is different from this personal code.</p></div>

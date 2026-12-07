@@ -2,7 +2,7 @@
 import {draftAll} from './draft-controls-qa.mjs';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 import {_electron} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';
-const pkg=JSON.parse(fs.readFileSync('.local/draft-package.json','utf8').replace(/^\uFEFF/,''));
+import {qaPackage} from './qa-package.mjs';const pkg=qaPackage('.local/draft-package.json');
 const root=path.resolve('.local/draft-qa',new Date().toISOString().replaceAll(/[:.]/g,'-'));fs.mkdirSync(root,{recursive:true});
 const env={...process.env};for(const key of Object.keys(env))if(/^(PATH|JAVA_HOME|JDK_HOME|DOTNET_ROOT.*|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|MTGONEXT_.*)$/i.test(key))delete env[key];env.Path=path.join(process.env.SystemRoot,'System32')+';'+process.env.SystemRoot;
 const args=process.argv.slice(2),product=args.find(s=>s.startsWith('--product='))?.split('=')[1]??'m10-draft-swiss',players=Number(args.find(s=>s.startsWith('--players='))?.split('=')[1]??8),opening=args.includes('--opening');
@@ -68,4 +68,4 @@ try{
  if(opening){await page.locator('nav button').filter({hasText:'Events'}).click();await page.getByLabel('Confirm ending Sealed event',{exact:true}).check();await eventButton('Close Limited event');await eventReady(e=>e.status==='terminated');report.ownedOpeningEventClosed=true;}
  report.publicOpponentCards=[...visibleOpponent];report.opponentCardsOutsideOwnedPool=[...visibleOpponent].filter(name=>!report.initial.pool.some(c=>c.name===name));assert.ok(report.opponentCardsOutsideOwnedPool.length||opening,'The native computer uses visible nonland cards outside the human pool');report.gameplayPosts=gamePosts;assert.deepEqual(report.errors,[]);report.passed=true;console.log(JSON.stringify({type:'draft-PASS',players,product,completeEvent:report.completeEvent,decisions:report.commands.length,sideboards:report.sideboards.length}));
 }catch(e){report.passed=false;report.error=e.stack;report.last=last;report.event=await get('/xmage/limited').catch(()=>null);console.error(e.stack);await shot('failure').catch(()=>{});process.exitCode=1;}
-finally{report.finished=new Date().toISOString();const file=path.join(root,'report.json');fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');fs.writeFileSync('.local/draft-current.json',JSON.stringify({root,result:file,passed:report.passed},null,2)+'\n');if(app)try{await app.evaluate(({app},passed)=>setTimeout(()=>passed?app.quit():app.exit(0),50),report.passed);}catch{}await wait(4000);}
+finally{report.finished=new Date().toISOString();const file=path.join(root,'report.json');fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');fs.writeFileSync('.local/draft-current.json',JSON.stringify({root,result:file,passed:report.passed},null,2)+'\n');if(app)try{await app.evaluate(({app})=>setTimeout(()=>app.exit(0),50));}catch{}await wait(4000);}

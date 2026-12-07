@@ -4,6 +4,10 @@ const lobby={protocolVersion:1,identity:{protocolVersion:1,playerId:'me',display
 afterEach(()=>{TestBed.resetTestingModule();vi.unstubAllGlobals();});
 function fixture(){const f=TestBed.createComponent(MultiplayerComponent);f.componentRef.setInput('clientMode',true);f.componentInstance.decks.set(decks);f.componentInstance.lobby.set(lobby);return f;}
 describe('independent human lobby',()=>{
+ it('shows a lost native generation while offering fresh pairing without the old identity',async()=>{
+  const lost={...lobby,identity:null,connected:false,error:'The previous match was lost; snapshots cannot restore it.'};vi.stubGlobal('fetch',vi.fn(async(url:string)=>new Response(JSON.stringify(url==='/api/decks'?{decks:[]}:{clientMode:true,lobby:lost}),{status:200})));
+  const f=fixture();f.detectChanges();await vi.waitFor(()=>expect(f.componentInstance.lobby()?.error).toBe(lost.error));f.detectChanges();expect(f.nativeElement.querySelector('[role="alert"]').textContent).toContain('previous match was lost');expect(f.nativeElement.querySelector('[aria-label="Player access code"]')).not.toBeNull();expect(f.nativeElement.querySelector('[data-network-player]')).toBeNull();
+ });
  it('submits the selected saved identity and revision without mirroring another deck',async()=>{
   const posted:any[]=[];vi.stubGlobal('fetch',vi.fn(async(_url:string,init?:RequestInit)=>{if(init?.method==='POST')posted.push(JSON.parse(init.body as string));return new Response(JSON.stringify({accepted:true,lobby}),{status:200});}));
   const f=fixture(),c=f.componentInstance;c.deckId='red';expect(c.selected()?.id).toBe('red');c.deckId='blue';expect(c.selected()?.id).toBe('blue');await c.create();expect(posted).toHaveLength(1);expect(posted[0]).toMatchObject({protocolVersion:1,deckId:'blue',deckRevision:7,format:'Modern',playerCount:2});expect(posted[0]).not.toHaveProperty('entries');

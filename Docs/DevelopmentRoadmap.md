@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M3.4 private human multiplayer
+
+The 0.10.0 slice adds a separate controlled TLS service, independent desktop profiles, private table invitations, separately submitted decks, explicit readiness/start and the existing manual battlefield decisions. Two independent human sessions completed an authoritative Modern best-of-three through the packaged UI. Focused priority/UI/desktop/gateway and sideboarding recovery preserves living native authority without replay. [Validation](M34MultiplayerValidation.md) distinguishes natural gameplay, concession-based fault checks, individual formats, failures and exact artifact identity.
+
+Keep offline play and saved data intact. The first networking tier remains **same-machine, loopback TLS**; source-level remote contracts do not establish cross-machine support. Next priorities are independently validated four-human Commander interactions and broader representative human decks; secure external transport/native-service isolation and cross-machine deployment testing; human Limited events and spectators; then clean-Windows/signing/accessibility release gates. Do not expose anonymous remoting or enable public hosting as a shortcut. Native X-mana, rollback initiation and other unobserved decision variants remain explicit gaps. No new endurance campaign or renderer migration is scheduled.
+
 ## M3.3 delivered feature slice
 
 Local 0.9.0-alpha.1 completes the generalized decision/collection slice with exact-artifact gameplay and targeted packaged regressions. Native human defaults are now explicitly manual, large native choices use bounded search windows, and owned hand/rollback consent has a separate request lane. The collection adds persistent filters/sorting, compact lists, top-of-panel printing inspection, keyboard save/find and exact-printing deck drag/drop. [Decision audit](M33DecisionCoverage.md), [collection UX](M33CollectionUX.md), [targeting UX](M33TargetingUX.md) and [executed validation](M33GameplayValidation.md) distinguish contract coverage, actual deck interactions and remaining gaps.

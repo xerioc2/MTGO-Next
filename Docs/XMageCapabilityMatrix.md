@@ -1,5 +1,22 @@
 # XMage native capability matrix
 
+## M3.4 independent human sessions
+
+The 0.10.0 prototype adds authenticated human sessions, separate local deck libraries, private table create/join, native deck submission, explicit ready/start, player-specific views and manual decisions through the existing battlefield. **Modern: two independent packaged clients completed one natural best-of-three, two games / 353 UI decisions**, including an actual counterspell response, targeting, combat and manual sideboarding. Targeted recovery separately uses explicit concession/quit and must not be counted as another naturally played match. See [exact artifact evidence](M34MultiplayerValidation.md).
+
+| Capability | Current tier |
+| --- | --- |
+| Native human table/session/deck/priority/result contracts | Inspected source plus binary contracts; exercised with independent human sessions |
+| Private Modern human match | Player-facing validated in the controlled same-machine environment |
+| Standard/Pioneer/Legacy/Vintage/Pauper private human options | Native validators and common create/join path offered; separate full human matches not yet demonstrated |
+| Commander private two/four-human options | Experimental common-path implementation; independent evidence must be distinguished from historical native-AI Commander |
+| UI/profile/gateway recovery with living native processes | Targeted packaged checks; no uncertain action replay |
+| Dead engine/native bridge restoration in network mode | Unavailable; cached snapshots do not restore authority |
+| Native registered authentication/spectators/tournaments | Upstream contracts exist; no MTGO Next remote-account, spectator or human Limited-event workflow |
+| Cross-machine or public service | Unavailable; address parser and all service listeners restrict this prototype to loopback |
+
+The 43 native callback audit and existing decision tiers remain; a human gateway does not certify additional callbacks. Separate X-mana emission remains unobserved, rollback initiation is incomplete, and per-card/current official format legality is not certified. Hidden views remain per-player projections; same-host anonymous remoting remains a deployment isolation risk described in [security](M34SecurityModel.md).
+
 ## M3.3 generalized interactions
 
 The 0.9.0 slice adds a separate owned-game consent lane, explicitly manual native player preferences and bounded native choice search/paging. Real packaged Vintage gameplay delivered a **33,647-name** choice through the UI. Search retained the same native decision and published only the matching offered subset. A pinned one-constructor native delivery correction uses the supported uncompressed choice option; no resource budget, game rule or original jar changed. Before-login preferences use the verified connection contract, including recovery. Screenshot-driven sizing corrections preserve readable inspection and target rows. See the [decision audit](M33DecisionCoverage.md) and [validation report](M33GameplayValidation.md) for exact candidate/artifact identities, completed match counts, failure evidence and per-deck limits.

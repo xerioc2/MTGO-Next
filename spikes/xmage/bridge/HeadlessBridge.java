@@ -950,7 +950,13 @@ public final class HeadlessBridge {
                 default -> viewer.session.sendPlayerUUID(dispatch.gameId,(UUID)dispatch.value);
             };
             TRACE.record("native.rpc_returned",PROTOCOL.sessionId,dispatch.gameId,viewer.playerId,context.get("decisionId").getAsString(),expected,receipt,null,sent?"transport_return_only":"failed",0);
-            synchronized(HeadlessBridge.class){PROTOCOL.sent(receipt,sent);if(!sent&&Objects.equals(PROTOCOL.commandId,receipt)&&Objects.equals(PROTOCOL.decisionId,PROTOCOL.submittedDecision)&&Set.of("submitted","failed","unknown").contains(PROTOCOL.status)){viewer.prompt="Submission failed; synchronize; do not retry automatically";inFlight=false;if(dispatch.kind.equals("deck")&&MATCH.status.equals("sideboarding")){PROTOCOL.open(viewer.gameId.toString(),viewer.playerId.toString(),PROTOCOL.callbackId,"sideboard",false);ALLOWED.clear();allow("sideboard","Confirm sideboard",new Reply("deck",MATCH.tableId,viewer.gameId));}}else if(sent&&dispatch.kind.equals("deck")&&Objects.equals(MATCH.tableId,reply.value)){MATCH.error=null;MATCH.deck=(DeckCardLists)dispatch.value;if(MATCH.status.equals("sideboarding"))MATCH.state("waitingForNextGame");}publish();}
+            synchronized(HeadlessBridge.class){PROTOCOL.sent(receipt,sent);if(!sent&&Objects.equals(PROTOCOL.commandId,receipt)&&Objects.equals(PROTOCOL.decisionId,PROTOCOL.submittedDecision)&&Set.of("submitted","failed","unknown").contains(PROTOCOL.status)){viewer.prompt="Submission failed; synchronize; do not retry automatically";inFlight=false;if(dispatch.kind.equals("deck")&&MATCH.status.equals("sideboarding")){PROTOCOL.open(viewer.gameId.toString(),viewer.playerId.toString(),PROTOCOL.callbackId,"sideboard",false);ALLOWED.clear();allow("sideboard","Confirm sideboard",new Reply("deck",MATCH.tableId,viewer.gameId));}}else if(sent&&dispatch.kind.equals("deck")&&Objects.equals(MATCH.tableId,reply.value)){MATCH.error=null;MATCH.deck=(DeckCardLists)dispatch.value;if(MATCH.status.equals("sideboarding"))MATCH.state("waitingForNextGame");
+                // submitDeck returned true from the native table controller. Other
+                // humans may still be sideboarding; this is not a missing game
+                // decision. Keep the response non-actionable and unconfirmed
+                // until a real callback, without a 15-second gameplay watchdog.
+                if(Objects.equals(PROTOCOL.commandId,receipt)&&Objects.equals(PROTOCOL.decisionId,PROTOCOL.submittedDecision))inFlight=false;
+            }publish();}
         });return result;
     }
     private static DeckCardLists deck(boolean harness){
@@ -1104,6 +1110,13 @@ public final class HeadlessBridge {
             }
             if(DRAFT.pending&&System.nanoTime()-DRAFT.submittedNanos>TimeUnit.SECONDS.toNanos(30)){DRAFT.lastSubmission="unknown";DRAFT.pause("Native pick confirmation timed out. Outcome uncertain; restore the current event without replay.");saveRecovery(true);}
             if(inFlight&&System.nanoTime()-submittedAt>TimeUnit.SECONDS.toNanos(15)&&Set.of("queued","sent","callbackObserved").contains(PROTOCOL.submissionStatus)){
+                // A later native view can explicitly assign priority to another
+                // human. Waiting for that person is not a lost owned decision.
+                // Keep this response unconfirmed/non-actionable. If native
+                // priority returns here without a query, the watchdog still runs.
+                var nativePriority=viewer.view==null?List.<PlayerView>of():viewer.view.getPlayers().stream().filter(PlayerView::hasPriority).toList();
+                boolean otherPriority=MULTIPLAYER&&nativePriority.size()==1&&!Objects.equals(nativePriority.get(0).getPlayerId(),viewer.playerId);
+                if(PROTOCOL.waitingForOtherPriority(otherPriority))return;
                 trace("bridge.watchdog","native_decision_missing",PROTOCOL.callbackId,RESPONSES.getQueue().size());PROTOCOL.timeout();ALLOWED.clear();inFlight=false;viewer.prompt="Engine confirmation timed out; synchronize. Do not automatically retry.";publish();
             }
         }},1,1,TimeUnit.SECONDS);

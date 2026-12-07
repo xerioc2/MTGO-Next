@@ -42,6 +42,7 @@ final class DecisionProtocol {
     void submitted(String id){commandId=id;submittedDecision=decisionId;status="submitted";submissionStatus="queued";observedRevision=null;}
     void sent(String id,boolean success){if(Objects.equals(commandId,id)&&("queued".equals(submissionStatus)||"sent".equals(submissionStatus))){submissionStatus=success?"sent":"failed";if(!success&&Objects.equals(decisionId,submittedDecision))invalidate("failed");}}
     void timeout(){submissionStatus="unknown";invalidate("unknown");}
+    boolean waitingForOtherPriority(boolean nativeOtherOwnsPriority){return nativeOtherOwnsPriority&&"callbackObserved".equals(submissionStatus)&&"submitted".equals(status);}
     void observe(int callback,long nextRevision){
         if(commandId!=null && callback>callbackId && ("queued".equals(submissionStatus)||"sent".equals(submissionStatus)||"unknown".equals(submissionStatus))){submissionStatus="callbackObserved";observedRevision=nextRevision;}
     }

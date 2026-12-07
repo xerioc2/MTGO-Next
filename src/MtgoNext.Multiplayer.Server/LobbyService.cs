@@ -59,6 +59,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
                 var peer=await peers.GetAsync(p,ct);var response=await peer.OperateAsync(new{id=request.Id,protocolVersion=1,operation="start",tableId=t.NativeId},ct);if(!response.GetProperty("accepted").GetBoolean())return new(false,response.GetProperty("error").GetString(),state.Lobby(p));t.Status="starting";
             }else if(request.Operation is "leave" or "quit"){
                 if(request.Operation=="leave"&&t.Status!="lobby")return new(false,"A live match requires explicit native quit or concession",state.Lobby(p));
+                if(request.Operation=="leave"&&p.Id==t.OwnerId&&t.Members.Count>1)return new(false,"Other players must leave their seats before the owner closes this waiting table.",state.Lobby(p));
                 if(request.Operation=="quit")lock(state.Gate){if(!t.Quitting.Add(p.Id))return new(false,"Native quit already requested. Wait for the authoritative result.",state.Lobby(p));state.Save();}
                 var peer=await peers.GetAsync(p,ct);var response=await peer.OperateAsync(new{id=request.Id,protocolVersion=1,operation=request.Operation,tableId=t.NativeId},ct);if(!response.GetProperty("accepted").GetBoolean())return new(false,"Native leave/quit was not confirmed",state.Lobby(p));
                 if(request.Operation=="leave")lock(state.Gate){if(p.Id==t.OwnerId)t.Status="terminated";else{t.Members.Remove(p.Id);t.Joined.Remove(p.Id);t.Ready.Remove(p.Id);}p.TableId=null;}

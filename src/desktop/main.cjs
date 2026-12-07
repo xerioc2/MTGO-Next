@@ -7,13 +7,17 @@ const multiplayer=process.argv.includes('--multiplayer')||path.basename(process.
 let ORIGIN='http://localhost:4200',apiPort=5274;let window,coordinator,proxy,quitting=false,ready=false,stopping=false,stopped=false;
 const arg=name=>process.argv.find(a=>a.startsWith(name+'='))?.slice(name.length+1);
 const qaRoot=arg('--qa-data-root');if(qaRoot&&!path.isAbsolute(qaRoot))throw Error('QA data directory must be absolute');
+function noLinks(file){for(let current=path.resolve(file);;){try{if(fs.lstatSync(current).isSymbolicLink())throw Error('Player profile paths cannot contain links');}catch(e){if(e.code!=='ENOENT')throw e;}const parent=path.dirname(current);if(parent===current)break;current=parent;}}
+function writeMetadata(file,value){noLinks(file);const temporary=path.join(path.dirname(file),'write-'+require('node:crypto').randomUUID()+'.tmp');fs.writeFileSync(temporary,JSON.stringify(value),{flag:'wx'});fs.renameSync(temporary,file);}
+const validProfile=id=>typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id);
 let profileId=arg('--player-profile'),profileRegistry;
 if(multiplayer&&!qaRoot){
- if(profileId&&!/^[a-f0-9-]{36}$/.test(profileId))throw Error('Invalid player profile');
- const root=path.join(app.getPath('appData'),'MTGO Next Players');fs.mkdirSync(root,{recursive:true});profileRegistry=path.join(root,'profiles.json');
- let saved;try{saved=JSON.parse(fs.readFileSync(profileRegistry,'utf8'));}catch{saved={profiles:[],last:null};}
- saved.profiles=Array.isArray(saved.profiles)?saved.profiles.filter(id=>typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id)).slice(0,32):[];
- profileId=profileId??(saved.profiles.includes(saved.last)?saved.last:require('node:crypto').randomUUID());if(!saved.profiles.includes(profileId))saved.profiles.push(profileId);saved.last=profileId;fs.writeFileSync(profileRegistry,JSON.stringify(saved));app.setPath('userData',path.join(root,profileId));
+ if(profileId&&!validProfile(profileId))throw Error('Invalid player profile');
+ const root=path.join(app.getPath('appData'),'MTGO Next Players');noLinks(root);fs.mkdirSync(root,{recursive:true});profileRegistry=path.join(root,'profiles.json');noLinks(profileRegistry);
+ let saved;try{saved=JSON.parse(fs.readFileSync(profileRegistry,'utf8'));}catch(e){if(e.code!=='ENOENT')throw Error('Player profile registry is invalid');saved={profiles:[],last:null};}
+ // Discover existing profiles too, so concurrent window launches cannot orphan libraries.
+ saved.profiles=[...new Set([...(Array.isArray(saved.profiles)?saved.profiles.filter(validProfile):[]),...fs.readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()&&validProfile(e.name)).map(e=>e.name)])];
+ profileId=profileId??(saved.profiles.includes(saved.last)?saved.last:require('node:crypto').randomUUID());if(!saved.profiles.includes(profileId))saved.profiles.push(profileId);saved.last=profileId;writeMetadata(profileRegistry,saved);app.setPath('userData',path.join(root,profileId));
 }else if(qaRoot){fs.mkdirSync(qaRoot,{recursive:true});app.setPath('userData',qaRoot);}else app.setPath('userData',path.join(app.getPath('appData'),'MTGO Next'));
 const data=app.getPath('userData');fs.mkdirSync(data,{recursive:true});const assets=app.isPackaged?path.join(process.resourcesPath,'runtime'):arg('--assets');
 function launchStatus(stage,message){try{fs.writeFileSync(path.join(data,'desktop-launch.json'),JSON.stringify({at:new Date().toISOString(),stage,...(message?{message}:{})})+'\n');}catch{}}
@@ -34,9 +38,9 @@ async function startProxy(){
    const bytes=await fsp.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:bytes);
   }catch{res.writeHead(404).end();}
  });let preferred=4200;
- if(multiplayer){preferred=0;try{const saved=JSON.parse(fs.readFileSync(path.join(data,'multiplayer-origin.json'),'utf8'));if(!Number.isInteger(saved.port)||saved.port<1024||saved.port>65535)throw Error('Invalid profile origin');preferred=saved.port;}catch(e){if(e.code!=='ENOENT')throw e;}}
+ if(multiplayer){preferred=0;try{const file=path.join(data,'multiplayer-origin.json');noLinks(file);const saved=JSON.parse(fs.readFileSync(file,'utf8'));if(!Number.isInteger(saved.port)||saved.port<1024||saved.port>65535)throw Error('Invalid profile origin');preferred=saved.port;}catch(e){if(e.code!=='ENOENT')throw e;}}
  await new Promise((resolve,reject)=>{proxy.once('error',reject);proxy.listen(preferred,'127.0.0.1',resolve);});
- if(multiplayer){const port=proxy.address().port;ORIGIN='http://localhost:'+port;fs.writeFileSync(path.join(data,'multiplayer-origin.json'),JSON.stringify({port}));}
+ if(multiplayer){const port=proxy.address().port;ORIGIN='http://localhost:'+port;writeMetadata(path.join(data,'multiplayer-origin.json'),{port});}
 }
 async function apiRequest(route,body,headers={}){
  const access=JSON.parse(await fsp.readFile(path.join(data,'app-private','access.json'),'utf8'));

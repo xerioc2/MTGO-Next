@@ -56,7 +56,7 @@ XMage retains its [original license](https://github.com/magefree/mage/blob/maste
 
 ## Current Progress
 
-The current Windows x64 portable feature slice is **0.9.0-alpha.1**, playing against local XMage computers. **All format support remains partial**; representative matches and events do not certify every card, decision or variant. [M3.3 validation](Docs/M33GameplayValidation.md) identifies the exact delivery ZIP and separates its checks from earlier candidates.
+The current Windows x64 portable feature slice is **0.10.0-alpha.1**, adding private human matches alongside offline XMage computers. Two independent desktop profiles completed a real two-game best-of-three match through manual controls. **This multiplayer prototype is restricted to one computer over pinned loopback TLS; cross-machine and public hosting are not enabled. All format support remains partial**; representative matches and events do not certify every card, decision or variant. [M3.4 validation](Docs/M34MultiplayerValidation.md) identifies the exact artifact and tested scope; [M3.3 evidence](Docs/M33GameplayValidation.md) remains preserved.
 
 | Area | What has been demonstrated |
 | --- | --- |
@@ -71,7 +71,9 @@ The current Windows x64 portable feature slice is **0.9.0-alpha.1**, playing aga
 
 XMage's mandatory deadlines still apply, including native draft timeout picks. Other decisions are not silently automated for the player. M3.3 adds bounded native choice search, separate hand-consent/privacy controls and explicitly manual native preferences. Different aggro, control, combo, mill, graveyard and artifact lists exercise more gameplay; Commander and Limited regressions retain distinct opening/game/event evidence tiers. Other table rows retain earlier milestone evidence.
 
-Major limits remain: remote-human play, matchmaking and custom cube imports are unavailable; some native decisions and format/product variants are unsupported; artwork uses original placeholders or authorized local imports, while remote Scryfall downloads remain disabled pending a clear permission basis. Legality follows the bundled engine's rules and format data. Reconnection can recover tested sessions while the engine is still running, but stopping it loses the active game or event. The alpha is unsigned; human usability and clean Windows installation remain unvalidated.
+Private human play uses **MTGO Next Server.exe** and independently authenticated **MTGO Next Multiplayer.exe** profiles. The service issues separate personal access codes; the creator shares a different private game invite. Each player imports/selects their own deck and marks ready. **MTGO Next.exe** retains offline play. [Player instructions](Docs/M34PlayerSessions.md), [architecture](Docs/M34MultiplayerArchitecture.md) and [security limits](Docs/M34SecurityModel.md) describe the controlled setup.
+
+Major limits remain: cross-machine play, public hosting, matchmaking, human Limited events and custom cube imports are unavailable; some native decisions and format/product variants are unsupported. Separate X-mana emission and complete rollback workflows remain gaps. Artwork uses original placeholders or authorized local imports, while remote Scryfall downloads remain disabled pending a clear permission basis. Legality follows the bundled engine's rules and format data. Reconnection can recover tested sessions while the engine is still running, but stopping it loses the active game or event. The alpha is unsigned; human usability and clean Windows installation remain unvalidated.
 
 See the [capability matrix](Docs/XMageCapabilityMatrix.md) for availability, [current validation](Docs/M33GameplayValidation.md) for tested configurations and [progress](Docs/Progress.md) for development history and unresolved issues.
 

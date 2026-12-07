@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
-const pkg=JSON.parse(fs.readFileSync('.local/commander-package.json','utf8').replace(/^\uFEFF/,''));
+import {qaPackage} from './qa-package.mjs';const pkg=qaPackage('.local/commander-package.json');
 const env={...process.env};for(const key of Object.keys(env))if(/^(PATH|JAVA_HOME|JDK_HOME|DOTNET_ROOT.*|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|MTGONEXT_.*)$/i.test(key))delete env[key];
 env.Path=path.join(process.env.SystemRoot,'System32')+';'+process.env.SystemRoot;
 const shell=path.join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe');
