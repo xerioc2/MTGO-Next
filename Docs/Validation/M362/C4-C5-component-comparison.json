@@ -1,0 +1,61 @@
+{
+    "differences":  {
+                        "java":  [
+
+                                 ],
+                        "backend":  [
+
+                                    ],
+                        "gateway":  [
+
+                                    ],
+                        "engine":  [
+
+                                   ],
+                        "bridgeClasses":  [
+
+                                          ],
+                        "supervisor":  [
+
+                                       ],
+                        "frontend":  [
+                                         "index.html",
+                                         "styles-ATZW7MLA.css"
+                                     ]
+                    },
+    "intendedChanges":  [
+                            "C5 adjusts hand title layout only; native code/backend/gateway remain unchanged from C4"
+                        ],
+    "before":  "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25",
+    "unchanged":  {
+                      "java":  {
+                                   "compared":  315,
+                                   "equal":  true
+                               },
+                      "backend":  {
+                                      "compared":  356,
+                                      "equal":  true
+                                  },
+                      "gateway":  {
+                                      "compared":  346,
+                                      "equal":  true
+                                  },
+                      "engine":  {
+                                     "compared":  92,
+                                     "equal":  true
+                                 },
+                      "bridgeClasses":  {
+                                            "compared":  49,
+                                            "equal":  true
+                                        },
+                      "supervisor":  {
+                                         "compared":  193,
+                                         "equal":  true
+                                     },
+                      "frontend":  {
+                                       "compared":  3,
+                                       "equal":  false
+                                   }
+                  },
+    "after":  "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af"
+}

@@ -1,0 +1,8 @@
+Deck
+36 Island
+4 Counterspell
+4 Negate
+4 Mana Leak
+4 Essence Scatter
+4 Dissolve
+4 Cancel

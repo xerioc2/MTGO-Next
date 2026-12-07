@@ -1,0 +1,137 @@
+{
+  "scope": "Actual packaged native UI captures; before/after scenes differ in native game, cards and object count. No visual-diff or human-usability certification.",
+  "captures": [
+    {
+      "file": "constructed-constructed-1080-window.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-opening",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "constructed-constructed-1440-window.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-opening",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "constructed-hover-enlarged.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-opening",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "constructed-custom-layout-reduced-motion.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-opening",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "priority-constructed-1080-window.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-priority",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "priority-native-stack.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-priority",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "commander-four-human-seat-reconnected.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-commander",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "commander-native-large-four-player-board.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-commander",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "commander-large-commander-1080-window.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-commander",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "commander-large-commander-1440-window.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-commander",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "zones-before-equipment.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-zones",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "zones-after-multiple-attachments.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-zones",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "zones-after-native-control-change.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-zones",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "zones-after-equipment-attached.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-zones",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "zones-after-equipment-detached.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-zones",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "zones-after-face-down-exile.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-zones",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "sealed-native-pool.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-sealed",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "sealed-sealed-deck-construction.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-sealed",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "draft-native-first-pack.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-draft",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "draft-sealed-deck-construction.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-draft",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "cube-native-first-pack.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-cube",
+      "note": "Focused native scenario; no complete-match/event implication"
+    },
+    {
+      "file": "cube-sealed-deck-construction.png",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "scenario": "c8-cube",
+      "note": "Focused native scenario; no complete-match/event implication"
+    }
+  ]
+}

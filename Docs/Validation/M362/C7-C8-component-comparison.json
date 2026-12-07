@@ -1,0 +1,61 @@
+{
+    "differences":  {
+                        "java":  [
+
+                                 ],
+                        "backend":  [
+                                        "MtgoNext.Host.dll",
+                                        "MtgoNext.Host.pdb"
+                                    ],
+                        "gateway":  [
+
+                                    ],
+                        "engine":  [
+
+                                   ],
+                        "bridgeClasses":  [
+
+                                          ],
+                        "supervisor":  [
+
+                                       ],
+                        "frontend":  [
+
+                                     ]
+                    },
+    "intendedChanges":  [
+                            "C8 adds local host rotation with a maximum one-second transport-only tail after the unchanged 30-second source budget; authentication is rechecked; UI/native/gateway unchanged from C7"
+                        ],
+    "before":  "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d",
+    "unchanged":  {
+                      "java":  {
+                                   "compared":  315,
+                                   "equal":  true
+                               },
+                      "backend":  {
+                                      "compared":  356,
+                                      "equal":  false
+                                  },
+                      "gateway":  {
+                                      "compared":  346,
+                                      "equal":  true
+                                  },
+                      "engine":  {
+                                     "compared":  92,
+                                     "equal":  true
+                                 },
+                      "bridgeClasses":  {
+                                            "compared":  49,
+                                            "equal":  true
+                                        },
+                      "supervisor":  {
+                                         "compared":  193,
+                                         "equal":  true
+                                     },
+                      "frontend":  {
+                                       "compared":  3,
+                                       "equal":  true
+                                   }
+                  },
+    "after":  "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786"
+}

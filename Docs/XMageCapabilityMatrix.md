@@ -1,5 +1,9 @@
 # XMage native capability matrix
 
+## M3.6.2 presentation and optional priority preferences
+
+0.12.2-alpha.1 retains the **43-callback inventory and existing partial format tiers**. The optional owned native priority API exposes seven own/other-turn step fields, stack yield and cancel, separate from callback-supplied legal actions. Defaults install all available manual stops; saving a future profile does not enable skipping. An explicit native profile pass restores manual stops at the next human dialog. The final packaged focused probe observes configured-stop/combat-guard return, hold, self-response, same-live-stack new-object interruption and cancellation; this does not certify every stop combination or upstream race. No F6/stack-ignoring yield is exposed. [Priority boundary](M362PriorityControls.md) and [validation](M362VisualValidation.md) record the exact scope. Natural card gestures, inspection and layout grouping grant no new rules capability.
+
 ## M3.6.1 native zone presentation
 
 0.12.1-alpha.1 adds native controller/owner resolution, explicit exile groups, authorized top/revealed cards, relationship metadata and player-facing zone/attachment/recent-event controls. Normal imported Modern decks validate the listed interactions; generic Fortification/player-Aura reference tests do not certify those cards. No new rules callback tier is promoted. Stack IDs without native links remain neutral separate events. See [executed evidence](Validation/M361-2026-12-07.json) and [zone boundary](M361ZoneAndAttachmentUX.md).

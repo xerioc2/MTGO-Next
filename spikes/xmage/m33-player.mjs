@@ -1,3 +1,4 @@
+import {revealNativeAction} from './native-ui.mjs';
 // External QA only. Never packaged. Every player command clicks a current native-offered control.
 import {spawn} from 'node:child_process';
 import {observeVisual} from './visual-observer.mjs';
@@ -31,7 +32,7 @@ async function ready(after=-1){for(let i=0;i<1000;i++){
 async function send(s,a,run,amounts=[]){await desktop.evaluate(({BrowserWindow})=>{const w=BrowserWindow.getAllWindows()[0];w.showInactive();});assert.ok(a,'No engine-offered action selected: '+s.scenario);await page.waitForFunction(([seq,id,decision])=>{const node=document.querySelector('.match-meta'),controls=document.querySelector('.decision-controls');return Number(node?.textContent?.match(/Snapshot #(\d+)/)?.[1])>=seq&&node?.getAttribute('data-game-id')===id&&controls?.getAttribute('data-decision-id')===decision&&controls?.getAttribute('data-decision-status')==='open'&&controls?.getAttribute('aria-busy')==='false';},[s.sequence,s.gameId,s.engine.decision.id]);
  for(let i=0;i<amounts.length;i++)await page.getByLabel('Amount '+(i+1),{exact:true}).fill(String(amounts[i]));
  const beforePosts=posts;run.pendingGesture={action:a.id,label:a.label,decision:s.engine.decision.id,sequence:s.sequence};
- const receipt=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/xmage/commands'));
+ await revealNativeAction(page,a.id);const receipt=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/xmage/commands'));
  // Use the visible control; never submit directly to the gameplay endpoint.
  const control=page.locator('button[data-action-id="'+a.id+'"]');await control.click();let response;
  try{response=await receipt;}catch(error){

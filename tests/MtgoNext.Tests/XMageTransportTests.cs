@@ -32,6 +32,30 @@ public sealed class XMageTransportTests
         await adapter.RevokeHandPermissionsAsync(new(Guid.NewGuid(),1,Credential.SessionId,"transport-contract","me",3),default);Assert.Equal(2,posts);
     }
 
+
+    [Fact] public async Task PriorityPreferencesUseTheirOwnAuthenticatedLaneAndRejectForeignOwners()
+    {
+        var player=Guid.NewGuid().ToString();var game=Guid.NewGuid().ToString();
+        GameSnapshot View(long revision)=>State(revision) with{GameId=game,ActivePlayer=player,PriorityPlayer=player,Players=[new(player,"You",20,900,ImmutableDictionary<string,int>.Empty),State(1).Players[1]],Engine=new(1,Credential.SessionId,player,null,null)};
+        var posts=0;using var adapter=Adapter(new Handler(async(request,ct)=>{if(request.Method==HttpMethod.Get)return Response(View(4));posts++;Assert.Equal("/priority",request.RequestUri!.AbsolutePath);Assert.Equal(Credential.Token,request.Headers.Authorization!.Parameter);using var body=JsonDocument.Parse(await request.Content!.ReadAsStringAsync(ct));Assert.Equal("cancel",body.RootElement.GetProperty("operation").GetString());Assert.Equal(JsonValueKind.Null,body.RootElement.GetProperty("stops").ValueKind);return Response(new CommandResult(true,null,View(5)));}));
+        await adapter.ReadAsync(default);var command=new PriorityControl(Guid.NewGuid(),1,Credential.SessionId,game,player,4,"cancel");
+        Assert.False((await adapter.ControlPriorityAsync(command with{PlayerId=Guid.NewGuid().ToString()},default)).Accepted);Assert.Equal(0,posts);
+        Assert.True((await adapter.ControlPriorityAsync(command,default)).Accepted);Assert.Equal(1,posts);Assert.Equal(5,adapter.Snapshot.Sequence);
+    }
+    [Theory][InlineData("PASS_PRIORITY_UNTIL_NEXT_TURN_SKIP_STACK")][InlineData("concede")][InlineData("")]
+    public async Task PriorityPreferencesCannotInvokeArbitraryNativeActions(string operation)
+    {
+        using var adapter=Adapter(new Handler((_,_)=>throw new Xunit.Sdk.XunitException("Invalid preference was forwarded")));
+        await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ControlPriorityAsync(new(Guid.NewGuid(),1,Credential.SessionId,Guid.NewGuid().ToString(),Guid.NewGuid().ToString(),1,operation),default));
+    }
+    [Fact] public async Task PriorityStopConfigurationRequiresAnExplicitCompleteSettingsObject()
+    {
+        using var adapter=Adapter(new Handler((_,_)=>throw new Xunit.Sdk.XunitException("Invalid settings were forwarded")));var command=new PriorityControl(Guid.NewGuid(),1,Credential.SessionId,Guid.NewGuid().ToString(),Guid.NewGuid().ToString(),1,"configure");
+        await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ControlPriorityAsync(command,default));
+        await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ControlPriorityAsync(command with{Operation="cancel",Stops=new(new(true,true,true,true,true,true,true),new(true,true,true,true,true,true,true))},default));
+        await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ControlPriorityAsync(command with{Operation="cancel",ExpectedSequence=-1},default));
+    }
+
     [Fact] public async Task CapabilityReadUsesAuthenticatedTypedMetadataWithoutChangingGameplay()
     {
         var capabilities=new EngineCapabilities(1,Credential.SessionId,true,1,[new("GAME_ASK","DIALOG","partial","Engine offered boolean",false,false)],[new("Constructed - Modern","partial","Validated subset")],[],[],[]);

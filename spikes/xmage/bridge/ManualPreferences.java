@@ -6,4 +6,5 @@ final class ManualPreferences {
         return new UserData(UserGroup.DEFAULT,0,allowHandRequests,true,new UserSkipPrioritySteps(),UserData.getDefaultUserDataView().getFlagName(),
             true,false,false,false,false,false,0,false,false,"");
     }
+    static UserData create(boolean allowHandRequests,PriorityPreferences.Settings stops){var data=create(allowHandRequests);data.setUserSkipPrioritySteps(stops.nativeSettings());return data;}
 }

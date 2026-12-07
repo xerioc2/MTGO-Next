@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M3.6.2 modern card-game experience
+
+Version **0.12.2-alpha.1** implements a shared playmat, compact player piles/phase/priority, bottom hand, inert magnification, exact native-offer drag with click alternatives, preserved generalized decisions and persistent layout preferences. Native priority profiles and explicit one-shot yields use the pinned SDK; manual native stops are the default. [Experience](M362GameplayExperience.md), [priority semantics](M362PriorityControls.md) and [per-artifact validation](M362VisualValidation.md) retain the boundary between engine decisions and presentation.
+
+M3.6.1 was checkpointed at **16be7e9** before this work. The next major feature priority remains **M3.7 persistent private accounts/lobbies**, following the staged [online architecture](M36OnlineArchitecture.md). Two-Windows/private-firewall validation, independently proven seat recovery, human Limited, native callback gaps and public deployment remain separate gates. Keep Player Mode manual, remote artwork disabled, native services isolated and existing offline/deck/event workflows intact. No additional renderer migration or multi-hour endurance campaign is planned.
+
 ## M3.6.1 zone and attachment readability
 
 Version 0.12.1-alpha.1 adds permanent player zone docks, protected internally scrolling viewers, native owner/controller and attachment projection, adjacent attachment layout, richer inspection and bounded neutral recent events. [Zone/attachment design](M361ZoneAndAttachmentUX.md), [native movement evidence](M361CardMovementValidation.md) and [visual validation](M361VisualValidation.md) distinguish verified native references from unavailable causal/source links. Keep manual decisions, hidden information, existing formats/data and the Angular DOM renderer intact.

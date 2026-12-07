@@ -1,0 +1,31 @@
+import {ChangeDetectionStrategy,Component,computed,input,output,signal} from '@angular/core';import {FormsModule} from '@angular/forms';import {Snapshot} from './models';
+export interface PhaseStops {upkeep:boolean;draw:boolean;main1:boolean;beforeCombat:boolean;endOfCombat:boolean;main2:boolean;endOfTurn:boolean;}
+export interface PriorityStops {mine:PhaseStops;opponents:PhaseStops;}
+export type PriorityOperation='configure'|'yield-stack'|'yield-stops'|'cancel';
+export const prioritySteps:{key:keyof PhaseStops;label:string}[]=[{key:'upkeep',label:'Upkeep'},{key:'draw',label:'Draw'},{key:'main1',label:'First main'},{key:'beforeCombat',label:'Before combat'},{key:'endOfCombat',label:'End of combat'},{key:'main2',label:'Second main'},{key:'endOfTurn',label:'End step'}];
+export function defaultStops():PriorityStops {const steps=()=>Object.fromEntries(prioritySteps.map(s=>[s.key,true])) as unknown as PhaseStops;return {mine:steps(),opponents:steps()};}
+export function sanitizeStops(value:unknown):PriorityStops {const result=defaultStops();if(value&&typeof value==='object')for(const seat of ['mine','opponents'] as const){const row=(value as Record<string,unknown>)[seat];if(row&&typeof row==='object')for(const {key}of prioritySteps){const flag=(row as Record<string,unknown>)[key];if(typeof flag==='boolean')result[seat][key]=flag;}}return result;}
+@Component({selector:'mtgo-priority-controls',standalone:true,imports:[FormsModule],changeDetection:ChangeDetectionStrategy.OnPush,template:`
+ <details class="priority-preferences" aria-label="Native priority controls"><summary>Priority &amp; stops</summary>
+ <p>Manual priority is the default. These optional controls ask XMage to yield; card, mana, target and combat choices stay manual.</p>
+ @if(uncertain()){<p role="alert">An earlier preference has an uncertain outcome. Review the current native state and explicitly cancel if needed. It will not be replayed.</p>}
+ <label class="allow-yields"><input type="checkbox" aria-label="Enable native priority yields" [ngModel]="enabled()" (ngModelChange)="enable($event)" [disabled]="disabled()" /> Show optional native yields</label>
+ @if(enabled()){
+  <div class="yield-buttons"><button (click)="request('yield-stops')" [disabled]="disabled()||!ownPriority()||uncertain()">Yield to configured stop</button><button (click)="request('yield-stack')" [disabled]="disabled()||!ownPriority()||!state().stack.length||uncertain()">Yield current stack</button></div>
+ }
+ <button class="cancel-yields" (click)="request('cancel')" [disabled]="disabled()">Cancel native yields</button>
+ <details class="step-stops"><summary>Configure phase and step stops</summary><p>Save this profile before yielding. Saving returns to manual stops. New stack objects and combat guard stops remain enabled.</p>
+  <div class="stops-grid"><span>Stop</span><b>Your turn</b><b>Others</b>@for(step of steps;track step.key){<span>{{step.label}}</span>@for(seat of seats;track seat){<input type="checkbox" [attr.aria-label]="'Stop on '+(seat==='mine'?'your ':'opponents ')+step.label" [ngModel]="stops()[seat][step.key]" (ngModelChange)="change(seat,step.key,$event)" />}}</div>
+  <button (click)="request('configure')" [disabled]="disabled()">Save native stop profile</button>
+ </details><p class="native-note">Only engine updates establish who has priority. Opening this panel or loading saved preferences starts no yield.</p></details>
+ `,styles:`:host{display:block;border:1px solid #8ba99038;border-radius:12px;background:#0c252bcc;padding:10px 11px;color:#d8e4ce}.priority-preferences>summary{font-size:11px;cursor:pointer;color:#c8d9b7}.priority-preferences p{font-size:10px;line-height:1.5;color:#b1c5b7;margin:9px 0}.priority-preferences label{font-size:11px;display:flex;gap:7px;align-items:center}.priority-preferences input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:#bfd78f}.priority-preferences button{background:#26473e;color:#e0e9ce;border:1px solid #8cab7566;border-radius:6px;padding:8px;font:11px Segoe UI,sans-serif;cursor:pointer;min-height:33px}.priority-preferences button:disabled{opacity:.45;cursor:default}.yield-buttons{display:grid;gap:6px;margin:9px 0}.cancel-yields{width:100%;margin:8px 0}.step-stops{border-top:1px solid #829b7333;padding-top:8px}.step-stops summary{font-size:10px;cursor:pointer}.stops-grid{display:grid;grid-template-columns:minmax(0,1fr) 52px 45px;gap:9px;align-items:center;font:10px Segoe UI,sans-serif;margin:12px 0}.stops-grid b{font-size:8px}.stops-grid input{justify-self:center}.step-stops>button{width:100%}.native-note{font-size:9px!important}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #d3e59b;outline-offset:2px}`})
+export class PriorityControls {
+ readonly state=input.required<Snapshot>();readonly busy=input(false);readonly connected=input(false);readonly active=input(false);readonly uncertain=input(false);readonly submit=output<{operation:PriorityOperation;stops:PriorityStops|null}>();
+ readonly steps=prioritySteps;readonly seats=['mine','opponents'] as const;readonly enabled=signal(false);readonly stops=signal(defaultStops());
+ readonly disabled=computed(()=>this.busy()||!this.connected()||!this.active());readonly ownPriority=computed(()=>{const s=this.state();return s.priorityPlayer===s.engine?.playerId&&s.engine?.decision?.status==='open'&&s.engine.decision.category==='priority';});
+ constructor(){try{const value=JSON.parse(localStorage.getItem('mtgo-priority-v1')??'{}');this.enabled.set(value.enabled===true);this.stops.set(sanitizeStops(value.stops));}catch{/* Default to explicit manual control. */}}
+ private save(){localStorage.setItem('mtgo-priority-v1',JSON.stringify({enabled:this.enabled(),stops:this.stops()}));}
+ enable(value:boolean){if(this.disabled())return;const was=this.enabled();this.enabled.set(value);this.save();if(was&&!value)this.request('cancel');}
+ change(seat:'mine'|'opponents',key:keyof PhaseStops,value:boolean){this.stops.update(old=>({...old,[seat]:{...old[seat],[key]:value}}));this.save();}
+ request(operation:PriorityOperation){if(this.disabled()||operation.startsWith('yield-')&&(!this.enabled()||!this.ownPriority()||this.uncertain())||operation==='yield-stack'&&!this.state().stack.length)return;this.submit.emit({operation,stops:operation==='configure'?this.stops():null});}
+}

@@ -33,10 +33,11 @@ public static class EngineEndpoints
         app.MapPost("/v1/engine/choices",async(DecisionBrowse command,HttpContext c)=>{return await(await Peer(c)).Adapter.BrowseDecisionAsync(command,c.RequestAborted);});
         app.MapPost("/v1/engine/requests",async(EngineRequestReply command,HttpContext c)=>{return await(await Peer(c)).Adapter.ReplyToRequestAsync(command,c.RequestAborted);});
         app.MapPost("/v1/engine/privacy",async(HandPrivacyCommand command,HttpContext c)=>{return await(await Peer(c)).Adapter.RevokeHandPermissionsAsync(command,c.RequestAborted);});
+        app.MapPost("/v1/engine/priority",async(PriorityControl command,HttpContext c)=>{return await(await Peer(c)).Adapter.ControlPriorityAsync(command,c.RequestAborted);});
         app.MapGet("/v1/engine/events",async(HttpContext c)=>{
             var player=Player(c);var slots=streams.GetOrAdd(player.Id,_=>new(2));if(!slots.Wait(0)){c.Response.StatusCode=429;return;}
             using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(c.RequestAborted);lifetime.CancelAfter(TimeSpan.FromSeconds(Math.Max(.1,Math.Min(30,(player.ExpiresUtc-DateTimeOffset.UtcNow).TotalSeconds))));
-            try{var peer=await Peer(c);c.Response.ContentType="text/event-stream";await foreach(var snapshot in peer.Adapter.WatchAsync(lifetime.Token)){await c.Response.WriteAsync("data: "+JsonSerializer.Serialize(snapshot,ServiceState.Json)+"\n\n",lifetime.Token);await c.Response.Body.FlushAsync(lifetime.Token);}}catch(OperationCanceledException)when(lifetime.IsCancellationRequested){}finally{slots.Release();}
+            try{await PlayerStreamRenewal.RunAsync(c,player.ExpiresUtc,lifetime.Token,async token=>{var peer=await Peer(c);c.Response.ContentType="text/event-stream";await foreach(var snapshot in peer.Adapter.WatchAsync(token)){await c.Response.WriteAsync("data: "+JsonSerializer.Serialize(snapshot,ServiceState.Json)+"\n\n",token);await c.Response.Body.FlushAsync(token);}});}finally{slots.Release();}
         });
     }
 }

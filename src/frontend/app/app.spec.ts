@@ -47,6 +47,9 @@ class MockEvents {
   onopen: (() => void) | null = null;
   onmessage: ((e: { data: string }) => void) | null = null;
   onerror: (() => void) | null = null;
+  readonly listeners=new Map<string,()=>void>();
+  addEventListener(name:string,callback:()=>void){this.listeners.set(name,callback);}
+  emit(name:string){this.listeners.get(name)?.();}
   close = vi.fn();
 }
 
@@ -408,6 +411,13 @@ describe("application interaction contract", () => {
     const body=JSON.parse(vi.mocked(fetch).mock.calls.at(-1)![1]!.body as string);const next={...f,gameId:'new-native-game',sequence:3,engine:{...f.engine!,match:{...alphaMatch(),tableId:'new-table',gameIds:['new-native-game'],revision:3,startCommandId:body.id}}};
     app.apply(next);release({ok:true,json:async()=>({accepted:true,status:{...next.engine.match,status:'starting',revision:2}})} as Response);await pending;
     expect(app.state()?.gameId).toBe('new-native-game');expect(app.match()?.status).toBe('playing');app.apply({...next,sequence:4});expect(app.state()?.sequence).toBe(4);
+  });
+  it('reauthenticates a normal bounded stream immediately without replay or enabling cached controls',async()=>{
+    const app=(await setup()).componentInstance,frame=engineFrame();vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>frame} as Response);await app.selectEngine('xmage');
+    const old=MockEvents.instances.at(-1)!;old.onmessage?.({data:JSON.stringify(frame)});expect(app.connected()).toBe(true);const requests=vi.mocked(fetch).mock.calls.length;
+    old.emit('renew');const next=MockEvents.instances.at(-1)!;expect(next).not.toBe(old);expect(old.close).toHaveBeenCalled();expect(app.connected()).toBe(false);expect(app.state()?.gameId).toBe(frame.gameId);expect(vi.mocked(fetch).mock.calls.length).toBe(requests);
+    old.onmessage?.({data:JSON.stringify({...frame,sequence:100})});old.emit('renew');expect(app.state()?.sequence).toBe(frame.sequence);expect(MockEvents.instances.at(-1)).toBe(next);next.onopen?.();expect(app.connected()).toBe(false);
+    next.onmessage?.({data:JSON.stringify(frame)});expect(app.connected()).toBe(true);expect(vi.mocked(fetch).mock.calls.length).toBe(requests);
   });
   it('keeps old controls disabled until a fresh equal-sequence SSE view is received',async()=>{
     const app=(await setup()).componentInstance,frame=engineFrame();vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>frame} as Response);await app.selectEngine('xmage');

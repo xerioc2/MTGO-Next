@@ -1,0 +1,61 @@
+{
+    "differences":  {
+                        "java":  [
+
+                                 ],
+                        "backend":  [
+
+                                    ],
+                        "gateway":  [
+                                        "MtgoNext.Multiplayer.Server.dll",
+                                        "MtgoNext.Multiplayer.Server.pdb"
+                                    ],
+                        "engine":  [
+
+                                   ],
+                        "bridgeClasses":  [
+
+                                          ],
+                        "supervisor":  [
+
+                                       ],
+                        "frontend":  [
+
+                                     ]
+                    },
+    "intendedChanges":  [
+                            "C7 handles both normal EOF and bounded cancellation in authenticated stream renewal; native code and UI/CSS remain unchanged from C6"
+                        ],
+    "before":  "0f6c2270f5bd83b47bb30f859f09496d427391bf8644db0e5177fed3b5622e51",
+    "unchanged":  {
+                      "java":  {
+                                   "compared":  315,
+                                   "equal":  true
+                               },
+                      "backend":  {
+                                      "compared":  356,
+                                      "equal":  true
+                                  },
+                      "gateway":  {
+                                      "compared":  346,
+                                      "equal":  false
+                                  },
+                      "engine":  {
+                                     "compared":  92,
+                                     "equal":  true
+                                 },
+                      "bridgeClasses":  {
+                                            "compared":  49,
+                                            "equal":  true
+                                        },
+                      "supervisor":  {
+                                         "compared":  193,
+                                         "equal":  true
+                                     },
+                      "frontend":  {
+                                       "compared":  3,
+                                       "equal":  true
+                                   }
+                  },
+    "after":  "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d"
+}

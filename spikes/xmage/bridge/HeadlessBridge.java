@@ -99,6 +99,9 @@ public final class HeadlessBridge {
     private static final class Peer implements MageClient {
         final String name;
         final boolean harness;
+        volatile boolean allowHandRequests;
+        volatile boolean stopYieldActive,priorityResetUncertain;
+        volatile PriorityPreferences.Settings priorityStops=PriorityPreferences.Settings.defaults();
         final SessionImpl session;
         volatile UUID gameId;
         volatile UUID playerId;
@@ -117,7 +120,7 @@ public final class HeadlessBridge {
             connection.setHost("127.0.0.1"); connection.setPort(17181);
             connection.setProxyType(Connection.ProxyType.NONE);
             connection.setUsername(name); connection.setPassword("");
-            if(!harness)connection.setUserData(ManualPreferences.create(false));
+            if(!harness)connection.setUserData(ManualPreferences.create(allowHandRequests,priorityStops));
             if(!session.connectStart(connection) || !session.isConnected() || !session.isServerReady())
                 throw new IllegalStateException("Could not establish local XMage session: " + name);
             RemotingPolicy.singleAttempt(session);
@@ -201,6 +204,7 @@ public final class HeadlessBridge {
                     RESPONSES.execute(()->{
                         if(oldChat!=null)session.leaveChat(oldChat);
                         if(!session.joinGame(joining)){log("ERROR joinGame failed " + name);return;}
+                        if(RESTORE&&!harness)RESPONSES.execute(()->{boolean sent=session.sendPlayerAction(PlayerAction.PASS_PRIORITY_CANCEL_ALL_ACTIONS,joining,null);log(sent?"RECOVERY native priority cancellation sent; no gameplay replay":"RECOVERY priority cancellation outcome uncertain; no automatic replay");});
                         if(!harness)session.getGameChatId(joining).ifPresent(id->{chatId=id;session.joinChat(id);});
                     });
                     log("START_GAME " + name + " " + gameId);return;
@@ -313,6 +317,7 @@ public final class HeadlessBridge {
                         PROTOCOL.observe(callback.getMessageId(),SEQUENCE.get()+1);
                     if(newView)trace("native.authoritative_view","observed",callback.getMessageId(),decision?1:0);
                     if(decision){
+                        if(stopYieldActive){stopYieldActive=false;Peer waiting=this;UUID waitingGame=gameId;RESPONSES.execute(()->{boolean safe=false;try{safe=waiting.live()&&restoreManualPriority(waiting,waitingGame,false);}catch(RuntimeException failure){log("Native manual stop restoration outcome unknown");}finally{synchronized(HeadlessBridge.class){priorityResetResult(waiting,safe);if(viewer==waiting){if(safe)nativeNotice="Native decision reached; manual phase stops restored.";publish();}}}});}
                         if(!Objects.equals(gameId,callback.getObjectId()))throw new IllegalStateException("Decision for another game");
                         if(method.equals("GAME_CHOOSE_PILE")&&data instanceof GameClientMessage piles){
                             ALLOWED.clear();LABELS.clear();inFlight=false;prompt="Choose a pile: "+plain(piles.getMessage());
@@ -466,7 +471,36 @@ public final class HeadlessBridge {
         Peer owner=viewer;UUID game=owner.gameId;Boolean allowRequests=input.get("allowRequests").isJsonNull()?null:input.get("allowRequests").getAsBoolean();
         String receipt=interactionResult(true,null);REQUEST_RECEIPTS.put(id,receipt);REQUEST_PAYLOADS.put(id,payload);
         if(REQUEST_RECEIPTS.size()>256){String oldest=REQUEST_RECEIPTS.keySet().iterator().next();REQUEST_RECEIPTS.remove(oldest);REQUEST_PAYLOADS.remove(oldest);}
-        RESPONSES.execute(()->{boolean sent=false;try{sent=allowRequests==null?owner.session.sendPlayerAction(PlayerAction.REVOKE_PERMISSIONS_TO_SEE_HAND_CARDS,game,null):owner.live()&&owner.session.updatePreferencesForServer(ManualPreferences.create(allowRequests));}catch(RuntimeException failure){log("Native hand privacy outcome unknown");}finally{synchronized(HeadlessBridge.class){if(viewer==owner)nativeNotice=sent?(allowRequests==null?"Hand-visibility revocation sent to XMage.":allowRequests?"Allow-hand-requests preference sent to XMage. Each request still needs your approval.":"Block-hand-requests preference sent to XMage.")+" No engine confirmation is available.":"Hand privacy outcome uncertain. No automatic replay.";publish();}}});return receipt;
+        RESPONSES.execute(()->{boolean sent=false;try{sent=allowRequests==null?owner.session.sendPlayerAction(PlayerAction.REVOKE_PERMISSIONS_TO_SEE_HAND_CARDS,game,null):owner.live()&&owner.session.updatePreferencesForServer(ManualPreferences.create(allowRequests,PriorityPreferences.Settings.defaults()));}catch(RuntimeException failure){log("Native hand privacy outcome unknown");}finally{synchronized(HeadlessBridge.class){if(sent&&allowRequests!=null)owner.allowHandRequests=allowRequests;if(viewer==owner)nativeNotice=sent?(allowRequests==null?"Hand-visibility revocation sent to XMage.":allowRequests?"Allow-hand-requests preference sent to XMage. Each request still needs your approval.":"Block-hand-requests preference sent to XMage.")+" No engine confirmation is available.":"Hand privacy outcome uncertain. No automatic replay.";publish();}}});return receipt;
+    }
+    private static boolean restoreManualPriority(Peer owner,UUID game,boolean cancel){
+        boolean cleared=!cancel||owner.session.sendPlayerAction(PlayerAction.PASS_PRIORITY_CANCEL_ALL_ACTIONS,game,null);
+        boolean manual=owner.session.updatePreferencesForServer(ManualPreferences.create(owner.allowHandRequests,PriorityPreferences.Settings.defaults()));
+        return cleared&&manual;
+    }
+    private static void priorityResetResult(Peer owner,boolean safe){
+        owner.priorityResetUncertain=!safe;if(viewer!=owner)return;
+        if(!safe){nativeNotice="Native priority reset uncertain. Recover the session; no automatic replay.";ALLOWED.clear();PROTOCOL.invalidate("unknown");}
+    }
+    private static synchronized String controlPriority(JsonObject input){
+        var command=PriorityPreferences.parse(input);String id=command.id(),payload="priority|"+input.toString();
+        if(REQUEST_RECEIPTS.containsKey(id))return Objects.equals(REQUEST_PAYLOADS.get(id),payload)?REQUEST_RECEIPTS.get(id):interactionResult(false,"Command identity reused");
+        if(!interactionOwner(input))return interactionResult(false,"Stale or foreign priority context");
+        if(command.yields()&&(viewer.priorityResetUncertain||inFlight||!PROTOCOL.status.equals("open")||!PROTOCOL.category.equals("priority")||!ALLOWED.containsKey("boolean:false")))return interactionResult(false,"A current owned priority decision is required");
+        if(command.operation().equals("yield-stack")&&(viewer.view==null||viewer.view.getStack().isEmpty()))return interactionResult(false,"There is no native stack to yield through");
+        Peer owner=viewer;UUID game=owner.gameId;
+        if(command.yields()){inFlight=true;submittedAt=System.nanoTime();PROTOCOL.submitted(id);ALLOWED.clear();}
+        owner.stopYieldActive=command.operation().equals("yield-stops");
+        nativeNotice="Native priority preference queued. No gameplay or uncertain action is replayed.";publish();String receipt=interactionResult(true,null);
+        REQUEST_RECEIPTS.put(id,receipt);REQUEST_PAYLOADS.put(id,payload);if(REQUEST_RECEIPTS.size()>256){String oldest=REQUEST_RECEIPTS.keySet().iterator().next();REQUEST_RECEIPTS.remove(oldest);REQUEST_PAYLOADS.remove(oldest);}
+        RESPONSES.execute(()->{boolean sent=false;try{if(owner.live()){
+            if(command.operation().equals("yield-stops")){
+                boolean cleared=owner.session.sendPlayerAction(PlayerAction.PASS_PRIORITY_CANCEL_ALL_ACTIONS,game,null);
+                boolean configured=owner.session.updatePreferencesForServer(ManualPreferences.create(owner.allowHandRequests,owner.priorityStops));
+                sent=cleared&&configured&&owner.session.sendPlayerBoolean(game,false);
+            }else if(command.operation().equals("yield-stack"))sent=restoreManualPriority(owner,game,true)&&owner.session.sendPlayerAction(command.action(),game,null);
+            else sent=restoreManualPriority(owner,game,true);
+        }}catch(RuntimeException failure){log("Native priority preference outcome unknown");}finally{synchronized(HeadlessBridge.class){if(sent&&command.stops()!=null)owner.priorityStops=command.stops();priorityResetResult(owner,sent);if(viewer==owner){if(sent)nativeNotice="Native priority "+command.operation()+" request sent. Only subsequent XMage views establish priority and decisions.";publish();}}}});return receipt;
     }
     private static String labelFor(UUID id,GameView view){
         if(view!=null){
@@ -957,7 +991,7 @@ public final class HeadlessBridge {
         if(RECEIPTS.size()>256){String oldest=RECEIPTS.keySet().iterator().next();RECEIPTS.remove(oldest);RECEIPT_PAYLOADS.remove(oldest);}
         RESPONSES.execute(()->{
             TRACE.record("native.send_started",PROTOCOL.sessionId,dispatch.gameId,viewer.playerId,context.get("decisionId").getAsString(),expected,receipt,null,"unconfirmed",0);
-            boolean preferenceSent=!priorityPlay||viewer.session.sendPlayerAction(hold?PlayerAction.HOLD_PRIORITY:PlayerAction.UNHOLD_PRIORITY,dispatch.gameId,null);
+            boolean preferenceSent=!viewer.priorityResetUncertain&&(!priorityPlay||viewer.session.sendPlayerAction(hold?PlayerAction.HOLD_PRIORITY:PlayerAction.UNHOLD_PRIORITY,dispatch.gameId,null));
             boolean sent=preferenceSent&&switch(dispatch.kind){
                 case "boolean" -> viewer.session.sendPlayerBoolean(dispatch.gameId,(Boolean)dispatch.value);
                 case "integer" -> viewer.session.sendPlayerInteger(dispatch.gameId,(Integer)dispatch.value);
@@ -1095,6 +1129,7 @@ public final class HeadlessBridge {
         });
         context("/choices",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,browseChoices(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native choice query\"}");}});
         context("/requests",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,answerRequest(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native request response\"}");}});
+        context("/priority",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,controlPriority(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native priority preference\"}");}});
         context("/privacy",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,revokeHandPermissions(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native privacy command\"}");}});
         context("/commands",e->{
             if(state()==null){json(e,503,"{\"error\":\"Game not ready\"}");return;}

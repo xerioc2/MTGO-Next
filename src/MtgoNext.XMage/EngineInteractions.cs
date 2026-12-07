@@ -20,6 +20,13 @@ public sealed partial class XMageAdapter : IEngineInteractionProvider
         if(command.Id==Guid.Empty)throw new ArgumentException("Privacy command identity is required");
         return InteractionAsync("privacy",command,command.ProtocolVersion,command.SessionId,command.PlayerId,ct);
     }
+    public Task<CommandResult> ControlPriorityAsync(PriorityControl command,CancellationToken ct)
+    {
+        if(command.Id==Guid.Empty||command.ExpectedSequence<0||!Guid.TryParse(command.GameId,out _)||!Guid.TryParse(command.PlayerId,out _)||
+           command.Operation is not ("configure" or "yield-stack" or "yield-stops" or "cancel")||
+           (command.Operation=="configure"?(command.Stops?.Mine is null||command.Stops.Opponents is null):command.Stops is not null))throw new ArgumentException("Invalid priority preference command");
+        return InteractionAsync("priority",command,command.ProtocolVersion,command.SessionId,command.PlayerId,ct);
+    }
     private async Task<CommandResult> InteractionAsync<T>(string route,T body,int version,string session,string player,CancellationToken ct)
     {
         var credential=credentials();

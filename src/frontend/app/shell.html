@@ -1,5 +1,5 @@
-<div class="shell" [class.table-focus]="inGame()" [attr.data-playmat]="visual.value().playmat" [attr.data-mat-fit]="visual.value().fit" [attr.data-motion]="visual.value().motion" [attr.data-effects]="visual.value().quality"
- [style.--card-scale]="visual.value().boardSize/100" [style.--hand-scale]="visual.value().handSize/100" [style.--game-rail-width]="visual.value().railWidth+'px'" [style.--motion-ms]="160*visual.value().speed+'ms'" [style.--playmat-image]="media.playmatUrl()?'url('+media.playmatUrl()+')':'none'" [style.--mat-position]="visual.value().x+'% '+visual.value().y+'%'" [style.--mat-dim]="visual.value().dim/100" [style.--mat-blur]="visual.value().blur+'px'">
+<div class="shell" [class.table-focus]="inGame()" [attr.data-playmat]="visual.value().playmat" [attr.data-mat-fit]="visual.value().fit" [attr.data-motion]="visual.value().motion" [attr.data-effects]="visual.value().quality" [attr.data-lands]="visual.value().landLayout" [attr.data-hand]="visual.value().handLayout" [attr.data-zones]="visual.value().zoneDisplay" [attr.data-panels]="visual.value().panelMode" [class.show-recent]="visual.value().recentEvents"
+ [style.--card-scale]="visual.value().boardSize/100" [style.--board-scale]="visual.value().boardSize/100" [style.--hand-scale]="visual.value().handSize/100" [style.--game-rail-width]="visual.value().railWidth+'px'" [style.--motion-ms]="160*visual.value().speed+'ms'" [style.--playmat-image]="media.playmatUrl()?'url('+media.playmatUrl()+')':'none'" [style.--mat-position]="visual.value().x+'% '+visual.value().y+'%'" [style.--mat-dim]="visual.value().dim/100" [style.--mat-blur]="visual.value().blur+'px'">
   <aside class="sidebar">
     <a class="brand" href="/" aria-label="MTGO Next home"
       ><span class="sigil">N</span
@@ -361,14 +361,17 @@
        <div class="match-meta" [attr.data-session-id]="s.engine?.sessionId??''" [attr.data-game-id]="s.gameId" [attr.data-decision-id]="s.engine?.decision?.id??''">
         <strong class="phase-badge">Turn {{s.turn}} · {{s.phase==='null'?'Pregame':s.phase}}</strong><span>Active: <b>{{playerName(s.activePlayer)}}</b></span><span class="priority-badge">Priority: <b>{{playerName(s.priorityPlayer)}}</b></span><span class="snapshot-number">Snapshot #{{s.sequence}}</span>
        </div>
-       <div class="table-toolbar">@if(match()?.canRecover||recovering()){<button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">Recover session</button>}<button (click)="synchronize()" aria-label="Synchronize game state" title="Read current state">↻</button><button (click)="navigate('Settings')" aria-label="Table settings" title="Table appearance">⚙</button><button (click)="fullscreen()" aria-label="Toggle fullscreen" title="Full screen">⛶</button></div>
+       <ol class="phase-track" aria-label="Phase progress">@for(phase of tablePhases;track phase){<li [class.current-phase]="phaseIndex()===$index" [attr.aria-current]="phaseIndex()===$index?'step':null">{{phase}}</li>}</ol>
+       <div class="table-toolbar"><button (click)="shortcutHelp.set(!shortcutHelp())" aria-label="Gameplay shortcuts" title="Keyboard shortcuts">?</button>@if(match()?.canRecover||recovering()){<button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">Recover session</button>}<button (click)="synchronize()" aria-label="Synchronize game state" title="Read current state">↻</button><button (click)="navigate('Settings')" aria-label="Table settings" title="Table appearance">⚙</button><button (click)="fullscreen()" aria-label="Toggle fullscreen" title="Full screen">⛶</button></div>
       </div>
       <div class="match-layout battlefield-stage">
         <svg class="relation-overlay" aria-hidden="true" [attr.viewBox]="'0 0 '+relationSize().width+' '+relationSize().height" preserveAspectRatio="none">
           @for(line of relations();track $index){<path [attr.d]="line.path" [attr.class]="line.kind" />}
         </svg>
-        <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" [related]="relatedCards()" [requested]="zoneRequest()" [links]="attachmentLines()" [pulses]="feedback.pulses()" (toggleLinks)="toggleAttachmentLines()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
+        <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" [related]="relatedCards()" [requested]="zoneRequest()" [links]="attachmentLines()" [pulses]="feedback.pulses()" [grouping]="visual.value().groupCards" (toggleLinks)="toggleAttachmentLines()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
         @if(feedback.activity().length){<div class="table-activity" aria-live="polite">@for(message of feedback.activity();track $index){<span>{{message}}</span>}</div>}
+        @if(hoverPreview();as card){<mtgo-card-preview class="hover-magnifier" [card]="card" />}
+        @if(shortcutHelp()){<aside class="table-help" role="dialog" aria-label="Gameplay shortcuts"><button (click)="shortcutHelp.set(false)" aria-label="Close shortcut help">×</button><h2>At your command</h2><p>Space · Pass at an open priority prompt</p><p>H · Hold priority after your next offered play</p><p>G / E · Your graveyard / exile</p><p>Escape · Close inspection or zone viewer</p><p>? · This help · F11 · Desktop fullscreen</p><p>Shortcuts never run in text fields. Native card, mana, target and combat decisions remain explicit.</p></aside>}
         <aside class="match-controls">
           <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()" [attr.data-decision-id]="s.engine?.decision?.id" [attr.data-decision-status]="s.engine?.decision?.status">
             <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
@@ -404,12 +407,13 @@
             @for(action of s.actions;track action.id){@if(action.id==='boolean:false'){
               <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{action.label}}</button>
             }}
-            <mtgo-decision-options [state]="s" [actions]="s.actions" [excluded]="groupedActionIds()" [disabled]="busy()||!connected()" [values]="choices()" [amountReady]="amountReady()" [sideboardReady]="sideboardReady()" (dispatch)="dispatch($event)" (choose)="choose($event.id,$event.value)" (browse)="browseNative($event)" />
+            <details class="priority-alternatives" [open]="s.engine?.decision?.category!=='priority'||visual.value().panelMode==='expanded'"><summary>All offered actions · {{s.actions.length}}</summary><mtgo-decision-options [state]="s" [actions]="s.actions" [excluded]="groupedActionIds()" [disabled]="busy()||!connected()" [values]="choices()" [amountReady]="amountReady()" [sideboardReady]="sideboardReady()" (dispatch)="dispatch($event)" (choose)="choose($event.id,$event.value)" (browse)="browseNative($event)" /></details>
           </section>
+          @if(prioritySupported()){<mtgo-priority-controls [state]="s" [busy]="busy()" [connected]="connected()" [active]="match()?.status==='playing'" [uncertain]="priorityUncertain()" (submit)="controlPriority($event)" />}
           <mtgo-native-requests [requests]="s.engine?.requests??[]" [busyId]="requestBusy()" [uncertain]="uncertainRequests()" [connected]="connected()" [privacyAvailable]="engine()==='xmage'&&match()?.status==='playing'" [privacyBusy]="privacyBusy()" (revoke)="revokeHandPermissions()" (allowRequests)="revokeHandPermissions($event)" (reply)="replyNativeRequest($event)" />
           @if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="!!pinnedId()" [ownerName]="card.owner?playerName(card.owner):''" [controllerName]="card.zone==='battlefield'||card.zone==='stack'?(card.controller?playerName(card.controller):''):'Not applicable in this zone'" [zoneLabel]="inspectZoneName(card)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}
           <section class="stack-panel">
-            <details open><summary>Stack · {{s.stack.length}}</summary>
+            <details [open]="s.stack.length>0"><summary>Stack · {{s.stack.length}}</summary>
               @for(item of s.stack;track item.id){<div class="stack-item" [attr.data-object-id]="item.id">
                 <b>{{item.label}}</b><small>Engine order {{$index+1}} · {{item.kind}}</small>
                 @if(inspectable(item.id)){<button (mouseenter)="hoverCard(item.id)" (mouseleave)="hoverCard(null)" (click)="pinCard(item.id)" [attr.aria-label]="'Inspect stack '+item.label">Inspect</button>}
@@ -423,7 +427,7 @@
               @for(id of group.blockers;track id){<p class="blocker-label">Blocked by {{objectName(id)}}</p>}
             }
           </section>}
-          <section class="recent-events" aria-label="Recent gameplay events"><h2>Recent events</h2><div class="recent-event-scroll">@for(event of feedback.recent().slice().reverse();track event.id){<button [attr.data-event-kind]="event.kind" (click)="selectRecent(event)">{{event.text}}</button>}@empty{<p>New visible changes will appear here.</p>}</div></section>
+          <section class="recent-events" aria-label="Recent gameplay events"><details><summary>Recent events</summary><div class="recent-event-scroll">@for(event of feedback.recent().slice().reverse();track event.id){<button [attr.data-event-kind]="event.kind" (click)="selectRecent(event)">{{event.text}}</button>}@empty{<p>New visible changes will appear here.</p>}</div></details></section>
           <section class="game-log"><details><summary>Game log · {{s.log.length}}</summary>@for(line of s.log;track $index){<p>{{line}}</p>}</details></section>
         </aside>
       </div>

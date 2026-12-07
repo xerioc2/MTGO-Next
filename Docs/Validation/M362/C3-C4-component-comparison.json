@@ -1,0 +1,62 @@
+{
+    "differences":  {
+                        "java":  [
+
+                                 ],
+                        "backend":  [
+
+                                    ],
+                        "gateway":  [
+
+                                    ],
+                        "engine":  [
+
+                                   ],
+                        "bridgeClasses":  [
+
+                                          ],
+                        "supervisor":  [
+
+                                       ],
+                        "frontend":  [
+                                         "index.html",
+                                         "main-2SWWFU6B.js",
+                                         "styles-IHYFP2EO.css"
+                                     ]
+                    },
+    "intendedChanges":  [
+                            "C4 adjusts ordinary board proportions; native preference code/backend/gateway remain unchanged from C3"
+                        ],
+    "before":  "d1d1fdc1715732e51271ca694e3d963df93816aa5805732a27d99ee0e13531eb",
+    "unchanged":  {
+                      "java":  {
+                                   "compared":  315,
+                                   "equal":  true
+                               },
+                      "backend":  {
+                                      "compared":  356,
+                                      "equal":  true
+                                  },
+                      "gateway":  {
+                                      "compared":  346,
+                                      "equal":  true
+                                  },
+                      "engine":  {
+                                     "compared":  92,
+                                     "equal":  true
+                                 },
+                      "bridgeClasses":  {
+                                            "compared":  49,
+                                            "equal":  true
+                                        },
+                      "supervisor":  {
+                                         "compared":  193,
+                                         "equal":  true
+                                     },
+                      "frontend":  {
+                                       "compared":  3,
+                                       "equal":  false
+                                   }
+                  },
+    "after":  "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25"
+}

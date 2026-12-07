@@ -28,7 +28,8 @@ import {DecisionGroups} from './decision-groups';
 import {DecisionOptions} from './decision-options';import {NativeRequests} from './native-requests';
 import {EngineLibrary} from './engine-library';
 import {LimitedEventComponent} from './limited-event';
-import {BattlefieldZones,ZoneSelection} from './battlefield-zones';
+import {PriorityControls,PriorityOperation,PriorityStops} from './priority-controls';
+import {BattlefieldZones,ZoneSelection} from './battlefield-zones';import {CardPreview} from './card-preview';import {tablePhases,phaseGroup} from './card-interactions';
 import {RecentEvent,relatedObjects,zoneNames} from './battlefield-presentation';
 import {CardInspection} from './card-inspection';
 import {VisualSettings} from './visual-settings';
@@ -40,7 +41,7 @@ import {pairingHelp} from './desktop';
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent],
+  imports: [FormsModule,PriorityControls,CardPreview,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
@@ -104,8 +105,14 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly notice = signal("");
   readonly connected = signal(false);
   readonly connectionFault=signal<ConnectionFault|null>(null);
-  readonly engineCapabilities=signal<{callbackCount:number;callbacks:{method:string;nativeType:string;availability:string;reason:string}[];formats:{name:string;availability:string;reason:string}[];gameTypes:{name:string;minPlayers:number;maxPlayers:number;availability:string}[];tournaments:{name:string;draft:boolean;limited:boolean;availability:string}[]}|null>(null);
+  readonly engineCapabilities=signal<{sessionId?:string;priorityPreferences?:boolean;callbackCount:number;callbacks:{method:string;nativeType:string;availability:string;reason:string}[];formats:{name:string;availability:string;reason:string}[];gameTypes:{name:string;minPlayers:number;maxPlayers:number;availability:string}[];tournaments:{name:string;draft:boolean;limited:boolean;availability:string}[]}|null>(null);
   async loadCapabilities(){if(this.engineCapabilities())return;try{this.engineCapabilities.set(await this.request('/xmage/capabilities'));}catch(e){this.fail(e);}}
+  readonly prioritySupported=signal(false);readonly priorityUncertain=signal(false);private prioritySupportFor='';
+  private async discoverPrioritySupport(session:string){this.prioritySupportFor=session;this.prioritySupported.set(false);this.engineCapabilities.set(null);try{const caps=await this.request<NonNullable<ReturnType<typeof this.engineCapabilities>>>('/xmage/capabilities');if(this.state()?.engine?.sessionId===session&&caps.sessionId===session){this.engineCapabilities.set(caps);this.prioritySupported.set(caps.priorityPreferences===true);}}catch{/* Older/unavailable optional capability never changes the game state. */}}
+  async controlPriority(value:{operation:PriorityOperation;stops:PriorityStops|null}){
+    const s=this.state(),e=s?.engine;if(!s||!e||!this.prioritySupported()||this.busy()||!this.connected()||this.match()?.status!=='playing')return;
+    this.busy.set(true);try{const result=await this.request<{accepted:boolean;error:string|null;snapshot:Snapshot}>('/xmage/priority',{id:crypto.randomUUID(),protocolVersion:e.protocolVersion,sessionId:e.sessionId,gameId:s.gameId,playerId:e.playerId,expectedSequence:s.sequence,...value});this.apply(result.snapshot);if(!result.accepted)this.error.set(result.error??'The native priority context changed. Review the current state.');else{if(value.operation==='cancel')this.priorityUncertain.set(false);this.notice.set('Priority preference queued for XMage. Only native views establish the result.');}}catch(error){this.priorityUncertain.set(true);this.connected.set(false);this.notice.set('Priority preference outcome uncertain. Synchronize and explicitly cancel if needed. No automatic replay. '+(error as Error).message);}finally{this.busy.set(false);}
+  }
   readonly connectionLabel=computed(()=>{
     const fault=this.connectionFault();if(fault)return faultLabels[fault];
     if(this.engine()==='xmage'){
@@ -162,6 +169,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   groupedAction(id:string){return !!this.state()?.engine?.decision?.groups?.some(g=>g.id===id);}
   chooseGroup(id:string){const action=this.state()?.actions.find(a=>a.id===id);if(action)void this.dispatch(action);}
   readonly pinnedId=signal<string|null>(null);
+  readonly tablePhases=tablePhases;readonly phaseIndex=computed(()=>phaseGroup(this.state()?.phase??''));readonly shortcutHelp=signal(false);readonly hoverPreview=computed(()=>!this.pinnedId()?this.visibleObjects().find(c=>c.id===this.hoverId()&&c.visible)??null:null);
   readonly inspected=computed(()=>this.visibleObjects().find(c=>c.id===(this.pinnedId()??this.hoverId())&&c.visible)??null);
   readonly commanderAnnotations=computed(()=>(this.state()?.cards??[]).filter(c=>c.visible&&c.rules?.some(r=>/^Commander\b/.test(r))).map(c=>({id:c.id,name:c.name,rules:c.rules!.filter(r=>/^Commander\b/.test(r))})));
   readonly orderedPlayers=computed(()=>{const s=this.state(),order=s?.seatOrder??s?.players.map(p=>p.id)??[];return [...(s?.players??[])].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));});
@@ -175,7 +183,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     ]};
   }));
   readonly relations=signal<{path:string;kind:string}[]>([]);
-  private scenePlayers(){const s=this.state();if(!s)return [];const me=s.players[0],order=(s.seatOrder??s.players.map(p=>p.id)).map(id=>s.players.find(p=>p.id===id)!).filter(Boolean),at=order.findIndex(p=>p.id===me.id);return [...order.slice(at+1),...order.slice(0,at),me];}
+  private scenePlayers(){const s=this.state();if(!s)return [];const me=s.players[0],order=(s.seatOrder??s.players.map(p=>p.id)).map(id=>s.players.find(p=>p.id===id)!).filter(Boolean),at=order.findIndex(p=>p.id===me.id);const others=[...order.slice(at+1),...order.slice(0,at)];return [...others.filter(p=>!p.eliminated),...others.filter(p=>p.eliminated),me];}
   attachmentNames(id:string){return this.attachments(id).map(c=>c.name??'Card');}
   readonly relationSize=signal({width:1,height:1});
   readonly stackExits=signal<string[]>([]);
@@ -269,6 +277,12 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     this.events?.close();
     const events = new EventSource("/api" + this.enginePath("/events"));
     this.events = events;
+    events.addEventListener('renew',()=>{
+      if(this.events!==events||this.abort.signal.aborted||this.engine()!=='xmage')return;
+      this.connected.set(false);this.streamFailureVersion++;
+      const frame=this.state();if(frame)this.deliveryTrace.record('frontend.stream_renewing',frame,'reauthenticate_before_controls');
+      this.openEvents();
+    });
     events.onopen = () => {
       if (this.events === events) {
         this.connected.set(this.engine() !== 'xmage');
@@ -346,7 +360,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     if(session&&this.retiredEngineGames.has(session+'/'+next.gameId)){this.deliveryTrace.record('frontend.snapshot_filtered',next,'retired_game');return;}
     if (session && this.retiredEngineSessions.has(session)){this.deliveryTrace.record('frontend.snapshot_filtered',next,'retired_session');return;}
     if (acceptSnapshot(this.state(), next)) {
-      if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.stackExits.set([]);this.zoneRequest.set(null);}
+      if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.priorityUncertain.set(false);this.stackExits.set([]);this.zoneRequest.set(null);}
       else{
         const removed=(current?.stack??[]).filter(c=>!next.stack.some(n=>n.id===c.id)).map(c=>c.label);
         if(removed.length)this.stackExits.set(removed.slice(0,3));
@@ -366,6 +380,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       this.geometryDirty=true;
       if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) {this.choices.set({});this.holdPriority.set(false);}
       if (this.engine() === 'xmage') {
+        if(session&&this.prioritySupportFor!==session)void this.discoverPrioritySupport(session);
         this.connected.set(next.connection === 'connected');
         if (next.engine?.submission?.status === 'callbackObserved'&&this.notice().startsWith('Response queued.')) this.notice.set('');
       }
@@ -449,7 +464,16 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   removeSelection(id:string){const a=this.state()?.actions.find(a=>a.id==='remove:'+id);if(a)void this.dispatch(a);}
   hoverCard(id:string|null){this.hoverId.set(id);this.geometryDirty=true;}
   pinCard(id:string){if(!this.visibleObjects().some(c=>c.id===id&&c.visible))return;this.pinnedId.set(this.pinnedId()===id?null:id);this.geometryDirty=true;}
-  @HostListener('document:keydown.escape') closeInspection(){this.pinnedId.set(null);this.hoverId.set(null);this.geometryDirty=true;}
+  @HostListener('document:keydown',['$event']) tableKey(event:KeyboardEvent){
+    if(!this.inGame()||!this.visual.value().shortcuts||event.repeat||event.altKey||event.ctrlKey||event.metaKey)return;
+    const target=event.target instanceof Element?event.target:null;if(target?.closest('input,textarea,select,[contenteditable=true]'))return;const key=event.key.toLowerCase(),s=this.state();if(!s)return;
+    if(key==='?'){event.preventDefault();this.shortcutHelp.update(v=>!v);return;}
+    if(key==='g'||key==='e'){event.preventDefault();this.zoneRequest.set({owner:s.players[0].id,zone:key==='g'?'graveyard':'exile'});return;}
+    if(this.engine()!=='xmage'||this.busy()||!this.connected()||s.engine?.decision?.category!=='priority'||s.engine.decision.status!=='open')return;
+    if(key==='h'){event.preventDefault();this.holdPriority.update(v=>!v);return;}
+    if(key===' '&&!target?.closest('button,summary,a')){const pass=s.actions.find(a=>a.id==='boolean:false');if(pass){event.preventDefault();void this.dispatch(pass);}}
+  }
+  @HostListener('document:keydown.escape') closeInspection(){this.shortcutHelp.set(false);this.pinnedId.set(null);this.hoverId.set(null);this.geometryDirty=true;}
   @HostListener('window:resize') resizeBoard(){this.queueRelations();}
   @HostListener('document:click') presentationClick(){this.geometryDirty=true;}
   ngAfterViewChecked(){

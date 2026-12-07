@@ -66,9 +66,9 @@ app.Use(async (context, next) =>
     }
     var stream=context.Request.Path.Value?.EndsWith("/events",StringComparison.Ordinal)==true;
     if(stream&&!streams.Wait(0)){context.Response.StatusCode=429;return;}
-    using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted,app.Lifetime.ApplicationStopping);
+    var browserAborted=context.RequestAborted;using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(browserAborted,app.Lifetime.ApplicationStopping);
     if(stream){lifetime.CancelAfter(TimeSpan.FromSeconds(30));context.RequestAborted=lifetime.Token;}
-    try{await next(context);}catch(OperationCanceledException)when(lifetime.IsCancellationRequested){}finally{if(stream)streams.Release();}
+    try{await next(context);}catch(OperationCanceledException)when(lifetime.IsCancellationRequested){}finally{context.RequestAborted=browserAborted;try{if(stream&&context.Request.Path=="/api/xmage/events"&&lifetime.IsCancellationRequested)await SseRotation.RenewAsync(context,browserAborted,app.Lifetime.ApplicationStopping,true,access.Automation(context.Request.Headers.Authorization)||access.Browser(session));}finally{if(stream)streams.Release();}}
 });
 app.UseExceptionHandler();
 app.Use(async (context, next) =>
@@ -182,6 +182,7 @@ app.MapPost("/api/xmage/commands", (GameCommand command, XMageAdapter adapter, C
 app.MapPost("/api/xmage/choices",(DecisionBrowse query,XMageAdapter adapter,CancellationToken ct)=>adapter.BrowseDecisionAsync(query,ct));
 app.MapPost("/api/xmage/requests",(EngineRequestReply reply,XMageAdapter adapter,CancellationToken ct)=>adapter.ReplyToRequestAsync(reply,ct));
 app.MapPost("/api/xmage/privacy",(HandPrivacyCommand command,XMageAdapter adapter,CancellationToken ct)=>adapter.RevokeHandPermissionsAsync(command,ct));
+app.MapPost("/api/xmage/priority",(PriorityControl command,XMageAdapter adapter,CancellationToken ct)=>adapter.ControlPriorityAsync(command,ct));
 app.MapGet("/api/xmage/events", async (HttpContext context, XMageAdapter adapter) =>
 {
     context.Response.ContentType = "text/event-stream";

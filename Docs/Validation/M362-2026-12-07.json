@@ -1,0 +1,4163 @@
+{
+  "recordedAt": "2026-12-07T10:54:56.892Z",
+  "clientDate": "2026-12-07",
+  "baselineCheckpoint": "16be7e9",
+  "artifact": {
+    "version": "0.12.2-alpha.1",
+    "sha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+    "archive": ".local/portable/20261207T100400Z-caaaf9/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip",
+    "bytes": 660296524,
+    "runtimeFiles": 1311
+  },
+  "candidates": {
+    "c1": {
+      "sha256": "aa809127a5ebd1067d83a9b9e0c66ba3c7e364a14f316be7e3fa9823d113220f",
+      "archive": ".local/portable/20261207T074738Z-41f3b8/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c2": {
+      "sha256": "745f7c12b7c8b2df7ece52d932243d7c8c919740af1bbb2477f051177e0d4b43",
+      "archive": ".local/portable/20261207T080424Z-d0a4c1/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c3": {
+      "sha256": "d1d1fdc1715732e51271ca694e3d963df93816aa5805732a27d99ee0e13531eb",
+      "archive": ".local/portable/20261207T082310Z-5d28a5/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c4": {
+      "sha256": "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25",
+      "archive": ".local/portable/20261207T083612Z-2b760d/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c5": {
+      "sha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "archive": ".local/portable/20261207T084719Z-0c7f8f/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c6": {
+      "sha256": "0f6c2270f5bd83b47bb30f859f09496d427391bf8644db0e5177fed3b5622e51",
+      "archive": ".local/portable/20261207T093040Z-cfce6a/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c7": {
+      "sha256": "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d",
+      "archive": ".local/portable/20261207T094501Z-1e1b8a/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    },
+    "c8": {
+      "sha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "archive": ".local/portable/20261207T100400Z-caaaf9/MTGO-Next-0.12.2-alpha.1-win-x64-portable.zip"
+    }
+  },
+  "pins": {
+    "xmage": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSource": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitIdentity": "unproven",
+    "nativeMessageBudgets": {
+      "depth": 128,
+      "references": 200000,
+      "array": 200000,
+      "bytes": 16777216
+    }
+  },
+  "scope": "Actual packaged Player Mode operated by external AI UI harness, one Windows OS. No human usability, every-card, two-Windows or public-network certification.",
+  "fastChecks": {
+    "dotnet": 177,
+    "frontend": 131,
+    "nativePrograms": 16,
+    "productionBuild": true,
+    "initialBundleKilobytes": 543.11,
+    "budgetWarningKilobytes": 43.11
+  },
+  "componentEquivalence": {
+    "c3ToC4": {
+      "differences": {
+        "java": [],
+        "backend": [],
+        "gateway": [],
+        "engine": [],
+        "bridgeClasses": [],
+        "supervisor": [],
+        "frontend": [
+          "index.html",
+          "main-2SWWFU6B.js",
+          "styles-IHYFP2EO.css"
+        ]
+      },
+      "intendedChanges": [
+        "C4 adjusts ordinary board proportions; native preference code/backend/gateway remain unchanged from C3"
+      ],
+      "before": "d1d1fdc1715732e51271ca694e3d963df93816aa5805732a27d99ee0e13531eb",
+      "unchanged": {
+        "java": {
+          "compared": 315,
+          "equal": true
+        },
+        "backend": {
+          "compared": 356,
+          "equal": true
+        },
+        "gateway": {
+          "compared": 346,
+          "equal": true
+        },
+        "engine": {
+          "compared": 92,
+          "equal": true
+        },
+        "bridgeClasses": {
+          "compared": 49,
+          "equal": true
+        },
+        "supervisor": {
+          "compared": 193,
+          "equal": true
+        },
+        "frontend": {
+          "compared": 3,
+          "equal": false
+        }
+      },
+      "after": "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25"
+    },
+    "c4ToC5": {
+      "differences": {
+        "java": [],
+        "backend": [],
+        "gateway": [],
+        "engine": [],
+        "bridgeClasses": [],
+        "supervisor": [],
+        "frontend": [
+          "index.html",
+          "styles-ATZW7MLA.css"
+        ]
+      },
+      "intendedChanges": [
+        "C5 adjusts hand title layout only; native code/backend/gateway remain unchanged from C4"
+      ],
+      "before": "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25",
+      "unchanged": {
+        "java": {
+          "compared": 315,
+          "equal": true
+        },
+        "backend": {
+          "compared": 356,
+          "equal": true
+        },
+        "gateway": {
+          "compared": 346,
+          "equal": true
+        },
+        "engine": {
+          "compared": 92,
+          "equal": true
+        },
+        "bridgeClasses": {
+          "compared": 49,
+          "equal": true
+        },
+        "supervisor": {
+          "compared": 193,
+          "equal": true
+        },
+        "frontend": {
+          "compared": 3,
+          "equal": false
+        }
+      },
+      "after": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af"
+    },
+    "c5ToC6": {
+      "differences": {
+        "java": [],
+        "backend": [],
+        "gateway": [
+          "MtgoNext.Multiplayer.Server.dll",
+          "MtgoNext.Multiplayer.Server.pdb"
+        ],
+        "engine": [],
+        "bridgeClasses": [],
+        "supervisor": [],
+        "frontend": [
+          "index.html",
+          "main-OTD5ZIQE.js"
+        ]
+      },
+      "intendedChanges": [
+        "C6 adds authenticated SSE renewal to gateway/frontend; 30-second cap, ownership/expiry/quotas and native decision code remain unchanged"
+      ],
+      "before": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "unchanged": {
+        "java": {
+          "compared": 315,
+          "equal": true
+        },
+        "backend": {
+          "compared": 356,
+          "equal": true
+        },
+        "gateway": {
+          "compared": 346,
+          "equal": false
+        },
+        "engine": {
+          "compared": 92,
+          "equal": true
+        },
+        "bridgeClasses": {
+          "compared": 49,
+          "equal": true
+        },
+        "supervisor": {
+          "compared": 193,
+          "equal": true
+        },
+        "frontend": {
+          "compared": 3,
+          "equal": false
+        }
+      },
+      "after": "0f6c2270f5bd83b47bb30f859f09496d427391bf8644db0e5177fed3b5622e51"
+    },
+    "c6ToC7": {
+      "differences": {
+        "java": [],
+        "backend": [],
+        "gateway": [
+          "MtgoNext.Multiplayer.Server.dll",
+          "MtgoNext.Multiplayer.Server.pdb"
+        ],
+        "engine": [],
+        "bridgeClasses": [],
+        "supervisor": [],
+        "frontend": []
+      },
+      "intendedChanges": [
+        "C7 handles both normal EOF and bounded cancellation in authenticated stream renewal; native code and UI/CSS remain unchanged from C6"
+      ],
+      "before": "0f6c2270f5bd83b47bb30f859f09496d427391bf8644db0e5177fed3b5622e51",
+      "unchanged": {
+        "java": {
+          "compared": 315,
+          "equal": true
+        },
+        "backend": {
+          "compared": 356,
+          "equal": true
+        },
+        "gateway": {
+          "compared": 346,
+          "equal": false
+        },
+        "engine": {
+          "compared": 92,
+          "equal": true
+        },
+        "bridgeClasses": {
+          "compared": 49,
+          "equal": true
+        },
+        "supervisor": {
+          "compared": 193,
+          "equal": true
+        },
+        "frontend": {
+          "compared": 3,
+          "equal": true
+        }
+      },
+      "after": "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d"
+    },
+    "c7ToC8": {
+      "differences": {
+        "java": [],
+        "backend": [
+          "MtgoNext.Host.dll",
+          "MtgoNext.Host.pdb"
+        ],
+        "gateway": [],
+        "engine": [],
+        "bridgeClasses": [],
+        "supervisor": [],
+        "frontend": []
+      },
+      "intendedChanges": [
+        "C8 adds local host rotation with a maximum one-second transport-only tail after the unchanged 30-second source budget; authentication is rechecked; UI/native/gateway unchanged from C7"
+      ],
+      "before": "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d",
+      "unchanged": {
+        "java": {
+          "compared": 315,
+          "equal": true
+        },
+        "backend": {
+          "compared": 356,
+          "equal": false
+        },
+        "gateway": {
+          "compared": 346,
+          "equal": true
+        },
+        "engine": {
+          "compared": 92,
+          "equal": true
+        },
+        "bridgeClasses": {
+          "compared": 49,
+          "equal": true
+        },
+        "supervisor": {
+          "compared": 193,
+          "equal": true
+        },
+        "frontend": {
+          "compared": 3,
+          "equal": true
+        }
+      },
+      "after": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786"
+    }
+  },
+  "earlierC7Modern": {
+    "candidate": "c7",
+    "artifactSha256": "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d",
+    "passed": true,
+    "started": "2026-12-07T09:49:28.002Z",
+    "finished": "2026-12-07T09:55:34.446Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 1118,
+    "games": 3,
+    "result": "Human Blue [1-2], Human Red [2-1]",
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+    ],
+    "errorCount": 0,
+    "classification": "1118 explicit decisions, three natural games; complete match. Outer host budget still preempted gateway renewal; corrected in C8."
+  },
+  "earlierC6Modern": {
+    "candidate": "c6",
+    "artifactSha256": "0f6c2270f5bd83b47bb30f859f09496d427391bf8644db0e5177fed3b5622e51",
+    "passed": true,
+    "started": "2026-12-07T09:40:21.869Z",
+    "finished": "2026-12-07T09:44:20.244Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 720,
+    "games": 2,
+    "result": "Human Blue [0-2], Human Red [2-0]",
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+    ],
+    "errorCount": 0,
+    "classification": "720 explicit decisions, two natural games; complete match. No renewal event observed; normal EOF renewal corrected in C7."
+  },
+  "earlierModern": {
+    "candidate": "c3",
+    "artifactSha256": "d1d1fdc1715732e51271ca694e3d963df93816aa5805732a27d99ee0e13531eb",
+    "passed": true,
+    "started": "2026-12-07T08:32:47.211Z",
+    "finished": "2026-12-07T08:36:28.073Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 666,
+    "games": 2,
+    "result": "Human Blue [0-2], Human Red [2-0]",
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+    ],
+    "errorCount": 0,
+    "priority": {
+      "requests": [
+        {
+          "operation": "configure",
+          "expectedSequence": 26,
+          "gameId": "fb87bad3-4eda-4f35-b616-3281d4f21368",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "7ac54384-656c-41c1-bc58-d2442e4cd639",
+          "accepted": true
+        },
+        {
+          "operation": "yield-stops",
+          "expectedSequence": 28,
+          "gameId": "fb87bad3-4eda-4f35-b616-3281d4f21368",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "7ac54384-656c-41c1-bc58-d2442e4cd639",
+          "accepted": true
+        },
+        {
+          "operation": "cancel",
+          "expectedSequence": 37,
+          "gameId": "fb87bad3-4eda-4f35-b616-3281d4f21368",
+          "player": 0,
+          "phase": "Declare Attackers",
+          "decision": "26b70747-8bce-4172-90fd-3aeb23b76d72",
+          "accepted": true
+        },
+        {
+          "operation": "yield-stack",
+          "expectedSequence": 355,
+          "gameId": "fb87bad3-4eda-4f35-b616-3281d4f21368",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "2213082a-f035-4769-8280-224406669fd1",
+          "accepted": true
+        },
+        {
+          "operation": "cancel",
+          "expectedSequence": 367,
+          "gameId": "fb87bad3-4eda-4f35-b616-3281d4f21368",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "3e415f2d-b169-4f88-9b23-77c32f2897af",
+          "accepted": true
+        }
+      ],
+      "configured": {
+        "mine": {
+          "upkeep": true,
+          "draw": true,
+          "main1": false,
+          "beforeCombat": false,
+          "endOfCombat": false,
+          "main2": true,
+          "endOfTurn": true
+        },
+        "opponents": {
+          "upkeep": true,
+          "draw": true,
+          "main1": true,
+          "beforeCombat": true,
+          "endOfCombat": true,
+          "main2": true,
+          "endOfTurn": true
+        }
+      },
+      "nativeStop": {
+        "phase": "Declare Attackers",
+        "turn": 1,
+        "category": "priority",
+        "configuredBeforeCombat": false,
+        "expectedConfiguredStopOrCombatGuard": true,
+        "noBrowserAutoPass": true
+      },
+      "cancelAfterStop": true,
+      "hold": {
+        "phase": "Precombat Main",
+        "turn": 5,
+        "ownPriority": true,
+        "stack": [
+          "Monastery Swiftspear"
+        ],
+        "nativeSourceLinkAssumed": false
+      },
+      "selfResponse": {
+        "phase": "Precombat Main",
+        "turn": 5,
+        "priorStackCount": 1,
+        "newStackCount": 2,
+        "stack": [
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ],
+        "meaning": "Two explicit own-hand offered actions and a later expanded native stack; no unprovided cross-ID source link"
+      },
+      "stackYield": {
+        "gameId": "fb87bad3-4eda-4f35-b616-3281d4f21368",
+        "decision": "2213082a-f035-4769-8280-224406669fd1",
+        "turn": 5,
+        "stack": [
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ]
+      },
+      "stackCancel": true,
+      "interruption": null,
+      "interruptionClassification": "Historical collector was unbounded; old interruption field rejected. Ordinary counterspell evidence is separate.",
+      "counterspellPriority": [
+        1,
+        0
+      ]
+    }
+  },
+  "earlierC5": {
+    "priority": {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": true,
+      "started": "2026-12-07T09:01:11.018Z",
+      "finished": "2026-12-07T09:03:20.466Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 320,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Focused native priority/hold/self-response purpose; incomplete owned game intentionally stopped without a winner"
+      ],
+      "errorCount": 0,
+      "classification": "Focused bounded interruption proof; independent earlier artifact"
+    },
+    "opening": {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": true,
+      "started": "2026-12-07T09:03:23.312Z",
+      "finished": "2026-12-07T09:04:36.791Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 85,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Focused new-experience opening; incomplete native game deliberately stopped without a winner"
+      ],
+      "errorCount": 0
+    },
+    "offline": {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": true,
+      "started": "2026-12-07T09:04:39.610Z",
+      "finished": "2026-12-07T09:06:14.057Z",
+      "completeMatch": true,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 466,
+      "games": 3,
+      "result": null,
+      "checks": [],
+      "errorCount": 0
+    }
+  },
+  "modern": {
+    "candidate": "c8",
+    "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+    "passed": true,
+    "started": "2026-12-07T10:19:50.398Z",
+    "finished": "2026-12-07T10:22:40.779Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 497,
+    "games": 2,
+    "result": "Human Blue [0-2], Human Red [2-0]",
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+    ],
+    "errorCount": 0,
+    "streamRenewals": [
+      {
+        "player": 0,
+        "at": "2026-12-07T10:21:14.742Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+        "decisionId": "2aa908bb-3f4e-4c55-80d5-342687d9c3a2"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:21:14.931Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+        "decisionId": "87d6e6de-661e-4432-9390-ba55b93a6e72"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:21:44.752Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "2a526eda-ee73-4e48-a6b0-4b7eacf3d253",
+        "decisionId": "1d9f27b2-943a-43f7-8675-3f56039879f5"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:21:44.954Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "2a526eda-ee73-4e48-a6b0-4b7eacf3d253",
+        "decisionId": "94e217ba-b1ca-46ea-8498-cee0b4daf507"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:22:14.764Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "2a526eda-ee73-4e48-a6b0-4b7eacf3d253",
+        "decisionId": "9fab4278-6947-4f28-8df0-8e8aed512a15"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:22:14.983Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "2a526eda-ee73-4e48-a6b0-4b7eacf3d253",
+        "decisionId": "617e9109-9c26-45e7-a1fc-eee247337f23"
+      }
+    ],
+    "priority": {
+      "requests": [
+        {
+          "operation": "configure",
+          "expectedSequence": 26,
+          "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "4f030c09-b3da-4fea-8d1d-df392994223e",
+          "accepted": true
+        },
+        {
+          "operation": "yield-stops",
+          "expectedSequence": 28,
+          "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "4f030c09-b3da-4fea-8d1d-df392994223e",
+          "accepted": true
+        },
+        {
+          "operation": "cancel",
+          "expectedSequence": 37,
+          "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+          "player": 0,
+          "phase": "Declare Attackers",
+          "decision": "561f0ac9-bf5c-445c-a20d-8d2418981497",
+          "accepted": true
+        },
+        {
+          "operation": "yield-stack",
+          "expectedSequence": 167,
+          "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "48089f3e-d1a0-4c14-a3ac-5361bfff6580",
+          "accepted": true
+        },
+        {
+          "operation": "cancel",
+          "expectedSequence": 179,
+          "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "91e500ed-92a1-4500-8224-09d363517dda",
+          "accepted": true
+        }
+      ],
+      "configured": {
+        "mine": {
+          "upkeep": true,
+          "draw": true,
+          "main1": false,
+          "beforeCombat": false,
+          "endOfCombat": false,
+          "main2": true,
+          "endOfTurn": true
+        },
+        "opponents": {
+          "upkeep": true,
+          "draw": true,
+          "main1": true,
+          "beforeCombat": true,
+          "endOfCombat": true,
+          "main2": true,
+          "endOfTurn": true
+        }
+      },
+      "nativeStop": {
+        "phase": "Declare Attackers",
+        "turn": 1,
+        "category": "priority",
+        "configuredBeforeCombat": false,
+        "expectedConfiguredStopOrCombatGuard": true,
+        "noBrowserAutoPass": true
+      },
+      "cancelAfterStop": true,
+      "hold": {
+        "phase": "Precombat Main",
+        "turn": 3,
+        "ownPriority": true,
+        "stack": [
+          "Monastery Swiftspear"
+        ],
+        "nativeSourceLinkAssumed": false
+      },
+      "selfResponse": {
+        "phase": "Precombat Main",
+        "turn": 3,
+        "priorStackCount": 1,
+        "newStackCount": 2,
+        "stack": [
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ],
+        "meaning": "Two explicit own-hand offered actions and a later expanded native stack; no unprovided cross-ID source link"
+      },
+      "stackYield": {
+        "gameId": "1dd6d215-a764-423e-bcc3-23c7e100e3bf",
+        "decision": "48089f3e-d1a0-4c14-a3ac-5361bfff6580",
+        "turn": 3,
+        "stack": [
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ],
+        "stackIds": [
+          "ca8811f7-6e3d-4c0d-ab25-40ecd5d07a11",
+          "9cd494a4-5fc8-42bd-bbb1-eb54707be7d7"
+        ]
+      },
+      "stackCancel": true,
+      "interruptionClassification": "Requires same game/turn, original native stack UUID still present, new native stack UUID and fresh owned priority before cancellation",
+      "counterspellPriority": [
+        1,
+        0
+      ]
+    },
+    "drag": {
+      "player": 0,
+      "actionId": "uuid:799b4c90-a1b1-4b77-a4bd-d21c9d1365cd",
+      "expectedSequence": 49,
+      "sessionBound": true,
+      "accepted": true
+    },
+    "keyboard": {
+      "player": 0,
+      "actionId": "boolean:false",
+      "accepted": true
+    },
+    "experience": {
+      "captures": [
+        {
+          "name": "native-targeting",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "target",
+          "permanents": 0,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 937,
+              "width": 1530,
+              "height": 35
+            },
+            "nativeCardNodes": 0,
+            "zones": 10,
+            "heap": {
+              "used": 16555499,
+              "total": 19534471
+            }
+          }
+        },
+        {
+          "name": "native-stack",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "mana",
+          "permanents": 1,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 6,
+            "zones": 10,
+            "heap": {
+              "used": 17889833,
+              "total": 25364809
+            }
+          }
+        },
+        {
+          "name": "constructed-1080-window",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 20320567,
+              "total": 26395963
+            }
+          }
+        },
+        {
+          "name": "constructed-1440-window",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 2544,
+            "height": 1375,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 2480,
+              "height": 1289
+            },
+            "rail": {
+              "x": 2246,
+              "y": 88,
+              "width": 280,
+              "height": 1269
+            },
+            "hand": {
+              "x": 66,
+              "y": 1116,
+              "width": 2170,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 20475703,
+              "total": 26395963
+            }
+          }
+        },
+        {
+          "name": "custom-layout-reduced-motion",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 12271672,
+              "total": 24949208
+            }
+          }
+        },
+        {
+          "name": "native-combat",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "attackers",
+          "permanents": 5,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 12633813,
+              "total": 21676925
+            }
+          }
+        }
+      ],
+      "samples": [
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.29999999999927,
+            "fps": 239.71234518577776,
+            "p50FrameMs": 4.199999999998909,
+            "p95FrameMs": 4.399999999999636
+          },
+          "heap": {
+            "used": 20320567,
+            "total": 26395963
+          }
+        },
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.20000000000073,
+            "fps": 239.80815347721753,
+            "p50FrameMs": 4.199999999998909,
+            "p95FrameMs": 4.300000000001091
+          },
+          "heap": {
+            "used": 20475703,
+            "total": 26395963
+          }
+        }
+      ],
+      "electronMemory": {
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 117716,
+              "peakWorkingSetSize": 137436,
+              "privateBytes": 77200
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 221492,
+              "peakWorkingSetSize": 241816,
+              "privateBytes": 428276
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 53080,
+              "peakWorkingSetSize": 53084,
+              "privateBytes": 14380
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 214588,
+              "peakWorkingSetSize": 214588,
+              "privateBytes": 130204
+            }
+          }
+        ]
+      },
+      "preferences": {
+        "landLayout": "overlap",
+        "handLayout": "spread",
+        "groupCards": true,
+        "zoneDisplay": "expanded",
+        "panelMode": "expanded",
+        "motion": "off",
+        "playmat": "ember",
+        "gameplayPosts": 0
+      },
+      "input": [
+        {
+          "player": 0,
+          "eventCounts": {
+            "click": 300,
+            "keydown": 1,
+            "dragstart": 1,
+            "drop": 1
+          },
+          "retainedRows": 270,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 270,
+              "p50": 1.3000000044703484,
+              "p95": 5.200000002980232
+            },
+            "eventToFetchStartMs": {
+              "count": 270,
+              "p50": 0.30000000447034836,
+              "p95": 0.7000000029802322
+            },
+            "fetchDurationMs": {
+              "count": 270,
+              "p50": 5.5,
+              "p95": 8.899999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 269,
+              "p50": 227.70000000298023,
+              "p95": 475.5
+            }
+          }
+        },
+        {
+          "player": 1,
+          "eventCounts": {
+            "click": 235,
+            "keydown": 0,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 226,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 226,
+              "p50": 1.2000000029802322,
+              "p95": 2.600000001490116
+            },
+            "eventToFetchStartMs": {
+              "count": 226,
+              "p50": 0.30000000447034836,
+              "p95": 0.6000000014901161
+            },
+            "fetchDurationMs": {
+              "count": 226,
+              "p50": 5.5,
+              "p95": 8.199999995529652
+            },
+            "eventToNewDecisionMs": {
+              "count": 226,
+              "p50": 233.59999999403954,
+              "p95": 1137.6000000014901
+            }
+          }
+        }
+      ],
+      "scope": "60 requestAnimationFrame intervals per sample; event-to-rAF is not physical input latency; Electron memory excludes Java/.NET; retained input rows are bounded, not every match interaction; fresh-decision times include native/player waits and observer work"
+    }
+  },
+  "c4Opening": {
+    "candidate": "c4",
+    "artifactSha256": "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25",
+    "passed": true,
+    "started": "2026-12-07T08:43:13.118Z",
+    "finished": "2026-12-07T08:44:38.692Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 115,
+    "games": null,
+    "result": null,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Focused new-experience opening; incomplete native game deliberately stopped without a winner"
+    ],
+    "errorCount": 0,
+    "purposeComplete": true,
+    "experience": {
+      "captures": [
+        {
+          "name": "native-targeting",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "target",
+          "permanents": 0,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 937,
+              "width": 1530,
+              "height": 35
+            },
+            "nativeCardNodes": 0,
+            "zones": 10,
+            "heap": {
+              "used": 16271128,
+              "total": 19261032
+            }
+          }
+        },
+        {
+          "name": "native-stack",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "mana",
+          "permanents": 1,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 6,
+            "zones": 10,
+            "heap": {
+              "used": 17401163,
+              "total": 22725803
+            }
+          }
+        },
+        {
+          "name": "native-combat",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "attackers",
+          "permanents": 2,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 7,
+            "zones": 10,
+            "heap": {
+              "used": 18049576,
+              "total": 24645364
+            }
+          }
+        },
+        {
+          "name": "constructed-1080-window",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 20214165,
+              "total": 26819497
+            }
+          }
+        },
+        {
+          "name": "constructed-1440-window",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 2544,
+            "height": 1375,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 2480,
+              "height": 1289
+            },
+            "rail": {
+              "x": 2246,
+              "y": 88,
+              "width": 280,
+              "height": 1269
+            },
+            "hand": {
+              "x": 66,
+              "y": 1116,
+              "width": 2170,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 20300465,
+              "total": 26819497
+            }
+          }
+        },
+        {
+          "name": "custom-layout-reduced-motion",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 8,
+            "zones": 10,
+            "heap": {
+              "used": 20181781,
+              "total": 27878241
+            }
+          }
+        }
+      ],
+      "samples": [
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.40000000000146,
+            "fps": 239.61661341852897,
+            "p50FrameMs": 4.199999999998909,
+            "p95FrameMs": 4.300000000001091
+          },
+          "heap": {
+            "used": 20214165,
+            "total": 26819497
+          }
+        },
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 248.8000000000011,
+            "fps": 241.1575562700954,
+            "p50FrameMs": 4.199999999998909,
+            "p95FrameMs": 4.300000000001091
+          },
+          "heap": {
+            "used": 20300465,
+            "total": 26819497
+          }
+        }
+      ],
+      "electronMemory": {
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 119360,
+              "peakWorkingSetSize": 139192,
+              "privateBytes": 77824
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 221432,
+              "peakWorkingSetSize": 247972,
+              "privateBytes": 376700
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 61340,
+              "peakWorkingSetSize": 61344,
+              "privateBytes": 14148
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 211252,
+              "peakWorkingSetSize": 211252,
+              "privateBytes": 128044
+            }
+          }
+        ]
+      },
+      "preferences": {
+        "landLayout": "overlap",
+        "handLayout": "spread",
+        "groupCards": true,
+        "zoneDisplay": "expanded",
+        "panelMode": "expanded",
+        "motion": "off",
+        "playmat": "ember",
+        "gameplayPosts": 0
+      },
+      "input": [
+        {
+          "player": 0,
+          "eventCounts": {
+            "click": 79,
+            "keydown": 1,
+            "dragstart": 1,
+            "drop": 1
+          },
+          "retainedRows": 70,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 70,
+              "p50": 1.1999999955296516,
+              "p95": 5
+            },
+            "eventToFetchStartMs": {
+              "count": 70,
+              "p50": 0.29999999701976776,
+              "p95": 0.5
+            },
+            "fetchDurationMs": {
+              "count": 70,
+              "p50": 5.399999998509884,
+              "p95": 6.899999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 70,
+              "p50": 213.70000000298023,
+              "p95": 292.70000000298023
+            }
+          }
+        },
+        {
+          "player": 1,
+          "eventCounts": {
+            "click": 46,
+            "keydown": 0,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 45,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 45,
+              "p50": 1.1999999955296516,
+              "p95": 2
+            },
+            "eventToFetchStartMs": {
+              "count": 45,
+              "p50": 0.29999999701976776,
+              "p95": 0.4000000059604645
+            },
+            "fetchDurationMs": {
+              "count": 45,
+              "p50": 5.700000002980232,
+              "p95": 7
+            },
+            "eventToNewDecisionMs": {
+              "count": 44,
+              "p50": 222.20000000298023,
+              "p95": 1244.5
+            }
+          }
+        }
+      ],
+      "scope": "60 requestAnimationFrame intervals per sample; event-to-rAF is not physical input latency; Electron memory excludes Java/.NET; retained input rows are bounded, not every match interaction; fresh-decision times include native/player waits and observer work"
+    }
+  },
+  "commander": {
+    "candidate": "c8",
+    "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+    "passed": true,
+    "started": "2026-12-07T10:10:26.316Z",
+    "finished": "2026-12-07T10:18:35.745Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 1120,
+    "games": null,
+    "result": null,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Focused 40-object native Commander layout purpose; external QA deferred optional attacks to grow the board; incomplete game deliberately stopped without a winner"
+    ],
+    "errorCount": 0,
+    "streamRenewals": [
+      {
+        "player": 1,
+        "at": "2026-12-07T10:12:20.774Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "e511c28d-04fa-4bbc-986d-0bb1d57a15aa"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:12:20.820Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "94e9b631-67c8-446d-879d-ee4217b80d60"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:12:40.157Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "09bdd3da-2c22-4fd6-a6c9-d7862e5fff7f"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:12:50.781Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "2636783f-41ed-4d11-9248-365b2388ce7c"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:12:50.824Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "5842edad-bcf6-4e92-98c5-1c42cc36045f"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:12:53.702Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "cfb05fa3-6b0b-46b6-9b5e-8d96c22c1dc1"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:13:10.178Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "931d637a-5be7-492d-a914-dd9a1cc5d703"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:13:20.796Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "b06b365c-c542-4245-b484-5fb4d405e72e"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:13:20.842Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "f68e3a72-a447-4698-8d71-cdf4ca7473ad"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:13:23.733Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "51c581d5-c15b-4df7-a2aa-c8166a4825a3"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:13:40.185Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "7a238c52-afd4-45dc-83f8-0215cf04a8db"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:13:50.800Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "60c1b4b4-30c0-4a11-b5e7-ee77e6cec0ad"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:13:50.847Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "ff08df44-28e5-410c-90d7-1e26d49db46d"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:13:53.743Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "6bb45528-c56d-420a-b262-73df7cace64d"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:14:10.191Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "8f3df6c9-d75c-4e21-abda-54805233fa10"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:14:20.818Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "90c236d9-9175-429a-9fab-81b264009845"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:14:20.866Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "867cb3bc-384a-4fd3-bc6f-1d0d94f8d3ab"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:14:23.761Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "185801db-31ca-4eec-a2b6-8a4d3a95e7d8"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:14:40.200Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "d0f8c8e5-c527-4bec-adcf-a774312a2123"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:14:50.827Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "52fe565d-9aff-47f1-a73c-75bb32cfb275"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:14:50.876Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "dd4cb911-cbe2-4a11-b70f-8272981dfad2"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:14:53.774Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "c1e3e69e-d1d5-443b-a395-f22d1908cce8"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:15:10.206Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "821db1ea-a432-48ef-baf8-27765629e694"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:15:20.846Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "505c7d1f-93df-4949-9bfe-3668dcd64bba"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:15:20.893Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "0587723e-f6d2-4829-ad50-1d026a967724"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:15:23.788Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "16b94b13-4216-4b45-b70c-812b31d8d0ee"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:15:40.216Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "6bd3cf40-f36d-4740-aca7-b7c5b0ffe40b"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:15:50.856Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "caf1a0c4-4f63-49f5-b527-d82fba50cff5"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:15:50.903Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "dca62ab5-82d4-4ff0-ad7d-b3e24d9b00f8"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:15:53.794Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "f5c2c3de-74c7-4510-b39a-26545d0dc4b0"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:16:10.235Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "834dda1b-8416-4bc0-b81b-60bc3d462181"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:16:20.876Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "02aa8a42-b876-463d-bdad-d8a110a5884a"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:16:20.923Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "cc8f1549-8bee-40bd-bb3b-645f88723614"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:16:23.804Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "2d612490-5672-40c7-a369-b8d15b163ed3"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:16:40.269Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "b28120b9-1828-4d20-bab5-d94e48b630d0"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:16:50.910Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "f917baa1-230a-4ace-a49b-e0c593256495"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:16:50.941Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "9371e26e-1a16-4c70-924f-c9c9c58989e9"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:16:53.819Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "00e485b4-c0d5-4f96-a694-566e89003d2e"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:17:10.282Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "2aea48ff-8ba2-4c87-9f87-b339ff878b81"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:17:20.916Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "d71c278b-b075-4bba-b306-c9094e3fd395"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:17:20.962Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "06f015a2-ea11-4f9c-933c-1950d90c4326"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:17:23.830Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "6544f634-1845-4b43-8d0b-49c5fa19db6f"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:17:40.298Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "32bf92f6-43e7-4f14-a3e9-260bde2777ac"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:17:50.933Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "2387a1a0-2364-4c73-b0e1-0a6484736ea5"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:17:50.993Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "90a8c521-8221-4912-893a-e7cb52a1d74b"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:17:53.845Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "730a8aa9-8ee8-48fe-ad84-7ec3fec4cdb9"
+      },
+      {
+        "player": 3,
+        "at": "2026-12-07T10:18:10.304Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "c02e924f-9126-4a35-83df-01fda57adb07"
+      },
+      {
+        "player": 1,
+        "at": "2026-12-07T10:18:20.953Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "eaf492d5-64f2-4574-8313-7e3ca3a52b9b"
+      },
+      {
+        "player": 2,
+        "at": "2026-12-07T10:18:21.001Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "1646eccd-3986-440e-8a76-9f4e4957fe90"
+      },
+      {
+        "player": 0,
+        "at": "2026-12-07T10:18:23.864Z",
+        "status": "reauthenticate_before_controls",
+        "gameId": "e14b3f46-36de-48b7-91fd-71eddb9464ae",
+        "decisionId": "6aff1deb-a8b0-459b-8a79-9e8d21233de9"
+      }
+    ],
+    "purposeComplete": true,
+    "ownedIncompleteGameStoppedWithoutWinner": true,
+    "natural": {
+      "maxBattlefield": 42,
+      "nativeEliminations": 0,
+      "turn": 22
+    },
+    "layout": {
+      "width": 1904,
+      "height": 1015,
+      "pageScroll": 0,
+      "stage": {
+        "x": 56,
+        "y": 78,
+        "width": 1840,
+        "height": 929,
+        "top": 78,
+        "right": 1896,
+        "bottom": 1007,
+        "left": 56
+      },
+      "rail": {
+        "x": 1606,
+        "y": 88,
+        "width": 280,
+        "height": 909,
+        "top": 88,
+        "right": 1886,
+        "bottom": 997,
+        "left": 1606
+      },
+      "zones": 24,
+      "maxNativePermanents": 42
+    },
+    "reconnect": {
+      "player": 3,
+      "sameIdentity": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "experience": {
+      "captures": [
+        {
+          "name": "native-targeting",
+          "player": 2,
+          "game": 1,
+          "turn": 1,
+          "category": "target",
+          "permanents": 0,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 937,
+              "width": 1530,
+              "height": 35
+            },
+            "nativeCardNodes": 0,
+            "zones": 24,
+            "heap": {
+              "used": 17148810,
+              "total": 21177746
+            }
+          }
+        },
+        {
+          "name": "native-stack",
+          "player": 2,
+          "game": 1,
+          "turn": 1,
+          "category": "mana",
+          "permanents": 1,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 7,
+            "zones": 24,
+            "heap": {
+              "used": 18447394,
+              "total": 23580114
+            }
+          }
+        },
+        {
+          "name": "commander-1080-window",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 9,
+            "zones": 24,
+            "heap": {
+              "used": 9846724,
+              "total": 13605932
+            }
+          }
+        },
+        {
+          "name": "commander-1440-window",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 2544,
+            "height": 1375,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 2480,
+              "height": 1289
+            },
+            "rail": {
+              "x": 2246,
+              "y": 88,
+              "width": 280,
+              "height": 1269
+            },
+            "hand": {
+              "x": 66,
+              "y": 1116,
+              "width": 2170,
+              "height": 216
+            },
+            "nativeCardNodes": 9,
+            "zones": 24,
+            "heap": {
+              "used": 10029760,
+              "total": 13606016
+            }
+          }
+        },
+        {
+          "name": "custom-layout-reduced-motion",
+          "player": 0,
+          "game": 1,
+          "turn": 2,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 9,
+            "zones": 24,
+            "heap": {
+              "used": 10756690,
+              "total": 13883190
+            }
+          }
+        },
+        {
+          "name": "native-combat",
+          "player": 0,
+          "game": 1,
+          "turn": 20,
+          "category": "target",
+          "permanents": 37,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 40,
+            "zones": 24,
+            "heap": {
+              "used": 41276380,
+              "total": 74327000
+            }
+          }
+        },
+        {
+          "name": "large-commander-1080-window",
+          "player": 0,
+          "game": 1,
+          "turn": 22,
+          "category": "priority",
+          "permanents": 42,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 45,
+            "zones": 24,
+            "heap": {
+              "used": 13169247,
+              "total": 72605939
+            }
+          }
+        },
+        {
+          "name": "large-commander-1440-window",
+          "player": 0,
+          "game": 1,
+          "turn": 22,
+          "category": "priority",
+          "permanents": 42,
+          "metrics": {
+            "width": 2544,
+            "height": 1375,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 2480,
+              "height": 1289
+            },
+            "rail": {
+              "x": 2246,
+              "y": 88,
+              "width": 280,
+              "height": 1269
+            },
+            "hand": {
+              "x": 66,
+              "y": 1116,
+              "width": 2170,
+              "height": 216
+            },
+            "nativeCardNodes": 45,
+            "zones": 24,
+            "heap": {
+              "used": 13272379,
+              "total": 72607463
+            }
+          }
+        }
+      ],
+      "samples": [
+        {
+          "label": "commander",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 248.89999999999782,
+            "fps": 241.06066693451396,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 4.399999999997817
+          },
+          "heap": {
+            "used": 9846724,
+            "total": 13605932
+          }
+        },
+        {
+          "label": "commander",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.29999999999927,
+            "fps": 239.71234518577776,
+            "p50FrameMs": 4.200000000000728,
+            "p95FrameMs": 4.400000000001455
+          },
+          "heap": {
+            "used": 10029760,
+            "total": 13606016
+          }
+        },
+        {
+          "label": "large-commander",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 42,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 283.6000000000349,
+            "fps": 211.5655853314267,
+            "p50FrameMs": 4.2000000000116415,
+            "p95FrameMs": 8.300000000046566
+          },
+          "heap": {
+            "used": 13169247,
+            "total": 72605939
+          }
+        },
+        {
+          "label": "large-commander",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 42,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.5,
+            "fps": 239.52095808383234,
+            "p50FrameMs": 4.2000000000116415,
+            "p95FrameMs": 4.300000000046566
+          },
+          "heap": {
+            "used": 13272379,
+            "total": 72607463
+          }
+        }
+      ],
+      "electronMemory": {
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 119624,
+              "peakWorkingSetSize": 140252,
+              "privateBytes": 78140
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 208740,
+              "peakWorkingSetSize": 219228,
+              "privateBytes": 363968
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 57748,
+              "peakWorkingSetSize": 57752,
+              "privateBytes": 13932
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 162284,
+              "peakWorkingSetSize": 171156,
+              "privateBytes": 77000
+            }
+          }
+        ]
+      },
+      "preferences": {
+        "landLayout": "overlap",
+        "handLayout": "spread",
+        "groupCards": true,
+        "zoneDisplay": "expanded",
+        "panelMode": "expanded",
+        "motion": "off",
+        "playmat": "ember",
+        "gameplayPosts": 0
+      },
+      "input": [
+        {
+          "player": 0,
+          "eventCounts": {
+            "click": 304,
+            "keydown": 222,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 287,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 287,
+              "p50": 3.399999998509884,
+              "p95": 7.600000001490116
+            },
+            "eventToFetchStartMs": {
+              "count": 287,
+              "p50": 0.30000000447034836,
+              "p95": 0.6000000014901161
+            },
+            "fetchDurationMs": {
+              "count": 287,
+              "p50": 6.5,
+              "p95": 10.399999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 286,
+              "p50": 1016.9000000059605,
+              "p95": 2971.39999999851
+            }
+          }
+        },
+        {
+          "player": 1,
+          "eventCounts": {
+            "click": 265,
+            "keydown": 222,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 259,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 259,
+              "p50": 3.600000001490116,
+              "p95": 7.799999997019768
+            },
+            "eventToFetchStartMs": {
+              "count": 259,
+              "p50": 0.30000000447034836,
+              "p95": 0.6000000014901161
+            },
+            "fetchDurationMs": {
+              "count": 259,
+              "p50": 6.399999998509884,
+              "p95": 9.700000002980232
+            },
+            "eventToNewDecisionMs": {
+              "count": 258,
+              "p50": 1051.2000000029802,
+              "p95": 3474.7999999970198
+            }
+          }
+        },
+        {
+          "player": 2,
+          "eventCounts": {
+            "click": 286,
+            "keydown": 222,
+            "dragstart": 1,
+            "drop": 1
+          },
+          "retainedRows": 279,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 279,
+              "p50": 3.2999999970197678,
+              "p95": 7.200000002980232
+            },
+            "eventToFetchStartMs": {
+              "count": 279,
+              "p50": 0.30000000447034836,
+              "p95": 0.6000000014901161
+            },
+            "fetchDurationMs": {
+              "count": 279,
+              "p50": 6.5,
+              "p95": 9.899999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 278,
+              "p50": 1036.6000000014901,
+              "p95": 3124
+            }
+          }
+        },
+        {
+          "player": 3,
+          "eventCounts": {
+            "click": 297,
+            "keydown": 215,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 287,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 287,
+              "p50": 3.100000001490116,
+              "p95": 7.199999995529652
+            },
+            "eventToFetchStartMs": {
+              "count": 287,
+              "p50": 0.30000000447034836,
+              "p95": 0.6000000014901161
+            },
+            "fetchDurationMs": {
+              "count": 287,
+              "p50": 6.600000001490116,
+              "p95": 9.899999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 287,
+              "p50": 1027.2000000029802,
+              "p95": 3058.2999999970198
+            }
+          }
+        }
+      ],
+      "scope": "60 requestAnimationFrame intervals per sample; event-to-rAF is not physical input latency; Electron memory excludes Java/.NET; retained input rows are bounded, not every match interaction; fresh-decision times include native/player waits and observer work"
+    }
+  },
+  "zoneSuite": {
+    "purposeCoverage": {
+      "spellDestination": true,
+      "combatDeath": true,
+      "multipleAttachments": true,
+      "foreignAttachment": true,
+      "revealedLibrary": true,
+      "ownershipDifference": true,
+      "equipment": true,
+      "multipleEquipment": true,
+      "detachment": true,
+      "auraGraveyard": true,
+      "bounce": true,
+      "exile": true,
+      "faceDownExile": true,
+      "multipleExileGroups": true,
+      "replacementExile": true
+    },
+    "allListedPurposesObserved": true,
+    "uiDecisions": 1546,
+    "independentScenarios": 2,
+    "fullMatchClaimed": false,
+    "omnibus": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:27:50.243Z",
+      "finished": "2026-12-07T10:35:14.195Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 1475,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Targeted real native zone/attachment interactions completed through the actual human UI; owned service shutdown intentionally ends the incomplete game without a winner"
+      ],
+      "errorCount": 0,
+      "purposeComplete": true,
+      "zoneViewers": [
+        {
+          "player": 1,
+          "zone": "hand",
+          "authorizedCards": 0,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 1,
+          "zone": "library",
+          "authorizedCards": 0,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "graveyard",
+          "authorizedCards": 4,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "graveyard",
+          "authorizedCards": 2,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "library",
+          "authorizedCards": 0,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "graveyard",
+          "authorizedCards": 6,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 1,
+          "zone": "hand",
+          "authorizedCards": 7,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "graveyard",
+          "authorizedCards": 7,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "graveyard",
+          "authorizedCards": 4,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "graveyard",
+          "authorizedCards": 4,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "exile",
+          "authorizedCards": 1,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "exile",
+          "authorizedCards": 9,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "exile",
+          "authorizedCards": 1,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "exile",
+          "authorizedCards": 2,
+          "gameplayPosts": 0
+        },
+        {
+          "player": 0,
+          "zone": "exile",
+          "authorizedCards": 3,
+          "gameplayPosts": 0
+        }
+      ]
+    },
+    "replacement": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:35:17.088Z",
+      "finished": "2026-12-07T10:36:32.357Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 71,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Focused native Rest in Peace combat replacement; incomplete owned game intentionally stopped without a winner"
+      ],
+      "errorCount": 0,
+      "purposeComplete": true
+    },
+    "scope": "Per-scenario pass/failure remains explicit; combined coverage is not a complete-match result"
+  },
+  "recovery": {
+    "candidate": "c8",
+    "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+    "passed": true,
+    "started": "2026-12-07T10:51:57.703Z",
+    "finished": "2026-12-07T10:54:27.817Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 15,
+    "games": 2,
+    "result": "Human Blue [2-0], Human Red [0-2]",
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Actual gateway: missing operator/player auth, foreign Origin/Host/query, expired/reused access codes, unjoined table/state, unknown fields and foreign human session command rejected; per-player burst limiting recovers",
+      "Holding priority: UI refresh, desktop relaunch and owned gateway restart preserve the same native decision; another human may wait over 15 seconds without replay or a false watchdog timeout",
+      "Explicit player UI concession produced the first native game result",
+      "Submitted sideboard stays non-actionable beyond 15 seconds; other human relaunches into the same private sideboard decision without automatic submission",
+      "Explicit lobby native match quit submitted once",
+      "Focused authenticated recovery, human sideboarding, explicit concession/quit and native result completed",
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Separate active probe: verified owned engine loss is reported by service and both player UIs after a fresh run; old identities cannot reclaim or reconstruct the lost game"
+    ],
+    "errorCount": 0,
+    "mechanisms": {
+      "priorityRefresh": true,
+      "desktopRelaunch": true,
+      "stableOrigin": true,
+      "gatewayRestart": true,
+      "nativePidsPreserved": true,
+      "humanPriorityWaitSeconds": 18,
+      "gameplayReplays": 0,
+      "sideboardRelaunch": true,
+      "humanSideboardWaitSeconds": 18
+    },
+    "engineLoss": {
+      "probeGameId": "f7da0fa4-c347-466c-b0a9-83b9011f0744",
+      "probeCompleted": false,
+      "serviceWindowReportsLoss": true,
+      "newGenerationRejectsOldIdentities": true,
+      "gameplayReplays": 0
+    }
+  },
+  "finalPriority": {
+    "candidate": "c8",
+    "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+    "passed": true,
+    "started": "2026-12-07T10:22:43.607Z",
+    "finished": "2026-12-07T10:26:15.150Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 660,
+    "games": null,
+    "result": null,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Focused native priority/hold/self-response purpose; incomplete owned game intentionally stopped without a winner"
+    ],
+    "errorCount": 0,
+    "purposeComplete": true,
+    "priority": {
+      "requests": [
+        {
+          "operation": "configure",
+          "expectedSequence": 26,
+          "gameId": "5b18f84c-638d-4368-bdff-2b5e3a011a0c",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "bed969b4-90cb-4bbf-a6b4-8aaaf1159272",
+          "accepted": true
+        },
+        {
+          "operation": "yield-stops",
+          "expectedSequence": 28,
+          "gameId": "5b18f84c-638d-4368-bdff-2b5e3a011a0c",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "bed969b4-90cb-4bbf-a6b4-8aaaf1159272",
+          "accepted": true
+        },
+        {
+          "operation": "cancel",
+          "expectedSequence": 37,
+          "gameId": "5b18f84c-638d-4368-bdff-2b5e3a011a0c",
+          "player": 0,
+          "phase": "Declare Attackers",
+          "decision": "7ec9fb8a-ddc5-4359-ad21-5ed228f7873f",
+          "accepted": true
+        },
+        {
+          "operation": "yield-stack",
+          "expectedSequence": 1665,
+          "gameId": "5b18f84c-638d-4368-bdff-2b5e3a011a0c",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "012829b3-90cd-4116-aa0d-22edae114529",
+          "accepted": true
+        },
+        {
+          "operation": "cancel",
+          "expectedSequence": 1722,
+          "gameId": "5b18f84c-638d-4368-bdff-2b5e3a011a0c",
+          "player": 0,
+          "phase": "Precombat Main",
+          "decision": "b9823ab9-39d3-4190-a18c-2f3504e545e8",
+          "accepted": true
+        }
+      ],
+      "configured": {
+        "mine": {
+          "upkeep": true,
+          "draw": true,
+          "main1": false,
+          "beforeCombat": false,
+          "endOfCombat": false,
+          "main2": true,
+          "endOfTurn": true
+        },
+        "opponents": {
+          "upkeep": true,
+          "draw": true,
+          "main1": true,
+          "beforeCombat": true,
+          "endOfCombat": true,
+          "main2": true,
+          "endOfTurn": true
+        }
+      },
+      "nativeStop": {
+        "phase": "Declare Attackers",
+        "turn": 1,
+        "category": "priority",
+        "configuredBeforeCombat": false,
+        "expectedConfiguredStopOrCombatGuard": true,
+        "noBrowserAutoPass": true
+      },
+      "cancelAfterStop": true,
+      "hold": {
+        "phase": "Precombat Main",
+        "turn": 35,
+        "ownPriority": true,
+        "stack": [
+          "Monastery Swiftspear"
+        ],
+        "nativeSourceLinkAssumed": false
+      },
+      "selfResponse": {
+        "phase": "Precombat Main",
+        "turn": 35,
+        "priorStackCount": 1,
+        "newStackCount": 2,
+        "stack": [
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ],
+        "meaning": "Two explicit own-hand offered actions and a later expanded native stack; no unprovided cross-ID source link"
+      },
+      "stackYield": {
+        "gameId": "5b18f84c-638d-4368-bdff-2b5e3a011a0c",
+        "decision": "012829b3-90cd-4116-aa0d-22edae114529",
+        "turn": 35,
+        "stack": [
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ],
+        "stackIds": [
+          "17a60d85-bdae-46bc-848f-20b1fd7f6d0e",
+          "dae44b91-248e-4e72-99b9-786df262b467"
+        ]
+      },
+      "stackCancel": true,
+      "interruption": {
+        "phase": "Precombat Main",
+        "turn": 35,
+        "ownPriority": true,
+        "originalNativeStackStillPresent": true,
+        "addedObjects": [
+          {
+            "id": "b8e79c93-ef20-41b4-87f2-9b1101c57532",
+            "label": "Negate"
+          },
+          {
+            "id": "c4c1f6ec-c88c-458d-985a-1fb3b4f56806",
+            "label": "Counterspell"
+          },
+          {
+            "id": "ef51b688-1b44-49a9-8ef0-f1ff9c98d566",
+            "label": "Mana Leak"
+          },
+          {
+            "id": "b9e9ec53-babf-46b2-9672-ee2b3e780e43",
+            "label": "Counterspell"
+          },
+          {
+            "id": "4070ec84-ca49-4659-8cb0-831b354d45c4",
+            "label": "Dissolve"
+          },
+          {
+            "id": "2272f47d-7c93-4d1e-be3f-1671f37cdf0f",
+            "label": "Mana Leak"
+          },
+          {
+            "id": "bcd3d13b-bc66-4549-95c0-e40dd0bdf763",
+            "label": "Dissolve"
+          }
+        ],
+        "stack": [
+          "Negate",
+          "Counterspell",
+          "Mana Leak",
+          "Counterspell",
+          "Dissolve",
+          "Mana Leak",
+          "Dissolve",
+          "Lightning Bolt",
+          "Monastery Swiftspear"
+        ]
+      },
+      "interruptionClassification": "Requires same game/turn, original native stack UUID still present, new native stack UUID and fresh owned priority before cancellation",
+      "counterspellPriority": [
+        1,
+        0
+      ]
+    },
+    "experience": {
+      "captures": [
+        {
+          "name": "native-targeting",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "target",
+          "permanents": 0,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 937,
+              "width": 1530,
+              "height": 35
+            },
+            "nativeCardNodes": 0,
+            "zones": 10,
+            "heap": {
+              "used": 14537597,
+              "total": 19531769
+            }
+          }
+        },
+        {
+          "name": "constructed-1080-window",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 9,
+            "zones": 10,
+            "heap": {
+              "used": 10598830,
+              "total": 20581902
+            }
+          }
+        },
+        {
+          "name": "constructed-1440-window",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 2544,
+            "height": 1375,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 2480,
+              "height": 1289
+            },
+            "rail": {
+              "x": 2246,
+              "y": 88,
+              "width": 280,
+              "height": 1269
+            },
+            "hand": {
+              "x": 66,
+              "y": 1116,
+              "width": 2170,
+              "height": 216
+            },
+            "nativeCardNodes": 9,
+            "zones": 10,
+            "heap": {
+              "used": 10762826,
+              "total": 20582922
+            }
+          }
+        },
+        {
+          "name": "custom-layout-reduced-motion",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 9,
+            "zones": 10,
+            "heap": {
+              "used": 11735442,
+              "total": 20229854
+            }
+          }
+        },
+        {
+          "name": "native-stack",
+          "player": 0,
+          "game": 1,
+          "turn": 23,
+          "category": "target",
+          "permanents": 22,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 28,
+            "zones": 10,
+            "heap": {
+              "used": 17223387,
+              "total": 43117071
+            }
+          }
+        }
+      ],
+      "samples": [
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.3000000000011,
+            "fps": 239.71234518577603,
+            "p50FrameMs": 4.199999999998909,
+            "p95FrameMs": 4.299999999999272
+          },
+          "heap": {
+            "used": 10598830,
+            "total": 20581902
+          }
+        },
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.20000000000073,
+            "fps": 239.80815347721753,
+            "p50FrameMs": 4.199999999998909,
+            "p95FrameMs": 4.300000000001091
+          },
+          "heap": {
+            "used": 10762826,
+            "total": 20582922
+          }
+        }
+      ],
+      "electronMemory": {
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 117360,
+              "peakWorkingSetSize": 138324,
+              "privateBytes": 76040
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 221436,
+              "peakWorkingSetSize": 246064,
+              "privateBytes": 418688
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 53316,
+              "peakWorkingSetSize": 53320,
+              "privateBytes": 14296
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 214884,
+              "peakWorkingSetSize": 214884,
+              "privateBytes": 128420
+            }
+          }
+        ]
+      },
+      "preferences": {
+        "landLayout": "overlap",
+        "handLayout": "spread",
+        "groupCards": true,
+        "zoneDisplay": "expanded",
+        "panelMode": "expanded",
+        "motion": "off",
+        "playmat": "ember",
+        "gameplayPosts": 0
+      },
+      "input": [
+        {
+          "player": 0,
+          "eventCounts": {
+            "click": 333,
+            "keydown": 1,
+            "dragstart": 1,
+            "drop": 1
+          },
+          "retainedRows": 315,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 315,
+              "p50": 1.2999999970197678,
+              "p95": 4.799999997019768
+            },
+            "eventToFetchStartMs": {
+              "count": 315,
+              "p50": 0.30000000447034836,
+              "p95": 0.7000000029802322
+            },
+            "fetchDurationMs": {
+              "count": 315,
+              "p50": 5.5,
+              "p95": 8.899999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 315,
+              "p50": 241.19999999552965,
+              "p95": 453.30000000447035
+            }
+          }
+        },
+        {
+          "player": 1,
+          "eventCounts": {
+            "click": 353,
+            "keydown": 0,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 345,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 345,
+              "p50": 1.2999999970197678,
+              "p95": 3.100000001490116
+            },
+            "eventToFetchStartMs": {
+              "count": 345,
+              "p50": 0.30000000447034836,
+              "p95": 0.6999999955296516
+            },
+            "fetchDurationMs": {
+              "count": 345,
+              "p50": 5.5,
+              "p95": 9
+            },
+            "eventToNewDecisionMs": {
+              "count": 344,
+              "p50": 237.5,
+              "p95": 481.19999999552965
+            }
+          }
+        }
+      ],
+      "scope": "60 requestAnimationFrame intervals per sample; event-to-rAF is not physical input latency; Electron memory excludes Java/.NET; retained input rows are bounded, not every match interaction; fresh-decision times include native/player waits and observer work"
+    }
+  },
+  "finalOpening": {
+    "candidate": "c8",
+    "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+    "passed": true,
+    "started": "2026-12-07T10:26:17.980Z",
+    "finished": "2026-12-07T10:27:47.443Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 148,
+    "games": null,
+    "result": null,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Focused new-experience opening; incomplete native game deliberately stopped without a winner"
+    ],
+    "errorCount": 0,
+    "purposeComplete": true,
+    "drag": {
+      "player": 0,
+      "actionId": "uuid:2c2351ab-d372-4547-b755-f9c1da754edc",
+      "expectedSequence": 26,
+      "sessionBound": true,
+      "accepted": true
+    },
+    "keyboard": {
+      "player": 0,
+      "actionId": "boolean:false",
+      "accepted": true
+    },
+    "experience": {
+      "captures": [
+        {
+          "name": "native-targeting",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "target",
+          "permanents": 0,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 937,
+              "width": 1530,
+              "height": 35
+            },
+            "nativeCardNodes": 0,
+            "zones": 10,
+            "heap": {
+              "used": 14618582,
+              "total": 19272386
+            }
+          }
+        },
+        {
+          "name": "native-stack",
+          "player": 0,
+          "game": 1,
+          "turn": 1,
+          "category": "amount",
+          "permanents": 1,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 6,
+            "zones": 10,
+            "heap": {
+              "used": 18435856,
+              "total": 21405180
+            }
+          }
+        },
+        {
+          "name": "constructed-1080-window",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 7,
+            "zones": 10,
+            "heap": {
+              "used": 11564829,
+              "total": 25650397
+            }
+          }
+        },
+        {
+          "name": "constructed-1440-window",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 2544,
+            "height": 1375,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 2480,
+              "height": 1289
+            },
+            "rail": {
+              "x": 2246,
+              "y": 88,
+              "width": 280,
+              "height": 1269
+            },
+            "hand": {
+              "x": 66,
+              "y": 1116,
+              "width": 2170,
+              "height": 216
+            },
+            "nativeCardNodes": 7,
+            "zones": 10,
+            "heap": {
+              "used": 11661705,
+              "total": 25650397
+            }
+          }
+        },
+        {
+          "name": "custom-layout-reduced-motion",
+          "player": 0,
+          "game": 1,
+          "turn": 3,
+          "category": "priority",
+          "permanents": 3,
+          "metrics": {
+            "width": 1904,
+            "height": 1015,
+            "dpr": 1,
+            "pageOverflow": 0,
+            "horizontalOverflow": 0,
+            "stage": {
+              "x": 56,
+              "y": 78,
+              "width": 1840,
+              "height": 929
+            },
+            "rail": {
+              "x": 1606,
+              "y": 88,
+              "width": 280,
+              "height": 909
+            },
+            "hand": {
+              "x": 66,
+              "y": 756,
+              "width": 1530,
+              "height": 216
+            },
+            "nativeCardNodes": 7,
+            "zones": 10,
+            "heap": {
+              "used": 12190715,
+              "total": 19708595
+            }
+          }
+        }
+      ],
+      "samples": [
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.79999999999927,
+            "fps": 239.23444976076624,
+            "p50FrameMs": 4.200000000000728,
+            "p95FrameMs": 4.299999999999272
+          },
+          "heap": {
+            "used": 11564829,
+            "total": 25650397
+          }
+        },
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.29999999999927,
+            "fps": 239.71234518577776,
+            "p50FrameMs": 4.200000000000728,
+            "p95FrameMs": 4.299999999999272
+          },
+          "heap": {
+            "used": 11661705,
+            "total": 25650397
+          }
+        }
+      ],
+      "electronMemory": {
+        "units": "KiB",
+        "processes": [
+          {
+            "type": "Browser",
+            "memory": {
+              "workingSetSize": 119532,
+              "peakWorkingSetSize": 139164,
+              "privateBytes": 77820
+            }
+          },
+          {
+            "type": "GPU",
+            "memory": {
+              "workingSetSize": 214812,
+              "peakWorkingSetSize": 240656,
+              "privateBytes": 407548
+            }
+          },
+          {
+            "type": "Utility",
+            "memory": {
+              "workingSetSize": 53980,
+              "peakWorkingSetSize": 53984,
+              "privateBytes": 14320
+            }
+          },
+          {
+            "type": "Tab",
+            "memory": {
+              "workingSetSize": 218716,
+              "peakWorkingSetSize": 218716,
+              "privateBytes": 132556
+            }
+          }
+        ]
+      },
+      "preferences": {
+        "landLayout": "overlap",
+        "handLayout": "spread",
+        "groupCards": true,
+        "zoneDisplay": "expanded",
+        "panelMode": "expanded",
+        "motion": "off",
+        "playmat": "ember",
+        "gameplayPosts": 0
+      },
+      "input": [
+        {
+          "player": 0,
+          "eventCounts": {
+            "click": 92,
+            "keydown": 1,
+            "dragstart": 1,
+            "drop": 1
+          },
+          "retainedRows": 84,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 84,
+              "p50": 1.2999999970197678,
+              "p95": 4.9000000059604645
+            },
+            "eventToFetchStartMs": {
+              "count": 84,
+              "p50": 0.30000000447034836,
+              "p95": 0.5999999940395355
+            },
+            "fetchDurationMs": {
+              "count": 84,
+              "p50": 5.700000002980232,
+              "p95": 8.399999998509884
+            },
+            "eventToNewDecisionMs": {
+              "count": 84,
+              "p50": 219.69999999552965,
+              "p95": 409.30000000447035
+            }
+          }
+        },
+        {
+          "player": 1,
+          "eventCounts": {
+            "click": 66,
+            "keydown": 0,
+            "dragstart": 0,
+            "drop": 0
+          },
+          "retainedRows": 64,
+          "measurements": {
+            "eventToNextAnimationFrameMs": {
+              "count": 64,
+              "p50": 1.2999999970197678,
+              "p95": 2.3000000044703484
+            },
+            "eventToFetchStartMs": {
+              "count": 64,
+              "p50": 0.29999999701976776,
+              "p95": 0.5
+            },
+            "fetchDurationMs": {
+              "count": 64,
+              "p50": 5.699999995529652,
+              "p95": 8.5
+            },
+            "eventToNewDecisionMs": {
+              "count": 63,
+              "p50": 226.80000000447035,
+              "p95": 1070.1999999955297
+            }
+          }
+        }
+      ],
+      "scope": "60 requestAnimationFrame intervals per sample; event-to-rAF is not physical input latency; Electron memory excludes Java/.NET; retained input rows are bounded, not every match interaction; fresh-decision times include native/player waits and observer work"
+    }
+  },
+  "finalRegressions": {
+    "offline": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:36:35.240Z",
+      "finished": "2026-12-07T10:38:07.709Z",
+      "completeMatch": true,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 472,
+      "games": 3,
+      "result": null,
+      "checks": [],
+      "errorCount": 0
+    },
+    "commander-local": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:38:09.953Z",
+      "finished": "2026-12-07T10:39:07.578Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 93,
+      "games": null,
+      "result": null,
+      "checks": [],
+      "errorCount": 0
+    },
+    "sealed": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:39:10.804Z",
+      "finished": "2026-12-07T10:40:05.963Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 12,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "errorCount": 0
+    },
+    "draft": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:40:10.244Z",
+      "finished": "2026-12-07T10:44:00.290Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 4,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "errorCount": 0,
+      "draft": {
+        "complete": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "m10-draft-swiss"
+      }
+    },
+    "cube": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:44:04.532Z",
+      "finished": "2026-12-07T10:47:57.463Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 11,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "errorCount": 0,
+      "draft": {
+        "complete": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "cube-pauper-swiss"
+      }
+    },
+    "media": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:48:01.709Z",
+      "finished": "2026-12-07T10:49:18.403Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ],
+      "errorCount": 0
+    },
+    "upgrade": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:49:22.662Z",
+      "finished": "2026-12-07T10:49:54.026Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ],
+      "errorCount": 0
+    },
+    "ordinary": {
+      "candidate": "c8",
+      "artifactSha256": "f4068b3b901c197e56991cd23474b47b552b0f070b0e68585250e9378e387786",
+      "passed": true,
+      "started": "2026-12-07T10:49:54.085Z",
+      "finished": "2026-12-07T10:50:23.734Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ],
+      "errorCount": 0
+    }
+  },
+  "preservation": {
+    "verifiedAt": "2026-12-07T10:54:55.854Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "developmentDatabaseSha256": "c62335c519d6cf73ebe2dcb83ba53eda836e82873ffe84a665767f42e2f8e1e4",
+    "ownerDataReadOnly": true
+  },
+  "shutdown": {
+    "unrelatedProcessesTerminated": false,
+    "ownedApplicationProcesses": 0,
+    "applicationListeners": 0,
+    "forcedCleanupRequired": false,
+    "verifiedAt": "2026-12-07T10:54:56.7634658Z"
+  },
+  "externalHarnessFailures": [
+    {
+      "archiveSha256": "0f6c2270f5bd83b47bb30f859f09496d427391bf8644db0e5177fed3b5622e51",
+      "forcedOwnedCleanup": true,
+      "nativeProcessExit": 3221226505,
+      "recordedAt": "2026-12-07T09:39:16.3667374Z",
+      "remainingOwnedProcesses": 0,
+      "unrelatedProcessesTerminated": false,
+      "ownedHarnessNodesStopped": 2,
+      "resultReportProduced": false,
+      "remainingApplicationListeners": 0,
+      "candidate": "C6",
+      "scenario": "First updated-build Modern external QA process",
+      "nativeExitHex": "0xC0000409",
+      "ownedProcessesStopped": 24,
+      "oldPointerRejected": true,
+      "gameOutcomeClaimed": false
+    },
+    {
+      "archiveSha256": "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d",
+      "forcedOwnedCleanup": true,
+      "nativeProcessExit": 3221226505,
+      "recordedAt": "2026-12-07T10:06:46.9500724Z",
+      "remainingOwnedProcesses": 0,
+      "unrelatedProcessesTerminated": false,
+      "ownedHarnessNodesStopped": 0,
+      "resultReportProduced": false,
+      "remainingApplicationListeners": 0,
+      "candidate": "C7",
+      "scenario": "C7 opening external QA process",
+      "nativeExitHex": "0xC0000409",
+      "ownedProcessesStopped": 20,
+      "oldPointerRejected": true,
+      "gameOutcomeClaimed": false
+    }
+  ],
+  "obsoleteC6ProbeClosure": {
+    "remainingOwnedProcesses": 0,
+    "recordedAt": "2026-12-07T09:45:39.4661922Z",
+    "remainingApplicationListeners": 0,
+    "reason": "Stop obsolete C6 probes after the completed 720-decision Modern match; validate corrected normal-EOF renewal in C7",
+    "candidate": "C6",
+    "unrelatedProcessesTerminated": false,
+    "ownedProcessesStopped": 21,
+    "forcedOwnedCleanup": true
+  },
+  "earlierAttempts": [
+    {
+      "candidate": "c7",
+      "artifactSha256": "35eba1471ea2029c8c1d7709d6ccef284b11427468e6f36cfc87e5752a21ad3d",
+      "passed": false,
+      "started": "2026-12-07T09:55:37.354Z",
+      "finished": "2026-12-07T10:02:23.622Z",
+      "completeMatch": true,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 1245,
+      "games": 2,
+      "result": "Human Red [2-0], Human Blue [0-2]",
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errorCount": 0,
+      "classification": "A normal imported-deck probe failed its strict same-live-stack interruption purpose. Later/unrelated counterspells were not promoted. External QA now reserves a cheap spell and a counter for the actual native yield window, using only visible offers/public permanents; no Player Mode policy change."
+    },
+    {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": false,
+      "started": "2026-12-07T09:19:53.400Z",
+      "finished": "2026-12-07T09:22:10.319Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 69,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errorCount": 0,
+      "classification": "69 accepted decisions; pass-button Enter activation produced no command while the control lost focus. No replay. A separately confirmed 30-second SSE renewal UX defect is corrected in C6; it is not a proven diagnosis of every historical gesture."
+    },
+    {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": false,
+      "started": "2026-12-07T09:14:23.039Z",
+      "finished": "2026-12-07T09:17:12.944Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 158,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errorCount": 0,
+      "classification": "158 accepted decisions; Space reached focused BODY without a native submission or ignored-input trace. No replay; modifier/repeat cause unproven. Further external QA uses explicit focused native button activation, with extra key diagnostics."
+    },
+    {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": false,
+      "started": "2026-12-07T09:08:44.195Z",
+      "finished": "2026-12-07T09:12:55.293Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 550,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errorCount": 0,
+      "classification": "550 accepted decisions; no-receipt pass click with open native decision, 25-object peak. No submission/ignored-input trace, no replay. Fresh external QA adds native focus confirmation and real Space gestures, not forced clicks or game API calls."
+    },
+    {
+      "candidate": "c4",
+      "artifactSha256": "473e133164fa033f981a02f254c64203d6095bd16d793719f5d6f03a3385da25",
+      "passed": false,
+      "started": "2026-12-07T08:44:41.490Z",
+      "finished": "2026-12-07T08:56:55.299Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 2118,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errorCount": 0,
+      "classification": "2118 accepted UI decisions, two native eliminations, 33-object peak; gesture produced no command receipt, not replayed. Large-board purpose failed."
+    },
+    {
+      "candidate": "c5",
+      "artifactSha256": "2c6365c4aa4e96fe959ab56cb44a4e11b777cd0f7d6d7c926ebfb636a8b479af",
+      "passed": false,
+      "started": "2026-12-07T08:59:23.832Z",
+      "finished": "2026-12-07T09:00:15.174Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact"
+      ],
+      "errorCount": 0,
+      "classification": "Second fresh native session preparation returned 503 before gameplay. No personal code or uncertain action replayed; native cause unproven."
+    },
+    {
+      "candidate": "c1",
+      "artifactSha256": "aa809127a5ebd1067d83a9b9e0c66ba3c7e364a14f316be7e3fa9823d113220f",
+      "passed": true,
+      "started": "2026-12-07T07:57:47.431Z",
+      "finished": "2026-12-07T07:59:08.911Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 109,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Focused new-experience opening; incomplete native game deliberately stopped without a winner"
+      ],
+      "errorCount": 0,
+      "classification": "Focused incomplete UI scenario; screenshot/readability iteration, not a full match"
+    },
+    {
+      "candidate": "c1",
+      "artifactSha256": "aa809127a5ebd1067d83a9b9e0c66ba3c7e364a14f316be7e3fa9823d113220f",
+      "passed": false,
+      "started": "2026-12-07T08:04:23.760Z",
+      "finished": "2026-12-07T08:07:29.005Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 532,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errorCount": 0,
+      "classification": "Failed configured-stop purpose; original interruption correlation untrusted; retained unchanged"
+    },
+    {
+      "candidate": "c2",
+      "artifactSha256": "745f7c12b7c8b2df7ece52d932243d7c8c919740af1bbb2477f051177e0d4b43",
+      "passed": true,
+      "started": "2026-12-07T08:27:49.753Z",
+      "finished": "2026-12-07T08:29:15.524Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 119,
+      "games": null,
+      "result": null,
+      "checks": [
+        "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+        "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Focused new-experience opening; incomplete native game deliberately stopped without a winner"
+      ],
+      "errorCount": 0,
+      "classification": "Focused incomplete UI scenario; screenshot/readability iteration, not a full match"
+    },
+    {
+      "candidate": "c3",
+      "classification": "Full Modern result is valid at C3. Old unbounded yieldInterruptedWitness is rejected, not promoted or rewritten."
+    }
+  ],
+  "limitations": [
+    "Unlinked stack/card IDs remain separate observations; no name-based identity matching",
+    "Native stop/yield API is optional and seven native step fields/combat guards are not all-combination certification",
+    "Stack-new-object interruption requires the bounded final witness; historical later counterspells do not supply it",
+    "Human Limited, spectators, full rollback, native X-mana and peer-crash restoration retain documented gaps",
+    "Commander large-board and Limited opening checks do not establish a newly completed game/event",
+    "No unauthorized remote artwork; only original placeholders and separately authorized local images",
+    "One Windows OS only; real two-Windows/Private-profile firewall and public deployment remain unverified",
+    "Initial bundle exceeds warning target; no multi-hour endurance or human usability claim"
+  ],
+  "published": false
+}

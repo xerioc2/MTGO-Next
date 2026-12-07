@@ -1,4 +1,4 @@
-MTGO Next 0.12.1-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.12.2-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE HUMAN MULTIPLAYER (local by default; explicit private IPv4 LAN alpha)
 Open MTGO Next Server.exe, or choose Multiplayer / Host Multiplayer in the client.

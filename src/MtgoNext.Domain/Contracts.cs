@@ -33,6 +33,10 @@ public record DecisionBrowse(int ProtocolVersion,string SessionId,string GameId,
 public record EngineRequest(string Id,long Revision,string Kind,string Title,string Message,string Status,ImmutableArray<Choice> Choices);
 public record EngineRequestReply(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,string RequestId,long ExpectedSequence,string ChoiceId);
 public record HandPrivacyCommand(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,long ExpectedSequence,bool? AllowRequests=null);
+// Optional engine preferences, separate from callback-supplied rules decisions.
+public record PhaseStops(bool Upkeep,bool Draw,bool Main1,bool BeforeCombat,bool EndOfCombat,bool Main2,bool EndOfTurn);
+public record PriorityStops(PhaseStops Mine,PhaseStops Opponents);
+public record PriorityControl(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,long ExpectedSequence,string Operation,PriorityStops? Stops=null);
 public record EngineSubmission(string CommandId, string DecisionId, string Status, string EngineAcceptance, long? ObservedRevision);
 public record CommandResult(bool Accepted, string? Error, GameSnapshot Snapshot);
 public record CollectionCard(string Id, string Name, string Type, string Color, int Quantity);
