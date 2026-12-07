@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M3.5 private LAN and natural human Commander
+
+Version 0.11.0-alpha.1 adds explicit selected-interface private IPv4 hosting, a visible server address/fingerprint trust workflow, personal-code pairing, private-table previews and explicit local connection replacement without deleting the library. The gateway alone may bind LAN; native remoting/H2/bridges/operator control remain loopback. Firewall access is explicit, scoped and Private-only. [LAN instructions](M35LANMultiplayer.md), [security](M35NetworkSecurity.md), [Commander evidence](M35CommanderValidation.md) and [desktop validation](M35DesktopValidation.md) distinguish feature availability from exact executed evidence and environment limits.
+
+Next gates are complete gameplay between two independently installed Windows OS environments, a real Private-profile firewall allowance, four-player interruption/recovery coverage, broader representative human decks and precise card/decision gaps. Then develop persistent private lobbies and authenticated accounts/seat recovery, human Limited events and competitive event orchestration. Public internet deployment requires separately validated native-service isolation/authentication, certificate renewal/revocation, abuse controls and independent security review. Keep the portable/offline/library/visual workflows intact. No new multi-hour soak or renderer migration is scheduled.
+
 ## M3.4 private human multiplayer
 
 The 0.10.0 slice adds a separate controlled TLS service, independent desktop profiles, private table invitations, separately submitted decks, explicit readiness/start and the existing manual battlefield decisions. Two independent human sessions completed an authoritative Modern best-of-three through the packaged UI (2 games / 516 decisions). Four distinct human Commander sessions reached opening play and a native result after three explicit concessions (96 decisions); this does not certify a naturally fought Commander game. Focused priority/UI/desktop/gateway and sideboarding recovery preserves living native authority without replay; a separate active engine-loss probe verifies transparent loss and old-identity rejection. [Validation](M34MultiplayerValidation.md) distinguishes natural gameplay, concession-based checks, formats, failures and exact artifact identity.

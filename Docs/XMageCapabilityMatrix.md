@@ -1,5 +1,23 @@
 # XMage native capability matrix
 
+## M3.5 private LAN extension
+
+Version 0.11.0-alpha.1 extends independent human sessions with explicitly selected private IPv4 LAN hosting, full fingerprint review before pairing, private invite previews and an explicit new-code workflow that preserves saved data. Only the gateway is LAN-bound. Local-only stays the default; public/DNS/IPv6 hosting remains unavailable. [Validation](M35DesktopValidation.md) and [Commander evidence](M35CommanderValidation.md) provide the authoritative per-artifact results. Older sections below retain their historical milestone scope.
+
+| Capability | Current evidence tier |
+| --- | --- |
+| Selected-interface LAN gateway and pinned desktop transport | Implemented; actual packaged UI and isolated WSL guest TLS/authorization checks |
+| Separate installation folders on one Windows OS | Implemented and exercised; distinct identities/libraries; not cross-machine Windows gameplay |
+| Two Windows OS / physical LAN full match | Not demonstrated: no second Windows environment/machine available |
+| Private-profile firewall allowance | Implemented; real Public refusal and non-mutating positive scope checks; no real Private-profile allowance applied on this host |
+| Full private human Modern best-of-three | Final C3: 2 natural games / 423 UI decisions, both native counterspell priority perspectives, own decks/private hands/manual sideboarding; exact earlier-candidate outcomes remain separate |
+| Four-human natural Commander | Final C3: 906 UI decisions, 3 gameplay eliminations/native winner without concessions, multi-attacker/blocker combat. C2 separately covers Krenko recast/tax and two different spell targets; same native/frontend/backend components verified by hash. See Commander validation for card/game limits. |
+| Other human constructed formats / two-human Commander | Existing options and native validators retained; separate complete human-match evidence remains limited to the recorded formats |
+| Human Limited, spectators, public matchmaking, account/seat transfer | Unavailable |
+| Lost native engine / peer process | Engine loss reported; no reconstruction. Gateway recovery requires living native authority; network peer crash restoration remains unavailable |
+
+The pinned 43-callback audit, manual preferences, serialization limits and native-only legality remain unchanged. A LAN listener does not certify new callbacks, every card, native X-mana emission or rollback initiation. Artwork permissions and original placeholders remain as documented.
+
 ## M3.4 independent human sessions
 
 The 0.10.0 prototype adds authenticated human sessions, separate local deck libraries, private table create/join, native deck submission, explicit ready/start, player-specific views and manual decisions through the existing battlefield. **Modern on the delivery artifact: two independent packaged clients completed one natural best-of-three, two games / 516 UI decisions**, including a cast counterspell response seen at native priority by both humans, targeting, combat and manual sideboarding. Earlier C5/C9 matches and targeted concession/quit recovery remain separate evidence. See [exact artifact evidence](M34MultiplayerValidation.md).

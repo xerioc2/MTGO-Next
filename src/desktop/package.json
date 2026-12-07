@@ -1,6 +1,6 @@
 {
   "name": "mtgo-next-desktop",
-  "version": "0.10.0-alpha.1",
+  "version": "0.11.0-alpha.1",
   "description": "MTGO Next portable local Magic client",
   "private": true,
   "main": "main.cjs",

@@ -17,16 +17,16 @@ public sealed class PlayerConnection
     public static PlayerConnection Parse(string value){
         if(string.IsNullOrEmpty(value)||value.Length>2048||!value.StartsWith("mtgonext1.",StringComparison.Ordinal))throw new ArgumentException("Use a player connection code from the private service window.");
         try{var encoded=value[10..];using var doc=JsonDocument.Parse(Convert.FromBase64String(encoded.Replace('-','+').Replace('_','/').PadRight((encoded.Length+3)/4*4,'=')));var root=doc.RootElement;
-            if(root.EnumerateObject().Count()!=3)throw new ArgumentException();var address=new Uri(root.GetProperty("address").GetString()!,UriKind.Absolute);var fingerprint=root.GetProperty("fingerprint").GetString()!;var code=root.GetProperty("code").GetString()!;
-            if(address.Scheme!="https"||address.Host!="127.0.0.1"||address.AbsolutePath!="/"||address.Port<1024||!string.IsNullOrEmpty(address.UserInfo+address.Query+address.Fragment)||fingerprint.Length!=64||!fingerprint.All(Uri.IsHexDigit)||!Token(code))throw new ArgumentException();
+            if(root.EnumerateObject().Count()!=3)throw new ArgumentException();var address=LanPolicy.Address(root.GetProperty("address").GetString()!);var fingerprint=root.GetProperty("fingerprint").GetString()!;var code=root.GetProperty("code").GetString()!;
+            if(fingerprint.Length!=64||!fingerprint.All(Uri.IsHexDigit)||!Token(code))throw new ArgumentException();
             return new(address,fingerprint.ToLowerInvariant(),code);
-        }catch(Exception e)when(e is FormatException or JsonException or ArgumentException or InvalidOperationException or KeyNotFoundException){throw new ArgumentException("Invalid player connection code. This prototype accepts only the pinned loopback TLS service.");}
+        }catch(Exception e)when(e is FormatException or JsonException or ArgumentException or InvalidOperationException or KeyNotFoundException){throw new ArgumentException("Invalid player code. Use the host's private-LAN or local HTTPS connection code.");}
     }
     public static string Encode(Uri address,string fingerprint,string code)=>"mtgonext1."+Convert.ToBase64String(JsonSerializer.SerializeToUtf8Bytes(new{address=address.AbsoluteUri,fingerprint,code})).TrimEnd('=').Replace('+','-').Replace('/','_');
     public static bool Token(string? value)=>value is {Length:43}&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_');
     public static HttpClient CreateClient(Uri address,string fingerprint){
         // Pin the service certificate while retaining hostname and validity checks. No trust-store changes or redirects.
-        var handler=new HttpClientHandler{AllowAutoRedirect=false,SslProtocols=SslProtocols.Tls12|SslProtocols.Tls13};var expected=Convert.FromHexString(fingerprint);
+        var handler=new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false,SslProtocols=SslProtocols.Tls12|SslProtocols.Tls13};var expected=Convert.FromHexString(fingerprint);
         handler.ServerCertificateCustomValidationCallback=(_,cert,_,errors)=>cert is not null&&(errors&~SslPolicyErrors.RemoteCertificateChainErrors)==0&&cert.NotBefore.ToUniversalTime()<=DateTime.UtcNow&&cert.NotAfter.ToUniversalTime()>DateTime.UtcNow&&CryptographicOperations.FixedTimeEquals(expected,SHA256.HashData(cert.RawData));
         return new HttpClient(handler){BaseAddress=address,Timeout=Timeout.InfiniteTimeSpan};
     }

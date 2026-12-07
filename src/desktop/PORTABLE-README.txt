@@ -1,16 +1,37 @@
-MTGO Next 0.10.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.11.0-alpha.1 - Windows x64 portable local alpha
 
-PRIVATE HUMAN MULTIPLAYER (controlled same-computer alpha)
-Open MTGO Next Server.exe and keep its window running. Close the offline engine
-first. Issue a separate personal player access code for each human, then open
-MTGO Next Multiplayer.exe. A second player can use New Player Window. Each profile
-has its own library and credentials; use the Players menu to reopen a profile.
-Connect with the personal code, import/select your own deck, create a private game
-or join its separate game invitation, mark Ready, then the owner selects Start Match.
-All Magic decisions remain manual. Closing a player window preserves the shared
-game while its service and native clocks continue. Stopping the service loses active
-games. This alpha uses pinned TLS over loopback; cross-machine/public hosting is
-not enabled. MTGO Next.exe retains the existing offline mode.
+PRIVATE HUMAN MULTIPLAYER (local by default; explicit private IPv4 LAN alpha)
+Open MTGO Next Server.exe, or choose Multiplayer / Host Multiplayer in the client.
+Hosting needs this computer's local engine; stop an offline game explicitly first.
+Keep the server window running. Local-only hosting is selected on every launch.
+To host on a LAN, enable Private LAN, select the intended private IPv4 interface,
+acknowledge ending any existing tables, then select Restart Hosting. This creates
+a new service generation; previous games and player identities cannot be restored.
+The server displays its HTTPS address and full SHA-256 certificate fingerprint.
+Allow Private-network access requests an administrator-approved, narrow firewall
+rule for this executable, interface, address, subnet and TCP 5443 only. It refuses
+Public/unknown profiles and never changes your network profile or router settings.
+Remove the allowance from this same portable installation when no longer needed.
+Public internet hosting, DNS names and IPv6 are unavailable in this alpha.
+
+Issue a separate personal player code for each human. Each player opens MTGO Next
+Multiplayer.exe on their own installation. Enter the server address, personal code
+and display name. Select Review Server, verify the full fingerprint directly with
+the host through a trusted channel, acknowledge that verification, then Connect.
+The code alone is not proof of host identity. TLS certificate/date/hostname/pin
+verification stays enabled; never bypass a warning. Share codes privately.
+Each profile has its own library and credentials; the Players menu reopens it.
+Import/select your own deck, create a private game or Check Private Table using
+its separate game invitation, join, mark Ready, then the owner selects Start Match.
+Two/four human Commander and two-human constructed games use actual XMage decisions.
+All Magic choices remain manual. Closing a player window only disconnects it;
+native clocks continue. Reopen the same profile to reconnect to its living service.
+Use a New Player Code explicitly removes only that profile's connection, preserving
+its library. A new code cannot reclaim the previous seat. Stopping the server loses
+its games. Remote human Limited events and spectators are not implemented.
+The validation report distinguishes same-OS installations, isolated guest transport
+checks, and genuine two-Windows-machine gameplay; LAN capability alone is not proof
+of all those environments. Public deployment has not been certified.
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.
@@ -63,7 +84,7 @@ Save a local Limited deck copy to preserve your deck/pool as a separate record;
 that record cannot recreate a stopped event. Cube support uses the installed
 Cube Tutor 360 Pauper definition. Other cubes/custom imports are not offered.
 Native sideboarding can auto-complete/submit at expiry; submit before it ends.
-Remote human matchmaking remains unavailable.
+Remote human Limited events and public matchmaking remain unavailable.
 See "Formats and supported features" and the documented per-workflow evidence.
 
 Saved decks and private session data live in %APPDATA%\MTGO Next, independently

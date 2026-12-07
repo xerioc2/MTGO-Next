@@ -1,0 +1,527 @@
+{
+  "recordedAt": "2026-12-07T03:36:15.710Z",
+  "clientDate": "2026-12-06",
+  "scope": "Separate installation folders on one Windows OS plus genuinely isolated WSL Linux guest TLS/authorization; no second Windows OS or physical LAN gameplay, human usability or public deployment certification.",
+  "artifact": {
+    "version": "0.11.0-alpha.1",
+    "archive": ".local/portable/20261207T021927Z-b6515c/MTGO-Next-0.11.0-alpha.1-win-x64-portable.zip",
+    "sha256": "7814e35f494c4259192a94f1121387fe71bb7feebc01555e3eb2dbd5a43b8edb",
+    "bytes": 660250119,
+    "runtimeFiles": 1311
+  },
+  "pins": {
+    "xmageVersion": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSource": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitIdentity": "unproven",
+    "nativeMessageBudgets": {
+      "depth": 128,
+      "references": 200000,
+      "array": 200000,
+      "bytes": 16777216
+    }
+  },
+  "fastChecks": {
+    "dotnet": 139,
+    "frontend": 100,
+    "nativePrograms": 15,
+    "productionBuild": true,
+    "logs": [
+      ".local/m35/dotnet-final.log",
+      ".local/m35/frontend-final.log",
+      ".local/m35/native-final.log",
+      ".local/m35/build-c2.log"
+    ]
+  },
+  "environment": {
+    "windows": "Windows 11 Home Insider Preview 10.0.26320",
+    "desktopOsCount": 1,
+    "installationDirectories": [
+      ".local/M35 Extracted/7814e35f494c/MTGO Next-win32-x64",
+      ".local/M35 Client B/7814e35f494c/MTGO Next-win32-x64"
+    ],
+    "selectedInterface": "172.28.112.1/20",
+    "guest": "WSL2 docker-desktop Linux, 172.28.114.239/20",
+    "ethernetProfile": "Public; unchanged",
+    "secondWindowsEnvironment": false,
+    "physicalSecondMachine": false,
+    "publicHosting": false
+  },
+  "modern": {
+    "evidence": ".local/m35-player-qa/2026-12-07T02-37-30-016Z/report.json",
+    "passed": true,
+    "started": "2026-12-07T02:37:30.017Z",
+    "finished": "2026-12-07T02:40:29.427Z",
+    "error": null,
+    "checks": [
+      "Selected LAN listener: verified TLS health, wrong leaf pin, missing player authorization, invalid personal code, and operator capability denied on the remote listener",
+      "Service Open Player Window button launched an actual separate ready Multiplayer executable with its own backend/profile; owned startup probe then closed",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Waiting lobby: owner cancellation refused while guest remains; guest leaves, owner closes, then both independently create/join a new native table",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+    ],
+    "games": 2,
+    "uiDecisions": 474,
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "result": "Human Blue [0-2], Human Red [2-0]",
+    "spellResponse": true,
+    "wrongPinRejectedByPackagedDotnet": true,
+    "lanSecurity": {
+      "protectedTls": true,
+      "wrongPinRejected": true,
+      "missingPlayerRejected": true,
+      "operatorDeniedOnLanEvenWithCapability": true,
+      "invalidCodeRejected": true
+    },
+    "sharedNativeGame": true,
+    "counterspellNativePriorityPlayers": [
+      1,
+      0
+    ]
+  },
+  "commander": {
+    "evidence": ".local/m35-player-qa/2026-12-07T02-29-32-107Z/report.json",
+    "gameCompleted": true,
+    "combinedRunPassed": false,
+    "ancillaryFailure": "{\"error\":\"Player access code was rejected, used, expired, or the private service is unavailable\"}\n\n503 !== 200\n",
+    "started": "2026-12-07T02:29:32.109Z",
+    "finished": "2026-12-07T02:34:41.734Z",
+    "games": 1,
+    "uiDecisions": 898,
+    "turn": 23,
+    "maxBattlefield": 39,
+    "result": "Human Commander 4 [0-1], Human Commander 3 [0-1], Human Commander 1 [0-1], Human Commander 2 [1-0]",
+    "concessionOrQuitActions": 0,
+    "explicitMulligan": true,
+    "observedCommanderNames": [
+      "Krenko, Tin Street Kingpin",
+      "Purphoros, God of the Forge",
+      "Krenko, Mob Boss"
+    ],
+    "nativeCommanderText": [
+      "Commander",
+      "{T}: Add one mana of any color in your commander's color identity.",
+      "Commander 1 time played from the command zone.",
+      "Commander did 2 combat damage to player Human Commander 3.",
+      "Commander did 5 combat damage to player Human Commander 3.",
+      "Commander did 5 combat damage to player Human Commander 4.",
+      "Commander 2 times played from the command zone."
+    ],
+    "nativePaymentPrompts": [
+      {
+        "player": 1,
+        "commander": "Krenko, Tin Street Kingpin",
+        "turn": 10,
+        "prompt": "GAME_PLAY_MANA: Pay {2}{R}Krenko, Tin Street Kingpin [be7]"
+      },
+      {
+        "player": 1,
+        "commander": "Krenko, Tin Street Kingpin",
+        "turn": 10,
+        "prompt": "GAME_PLAY_MANA: Pay {2}Krenko, Tin Street Kingpin [be7]"
+      },
+      {
+        "player": 1,
+        "commander": "Krenko, Tin Street Kingpin",
+        "turn": 10,
+        "prompt": "GAME_PLAY_MANA: Pay {1}Krenko, Tin Street Kingpin [be7]"
+      },
+      {
+        "player": 2,
+        "commander": "Purphoros, God of the Forge",
+        "turn": 12,
+        "prompt": "GAME_PLAY_MANA: Pay {3}{R}Purphoros, God of the Forge [b81]"
+      },
+      {
+        "player": 2,
+        "commander": "Purphoros, God of the Forge",
+        "turn": 12,
+        "prompt": "GAME_PLAY_MANA: Pay {3}Purphoros, God of the Forge [b81]"
+      },
+      {
+        "player": 2,
+        "commander": "Purphoros, God of the Forge",
+        "turn": 12,
+        "prompt": "GAME_PLAY_MANA: Pay {2}Purphoros, God of the Forge [b81]"
+      },
+      {
+        "player": 2,
+        "commander": "Purphoros, God of the Forge",
+        "turn": 12,
+        "prompt": "GAME_PLAY_MANA: Pay {1}Purphoros, God of the Forge [b81]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 15,
+        "prompt": "GAME_PLAY_MANA: Pay {2}{R}{R}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 15,
+        "prompt": "GAME_PLAY_MANA: Pay {2}{R}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 15,
+        "prompt": "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 15,
+        "prompt": "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 22,
+        "prompt": "GAME_PLAY_MANA: Pay {2}{R}{R}{2}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 22,
+        "prompt": "GAME_PLAY_MANA: Pay {2}{R}{2}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 22,
+        "prompt": "GAME_PLAY_MANA: Pay {2}{2}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 22,
+        "prompt": "GAME_PLAY_MANA: Pay {1}{2}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 22,
+        "prompt": "GAME_PLAY_MANA: Pay {2}Krenko, Mob Boss [8ff]"
+      },
+      {
+        "player": 0,
+        "commander": "Krenko, Mob Boss",
+        "turn": 22,
+        "prompt": "GAME_PLAY_MANA: Pay {1}Krenko, Mob Boss [8ff]"
+      }
+    ],
+    "multipleAttackers": true,
+    "multipleBlockers": true,
+    "combatDefendingPlayers": 4,
+    "nativeEliminations": 3,
+    "observedOwnLifeTransitions": 62,
+    "openViewObservationsAfterElimination": 217,
+    "postEliminationCounterMeaning": "Open native view observations, not unique commands"
+  },
+  "supplementalTargets": {
+    "evidence": ".local/m35-player-qa/2026-12-07T02-49-59-151Z/report.json",
+    "passed": true,
+    "started": "2026-12-07T02:49:59.152Z",
+    "finished": "2026-12-07T02:52:13.420Z",
+    "error": null,
+    "checks": [
+      "Selected LAN listener: verified TLS health, wrong leaf pin, missing player authorization, invalid personal code, and operator capability denied on the remote listener",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Supplemental four-human target coverage only: distinct native-offered player targets resolved; owned service shutdown ends this incomplete game without a winner"
+    ],
+    "games": null,
+    "uiDecisions": 270,
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "targetCoverageComplete": true,
+    "distinctNativePlayerTargets": 2,
+    "nonCombatPlayerTargetChoices": [
+      {
+        "player": 2,
+        "nativePrompt": "GAME_TARGET: Select a player or planeswalker",
+        "action": "Select Human Commander 1",
+        "stack": [
+          "Goblin War Strike"
+        ]
+      },
+      {
+        "player": 2,
+        "nativePrompt": "GAME_TARGET: Select any target",
+        "action": "Select Human Commander 4",
+        "stack": [
+          "Fireblast",
+          "Battle Cry Goblin"
+        ]
+      }
+    ],
+    "closure": "Owned service intentionally stopped after target coverage; incomplete game, no winner"
+  },
+  "recovery": {
+    "evidence": ".local/m35-player-qa/2026-12-07T02-40-32-216Z/report.json",
+    "passed": true,
+    "started": "2026-12-07T02:40:32.217Z",
+    "finished": "2026-12-07T02:43:29.796Z",
+    "error": null,
+    "checks": [
+      "Selected LAN listener: verified TLS health, wrong leaf pin, missing player authorization, invalid personal code, and operator capability denied on the remote listener",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Actual gateway: missing operator/player auth, foreign Origin/Host/query, expired/reused access codes, unjoined table/state, unknown fields and foreign human session command rejected; per-player burst limiting recovers",
+      "Holding priority: UI refresh, desktop relaunch and owned gateway restart preserve the same native decision; another human may wait over 15 seconds without replay or a false watchdog timeout",
+      "Explicit player UI concession produced the first native game result",
+      "Submitted sideboard stays non-actionable beyond 15 seconds; other human relaunches into the same private sideboard decision without automatic submission",
+      "Explicit lobby native match quit submitted once",
+      "Focused authenticated recovery, human sideboarding, explicit concession/quit and native result completed",
+      "Separate active probe: verified owned engine loss is reported by service and both player UIs after a fresh run; old identities cannot reclaim or reconstruct the lost game"
+    ],
+    "games": 2,
+    "uiDecisions": 14,
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "mechanisms": {
+      "priorityRefresh": true,
+      "desktopRelaunch": true,
+      "stableOrigin": true,
+      "gatewayRestart": true,
+      "nativePidsPreserved": true,
+      "humanPriorityWaitSeconds": 18,
+      "gameplayReplays": 0,
+      "sideboardRelaunch": true,
+      "humanSideboardWaitSeconds": 18
+    },
+    "engineLoss": {
+      "probeGameId": "7a7b2266-6519-4f4a-b5d3-e4088d4828cd",
+      "probeCompleted": false,
+      "serviceWindowReportsLoss": true,
+      "newGenerationRejectsOldIdentities": true,
+      "gameplayReplays": 0
+    }
+  },
+  "pairing": {
+    "evidence": ".local/m35-pairing/2026-12-07T02-35-58-145Z/report.json",
+    "passed": true,
+    "started": "2026-12-07T02:35:58.146Z",
+    "finished": "2026-12-07T02:36:50.857Z",
+    "error": null,
+    "checks": [],
+    "games": null,
+    "uiDecisions": null,
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "newPlayerCode": {
+      "explicitRemoval": true,
+      "newIdentity": true,
+      "savedDeckPreserved": true
+    }
+  },
+  "guestTransport": {
+    "passed": true,
+    "environment": "Docker Desktop",
+    "serverAddress": "https://172.28.112.1:5443/",
+    "health": 200,
+    "missingPlayerAuthorization": 401,
+    "remoteOperatorRoute": 404,
+    "wrongPinRejected": true,
+    "nativePortsUnavailable": [
+      17181,
+      17182
+    ]
+  },
+  "firewall": {
+    "actualPublicInterfaceRefused": true,
+    "ownedRuleCountUnchanged": true,
+    "positiveCheck": "Real helper with command doubles; exact executable/interface/address/subnet/TCP 5443/Private/edge-block scope",
+    "realPrivateAllowanceApplied": false,
+    "log": ".local/m35/firewall-final.log"
+  },
+  "regressions": {
+    "offline": {
+      "evidence": ".local/m33-gameplay-qa/2026-12-07T02-53-28-383Z/report.json",
+      "passed": true,
+      "started": "2026-12-07T02:53:28.384Z",
+      "finished": "2026-12-07T02:54:40.002Z",
+      "error": null,
+      "checks": [],
+      "games": null,
+      "uiDecisions": null,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false
+    },
+    "localCommander": {
+      "evidence": ".local/commander-qa/2026-12-07T02-54-42-245Z/report.json",
+      "passed": true,
+      "started": "2026-12-07T02:54:42.246Z",
+      "finished": "2026-12-07T02:55:29.840Z",
+      "error": null,
+      "checks": [],
+      "games": null,
+      "uiDecisions": null,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false
+    },
+    "sealed": {
+      "evidence": ".local/sealed-qa/2026-12-07T02-58-44-892Z/report.json",
+      "passed": true,
+      "started": "2026-12-07T02:58:44.893Z",
+      "finished": "2026-12-07T02:59:32.234Z",
+      "error": null,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "games": null,
+      "uiDecisions": 3,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true
+    },
+    "draft": {
+      "evidence": ".local/draft-qa/2026-12-07T03-01-10-546Z/report.json",
+      "passed": true,
+      "started": "2026-12-07T03:01:10.547Z",
+      "finished": "2026-12-07T03:04:54.823Z",
+      "error": null,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "games": null,
+      "uiDecisions": 5,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true
+    },
+    "cube": {
+      "evidence": ".local/draft-qa/2026-12-07T03-04-59-025Z/report.json",
+      "passed": true,
+      "started": "2026-12-07T03:04:59.025Z",
+      "finished": "2026-12-07T03:08:45.171Z",
+      "error": null,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "games": null,
+      "uiDecisions": 5,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true
+    },
+    "media": {
+      "evidence": ".local/m33/media-2026-12-07T03-08-49-544Z/report.json",
+      "passed": true,
+      "started": "2026-12-07T03:08:49.545Z",
+      "finished": "2026-12-07T03:10:26.839Z",
+      "error": null,
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ],
+      "games": null,
+      "uiDecisions": null,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false
+    },
+    "upgrade": {
+      "evidence": ".local/delivery-preserve/2026-12-07T01-54-55-568Z/upgrade-result.json",
+      "passed": true,
+      "started": "2026-12-07T03:10:31.158Z",
+      "finished": "2026-12-07T03:11:07.303Z",
+      "error": null,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ],
+      "games": null,
+      "uiDecisions": null,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false
+    },
+    "ordinaryLaunch": {
+      "evidence": ".local/m35-normal-launch.json",
+      "passed": true,
+      "started": "2026-12-07T03:11:07.375Z",
+      "finished": "2026-12-07T03:11:44.217Z",
+      "error": null,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ],
+      "games": null,
+      "uiDecisions": null,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false
+    }
+  },
+  "preservation": {
+    "developmentLibrarySha256": "c62335c519d6cf73ebe2dcb83ba53eda836e82873ffe84a665767f42e2f8e1e4",
+    "defaultLibraryEvidence": "Recorded by final upgrade regression; raw decks/inventory excluded from tracked evidence"
+  },
+  "failures": [
+    {
+      "candidate": "C1 bfe68dc2e476",
+      "gameplay": "Two-game/454-decision Modern match",
+      "limitation": "Missing separately verified external firewall helper; superseded by C2"
+    },
+    {
+      "candidate": "C2 negative pin QA",
+      "cause": "Node HTTPS reused an authenticated connection across test pins; corrected fresh connections and actual .NET pin rejection checked"
+    },
+    {
+      "candidate": "C2 Modern ancillary pairing",
+      "cause": "QA omitted fresh display name; uncaught response waiter prevented final report. Not counted as final aggregate pass."
+    },
+    {
+      "candidate": "C2 Commander ancillary pairing",
+      "cause": "QA selected old issued code before new asynchronous field appeared; aggregate failure preserved separately from completed native game"
+    },
+    {
+      "candidate": "First supplemental target run 2026-12-07T02-45-24-140Z",
+      "cause": "Native player startup returned unavailable before any table. PowerShell Stop aborted QA finalization; verified owned orphan mains closed. Root cause unproven; fresh targeted run passed."
+    },
+    {
+      "candidate": "Initial isolated guest probe",
+      "cause": "Missing private C++ runtime libraries and PEM loader expecting private key; corrected public-only loader and pinned private QA copies passed"
+    }
+  ],
+  "limitations": [
+    "No two-Windows-environment or physical LAN full match",
+    "No actual Private-profile firewall/UAC allowance on this host",
+    "Transient native player bootstrap failure observed before a table; root cause unproven",
+    "No four-human fault recovery, public internet hosting, human Limited, spectators or account/seat recovery",
+    "No every-card certification, separate native X-mana emission or full rollback",
+    "Unsigned local alpha; broader redistribution review pending; no push/publication"
+  ]
+}

@@ -56,11 +56,11 @@ XMage retains its [original license](https://github.com/magefree/mage/blob/maste
 
 ## Current Progress
 
-The current Windows x64 portable feature slice is **0.10.0-alpha.1**, adding private human matches alongside offline XMage computers. Two independent desktop profiles completed a real two-game best-of-three match through manual controls. **This multiplayer prototype is restricted to one computer over pinned loopback TLS; cross-machine and public hosting are not enabled. All format support remains partial**; representative matches and events do not certify every card, decision or variant. [M3.4 validation](Docs/M34MultiplayerValidation.md) identifies the exact artifact and tested scope; [M3.3 evidence](Docs/M33GameplayValidation.md) remains preserved.
+The current Windows x64 portable feature slice is **0.11.0-alpha.1**, adding explicit private IPv4 LAN hosting and server fingerprint verification alongside offline XMage computers. Independent desktop profiles play through manual controls; four human sessions completed a natural Commander game with combat and gameplay eliminations. **Local-only remains the default. Separate installations on one Windows OS and isolated Linux guest transport checks do not establish two-Windows-machine gameplay. Public hosting is unavailable. All format support remains partial**; representative matches and events do not certify every card, decision or variant. [M3.5 validation](Docs/M35DesktopValidation.md) identifies the exact artifact, completed outcomes and environment limits; earlier [M3.4](Docs/M34MultiplayerValidation.md) and [M3.3](Docs/M33GameplayValidation.md) evidence remains preserved.
 
 | Area | What has been demonstrated |
 | --- | --- |
-| Private human multiplayer | Independent profiles/decks on one computer over pinned TLS; a complete Modern best-of-three, manual priority/stack responses/sideboarding, authenticated recovery and explicit engine-loss reporting |
+| Private human multiplayer | Independent profiles/decks, opt-in private IPv4 LAN gateway, pinned TLS/fingerprint review, Modern best-of-three and natural four-human Commander evidence; exact environment and recovery limits documented |
 | Constructed | Standard, Pioneer, Modern, Legacy, Vintage and Pauper workflows; native deck validation and representative match evidence |
 | Commander | Earlier two/four-seat native-computer games and deck-role/command-zone workflows; four independent human sessions now have opening/manual-mulligan and concession-ended result evidence, with naturally fought human games still unvalidated |
 | Sealed | Completed M10 Swiss events with two/four entrants and M15 Swiss with two entrants; native pools and manual deckbuilding |
