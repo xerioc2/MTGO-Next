@@ -4,8 +4,8 @@ const pkg=JSON.parse(fs.readFileSync('.local/m34-package.json','utf8')),root=pat
 const env={...process.env};for(const k of Object.keys(env))if(/^(PATH|JAVA_HOME|JDK_HOME|DOTNET_ROOT.*|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|MTGONEXT_.*)$/i.test(k))delete env[k];env.Path=path.join(process.env.SystemRoot,'System32')+';'+process.env.SystemRoot;
 const commanderFour=process.argv.includes('--commander-four'),humanCount=commanderFour?4:2,format=commanderFour?'Commander':'Modern';
 const redNames=['Goblin Guide','Monastery Swiftspear','Eidolon of the Great Revel','Lightning Bolt','Lava Spike','Rift Bolt','Skewer the Critics','Searing Blaze','Fireball'];
-const lists=['24 Mountain\n'+redNames.map(n=>'4 '+n).join('\n')+'\nSideboard\n15 Mountain','24 Island\n'+['Merfolk of the Pearl Trident','Coral Merfolk','Phantom Warrior','Aether Adept','Air Elemental','Counterspell','Negate','Unsummon','Cancel'].map(n=>'4 '+n).join('\n')+'\nSideboard\n15 Island'];
-if(commanderFour){const original=fs.readFileSync('.local/commander-qa/Krenko.txt','utf8').replaceAll('\r\n','\n');lists.splice(0,lists.length,...[null,'Goblin Guide','Raging Goblin','Sol Ring'].map(remove=>remove?original.replace('35 Mountain','36 Mountain').replace('1 '+remove+'\n',''):original));}
+const lists=[fs.readFileSync('Docs/Examples/M33/Aggro-Modern.txt','utf8'),fs.readFileSync('Docs/Examples/M34/Blue-Control-Modern.txt','utf8')];
+if(commanderFour){const original=fs.readFileSync('Docs/Examples/Commander/Goblins.txt','utf8').replaceAll('\r\n','\n');lists.splice(0,lists.length,...[null,'Goblin Guide','Raging Goblin','Sol Ring'].map(remove=>remove?original.replace('35 Mountain','36 Mountain').replace('1 '+remove+'\n',''):original));}
 const report={started:new Date().toISOString(),archiveSha256:pkg.sha256,checks:[],commands:[],errors:[],screenshots:[],completeMatch:false,spellResponse:false};let service;const players=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const recoveryMode=process.argv.includes('--recovery');report.recoveryMode=recoveryMode;const faults=recoveryMode?await import('./m34-faults.mjs'):null;
 report.commanderFour=commanderFour;report.humanSessions=humanCount;

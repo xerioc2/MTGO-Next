@@ -1,0 +1,12 @@
+24 Island
+4 Merfolk of the Pearl Trident
+4 Coral Merfolk
+4 Phantom Warrior
+4 Aether Adept
+4 Air Elemental
+4 Counterspell
+4 Negate
+4 Unsummon
+4 Cancel
+Sideboard
+15 Island

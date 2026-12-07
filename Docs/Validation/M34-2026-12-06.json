@@ -1,0 +1,2241 @@
+{
+  "recordedAt": "2026-12-07T01:44:46.873Z",
+  "clientDate": "2026-12-06",
+  "scope": "AI-operated desktop instances on one Windows machine. No cross-machine, clean-VM, human-usability or public deployment validation.",
+  "artifact": {
+    "version": "0.10.0-alpha.1",
+    "archive": ".local/portable/20261207T012705Z-8059aa/MTGO-Next-0.10.0-alpha.1-win-x64-portable.zip",
+    "sha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+    "bytes": 660226447
+  },
+  "fastChecks": {
+    "dotnet": 123,
+    "frontend": 97,
+    "nativePrograms": 15,
+    "logs": [
+      ".local/m34/dotnet-final.log",
+      ".local/m34/frontend-final.log",
+      ".local/m34/native-final.log"
+    ]
+  },
+  "multiplayer": [
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-33-18-871Z/report.json",
+      "started": "2026-12-07T00:33:18.872Z",
+      "finished": "2026-12-07T00:34:01.880Z",
+      "archiveSha256": "926bb8a821b24042f2b09e8de4b221e484b9cfe22f120de056e2289791a40785",
+      "passed": false,
+      "error": "The table changed. Refresh before another operation.",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": false,
+      "decisions": 0,
+      "categories": {},
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:56845",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "6b04f650-361e-4fd3-9f1a-abbe217166e5",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:33:45.7396118+00:00",
+            "serviceRunId": "run-e5451fa1e6a04ec295077e177da19b9e"
+          },
+          "deckId": "5cd4bf67-bc79-4e1b-952a-2fc426c38fbd",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:57491",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "a0ffc3e0-d3bd-4f01-8f42-38db3c845d3e",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:33:54.6836072+00:00",
+            "serviceRunId": "run-e5451fa1e6a04ec295077e177da19b9e"
+          },
+          "deckId": "dfa259f0-9cad-4a9f-8447-7ecc2d75eb27",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-33-18-871Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T00-33-18-871Z/player-1-failure.png"
+      ],
+      "nativeMethods": {},
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-36-57-596Z/report.json",
+      "started": "2026-12-07T00:36:57.596Z",
+      "finished": "2026-12-07T00:37:44.974Z",
+      "archiveSha256": "926bb8a821b24042f2b09e8de4b221e484b9cfe22f120de056e2289791a40785",
+      "passed": false,
+      "error": "Unexpected end of JSON input",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and two explicit ready confirmations started one real XMage match"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": false,
+      "decisions": 0,
+      "categories": {},
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:62789",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "87a6a6d6-afd3-4ac6-985a-3a39dcf8d74c",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:37:23.3248809+00:00",
+            "serviceRunId": "run-df0f9ad5f5a043f286b7b5cd413c7591"
+          },
+          "deckId": "438222b7-8917-4796-985f-b82c10dc8a81",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:53145",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "8884ec98-869b-438b-adeb-114fd0456fb0",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:37:32.1971501+00:00",
+            "serviceRunId": "run-df0f9ad5f5a043f286b7b5cd413c7591"
+          },
+          "deckId": "fa4eab06-16a3-4b10-98b4-ad05c1588c48",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-36-57-596Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T00-36-57-596Z/player-1-failure.png"
+      ],
+      "nativeMethods": {},
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-41-44-963Z/report.json",
+      "started": "2026-12-07T00:41:44.965Z",
+      "finished": "2026-12-07T00:43:39.490Z",
+      "archiveSha256": "cd7b7b7432fe4fbd76fbc729b0214aafddca0022af939f97eadacf155a24fa26",
+      "passed": false,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and two explicit ready confirmations started one real XMage match"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": true,
+      "sharedNativeGame": true,
+      "decisions": 154,
+      "categories": {
+        "target": 8,
+        "question": 3,
+        "priority": 104,
+        "mana": 28,
+        "attackers": 11
+      },
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:60355",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "6cedc003-4999-4473-a137-578bcd0a636f",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:42:15.4546363+00:00",
+            "serviceRunId": "run-a32d0bd2100c469aafe295ddbdefa9a7"
+          },
+          "deckId": "9e19034e-3f78-4fcd-9405-8de69de17751",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:52523",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "9717217a-06c3-4120-9b3a-6fc1e9bd907b",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:42:24.4772452+00:00",
+            "serviceRunId": "run-a32d0bd2100c469aafe295ddbdefa9a7"
+          },
+          "deckId": "79898988-5afe-4934-9139-4aa6f3069ad8",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-41-44-963Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T00-41-44-963Z/player-1-failure.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 8,
+        "GAME_ASK": 3,
+        "GAME_SELECT": 115,
+        "GAME_PLAY_MANA": 28
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 2,
+        "observingPlayers": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-47-21-638Z/report.json",
+      "started": "2026-12-07T00:47:21.638Z",
+      "finished": "2026-12-07T00:49:23.819Z",
+      "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+      "passed": true,
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and two explicit ready confirmations started one real XMage match",
+        "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": true,
+      "games": 2,
+      "result": "Human Blue [0-2], Human Red [2-0]",
+      "spellResponse": true,
+      "sharedNativeGame": true,
+      "decisions": 353,
+      "categories": {
+        "target": 16,
+        "question": 4,
+        "priority": 233,
+        "mana": 66,
+        "attackers": 25,
+        "blockers": 5,
+        "sideboard": 2,
+        "triggerOrder": 2
+      },
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:50892",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "4652505e-beaf-42a1-b26f-45a1bc5b416c",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:47:49.016752+00:00",
+            "serviceRunId": "run-46e982889f4e403cb7454baa10716d01"
+          },
+          "deckId": "32411f5f-b092-4318-b67d-6954360f5e9e",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:56254",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "01f8888b-2b73-469d-a5c9-d0f446e92992",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:47:57.5715154+00:00",
+            "serviceRunId": "run-46e982889f4e403cb7454baa10716d01"
+          },
+          "deckId": "55dd8b77-c2af-4987-88d2-60596ea9c569",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-47-21-638Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T00-47-21-638Z/player-1-match-result.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 18,
+        "GAME_ASK": 4,
+        "GAME_SELECT": 263,
+        "GAME_PLAY_MANA": 66,
+        "SIDEBOARD": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 2,
+        "observingPlayers": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-49-26-579Z/report.json",
+      "started": "2026-12-07T00:49:26.580Z",
+      "finished": "2026-12-07T00:50:13.375Z",
+      "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+      "passed": false,
+      "error": "Hostname/IP does not match certificate's altnames: Host: foreign.invalid. is not cert's CN: MTGO Next controlled service",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and two explicit ready confirmations started one real XMage match"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": true,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 3,
+      "categories": {
+        "target": 1,
+        "question": 2
+      },
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:61910",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "b377459f-181c-4204-9312-2f4d2facdcf0",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:49:52.2533398+00:00",
+            "serviceRunId": "run-d54af2a88a314653b3e702803af1eb15"
+          },
+          "deckId": "4603cd13-d404-4965-8bae-6043988fcd8e",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:53653",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "c24549a6-815b-4ac6-bc2f-379ef0176dea",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:50:01.1161175+00:00",
+            "serviceRunId": "run-d54af2a88a314653b3e702803af1eb15"
+          },
+          "deckId": "7485edbc-8d7f-45d7-a807-208ad7adab74",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-49-26-579Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T00-49-26-579Z/player-1-failure.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 1,
+        "GAME_ASK": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-50-47-698Z/report.json",
+      "started": "2026-12-07T00:50:47.699Z",
+      "finished": "2026-12-07T00:51:47.004Z",
+      "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+      "passed": false,
+      "error": "Expected values to be strictly equal:",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and two explicit ready confirmations started one real XMage match"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": true,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 3,
+      "categories": {
+        "target": 1,
+        "question": 2
+      },
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:58199",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "7e440e0e-26f3-433e-ba11-9daa5977cde0",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:51:12.8645103+00:00",
+            "serviceRunId": "run-530277c49c6b4345afaffbd4896fd9f8"
+          },
+          "deckId": "1c264c42-1835-4946-836e-35bb996b0417",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:62655",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "ae265e6a-cc18-4d64-881c-b3d0f02ad875",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:51:21.7249564+00:00",
+            "serviceRunId": "run-530277c49c6b4345afaffbd4896fd9f8"
+          },
+          "deckId": "c99e0b36-8189-426f-b78f-a47ab2c3c48d",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-50-47-698Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T00-50-47-698Z/player-1-failure.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 1,
+        "GAME_ASK": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T00-52-14-190Z/report.json",
+      "started": "2026-12-07T00:52:14.191Z",
+      "finished": "2026-12-07T00:53:46.149Z",
+      "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+      "passed": true,
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and two explicit ready confirmations started one real XMage match",
+        "Actual gateway: missing operator/player auth, foreign Origin/Host/query, expired/reused access codes, unjoined table/state, unknown fields and foreign human session command rejected; per-player burst limiting recovers",
+        "Holding priority: UI refresh, independent desktop relaunch and owned gateway restart preserve the same native decision/identity without gameplay replay",
+        "Explicit player UI concession produced the first native game result",
+        "Submitted sideboard stays non-actionable beyond 15 seconds; other human relaunches into the same private sideboard decision without automatic submission",
+        "Explicit lobby native match quit submitted once",
+        "Focused authenticated recovery, human sideboarding, explicit concession/quit and native result completed"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": true,
+      "commanderFour": false,
+      "completeMatch": true,
+      "games": 2,
+      "result": "Human Blue [2-0], Human Red [0-2]",
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 14,
+      "categories": {
+        "target": 1,
+        "question": 2,
+        "priority": 6,
+        "mana": 2,
+        "attackers": 1,
+        "sideboard": 2
+      },
+      "explicitMulligan": false,
+      "recovery": {
+        "priorityRefresh": true,
+        "desktopRelaunch": true,
+        "stableOrigin": true,
+        "gatewayRestart": true,
+        "nativePidsPreserved": true,
+        "gameplayReplays": 0,
+        "sideboardRelaunch": true,
+        "humanSideboardWaitSeconds": 18
+      },
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:50653",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "7935bb39-1964-4ec9-859b-6141c918d398",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T08:52:38.8724131+00:00",
+            "serviceRunId": "run-61febb65917349fe9b347eed4ce8814b"
+          },
+          "deckId": "878dc5f0-9306-4553-9d62-71820c0dfbf7",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:52748",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "3d5c947d-dcc7-4dfb-b7f5-3df9764a50c3",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T08:52:47.796309+00:00",
+            "serviceRunId": "run-61febb65917349fe9b347eed4ce8814b"
+          },
+          "deckId": "02e47f3c-1906-4e5f-ab9f-efe71d0588ba",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T00-52-14-190Z/priority-refresh.png",
+        ".local/m34-player-qa/2026-12-07T00-52-14-190Z/sideboard-relaunch.png",
+        ".local/m34-player-qa/2026-12-07T00-52-14-190Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T00-52-14-190Z/player-1-match-result.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 1,
+        "GAME_ASK": 2,
+        "GAME_SELECT": 7,
+        "GAME_PLAY_MANA": 2,
+        "SIDEBOARD": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-11-56-393Z/report.json",
+      "started": "2026-12-07T01:11:56.394Z",
+      "finished": "2026-12-07T01:13:52.787Z",
+      "archiveSha256": "dbed9c03fcee4481b68226de9eca413210a5950505960e6ff4e6189a4fbad00f",
+      "passed": false,
+      "error": "Expected values to be strictly equal:",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+      ],
+      "errors": [],
+      "humanSessions": 4,
+      "recoveryMode": false,
+      "commanderFour": true,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 109,
+      "categories": {
+        "target": 5,
+        "question": 6,
+        "priority": 85,
+        "mana": 11,
+        "attackers": 2
+      },
+      "explicitMulligan": true,
+      "lobbyLifecycle": false,
+      "eliminations": [],
+      "commanderState": [
+        {
+          "playerId": "1e3e66f5-570c-4ab1-9ff6-3ad88bc869db",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        },
+        {
+          "playerId": "0a9063e8-269a-4856-b25c-7697c1b540ac",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        },
+        {
+          "playerId": "c3a481cc-ca08-4c92-933d-19c9e995dcd2",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        },
+        {
+          "playerId": "61971809-756e-43bd-b905-76613d81a23b",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        }
+      ],
+      "listeners": [
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62666,
+          "OwningProcess": 19944
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62665,
+          "OwningProcess": 2396
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62663,
+          "OwningProcess": 2396
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62661,
+          "OwningProcess": 2396
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62287,
+          "OwningProcess": 22524
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62285,
+          "OwningProcess": 22524
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62283,
+          "OwningProcess": 22524
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62228,
+          "OwningProcess": 39444
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62220,
+          "OwningProcess": 36948
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 62218,
+          "OwningProcess": 36948
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 59486,
+          "OwningProcess": 3036
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57232,
+          "OwningProcess": 3876
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57231,
+          "OwningProcess": 33140
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57229,
+          "OwningProcess": 33140
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57227,
+          "OwningProcess": 33140
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 54836,
+          "OwningProcess": 16044
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 54670,
+          "OwningProcess": 4900
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 53413,
+          "OwningProcess": 37540
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52696,
+          "OwningProcess": 30792
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52695,
+          "OwningProcess": 39152
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52693,
+          "OwningProcess": 39152
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52691,
+          "OwningProcess": 39152
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 50823,
+          "OwningProcess": 30384
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17182,
+          "OwningProcess": 39444
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17181,
+          "OwningProcess": 39444
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5443,
+          "OwningProcess": 31784
+        }
+      ],
+      "players": [
+        {
+          "origin": "http://localhost:62287",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "04ebd647-b32b-4d17-aca8-4c2af2932d0a",
+            "displayName": "Human Commander 1",
+            "expiresUtc": "2026-12-07T09:12:24.1522227+00:00",
+            "serviceRunId": "run-8f4cea2b33764cf694d1c2d5b055d38e"
+          },
+          "deckId": "cd8fe6f9-a388-42d4-b674-30b8c5e8e6b8",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:52695",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "3bd24704-47d1-43d5-8f15-7bbad4923b64",
+            "displayName": "Human Commander 2",
+            "expiresUtc": "2026-12-07T09:12:32.7489138+00:00",
+            "serviceRunId": "run-8f4cea2b33764cf694d1c2d5b055d38e"
+          },
+          "deckId": "2349130a-f275-4c39-873a-a4decfc00275",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:57231",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "c13b50fb-7ee1-46e2-9dea-9c6940ad2cc9",
+            "displayName": "Human Commander 3",
+            "expiresUtc": "2026-12-07T09:12:42.9412607+00:00",
+            "serviceRunId": "run-8f4cea2b33764cf694d1c2d5b055d38e"
+          },
+          "deckId": "84ba796b-94c5-4f50-a8f1-b6bb6c753e9d",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:62665",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "8523debe-837f-444d-8f17-c5724190929a",
+            "displayName": "Human Commander 4",
+            "expiresUtc": "2026-12-07T09:12:53.1088454+00:00",
+            "serviceRunId": "run-8f4cea2b33764cf694d1c2d5b055d38e"
+          },
+          "deckId": "b4d1d515-7001-4596-9d33-bbf2092c5b0c",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T01-11-56-393Z/commander-player-0.png",
+        ".local/m34-player-qa/2026-12-07T01-11-56-393Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T01-11-56-393Z/player-1-failure.png",
+        ".local/m34-player-qa/2026-12-07T01-11-56-393Z/player-2-failure.png",
+        ".local/m34-player-qa/2026-12-07T01-11-56-393Z/player-3-failure.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 5,
+        "GAME_ASK": 6,
+        "GAME_SELECT": 87,
+        "GAME_PLAY_MANA": 11
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-18-32-435Z/report.json",
+      "started": "2026-12-07T01:18:32.435Z",
+      "finished": "2026-12-07T01:19:02.058Z",
+      "archiveSha256": "07b71a208d047b59caa9eb6738b404b6c693227b82b19c3c0a106232f2feafaf",
+      "passed": false,
+      "error": "Expected values to be strictly equal:",
+      "checks": [],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": false,
+      "decisions": 0,
+      "categories": {},
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "screenshots": [],
+      "nativeMethods": {},
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-19-36-988Z/report.json",
+      "started": "2026-12-07T01:19:36.989Z",
+      "finished": "2026-12-07T01:22:19.855Z",
+      "archiveSha256": "07b71a208d047b59caa9eb6738b404b6c693227b82b19c3c0a106232f2feafaf",
+      "passed": true,
+      "checks": [
+        "Service Open Player Window button launched an actual separate ready Multiplayer executable with its own backend/profile; owned startup probe then closed",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Waiting lobby: owner cancellation refused while guest remains; guest leaves, owner closes, then both independently create/join a new native table",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": true,
+      "games": 2,
+      "result": "Human Red [2-0], Human Blue [0-2]",
+      "spellResponse": true,
+      "sharedNativeGame": true,
+      "decisions": 499,
+      "categories": {
+        "target": 16,
+        "question": 5,
+        "priority": 318,
+        "mana": 112,
+        "attackers": 38,
+        "triggerOrder": 1,
+        "blockers": 5,
+        "ability": 2,
+        "sideboard": 2
+      },
+      "explicitMulligan": false,
+      "lobbyLifecycle": true,
+      "listeners": [
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 59523,
+          "OwningProcess": 32880
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 59515,
+          "OwningProcess": 31816
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 59513,
+          "OwningProcess": 31816
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58559,
+          "OwningProcess": 36464
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58558,
+          "OwningProcess": 32540
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58556,
+          "OwningProcess": 32540
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58554,
+          "OwningProcess": 32540
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 56963,
+          "OwningProcess": 25424
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52866,
+          "OwningProcess": 9880
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51036,
+          "OwningProcess": 12372
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51035,
+          "OwningProcess": 38348
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51033,
+          "OwningProcess": 38348
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51031,
+          "OwningProcess": 38348
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17182,
+          "OwningProcess": 32880
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17181,
+          "OwningProcess": 32880
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5443,
+          "OwningProcess": 39904
+        }
+      ],
+      "players": [
+        {
+          "origin": "http://localhost:58558",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "248ca398-9da0-42f4-a89f-701cc522c3bc",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T09:20:06.7926306+00:00",
+            "serviceRunId": "run-269b99793d6642c4a5f5a4904795d0bf"
+          },
+          "deckId": "dd3c286b-337a-420b-94c1-ee7a6072de89",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:51035",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "cd6fe609-0ec9-4ba8-aab9-8ebe0438e0c5",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T09:20:15.8267609+00:00",
+            "serviceRunId": "run-269b99793d6642c4a5f5a4904795d0bf"
+          },
+          "deckId": "79e02cd0-c3a5-494d-b2f1-07b09bb6adcd",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T01-19-36-988Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-19-36-988Z/player-1-match-result.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 17,
+        "GAME_ASK": 5,
+        "GAME_SELECT": 361,
+        "GAME_PLAY_MANA": 112,
+        "GAME_CHOOSE_ABILITY": 2,
+        "SIDEBOARD": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 9,
+        "observingPlayers": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-22-22-640Z/report.json",
+      "started": "2026-12-07T01:22:22.641Z",
+      "finished": "2026-12-07T01:24:20.445Z",
+      "archiveSha256": "07b71a208d047b59caa9eb6738b404b6c693227b82b19c3c0a106232f2feafaf",
+      "passed": false,
+      "error": "Read /xmage/state",
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Actual gateway: missing operator/player auth, foreign Origin/Host/query, expired/reused access codes, unjoined table/state, unknown fields and foreign human session command rejected; per-player burst limiting recovers",
+        "Holding priority: UI refresh, desktop relaunch and owned gateway restart preserve the same native decision; another human may wait over 15 seconds without replay or a false watchdog timeout",
+        "Explicit player UI concession produced the first native game result",
+        "Submitted sideboard stays non-actionable beyond 15 seconds; other human relaunches into the same private sideboard decision without automatic submission",
+        "Explicit lobby native match quit submitted once",
+        "Focused authenticated recovery, human sideboarding, explicit concession/quit and native result completed"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": true,
+      "commanderFour": false,
+      "completeMatch": true,
+      "games": 2,
+      "result": "Human Blue [2-0], Human Red [0-2]",
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 15,
+      "categories": {
+        "target": 1,
+        "question": 2,
+        "priority": 8,
+        "mana": 2,
+        "sideboard": 2
+      },
+      "explicitMulligan": false,
+      "recovery": {
+        "priorityRefresh": true,
+        "desktopRelaunch": true,
+        "stableOrigin": true,
+        "gatewayRestart": true,
+        "nativePidsPreserved": true,
+        "humanPriorityWaitSeconds": 18,
+        "gameplayReplays": 0,
+        "sideboardRelaunch": true,
+        "humanSideboardWaitSeconds": 18
+      },
+      "lobbyLifecycle": false,
+      "listeners": [
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 64491,
+          "OwningProcess": 37472
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 53161,
+          "OwningProcess": 4508
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51327,
+          "OwningProcess": 16060
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51326,
+          "OwningProcess": 4504
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51324,
+          "OwningProcess": 4504
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51322,
+          "OwningProcess": 4504
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51266,
+          "OwningProcess": 8224
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51259,
+          "OwningProcess": 19160
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51257,
+          "OwningProcess": 19160
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 50746,
+          "OwningProcess": 30552
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 50743,
+          "OwningProcess": 29948
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 50741,
+          "OwningProcess": 29948
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 50739,
+          "OwningProcess": 29948
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17182,
+          "OwningProcess": 8224
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17181,
+          "OwningProcess": 8224
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5443,
+          "OwningProcess": 35172
+        }
+      ],
+      "players": [
+        {
+          "origin": "http://localhost:51326",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "9935c79d-072a-4483-8859-45bcf22529c1",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T09:22:48.3899996+00:00",
+            "serviceRunId": "run-1d5d7f5fc6124766a2fe3bac1f635508"
+          },
+          "deckId": "0c155fa9-29de-46df-8b3d-2d0dfd02bcab",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:50743",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "889bb631-140e-46ae-973d-3b57f40713c3",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T09:22:56.8938227+00:00",
+            "serviceRunId": "run-1d5d7f5fc6124766a2fe3bac1f635508"
+          },
+          "deckId": "18f07029-6ce8-4a2c-ac2c-6342de9a1de4",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T01-22-22-640Z/priority-refresh.png",
+        ".local/m34-player-qa/2026-12-07T01-22-22-640Z/sideboard-relaunch.png",
+        ".local/m34-player-qa/2026-12-07T01-22-22-640Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-22-22-640Z/player-1-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-22-22-640Z/player-0-failure.png",
+        ".local/m34-player-qa/2026-12-07T01-22-22-640Z/player-1-failure.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 1,
+        "GAME_ASK": 2,
+        "GAME_SELECT": 8,
+        "GAME_PLAY_MANA": 2,
+        "SIDEBOARD": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-29-12-541Z/report.json",
+      "started": "2026-12-07T01:29:12.542Z",
+      "finished": "2026-12-07T01:31:43.620Z",
+      "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+      "passed": true,
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Actual gateway: missing operator/player auth, foreign Origin/Host/query, expired/reused access codes, unjoined table/state, unknown fields and foreign human session command rejected; per-player burst limiting recovers",
+        "Holding priority: UI refresh, desktop relaunch and owned gateway restart preserve the same native decision; another human may wait over 15 seconds without replay or a false watchdog timeout",
+        "Explicit player UI concession produced the first native game result",
+        "Submitted sideboard stays non-actionable beyond 15 seconds; other human relaunches into the same private sideboard decision without automatic submission",
+        "Explicit lobby native match quit submitted once",
+        "Focused authenticated recovery, human sideboarding, explicit concession/quit and native result completed",
+        "Separate active probe: verified owned engine loss is reported by service and both player UIs after a fresh run; old identities cannot reclaim or reconstruct the lost game"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": true,
+      "commanderFour": false,
+      "completeMatch": true,
+      "games": 2,
+      "result": "Human Blue [2-0], Human Red [0-2]",
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 14,
+      "categories": {
+        "target": 2,
+        "question": 2,
+        "priority": 6,
+        "mana": 2,
+        "sideboard": 2
+      },
+      "explicitMulligan": false,
+      "recovery": {
+        "priorityRefresh": true,
+        "desktopRelaunch": true,
+        "stableOrigin": true,
+        "gatewayRestart": true,
+        "nativePidsPreserved": true,
+        "humanPriorityWaitSeconds": 18,
+        "gameplayReplays": 0,
+        "sideboardRelaunch": true,
+        "humanSideboardWaitSeconds": 18
+      },
+      "engineLoss": {
+        "probeGameId": "70e2b970-2889-4ffc-bcf8-9c041efcee6a",
+        "probeCompleted": false,
+        "serviceWindowReportsLoss": true,
+        "newGenerationRejectsOldIdentities": true,
+        "gameplayReplays": 0
+      },
+      "lobbyLifecycle": false,
+      "listeners": [
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 65425,
+          "OwningProcess": 39980
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 63235,
+          "OwningProcess": 32232
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 63234,
+          "OwningProcess": 29900
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 63231,
+          "OwningProcess": 29900
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 63229,
+          "OwningProcess": 29900
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57586,
+          "OwningProcess": 36748
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57585,
+          "OwningProcess": 8112
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57583,
+          "OwningProcess": 8112
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57581,
+          "OwningProcess": 8112
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 55186,
+          "OwningProcess": 12428
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52972,
+          "OwningProcess": 38064
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52965,
+          "OwningProcess": 32200
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52963,
+          "OwningProcess": 32200
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17182,
+          "OwningProcess": 38064
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17181,
+          "OwningProcess": 38064
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5443,
+          "OwningProcess": 24268
+        }
+      ],
+      "players": [
+        {
+          "origin": "http://localhost:63234",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "fec22c04-fc21-4c6b-ac0e-ef5161e89b01",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T09:29:42.265552+00:00",
+            "serviceRunId": "run-6cac9917ef0f40159c8b4416805f323a"
+          },
+          "deckId": "917c2178-378f-4c3d-af51-195285425672",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:57585",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "a105c428-ccfc-4757-9dcc-6d2fc4d10e4f",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T09:29:51.2487235+00:00",
+            "serviceRunId": "run-6cac9917ef0f40159c8b4416805f323a"
+          },
+          "deckId": "1b138aaf-2edc-42b1-b1c7-d11bb78181f4",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/priority-refresh.png",
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/sideboard-relaunch.png",
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/player-1-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/native-engine-loss.png",
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/engine-generation-player-0.png",
+        ".local/m34-player-qa/2026-12-07T01-29-12-541Z/engine-generation-player-1.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 2,
+        "GAME_ASK": 2,
+        "GAME_SELECT": 6,
+        "GAME_PLAY_MANA": 2,
+        "SIDEBOARD": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-31-46-369Z/report.json",
+      "started": "2026-12-07T01:31:46.370Z",
+      "finished": "2026-12-07T01:34:31.341Z",
+      "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+      "passed": true,
+      "checks": [
+        "Service Open Player Window button launched an actual separate ready Multiplayer executable with its own backend/profile; owned startup probe then closed",
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Waiting lobby: owner cancellation refused while guest remains; guest leaves, owner closes, then both independently create/join a new native table",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": true,
+      "games": 2,
+      "result": "Human Blue [0-2], Human Red [2-0]",
+      "spellResponse": true,
+      "sharedNativeGame": true,
+      "decisions": 516,
+      "categories": {
+        "target": 27,
+        "question": 6,
+        "priority": 338,
+        "mana": 96,
+        "amount": 2,
+        "attackers": 39,
+        "blockers": 5,
+        "ability": 1,
+        "sideboard": 2
+      },
+      "explicitMulligan": false,
+      "lobbyLifecycle": true,
+      "listeners": [
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 64146,
+          "OwningProcess": 30140
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 61648,
+          "OwningProcess": 33636
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 61647,
+          "OwningProcess": 4520
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 61645,
+          "OwningProcess": 4520
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 61643,
+          "OwningProcess": 4520
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 59961,
+          "OwningProcess": 4256
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 55916,
+          "OwningProcess": 38128
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 55915,
+          "OwningProcess": 35132
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 55913,
+          "OwningProcess": 35132
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 55911,
+          "OwningProcess": 35132
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52484,
+          "OwningProcess": 30364
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52476,
+          "OwningProcess": 33624
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52474,
+          "OwningProcess": 33624
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17182,
+          "OwningProcess": 30364
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17181,
+          "OwningProcess": 30364
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5443,
+          "OwningProcess": 39580
+        }
+      ],
+      "players": [
+        {
+          "origin": "http://localhost:55915",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "1e966bdc-a889-4412-9f89-5e9c053257e1",
+            "displayName": "Human Red",
+            "expiresUtc": "2026-12-07T09:32:16.1029693+00:00",
+            "serviceRunId": "run-697833bf112b4e1fa7c2efb62ede8a7e"
+          },
+          "deckId": "ebfade77-ccf2-4946-b36c-fc33ba4095a8",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:61647",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "564e84d5-e94f-4efe-8399-3fd4670484ba",
+            "displayName": "Human Blue",
+            "expiresUtc": "2026-12-07T09:32:25.1003202+00:00",
+            "serviceRunId": "run-697833bf112b4e1fa7c2efb62ede8a7e"
+          },
+          "deckId": "e2227aed-28b5-4f54-a4d9-d45faf32473b",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T01-31-46-369Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-31-46-369Z/player-1-match-result.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 27,
+        "GAME_ASK": 6,
+        "GAME_SELECT": 382,
+        "GAME_PLAY_MANA": 96,
+        "GAME_GET_AMOUNT": 2,
+        "GAME_CHOOSE_ABILITY": 1,
+        "SIDEBOARD": 2
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 4,
+        "observingPlayers": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "source": ".local/m34-player-qa/2026-12-07T01-34-34-122Z/report.json",
+      "started": "2026-12-07T01:34:34.123Z",
+      "finished": "2026-12-07T01:36:03.209Z",
+      "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+      "passed": true,
+      "checks": [
+        "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+        "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+        "Four independent human Commander sessions: private hands, opening play and native eliminations/winner after explicit concessions"
+      ],
+      "errors": [],
+      "humanSessions": 4,
+      "recoveryMode": false,
+      "commanderFour": true,
+      "completeMatch": true,
+      "games": 1,
+      "result": "Human Commander 3 [0-1], Human Commander 1 [0-1], Human Commander 2 [0-1], Human Commander 4 [1-0]",
+      "spellResponse": false,
+      "sharedNativeGame": true,
+      "decisions": 96,
+      "categories": {
+        "target": 3,
+        "question": 5,
+        "priority": 80,
+        "mana": 6,
+        "attackers": 2
+      },
+      "explicitMulligan": true,
+      "completionBy": "Opening play followed by three explicit player UI concessions",
+      "lobbyLifecycle": false,
+      "eliminations": [
+        {
+          "player": 0,
+          "native": true,
+          "explicitConcession": true
+        },
+        {
+          "player": 1,
+          "native": true,
+          "explicitConcession": true
+        },
+        {
+          "player": 2,
+          "native": true,
+          "explicitConcession": true
+        }
+      ],
+      "commanderState": [
+        {
+          "playerId": "ce69b6d9-c1bc-4bdf-b2d1-c77bdd5a0576",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        },
+        {
+          "playerId": "d331160d-c895-4708-9b5d-e29fab1c1d65",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        },
+        {
+          "playerId": "83e9574d-d7fa-4501-96c1-db521d1ad262",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        },
+        {
+          "playerId": "182b1e87-2da1-4b78-933d-4850a58dab70",
+          "life": 40,
+          "designations": [],
+          "publicCommanderCards": [
+            "Krenko, Mob Boss"
+          ]
+        }
+      ],
+      "listeners": [
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 61398,
+          "OwningProcess": 28788
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58487,
+          "OwningProcess": 27372
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58486,
+          "OwningProcess": 29276
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58484,
+          "OwningProcess": 29276
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 58482,
+          "OwningProcess": 29276
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57204,
+          "OwningProcess": 32004
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57203,
+          "OwningProcess": 16108
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57201,
+          "OwningProcess": 16108
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 57199,
+          "OwningProcess": 16108
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 55879,
+          "OwningProcess": 12696
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 53528,
+          "OwningProcess": 26636
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52646,
+          "OwningProcess": 38364
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52645,
+          "OwningProcess": 39952
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52643,
+          "OwningProcess": 39952
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 52641,
+          "OwningProcess": 39952
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51604,
+          "OwningProcess": 29420
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51603,
+          "OwningProcess": 27108
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51601,
+          "OwningProcess": 27108
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51599,
+          "OwningProcess": 27108
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51543,
+          "OwningProcess": 36548
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51536,
+          "OwningProcess": 8212
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51534,
+          "OwningProcess": 8212
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 51045,
+          "OwningProcess": 30428
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17182,
+          "OwningProcess": 36548
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 17181,
+          "OwningProcess": 36548
+        },
+        {
+          "LocalAddress": "127.0.0.1",
+          "LocalPort": 5443,
+          "OwningProcess": 12572
+        }
+      ],
+      "players": [
+        {
+          "origin": "http://localhost:51603",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "458d5d29-3b90-46de-bd13-df1ed91d8f2d",
+            "displayName": "Human Commander 1",
+            "expiresUtc": "2026-12-07T09:34:59.8207293+00:00",
+            "serviceRunId": "run-70c72a1135da4d4b9d44178e93aed36c"
+          },
+          "deckId": "e1a1e039-b483-493c-97ac-4a3e7a370645",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:57203",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "f2accdaa-ab82-4409-bda2-476ff0ff365b",
+            "displayName": "Human Commander 2",
+            "expiresUtc": "2026-12-07T09:35:08.8146927+00:00",
+            "serviceRunId": "run-70c72a1135da4d4b9d44178e93aed36c"
+          },
+          "deckId": "32528d09-5f75-4f44-b958-297973764ab9",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:52645",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "de8bf4c5-376b-4ed6-8256-cad2ccdc259a",
+            "displayName": "Human Commander 3",
+            "expiresUtc": "2026-12-07T09:35:17.8487395+00:00",
+            "serviceRunId": "run-70c72a1135da4d4b9d44178e93aed36c"
+          },
+          "deckId": "5875b8b9-5e31-4e35-84f9-cee31788764e",
+          "deckRevision": 1
+        },
+        {
+          "origin": "http://localhost:58486",
+          "identity": {
+            "protocolVersion": 1,
+            "playerId": "3f0ae7e0-1b71-4831-989a-09c178f0beb4",
+            "displayName": "Human Commander 4",
+            "expiresUtc": "2026-12-07T09:35:26.868468+00:00",
+            "serviceRunId": "run-70c72a1135da4d4b9d44178e93aed36c"
+          },
+          "deckId": "57f721db-a484-4a4b-81cf-181591c3e741",
+          "deckRevision": 1
+        }
+      ],
+      "screenshots": [
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/commander-player-0.png",
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/commander-player-1.png",
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/commander-player-2.png",
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/player-0-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/player-1-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/player-2-match-result.png",
+        ".local/m34-player-qa/2026-12-07T01-34-34-122Z/player-3-match-result.png"
+      ],
+      "nativeMethods": {
+        "GAME_TARGET": 3,
+        "GAME_ASK": 5,
+        "GAME_SELECT": 82,
+        "GAME_PLAY_MANA": 6
+      },
+      "authoritativeStackResponse": {
+        "priorityViews": 0,
+        "observingPlayers": []
+      }
+    }
+  ],
+  "connectionProbes": [
+    {
+      "source": ".local/m34-desktop-qa/2026-12-07T00-05-01-496Z/report.json",
+      "started": "2026-12-07T00:05:01.497Z",
+      "finished": "2026-12-07T00:06:21.439Z",
+      "archiveSha256": "80c9544d253201eb267d43493b8799563ec6530e4cbc272ae573de5c3033a3e3",
+      "passed": false,
+      "error": "locator.inputValue: Timeout 30000ms exceeded.",
+      "checks": [
+        "Packaged independent private TLS service started with bundled runtimes"
+      ],
+      "errors": [],
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": false,
+      "decisions": 0,
+      "categories": {},
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "screenshots": [
+        ".local/m34-desktop-qa/2026-12-07T00-05-01-496Z/service-failure.png"
+      ]
+    },
+    {
+      "source": ".local/m34-desktop-qa/2026-12-07T00-20-39-669Z/report.json",
+      "started": "2026-12-07T00:20:39.670Z",
+      "finished": "2026-12-07T00:21:49.605Z",
+      "archiveSha256": "71658a79d98c663b8d09bebd2c0b4fa856872f5f6e85a5a2a79c6c77c8bb2fd5",
+      "passed": false,
+      "error": "locator.inputValue: Timeout 30000ms exceeded.",
+      "checks": [
+        "Packaged independent private TLS service started with bundled runtimes"
+      ],
+      "errors": [],
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": false,
+      "decisions": 0,
+      "categories": {},
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "screenshots": [
+        ".local/m34-desktop-qa/2026-12-07T00-20-39-669Z/service-failure.png"
+      ]
+    },
+    {
+      "source": ".local/m34-desktop-qa/2026-12-07T00-32-28-191Z/report.json",
+      "started": "2026-12-07T00:32:28.194Z",
+      "finished": "2026-12-07T00:33:16.121Z",
+      "archiveSha256": "926bb8a821b24042f2b09e8de4b221e484b9cfe22f120de056e2289791a40785",
+      "passed": true,
+      "checks": [
+        "Packaged independent private TLS service started with bundled runtimes",
+        "Two packaged clients use independent local origins/profiles and authenticated player identities"
+      ],
+      "errors": [],
+      "humanSessions": 2,
+      "recoveryMode": false,
+      "commanderFour": false,
+      "completeMatch": false,
+      "games": 0,
+      "spellResponse": false,
+      "sharedNativeGame": false,
+      "decisions": 0,
+      "categories": {},
+      "explicitMulligan": false,
+      "lobbyLifecycle": false,
+      "players": [
+        {
+          "origin": "http://localhost:53655",
+          "playerId": "d5f12dd1-9a86-484c-afa1-2382ea80341b"
+        },
+        {
+          "origin": "http://localhost:54782",
+          "playerId": "f99e39b2-44ee-469f-b06a-0353527219fd"
+        }
+      ],
+      "screenshots": [
+        ".local/m34-desktop-qa/2026-12-07T00-32-28-191Z/player-0-connected.png",
+        ".local/m34-desktop-qa/2026-12-07T00-32-28-191Z/player-1-connected.png"
+      ]
+    }
+  ],
+  "offline": {
+    "constructed": [
+      {
+        "source": ".local/m33-gameplay-qa/2026-12-07T00-53-58-836Z/report.json",
+        "started": "2026-12-07T00:53:58.837Z",
+        "finished": "2026-12-07T00:55:12.679Z",
+        "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+        "passed": true,
+        "checks": [],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 0,
+        "categories": {},
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "runs": [
+          {
+            "format": "Modern",
+            "name": "Aggro",
+            "completeMatch": true,
+            "games": 3,
+            "decisions": 304,
+            "result": "XMage computer 1 [2-1], next_p_d59095 [1-2]",
+            "error": null,
+            "rejectedStaleGestures": 0
+          }
+        ],
+        "screenshots": [
+          ".local/m33-gameplay-qa/2026-12-07T00-53-58-836Z/native-library-editor.png",
+          ".local/m33-gameplay-qa/2026-12-07T00-53-58-836Z/native-hand-consent.png",
+          ".local/m33-gameplay-qa/2026-12-07T00-53-58-836Z/Aggro-match-result.png"
+        ]
+      },
+      {
+        "source": ".local/m33-gameplay-qa/2026-12-07T01-37-08-198Z/report.json",
+        "started": "2026-12-07T01:37:08.199Z",
+        "finished": "2026-12-07T01:38:24.798Z",
+        "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+        "passed": false,
+        "error": "Stale state revision",
+        "checks": [],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 0,
+        "categories": {},
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "runs": [
+          {
+            "format": "Modern",
+            "name": "Aggro",
+            "completeMatch": false,
+            "decisions": 252,
+            "error": "Stale state revision\n\nfalse !== true\n",
+            "rejectedStaleGestures": 0
+          }
+        ],
+        "screenshots": [
+          ".local/m33-gameplay-qa/2026-12-07T01-37-08-198Z/native-library-editor.png",
+          ".local/m33-gameplay-qa/2026-12-07T01-37-08-198Z/native-hand-consent.png",
+          ".local/m33-gameplay-qa/2026-12-07T01-37-08-198Z/Aggro-failure.png"
+        ]
+      },
+      {
+        "source": ".local/m33-gameplay-qa/2026-12-07T01-39-58-709Z/report.json",
+        "started": "2026-12-07T01:39:58.710Z",
+        "finished": "2026-12-07T01:41:17.189Z",
+        "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+        "passed": true,
+        "checks": [],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 0,
+        "categories": {},
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "runs": [
+          {
+            "format": "Modern",
+            "name": "Aggro",
+            "completeMatch": true,
+            "games": 3,
+            "decisions": 330,
+            "result": "next_p_2df298 [2-1], XMage computer 1 [1-2]",
+            "error": null,
+            "rejectedStaleGestures": 0
+          }
+        ],
+        "screenshots": [
+          ".local/m33-gameplay-qa/2026-12-07T01-39-58-709Z/native-library-editor.png",
+          ".local/m33-gameplay-qa/2026-12-07T01-39-58-709Z/native-hand-consent.png",
+          ".local/m33-gameplay-qa/2026-12-07T01-39-58-709Z/Aggro-match-result.png"
+        ]
+      }
+    ],
+    "commander": [
+      {
+        "source": ".local/commander-qa/2026-12-07T00-55-14-941Z/report.json",
+        "started": "2026-12-07T00:55:14.942Z",
+        "finished": "2026-12-07T00:56:37.241Z",
+        "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+        "passed": false,
+        "error": "locator.selectOption: Timeout 30000ms exceeded.",
+        "checks": [],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 0,
+        "categories": {},
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "runs": [
+          {
+            "playerCount": 2,
+            "completeGame": false,
+            "openingOnly": true,
+            "commanderCast": true,
+            "decisions": 34
+          },
+          {
+            "playerCount": 4,
+            "completeGame": false,
+            "openingOnly": true,
+            "decisions": 0
+          }
+        ],
+        "screenshots": [
+          ".local/commander-qa/2026-12-07T00-55-14-941Z/commander-deck-roles.png",
+          ".local/commander-qa/2026-12-07T00-55-14-941Z/2-players-turn-1.png",
+          ".local/commander-qa/2026-12-07T00-55-14-941Z/2-players-turn-4.png",
+          ".local/commander-qa/2026-12-07T00-55-14-941Z/2-commander-cast.png",
+          ".local/commander-qa/2026-12-07T00-55-14-941Z/failure.png"
+        ]
+      },
+      {
+        "source": ".local/commander-qa/2026-12-07T00-57-28-952Z/report.json",
+        "started": "2026-12-07T00:57:28.955Z",
+        "finished": "2026-12-07T00:59:02.316Z",
+        "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+        "passed": true,
+        "checks": [],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 0,
+        "categories": {},
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "runs": [
+          {
+            "playerCount": 4,
+            "completeGame": false,
+            "openingOnly": true,
+            "commanderCast": true,
+            "decisions": 202
+          }
+        ],
+        "screenshots": [
+          ".local/commander-qa/2026-12-07T00-57-28-952Z/commander-deck-roles.png",
+          ".local/commander-qa/2026-12-07T00-57-28-952Z/4-players-turn-1.png",
+          ".local/commander-qa/2026-12-07T00-57-28-952Z/4-players-turn-5.png",
+          ".local/commander-qa/2026-12-07T00-57-28-952Z/4-commander-cast.png"
+        ]
+      }
+    ],
+    "sealed": [
+      {
+        "source": ".local/sealed-qa/2026-12-07T00-59-05-558Z/report.json",
+        "started": "2026-12-07T00:59:05.559Z",
+        "finished": "2026-12-07T00:59:55.556Z",
+        "archiveSha256": "3e6528d20d7c593577e4077a45a479319cee092c6b4b6f37bcf75dc16a608664",
+        "passed": true,
+        "checks": [
+          "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+          "Actual UI submission of an empty deck is rejected by the native Limited validator",
+          "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+        ],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 3,
+        "categories": {
+          "target": 1,
+          "question": 1,
+          "priority": 1
+        },
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "players": 2,
+        "product": "m10-six",
+        "openingOnly": true,
+        "completeEvent": false,
+        "sideboards": 0,
+        "screenshots": [
+          ".local/sealed-qa/2026-12-07T00-59-05-558Z/native-pool.png",
+          ".local/sealed-qa/2026-12-07T00-59-05-558Z/sealed-deck-construction.png"
+        ]
+      }
+    ],
+    "draft": [
+      {
+        "source": ".local/draft-qa/2026-12-07T01-05-43-372Z/report.json",
+        "started": "2026-12-07T01:05:43.373Z",
+        "finished": "2026-12-07T01:09:34.625Z",
+        "archiveSha256": "c6c7e04c16173ecea54dd802275bea66707ded7355efff3e1af1da221ce0da97",
+        "passed": true,
+        "checks": [
+          "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+          "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+          "Native completed picks become the authorized 45-card construction pool before any game exists",
+          "Actual UI submission of an empty deck is rejected by the native Limited validator",
+          "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+          "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+        ],
+        "errors": [],
+        "recoveryMode": false,
+        "commanderFour": false,
+        "completeMatch": false,
+        "games": 0,
+        "spellResponse": false,
+        "sharedNativeGame": false,
+        "decisions": 3,
+        "categories": {
+          "target": 1,
+          "question": 1,
+          "priority": 1
+        },
+        "explicitMulligan": false,
+        "lobbyLifecycle": false,
+        "players": 8,
+        "product": "cube-pauper-swiss",
+        "openingOnly": true,
+        "completeEvent": false,
+        "picks": 45,
+        "sideboards": 0,
+        "screenshots": [
+          ".local/draft-qa/2026-12-07T01-05-43-372Z/native-first-pack.png",
+          ".local/draft-qa/2026-12-07T01-05-43-372Z/native-pool.png",
+          ".local/draft-qa/2026-12-07T01-05-43-372Z/sealed-deck-construction.png"
+        ]
+      }
+    ]
+  },
+  "nativeProbe": {
+    "started": "2026-12-06T23:30:41.542Z",
+    "probeOnly": true,
+    "completedMatch": false,
+    "checks": [
+      "Two distinct native human sessions submitted different decks to one password-protected table",
+      "Actual engine-controlled opening hands and legal land play; each projection excludes opponent hand objects"
+    ],
+    "passed": true,
+    "finished": "2026-12-06T23:31:00.697Z"
+  },
+  "sourceTlsDiagnostic": {
+    "passed": true,
+    "positive": {
+      "status": 200,
+      "hasCode": true,
+      "protocol": "TLSv1.3"
+    },
+    "denied": {
+      "status": 401,
+      "hasCode": false,
+      "protocol": "TLSv1.3"
+    },
+    "untrustedRejected": "DEPTH_ZERO_SELF_SIGNED_CERT"
+  },
+  "limitations": [
+    "Controlled loopback only; external addresses intentionally rejected.",
+    "Anonymous native remoting requires stronger host/network isolation before hosted deployment.",
+    "No automatic reconstruction after engine/native-player-process loss.",
+    "Interrupted uncertain lobby mutations are not replayed; join reconciliation remains limited.",
+    "Human Limited events and spectators unavailable.",
+    "Separate native X-mana emission, rollback initiation and other decision variants remain unverified/incomplete.",
+    "Pinned engine data does not certify current official legality or every card.",
+    "Remote Scryfall artwork disabled; original/local assets retained."
+  ],
+  "desktop": {
+    "media": {
+      "source": ".local/m33/media-2026-12-07T01-09-38-879Z/report.json",
+      "archiveSha256": "c6c7e04c16173ecea54dd802275bea66707ded7355efff3e1af1da221ce0da97",
+      "passed": true,
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ],
+      "gameplayPosts": 0,
+      "externalRequests": [],
+      "screenshots": [
+        ".local/m33/media-2026-12-07T01-09-38-879Z/authorized-local-artwork.png",
+        ".local/m33/media-2026-12-07T01-09-38-879Z/printed-face-inspection.png",
+        ".local/m33/media-2026-12-07T01-09-38-879Z/local-playmat-on-table.png",
+        ".local/m33/media-2026-12-07T01-09-38-879Z/table-appearance-settings.png"
+      ]
+    },
+    "ownerUpgrade": {
+      "source": ".local/delivery-preserve/2026-12-06T23-28-12-358Z/upgrade-result.json",
+      "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+      "passed": true,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ],
+      "decksPreserved": 3,
+      "rawDeckRecordsPreserved": 3,
+      "inventoryRowsPreserved": 58,
+      "gameplayPosts": 0
+    },
+    "ordinaryLaunch": {
+      "source": ".local/desktop-normal-launch-current.json",
+      "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+      "passed": true,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ]
+    }
+  },
+  "cleanup": {
+    "ownedProcessesRemaining": 0,
+    "ownedListenersRemaining": 0,
+    "archiveSha256": "3e17cc1e43a961fdf179017614bab0ed1b65bed84105cb01195222530cfc9e67",
+    "testedPortsReleased": [
+      4200,
+      5274,
+      5280,
+      5443,
+      17181,
+      17182
+    ],
+    "verifiedAt": "2026-12-07T01:43:44.7163816Z"
+  },
+  "illustrations": [
+    "Docs/Validation/M34/human-modern-result.png",
+    "Docs/Validation/M34/four-human-commander-result.png",
+    "Docs/Validation/M34/lost-engine-generation.png"
+  ],
+  "preservedData": {
+    "savedDeckRecords": 3,
+    "inventoryRows": 58,
+    "developmentLibrarySha256": "c62335c519d6cf73ebe2dcb83ba53eda836e82873ffe84a665767f42e2f8e1e4"
+  }
+}

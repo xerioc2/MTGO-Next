@@ -2,14 +2,15 @@
 
 ## M3.4 independent human sessions
 
-The 0.10.0 prototype adds authenticated human sessions, separate local deck libraries, private table create/join, native deck submission, explicit ready/start, player-specific views and manual decisions through the existing battlefield. **Modern: two independent packaged clients completed one natural best-of-three, two games / 353 UI decisions**, including an actual counterspell response, targeting, combat and manual sideboarding. Targeted recovery separately uses explicit concession/quit and must not be counted as another naturally played match. See [exact artifact evidence](M34MultiplayerValidation.md).
+The 0.10.0 prototype adds authenticated human sessions, separate local deck libraries, private table create/join, native deck submission, explicit ready/start, player-specific views and manual decisions through the existing battlefield. **Modern on the delivery artifact: two independent packaged clients completed one natural best-of-three, two games / 516 UI decisions**, including a cast counterspell response seen at native priority by both humans, targeting, combat and manual sideboarding. Earlier C5/C9 matches and targeted concession/quit recovery remain separate evidence. See [exact artifact evidence](M34MultiplayerValidation.md).
 
 | Capability | Current tier |
 | --- | --- |
 | Native human table/session/deck/priority/result contracts | Inspected source plus binary contracts; exercised with independent human sessions |
 | Private Modern human match | Player-facing validated in the controlled same-machine environment |
 | Standard/Pioneer/Legacy/Vintage/Pauper private human options | Native validators and common create/join path offered; separate full human matches not yet demonstrated |
-| Commander private two/four-human options | Experimental common-path implementation; independent evidence must be distinguished from historical native-AI Commander |
+| Commander private four-human option | 4 independent sessions/decks, private hands, native commander text, manual mulligan/opening, 96 decisions and a native result after 3 explicit concessions. Experimental; naturally fought game, advanced combat, commander casting/tax and four-player recovery not certified. |
+| Commander private two-human option | Common-path option offered; separate two-human Commander game not demonstrated. Historical human-vs-native-AI evidence remains distinct. |
 | UI/profile/gateway recovery with living native processes | Targeted packaged checks; no uncertain action replay |
 | Dead engine/native bridge restoration in network mode | Unavailable; cached snapshots do not restore authority |
 | Native registered authentication/spectators/tournaments | Upstream contracts exist; no MTGO Next remote-account, spectator or human Limited-event workflow |

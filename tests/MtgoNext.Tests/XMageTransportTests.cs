@@ -146,6 +146,16 @@ public sealed class XMageTransportTests
         state=State(2) with {GameId="unrelated"};
         await Assert.ThrowsAsync<InvalidDataException>(()=>adapter.ReadAsync(default));Assert.Equal("transport-contract",adapter.Snapshot.GameId);
     }
+    [Fact] public async Task ASecondNativeTableRequiresItsOwnRegisteredLifecycleIntent()
+    {
+        var intent=Guid.NewGuid();
+        GameSnapshot MatchState(string game,long sequence,string table,string start){var s=State(sequence) with {GameId=game};return s with {Engine=s.Engine! with {Match=new(true,Credential.SessionId,1,"playing",["Modern"],["human"],table,1,[game],null,null,null,0,null,[],[],[],StartCommandId:start)}};}
+        var state=MatchState("first-game",1,"first-table",Guid.NewGuid().ToString());using var adapter=Adapter(new Handler((_,_)=>Task.FromResult(Response(state))));await adapter.ReadAsync(default);
+        state=MatchState("second-game",2,"second-table",intent.ToString());await Assert.ThrowsAsync<InvalidDataException>(()=>adapter.ReadAsync(default));Assert.Equal("first-game",adapter.Snapshot.GameId);
+        adapter.ExpectMatchStart(Guid.NewGuid());await Assert.ThrowsAsync<InvalidDataException>(()=>adapter.ReadAsync(default));Assert.Equal("first-game",adapter.Snapshot.GameId);
+        adapter.ExpectMatchStart(intent);Assert.Equal("second-game",(await adapter.ReadAsync(default)).GameId);
+        state=MatchState("unrelated-third-game",3,"unrelated-table",Guid.NewGuid().ToString());await Assert.ThrowsAsync<InvalidDataException>(()=>adapter.ReadAsync(default));Assert.Equal("second-game",adapter.Snapshot.GameId);
+    }
     [Fact] public void MalformedBootstrapNeverEchoesCredential()
     {
         var path=Path.GetTempFileName();

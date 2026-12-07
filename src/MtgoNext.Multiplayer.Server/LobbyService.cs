@@ -13,7 +13,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
         PlayerLease owner;lock(state.Gate)owner=state.Database.Players.Single(p=>p.Id==table.OwnerId);var peer=await peers.GetAsync(owner,ct);var native=await peer.TableAsync(ct);var match=native.GetProperty("match");
         lock(state.Gate){
             var status=match.GetProperty("status").GetString();var changed=false;
-            if(table.NativeId is null&&status=="lobby"&&match.GetProperty("startCommandId").GetString()==table.CreationCommand.ToString()){table.NativeId=native.GetProperty("tableId").GetString();table.Joined.Add(owner.Id);changed=true;}
+            if(table.NativeId is null&&status=="lobby"&&match.GetProperty("startCommandId").GetString()==table.CreationCommand.ToString()){peer.Adapter.ExpectMatchStart(table.CreationCommand);table.NativeId=native.GetProperty("tableId").GetString();table.Joined.Add(owner.Id);changed=true;}
             if(status is "playing" or "sideboarding" or "waitingForNextGame" or "finished" or "terminated" or "unknown" or "disconnected" or "failed"){
                 var next=status is "sideboarding" or "waitingForNextGame"?"playing":status!;
                 if(table.Status!=next){table.Status=next;changed=true;}
@@ -32,6 +32,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
             if(state.Database.Tables.Count>=64)throw new InvalidOperationException("This bounded service run has reached its table limit");
             var peer=await peers.GetAsync(p,ct);var table=new PrivateTable{OwnerId=p.Id,Format=request.Format,PlayerCount=request.PlayerCount,CreationCommand=request.Id,Members=[p.Id]};lock(state.Gate){state.Database.Tables.Add(table);p.TableId=table.Id;state.Save();}
             var response=await peer.OperateAsync(DeckRequest(p,table,request.Deck,request.Id,"create"),ct);var accepted=response.GetProperty("accepted").GetBoolean();
+            if(accepted)peer.Adapter.ExpectMatchStart(request.Id);
             lock(state.Gate){if(accepted){table.NativeId=response.GetProperty("table").GetProperty("tableId").GetString();table.Joined.Add(p.Id);table.Status="lobby";}else{table.Status="failed";table.Error=response.GetProperty("error").GetString();}
             table.Revision++;state.Save();return new(accepted,table.Error,state.Lobby(p));}
         }finally{state.Mutations.Release();}
@@ -45,7 +46,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
             if(table.Joined.Contains(p.Id))return new(false,"Your deck is already submitted; readiness is separate",state.Lobby(p));
             var peer=await peers.GetAsync(p,ct);lock(state.Gate){if(!table.Members.Contains(p.Id))table.Members.Add(p.Id);p.TableId=table.Id;table.Revision++;state.Save();}
             var body=JsonSerializer.SerializeToElement(DeckRequest(p,table,request.Deck,request.Id,"join"),ServiceState.Json);var fields=body.Deserialize<Dictionary<string,JsonElement>>(ServiceState.Json)!;fields["tableId"]=JsonSerializer.SerializeToElement(table.NativeId);
-            var response=await peer.OperateAsync(fields,ct);var accepted=response.GetProperty("accepted").GetBoolean();lock(state.Gate){if(accepted)table.Joined.Add(p.Id);table.Revision++;state.Save();return new(accepted,accepted?null:response.GetProperty("error").GetString(),state.Lobby(p));}
+            var response=await peer.OperateAsync(fields,ct);var accepted=response.GetProperty("accepted").GetBoolean();if(accepted)peer.Adapter.ExpectMatchStart(request.Id);lock(state.Gate){if(accepted)table.Joined.Add(p.Id);table.Revision++;state.Save();return new(accepted,accepted?null:response.GetProperty("error").GetString(),state.Lobby(p));}
         }finally{state.Mutations.Release();}
     }
     public async Task<MultiplayerResult> Control(PlayerLease p,MultiplayerControl request,CancellationToken ct){

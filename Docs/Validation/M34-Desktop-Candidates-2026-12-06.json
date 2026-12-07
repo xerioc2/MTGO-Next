@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-12-07T01:37:22.031Z",
+  "scope": "Whitelisted earlier desktop candidate evidence, retained before final-artifact reruns",
+  "desktop": {
+    "media": {
+      "source": ".local/m33/media-2026-12-07T01-09-38-879Z/report.json",
+      "archiveSha256": "c6c7e04c16173ecea54dd802275bea66707ded7355efff3e1af1da221ce0da97",
+      "passed": true,
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ],
+      "gameplayPosts": 0,
+      "externalRequests": [],
+      "screenshots": [
+        ".local/m33/media-2026-12-07T01-09-38-879Z/authorized-local-artwork.png",
+        ".local/m33/media-2026-12-07T01-09-38-879Z/printed-face-inspection.png",
+        ".local/m33/media-2026-12-07T01-09-38-879Z/local-playmat-on-table.png",
+        ".local/m33/media-2026-12-07T01-09-38-879Z/table-appearance-settings.png"
+      ]
+    },
+    "ownerUpgrade": {
+      "source": ".local/delivery-preserve/2026-12-06T23-28-12-358Z/upgrade-result.json",
+      "archiveSha256": "dbed9c03fcee4481b68226de9eca413210a5950505960e6ff4e6189a4fbad00f",
+      "passed": true,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ],
+      "decksPreserved": 3,
+      "rawDeckRecordsPreserved": 3,
+      "inventoryRowsPreserved": 58,
+      "gameplayPosts": 0
+    },
+    "ordinaryLaunch": {
+      "source": ".local/desktop-normal-launch-current.json",
+      "archiveSha256": "dbed9c03fcee4481b68226de9eca413210a5950505960e6ff4e6189a4fbad00f",
+      "passed": true,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ]
+    }
+  }
+}

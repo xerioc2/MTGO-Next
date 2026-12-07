@@ -35,7 +35,7 @@ app.Use(async(context,next)=>{
     try{await next(context);}catch(UnauthorizedAccessException){if(!context.Response.HasStarted)context.Response.StatusCode=404;}
     catch(HttpRequestException e)when(e.StatusCode==System.Net.HttpStatusCode.NotFound){if(!context.Response.HasStarted){context.Response.StatusCode=404;await context.Response.WriteAsJsonAsync(new{code="game_not_started",error="No authorized native game view is available yet"});}}
     catch(ArgumentException){if(!context.Response.HasStarted){context.Response.StatusCode=400;await context.Response.WriteAsJsonAsync(new{error="Invalid multiplayer request"});}}
-    catch(Exception e)when(e is HttpRequestException or IOException or JsonException or InvalidOperationException or OperationCanceledException){if(!context.Response.HasStarted&&!context.RequestAborted.IsCancellationRequested){context.Response.StatusCode=503;await context.Response.WriteAsJsonAsync(new{error="Shared service or native player unavailable. Synchronize; no uncertain command was replayed."});}}
+    catch(Exception e)when(e is HttpRequestException or IOException or InvalidDataException or JsonException or InvalidOperationException or OperationCanceledException){if(!context.Response.HasStarted&&!context.RequestAborted.IsCancellationRequested){context.Response.StatusCode=503;await context.Response.WriteAsJsonAsync(new{error="Shared service or native player unavailable. Synchronize; no uncertain command was replayed."});}}
 });
 PlayerLease Player(HttpContext c)=>(PlayerLease)c.Items["player"]!;
 app.MapGet("/v1/health",()=>new{protocolVersion=1,controlledLoopback=true,serviceRunId=Path.GetFileName(data)});

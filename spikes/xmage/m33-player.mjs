@@ -48,7 +48,14 @@ async function send(s,a,run,amounts=[]){await desktop.evaluate(({BrowserWindow})
   await page.waitForFunction(([id,d])=>{const button=document.querySelector('button[data-action-id="'+id+'"]');return button&&!button.disabled&&document.querySelector('.decision-controls')?.dataset.decisionId===d;},[a.id,s.engine.decision.id]);
   const second=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/api/xmage/commands'));await control.click();response=await second;
  }else{run.inputFailure={posts:posts-beforePosts,dom:await page.evaluate(()=>({events:window.__qaInputEvents,trace:window.__mtgoDecisionTrace?.(),controls:document.querySelector('.decision-controls')?.outerHTML.slice(0,12000),active:document.activeElement?.outerHTML.slice(0,1000)})),native:await get('/xmage/state'),trace};throw error;}}
- const r=await response.json();assert.equal(r.accepted,true,r.error);const payload=response.request().postDataJSON();if(payload.holdPriority)run.holdPriorityTransport={id:payload.id,decisionId:payload.engine.decisionId,actionId:payload.actionId,holdPriority:true};run.gameplayInput='visible enabled button / pointer';run.pendingGesture=null;
+ const r=await response.json();const payload=response.request().postDataJSON();
+ if(response.status()===200&&r.accepted===false&&r.error==='Stale state revision'&&r.snapshot?.engine?.sessionId===s.engine.sessionId&&r.snapshot.engine.submission?.commandId!==payload.id){
+  // Definitive rejection before queueing, not a lost acknowledgment. End this
+  // gesture and let the external strategy choose from a fresh native decision;
+  // never replay the rejected request or count it as accepted gameplay.
+  (run.rejectedStaleGestures??=[]).push({commandId:payload.id,decisionId:s.engine.decision.id,sequence:s.sequence});run.pendingGesture=null;return ready(-1);
+ }
+ assert.equal(r.accepted,true,r.error);if(payload.holdPriority)run.holdPriorityTransport={id:payload.id,decisionId:payload.engine.decisionId,actionId:payload.actionId,holdPriority:true};run.gameplayInput='visible enabled button / pointer';run.pendingGesture=null;
  run.commands.push({game:s.engine.match.gameNumber,turn:s.turn,phase:s.phase,category:s.engine.decision.category,nativeMethod:s.engine.decision.nativeMethod,amounts,selected:s.engine.decision.selectedObjects,prompt:s.scenario,action:a.label,hand:s.cards.filter(c=>c.zone==='hand'&&c.owner===s.engine.playerId).map(c=>c.name),stack:s.stack.map(c=>c.label),board:s.cards.filter(c=>c.zone==='battlefield').map(c=>c.name),groups:s.engine.decision.groups?.map(g=>({id:g.id,names:g.cards.map(c=>c.name)}))});commands++;
  if(run.commands.length%50===0){fs.writeFileSync(path.join(root,'progress.json'),JSON.stringify({name:run.name,commands:run.commands.length,game:s.engine.match.gameNumber,turn:s.turn,category:s.engine.decision.category,consent:report.consent},null,2));}if(commands%50===0)console.log(JSON.stringify({type:'progress',format:run.format,commands:run.commands.length,game:s.engine.match.gameNumber,turn:s.turn,category:s.engine.decision.category}));
  return ready(r.snapshot.sequence);

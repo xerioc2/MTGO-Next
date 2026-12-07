@@ -60,8 +60,9 @@ The current Windows x64 portable feature slice is **0.10.0-alpha.1**, adding pri
 
 | Area | What has been demonstrated |
 | --- | --- |
+| Private human multiplayer | Independent profiles/decks on one computer over pinned TLS; a complete Modern best-of-three, manual priority/stack responses/sideboarding, authenticated recovery and explicit engine-loss reporting |
 | Constructed | Standard, Pioneer, Modern, Legacy, Vintage and Pauper workflows; native deck validation and representative match evidence |
-| Commander | Two/four-seat games, deck roles, command-zone interaction and native completion |
+| Commander | Earlier two/four-seat native-computer games and deck-role/command-zone workflows; four independent human sessions now have opening/manual-mulligan and concession-ended result evidence, with naturally fought human games still unvalidated |
 | Sealed | Completed M10 Swiss events with two/four entrants and M15 Swiss with two entrants; native pools and manual deckbuilding |
 | Booster Draft | Completed eight-seat M10 Swiss and four-seat M10 Elimination events, from manual picks through final results |
 | Cube | A completed four-seat Swiss event using **Cube Tutor 360 Pauper** |
@@ -75,7 +76,7 @@ Private human play uses **MTGO Next Server.exe** and independently authenticated
 
 Major limits remain: cross-machine play, public hosting, matchmaking, human Limited events and custom cube imports are unavailable; some native decisions and format/product variants are unsupported. Separate X-mana emission and complete rollback workflows remain gaps. Artwork uses original placeholders or authorized local imports, while remote Scryfall downloads remain disabled pending a clear permission basis. Legality follows the bundled engine's rules and format data. Reconnection can recover tested sessions while the engine is still running, but stopping it loses the active game or event. The alpha is unsigned; human usability and clean Windows installation remain unvalidated.
 
-See the [capability matrix](Docs/XMageCapabilityMatrix.md) for availability, [current validation](Docs/M33GameplayValidation.md) for tested configurations and [progress](Docs/Progress.md) for development history and unresolved issues.
+See the [capability matrix](Docs/XMageCapabilityMatrix.md) for availability, [current validation](Docs/M34MultiplayerValidation.md) for tested configurations and [progress](Docs/Progress.md) for development history and unresolved issues.
 
 ## Getting Started
 

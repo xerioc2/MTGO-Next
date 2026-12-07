@@ -17,6 +17,9 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
     private readonly object gate = new();
     private readonly HashSet<string> retiredSessions = [];
     private readonly HashSet<string> issuedMatchStarts = [];
+    // Trusted lifecycle entry point for services that create/join a native table
+    // outside ControlMatchAsync. Never register an ID learned only from a view.
+    public void ExpectMatchStart(Guid commandId){if(commandId==Guid.Empty)throw new ArgumentException("A concrete owned start intent is required");lock(gate){issuedMatchStarts.Add(commandId.ToString());if(issuedMatchStarts.Count>256)issuedMatchStarts.Remove(issuedMatchStarts.First());}}
     public async Task<EngineCapabilities> ReadCapabilitiesAsync(CancellationToken ct){
         var credential=credentials();using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
         using var request=Request(HttpMethod.Get,"capabilities",credential);using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
@@ -47,7 +50,7 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
     public async Task<MatchControlResult> ControlMatchAsync(MatchControl control,EngineDeckEntry[] deck,CancellationToken ct){
         var credential=credentials();if(control.Id==Guid.Empty||control.ProtocolVersion!=1||control.SessionId!=credential.SessionId)return new(false,"Invalid match session",null);
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
-        if(control.Operation=="start")lock(gate){issuedMatchStarts.Add(control.Id.ToString());if(issuedMatchStarts.Count>256)issuedMatchStarts.Remove(issuedMatchStarts.First());}
+        if(control.Operation=="start")ExpectMatchStart(control.Id);
         using var request=Request(HttpMethod.Post,"match",credential);
         request.Content=JsonContent.Create(new{control.Id,control.ProtocolVersion,control.SessionId,control.ExpectedRevision,control.Operation,control.DeckId,control.DeckRevision,control.Opponent,control.TableId,control.GameId,control.PlayerId,control.Format,control.PlayerCount,deck},options:Json);
         using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
