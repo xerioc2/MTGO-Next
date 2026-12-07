@@ -1,0 +1,428 @@
+{
+  "milestone": "M3.7",
+  "version": "0.13.0-alpha.1",
+  "verifiedAt": "2026-12-07T14:41:24.255Z",
+  "baselineCheckpoint": "5f99b74",
+  "artifact": {
+    "sha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+    "bytes": 660343576,
+    "runtimeFiles": 1311,
+    "archive": ".local/portable/20261207T140729Z-60a9bd/MTGO-Next-0.13.0-alpha.1-win-x64-portable.zip"
+  },
+  "checks": {
+    "backendTests": 186,
+    "frontendTests": 138,
+    "nativeCheckPrograms": 16,
+    "portableBuild": true,
+    "initialBundleKB": 559.07,
+    "unchangedWarningTargetKB": 500
+  },
+  "modern": {
+    "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+    "started": "2026-12-07T14:11:07.777Z",
+    "finished": "2026-12-07T14:15:29.222Z",
+    "passed": true,
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 728,
+    "games": 2,
+    "checkCount": 6,
+    "error": null,
+    "accountPersistence": {
+      "accounts": 2,
+      "stableIds": true,
+      "normalServerRestart": true,
+      "lobbyIdAndMembershipRetained": true,
+      "nativeGameRestored": false,
+      "rememberedCredentialsEncrypted": true
+    },
+    "accountReconnect": {
+      "player": 1,
+      "sameIdentity": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "gatewayRecovery": {
+      "sameAccount": true,
+      "sameNativePids": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "returnToLobby": {
+      "nativeMatchResult": "Account Human 2 [0-2], Account Human 1 [2-0]",
+      "sameLobby": true,
+      "membershipPreserved": true,
+      "readinessCleared": true
+    },
+    "laterSignInSameAccount": true,
+    "security": {
+      "invalidAndUnknownCredentialsRejected": true,
+      "oneUseEnrollment": true,
+      "expiredEnrollment": true,
+      "unauthorizedLobbyAndNativeView": true,
+      "legacyGuestCannotBypassAccountLobby": true,
+      "displayNameDoesNotRecoverIdentity": true,
+      "tamperedTicketRejected": true,
+      "accountIdIsNotCredential": true,
+      "explicitSessionReplacement": true,
+      "oldTicketRevoked": true,
+      "signOutRevocation": true,
+      "duplicateReceiptNoMutation": true,
+      "changedDuplicateRejected": true
+    },
+    "hiddenHandIsolation": true,
+    "crossClientCounterspell": true
+  },
+  "commander": {
+    "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+    "started": "2026-12-07T14:16:46.560Z",
+    "finished": "2026-12-07T14:22:25.633Z",
+    "passed": true,
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 637,
+    "games": null,
+    "checkCount": 6,
+    "error": null,
+    "purpose": "Four-account native combat/targeting followed by deliberate owned engine loss; no completed match or winner claimed",
+    "accountPersistence": {
+      "accounts": 4,
+      "stableIds": true,
+      "normalServerRestart": true,
+      "lobbyIdAndMembershipRetained": true,
+      "nativeGameRestored": false,
+      "rememberedCredentialsEncrypted": true
+    },
+    "reconnect": {
+      "player": 0,
+      "sameIdentity": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "distinctNativeCombatDefenders": 2,
+    "distinctSpellPlayerTargets": 4,
+    "maximumNativeBattlefieldObjects": 23,
+    "engineLoss": {
+      "explicitOwnedServerRestart": true,
+      "sameAccountsAndMembership": true,
+      "previousMatchMarkedLost": true,
+      "noWinnerInvented": true,
+      "noNativeGameRestored": true,
+      "explicitReturnToLobby": true
+    },
+    "viewport": [
+      {
+        "player": 0,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      },
+      {
+        "player": 1,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      },
+      {
+        "player": 2,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      },
+      {
+        "player": 3,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      }
+    ]
+  },
+  "regressions": {
+    "offline": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:23:23.166Z",
+      "finished": "2026-12-07T14:24:54.108Z",
+      "passed": true,
+      "completeMatch": true,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 509,
+      "games": 3,
+      "checkCount": 0,
+      "error": null
+    },
+    "commander-local": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:24:56.356Z",
+      "finished": "2026-12-07T14:25:48.722Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 69,
+      "games": null,
+      "checkCount": 0,
+      "error": null
+    },
+    "guest-opening": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:25:51.941Z",
+      "finished": "2026-12-07T14:27:11.411Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 125,
+      "games": null,
+      "checkCount": 5,
+      "error": null
+    },
+    "sealed": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:27:14.174Z",
+      "finished": "2026-12-07T14:28:07.236Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 11,
+      "games": null,
+      "checkCount": 3,
+      "error": null
+    },
+    "draft": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:28:11.464Z",
+      "finished": "2026-12-07T14:32:02.339Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 11,
+      "games": null,
+      "checkCount": 6,
+      "error": null,
+      "draft": {
+        "completed": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "m10-draft-swiss"
+      }
+    },
+    "cube": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:32:06.555Z",
+      "finished": "2026-12-07T14:35:59.552Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 12,
+      "games": null,
+      "checkCount": 6,
+      "error": null,
+      "draft": {
+        "completed": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "cube-pauper-swiss"
+      }
+    },
+    "media": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:36:03.771Z",
+      "finished": "2026-12-07T14:37:19.846Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 8,
+      "error": null
+    },
+    "upgrade": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:37:24.101Z",
+      "finished": "2026-12-07T14:37:55.882Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 4,
+      "error": null
+    },
+    "ordinary": {
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:37:55.928Z",
+      "finished": "2026-12-07T14:38:24.396Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 3,
+      "error": null
+    }
+  },
+  "attempts": [
+    {
+      "name": "c1-smoke",
+      "artifactSha256": "5eb95f3f2b201e2d4c57984dbf2feb15a1e1fa114bda18279e9220d582505d0d",
+      "started": "2026-12-07T13:49:59.252Z",
+      "finished": "2026-12-07T13:51:30.549Z",
+      "passed": false,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 3,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'M37 Modern weekly table · Modern · 2/2 · lobby', exact: true })\u001b[22m\n",
+      "accountPersistence": null
+    },
+    {
+      "name": "c3-modern",
+      "artifactSha256": "bbfae7dc28de3de5ae327309f3b98d03c36975c4c7a0f71601d869a51551a2a2",
+      "started": "2026-12-07T13:57:13.258Z",
+      "finished": "2026-12-07T13:58:21.338Z",
+      "passed": false,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 3,
+      "error": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "accountPersistence": {
+        "accounts": 2,
+        "stableIds": true,
+        "normalServerRestart": true,
+        "lobbyIdAndMembershipRetained": true,
+        "nativeGameRestored": false,
+        "rememberedCredentialsEncrypted": true
+      }
+    },
+    {
+      "name": "c4-modern",
+      "artifactSha256": "6c359600b74bfda41bc1b9f3ed55081df4298d84c045c6ff202c629f011dd790",
+      "started": "2026-12-07T14:01:53.858Z",
+      "finished": "2026-12-07T14:03:13.179Z",
+      "passed": false,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 3,
+      "error": "socket hang up",
+      "accountPersistence": {
+        "accounts": 2,
+        "stableIds": true,
+        "normalServerRestart": true,
+        "lobbyIdAndMembershipRetained": true,
+        "nativeGameRestored": false,
+        "rememberedCredentialsEncrypted": true
+      }
+    },
+    {
+      "name": "c4-modern-final",
+      "artifactSha256": "6c359600b74bfda41bc1b9f3ed55081df4298d84c045c6ff202c629f011dd790",
+      "started": "2026-12-07T14:04:34.406Z",
+      "finished": "2026-12-07T14:05:53.714Z",
+      "passed": false,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 3,
+      "error": "Expected values to be strictly equal:\n\n404 !== 400\n",
+      "accountPersistence": {
+        "accounts": 2,
+        "stableIds": true,
+        "normalServerRestart": true,
+        "lobbyIdAndMembershipRetained": true,
+        "nativeGameRestored": false,
+        "rememberedCredentialsEncrypted": true
+      }
+    },
+    {
+      "name": "c5-modern",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "started": "2026-12-07T14:09:22.218Z",
+      "finished": "2026-12-07T14:10:29.433Z",
+      "passed": false,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checkCount": 4,
+      "error": "The lobby changed. Synchronize before another operation.",
+      "accountPersistence": {
+        "accounts": 2,
+        "stableIds": true,
+        "normalServerRestart": true,
+        "lobbyIdAndMembershipRetained": true,
+        "nativeGameRestored": false,
+        "rememberedCredentialsEncrypted": true
+      }
+    }
+  ],
+  "preservation": {
+    "verifiedAt": "2026-12-07T14:38:47.797Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "shutdown": {
+    "unrelatedProcessesTerminated": false,
+    "ownedApplicationProcesses": 0,
+    "applicationListeners": 0,
+    "forcedCleanupRequired": false,
+    "verifiedAt": "2026-12-07T14:38:48.5448362Z"
+  },
+  "limits": {
+    "singleWindowsOS": true,
+    "twoWindowsLANValidated": false,
+    "privateFirewallAllowanceValidated": false,
+    "publicHosting": false,
+    "humanLimited": false,
+    "allFormatTiers": "partial",
+    "nativeCallbackInventory": 43,
+    "nativeCrashRestoration": false,
+    "automaticHumanDecisionsInPlayerMode": false,
+    "longEnduranceRun": false,
+    "pushOrPublication": false
+  },
+  "archiveIntegrity": {
+    "sha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+    "unchanged": true,
+    "bytes": 660343576,
+    "verifiedAt": "2026-12-07T14:38:49.3401532Z"
+  },
+  "harnessLaunchFailure": {
+    "started": "2026-12-07T14:22:59.555Z",
+    "finished": "2026-12-07T14:23:01.791Z",
+    "exitCode": 1,
+    "reason": "Older QA driver received no extracted executable path; Electron did not launch",
+    "gameDecisions": 0,
+    "freshFailedReportRejected": true,
+    "correctedExternalInput": true
+  }
+}

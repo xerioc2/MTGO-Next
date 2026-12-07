@@ -1,5 +1,9 @@
 # XMage native capability matrix
 
+## M3.7 private accounts and persistent lobbies
+
+The **0.13.0-alpha.1** private-server workflow adds enrolled first-party accounts, protected expiring sessions, named member-only lobbies, independent saved-deck selection/readiness and explicit return after a native result. The final archive completes **two natural human Modern games / 728 UI decisions**, with account/lobby persistence across normal server restart, own-seat desktop/gateway recovery and later sign-in. Account authentication does not grant membership or another native projection. [Accounts](M37PlayerAccounts.md), [lobbies](M37PrivateLobbies.md), [security](M37SecurityValidation.md) and [per-artifact desktop evidence](M37DesktopValidation.md) retain exact scope. The **43 native callbacks and all existing partial format tiers remain unchanged**; accounts do not establish human Limited, native bridge-crash restoration, two-Windows LAN gameplay or public hosting.
+
 ## M3.6.2 presentation and optional priority preferences
 
 0.12.2-alpha.1 retains the **43-callback inventory and existing partial format tiers**. The optional owned native priority API exposes seven own/other-turn step fields, stack yield and cancel, separate from callback-supplied legal actions. Defaults install all available manual stops; saving a future profile does not enable skipping. An explicit native profile pass restores manual stops at the next human dialog. The final packaged focused probe observes configured-stop/combat-guard return, hold, self-response, same-live-stack new-object interruption and cancellation; this does not certify every stop combination or upstream race. No F6/stack-ignoring yield is exposed. [Priority boundary](M362PriorityControls.md) and [validation](M362VisualValidation.md) record the exact scope. Natural card gestures, inspection and layout grouping grant no new rules capability.

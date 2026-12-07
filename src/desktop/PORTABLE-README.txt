@@ -1,4 +1,4 @@
-MTGO Next 0.12.2-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.13.0-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE HUMAN MULTIPLAYER (local by default; explicit private IPv4 LAN alpha)
 Open MTGO Next Server.exe, or choose Multiplayer / Host Multiplayer in the client.
@@ -116,6 +116,26 @@ It refuses occupied ports; it never adopts or kills an unrelated application.
 Reconnect from the MTGO Next menu refreshes pairing without replaying actions.
 Closing an active game asks for confirmation. Exiting the engine ends that game;
 only a bridge restart while the same engine lives can restore a session.
+
+For private multiplayer, choose Multiplayer, then Host or Join Multiplayer.
+The host opens MTGO Next Server.exe and shares its private server address and
+full fingerprint. Verify that entire fingerprint before sending credentials.
+New accounts require a personal enrollment code issued by that host. Choose a
+3-32 character username, display name and unique 12-128 character password.
+No email or external account provider is required. Returning players sign in
+with the same username and password; the host does not issue another code.
+Remember my account stores only an encrypted expiring session on this Windows
+profile, never a password. Sign Out revokes that session. Explicitly replacing
+a previous session revokes its access without taking another account's seat.
+Create a named private lobby or join by its separate invitation, select your
+own saved deck and mark Ready. The owner starts after every human is ready.
+XMage validates the submitted decks at start. All game decisions remain manual.
+After an authoritative match result choose Return to Lobby to play again.
+The server retains accounts and lobby membership across normal restarts, but
+active engine games are lost and must never be reconstructed from cached views.
+Readiness and deck submissions clear when starting a new engine run/match.
+Guest personal-code games remain available and are not silently made accounts.
+LAN remains off by default. Public hosting and human Limited are unavailable.
 
 This is an unsigned local alpha, not a publicly released or certified product.
 No official MTGO services, account or proprietary card artwork are used.

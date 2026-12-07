@@ -9,7 +9,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
     }
     private async Task RefreshCore(PlayerLease player,CancellationToken ct){
         PrivateTable? table;lock(state.Gate)table=state.Database.Tables.SingleOrDefault(t=>t.Id==player.TableId);
-        if(table is null||table.Status is "finished" or "terminated" or "failed")return;
+        if(table is null||table.Status is "finished" or "terminated" or "failed" or "closed" or "lost"||table.Persistent&&table.NativeId is null)return;
         PlayerLease owner;lock(state.Gate)owner=state.Database.Players.Single(p=>p.Id==table.OwnerId);var peer=await peers.GetAsync(owner,ct);var native=await peer.TableAsync(ct);var match=native.GetProperty("match");
         lock(state.Gate){
             var status=match.GetProperty("status").GetString();var changed=false;
@@ -41,6 +41,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
         CheckVersion(request.Id,request.ProtocolVersion);CheckDeck(request.Deck);if(!MtgoNext.Sdk.Multiplayer.PlayerConnection.Token(request.Invite))throw new UnauthorizedAccessException();
         await state.Mutations.WaitAsync(ct);try{
             var table=state.Database.Tables.SingleOrDefault(t=>t.Invite==request.Invite&&t.InviteExpiresUtc>DateTimeOffset.UtcNow&&t.Status=="lobby")??throw new UnauthorizedAccessException();
+            if(table.Persistent)throw new ArgumentException("This invitation belongs to a persistent account lobby. Sign in and use its account lobby workflow.");
             if(p.TableId is { } previous&&previous!=table.Id&&state.Database.Tables.Any(t=>t.Id==previous&&t.Status is not("finished" or "terminated" or "failed")))return new(false,"Leave your current table first",state.Lobby(p));
             if(!table.Members.Contains(p.Id)&&table.Members.Count>=table.PlayerCount)return new(false,"The private table is full",null);
             if(table.Joined.Contains(p.Id))return new(false,"Your deck is already submitted; readiness is separate",state.Lobby(p));

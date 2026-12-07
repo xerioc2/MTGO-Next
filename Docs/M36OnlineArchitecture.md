@@ -1,5 +1,7 @@
 # M3.6: Next online architecture
 
+M3.7 now implements the private first-party account and persistent-lobby increment described in [player accounts](M37PlayerAccounts.md) and [private lobbies](M37PrivateLobbies.md). The owner's explicit request replaces the external-provider proposal for this private milestone. The OIDC/system-browser and public-service sections below remain future design, not delivered capability or deployment authorization. [Executed M3.7 validation](M37DesktopValidation.md) records the actual scope.
+
 This is an incremental design, not an implemented account system or authorization to deploy publicly. M3.6 retains the .NET application, Angular DOM client, isolated Java bridges and XMage authority. Private LAN capability does not establish internet deployment safety.
 
 ## Identity and authentication

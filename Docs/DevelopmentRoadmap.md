@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M3.7 private accounts and persistent lobbies
+
+Version **0.13.0-alpha.1** adds host-enrolled private-server identities, optional Windows-protected remembered sessions, member-only named lobbies, independent saved-deck selection, explicit readiness and native match/return lifecycle. A normal server restart retains accounts/membership while invalidating transport credentials/invitations and marking unrecoverable matches lost. Same-generation gateway recovery remains tied to verified living native authority. [Account design](M37PlayerAccounts.md), [lobby boundary](M37PrivateLobbies.md), [security](M37SecurityValidation.md) and [executed desktop evidence](M37DesktopValidation.md) define the private first-party increment; external OIDC/public hosting remain separate future design.
+
+Next feature priorities are richer account/lobby usability (profile administration and reviewed recovery), human Limited event contexts under the new ownership model, and remaining native decision/card gaps. Validate each through the actual player UI and keep offline/event/deck/visual functionality intact. Two-Windows/Private-firewall evidence still requires a suitable isolated Windows environment; do not provision hours of unrelated infrastructure or widen networking to substitute for it. Native peer-crash restoration, external-provider flows and secure public deployment retain separate design/evidence gates. No renderer migration, public deployment or multi-hour endurance campaign is planned.
+
 ## M3.6.2 modern card-game experience
 
 Version **0.12.2-alpha.1** implements a shared playmat, compact player piles/phase/priority, bottom hand, inert magnification, exact native-offer drag with click alternatives, preserved generalized decisions and persistent layout preferences. Native priority profiles and explicit one-shot yields use the pinned SDK; manual native stops are the default. [Experience](M362GameplayExperience.md), [priority semantics](M362PriorityControls.md) and [per-artifact validation](M362VisualValidation.md) retain the boundary between engine decisions and presentation.

@@ -36,8 +36,9 @@ public static class EngineEndpoints
         app.MapPost("/v1/engine/priority",async(PriorityControl command,HttpContext c)=>{return await(await Peer(c)).Adapter.ControlPriorityAsync(command,c.RequestAborted);});
         app.MapGet("/v1/engine/events",async(HttpContext c)=>{
             var player=Player(c);var slots=streams.GetOrAdd(player.Id,_=>new(2));if(!slots.Wait(0)){c.Response.StatusCode=429;return;}
-            using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(c.RequestAborted);lifetime.CancelAfter(TimeSpan.FromSeconds(Math.Max(.1,Math.Min(30,(player.ExpiresUtc-DateTimeOffset.UtcNow).TotalSeconds))));
-            try{await PlayerStreamRenewal.RunAsync(c,player.ExpiresUtc,lifetime.Token,async token=>{var peer=await Peer(c);c.Response.ContentType="text/event-stream";await foreach(var snapshot in peer.Adapter.WatchAsync(token)){await c.Response.WriteAsync("data: "+JsonSerializer.Serialize(snapshot,ServiceState.Json)+"\n\n",token);await c.Response.Body.FlushAsync(token);}});}finally{slots.Release();}
+            var revoked=c.Items["revocation"] is CancellationToken r?r:CancellationToken.None;
+            using var lifetime=CancellationTokenSource.CreateLinkedTokenSource(c.RequestAborted,revoked);lifetime.CancelAfter(TimeSpan.FromSeconds(Math.Max(.1,Math.Min(30,(player.ExpiresUtc-DateTimeOffset.UtcNow).TotalSeconds))));
+            try{await PlayerStreamRenewal.RunAsync(c,player.ExpiresUtc,lifetime.Token,async token=>{var peer=await Peer(c);c.Response.ContentType="text/event-stream";await foreach(var snapshot in peer.Adapter.WatchAsync(token)){token.ThrowIfCancellationRequested();await c.Response.WriteAsync("data: "+JsonSerializer.Serialize(snapshot,ServiceState.Json)+"\n\n",token);await c.Response.Body.FlushAsync(token);}});}finally{slots.Release();}
         });
     }
 }

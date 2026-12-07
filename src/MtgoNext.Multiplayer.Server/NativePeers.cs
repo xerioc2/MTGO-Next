@@ -22,8 +22,10 @@ public sealed class NativePeers(ServiceState state,string assets) : IDisposable
 {
     private readonly ConcurrentDictionary<Guid,NativePeer> peers=new();
     private readonly ConcurrentDictionary<Guid,SemaphoreSlim> starts=new();
+    private readonly SemaphoreSlim creation=new(1);
     public async Task<NativePeer> GetAsync(PlayerLease player,CancellationToken ct){
-        var admission=starts.GetOrAdd(player.Id,_=>new(1));await admission.WaitAsync(ct);try{return await StartOrRestore(player,ct);}finally{admission.Release();}
+        if(peers.TryGetValue(player.Id,out var ready))return ready;
+        var admission=starts.GetOrAdd(player.Id,_=>new(1));await admission.WaitAsync(ct);try{await creation.WaitAsync(ct);try{return await StartOrRestore(player,ct);}finally{creation.Release();}}finally{admission.Release();}
     }
     private async Task<NativePeer> StartOrRestore(PlayerLease player,CancellationToken ct){
         if(peers.TryGetValue(player.Id,out var existing))return existing;
@@ -32,6 +34,7 @@ public sealed class NativePeers(ServiceState state,string assets) : IDisposable
             if(!string.Equals(process.MainModule?.FileName,executable,StringComparison.OrdinalIgnoreCase)||Math.Abs((process.StartTime.ToUniversalTime()-binding.StartedUtc.UtcDateTime).TotalSeconds)>1)throw new IOException("The owned native player process was lost. No game was recreated.");
             var restored=new NativePeer(binding);using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));using var response=await restored.Client.GetAsync("match",timeout.Token);response.EnsureSuccessStatusCode();var match=await response.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);if(match.GetProperty("sessionId").GetString()!=binding.SessionId)throw new InvalidDataException("Native player session identity mismatch");return peers.GetOrAdd(player.Id,restored);
         }
+        lock(state.Gate)if(state.Database.Players.Count(p=>p.Native is not null)>=8)throw new IOException("This private engine run supports eight native human sessions. Finish play and restart the owned server before connecting additional seats; persistent accounts and lobby membership are retained.");
         var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var port=((IPEndPoint)listener.LocalEndpoint).Port;listener.Stop();
         binding=new NativeBinding{Port=port,Token=PlayerConnection.NewToken(),SessionId=Guid.NewGuid().ToString()};
         var info=new ProcessStartInfo(Path.Combine(assets,"java","bin","java.exe")){WorkingDirectory=Path.Combine(Path.GetDirectoryName(state.DirectoryPath)!,"engine","1.4.63-V2"),UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};

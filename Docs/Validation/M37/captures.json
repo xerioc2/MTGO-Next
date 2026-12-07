@@ -1,0 +1,101 @@
+{
+  "scope": "Actual packaged player UI, original placeholders/local test media, no raw credentials or game-view export; automated review is not human usability certification",
+  "captures": [
+    {
+      "file": "modern-ready-persistent-private-lobby-before-restart.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-modern-ready",
+      "note": "Two natural Modern games and persistent lobby lifecycle"
+    },
+    {
+      "file": "modern-ready-persistent-account-deck-readiness.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-modern-ready",
+      "note": "Two natural Modern games and persistent lobby lifecycle"
+    },
+    {
+      "file": "modern-ready-native-stack.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-modern-ready",
+      "note": "Two natural Modern games and persistent lobby lifecycle"
+    },
+    {
+      "file": "modern-ready-native-combat.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-modern-ready",
+      "note": "Two natural Modern games and persistent lobby lifecycle"
+    },
+    {
+      "file": "modern-ready-returned-to-persistent-lobby.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-modern-ready",
+      "note": "Two natural Modern games and persistent lobby lifecycle"
+    },
+    {
+      "file": "commander-persistent-private-lobby-before-restart.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-commander",
+      "note": "Focused native combat/targets then deliberate owned engine loss; no completed match"
+    },
+    {
+      "file": "commander-native-targeting.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-commander",
+      "note": "Focused native combat/targets then deliberate owned engine loss; no completed match"
+    },
+    {
+      "file": "commander-native-combat.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-commander",
+      "note": "Focused native combat/targets then deliberate owned engine loss; no completed match"
+    },
+    {
+      "file": "commander-four-human-seat-reconnected.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-commander",
+      "note": "Focused native combat/targets then deliberate owned engine loss; no completed match"
+    },
+    {
+      "file": "commander-lost-engine-preserved-private-lobby.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "c5-commander",
+      "note": "Focused native combat/targets then deliberate owned engine loss; no completed match"
+    },
+    {
+      "file": "sealed-native-pool.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "sealed",
+      "note": "Offline native Limited workflow; opening is separate from event completion"
+    },
+    {
+      "file": "sealed-sealed-deck-construction.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "sealed",
+      "note": "Offline native Limited workflow; opening is separate from event completion"
+    },
+    {
+      "file": "draft-native-first-pack.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "draft",
+      "note": "Offline native Limited workflow; opening is separate from event completion"
+    },
+    {
+      "file": "draft-native-pool.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "draft",
+      "note": "Offline native Limited workflow; opening is separate from event completion"
+    },
+    {
+      "file": "cube-native-first-pack.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "cube",
+      "note": "Offline native Limited workflow; opening is separate from event completion"
+    },
+    {
+      "file": "cube-native-pool.png",
+      "artifactSha256": "030b9afd2f8efe7e662b30f3f842a382829b1d17d10a8c04ed11d8e15e7ba091",
+      "scenario": "cube",
+      "note": "Offline native Limited workflow; opening is separate from event completion"
+    }
+  ]
+}
