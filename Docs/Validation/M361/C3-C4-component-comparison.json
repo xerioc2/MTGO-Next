@@ -1,0 +1,61 @@
+{
+    "differences":  {
+                        "java":  [
+
+                                 ],
+                        "backend":  [
+
+                                    ],
+                        "gateway":  [
+
+                                    ],
+                        "engine":  [
+
+                                   ],
+                        "bridgeClasses":  [
+
+                                          ],
+                        "supervisor":  [
+
+                                       ],
+                        "frontend":  [
+                                         "index.html",
+                                         "styles-4LIWMY6S.css"
+                                     ]
+                    },
+    "intendedChanges":  [
+                            "C4 CSS uses one nonshrinking decision scroll owner; domain, native bridge, backend and gateway unchanged"
+                        ],
+    "before":  "bce18bc1d80d5850620a4e1c4fbf0c855cd9e05fa870995f62580dd19fc2cdba",
+    "unchanged":  {
+                      "java":  {
+                                   "compared":  315,
+                                   "equal":  true
+                               },
+                      "backend":  {
+                                      "compared":  356,
+                                      "equal":  true
+                                  },
+                      "gateway":  {
+                                      "compared":  346,
+                                      "equal":  true
+                                  },
+                      "engine":  {
+                                     "compared":  92,
+                                     "equal":  true
+                                 },
+                      "bridgeClasses":  {
+                                            "compared":  45,
+                                            "equal":  true
+                                        },
+                      "supervisor":  {
+                                         "compared":  193,
+                                         "equal":  true
+                                     },
+                      "frontend":  {
+                                       "compared":  3,
+                                       "equal":  false
+                                   }
+                  },
+    "after":  "3eff665e029cb8f62493fb519a0752df747b9cca0fa65c46315b734aaf1671f3"
+}

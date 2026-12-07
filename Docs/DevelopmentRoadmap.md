@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M3.6.1 zone and attachment readability
+
+Version 0.12.1-alpha.1 adds permanent player zone docks, protected internally scrolling viewers, native owner/controller and attachment projection, adjacent attachment layout, richer inspection and bounded neutral recent events. [Zone/attachment design](M361ZoneAndAttachmentUX.md), [native movement evidence](M361CardMovementValidation.md) and [visual validation](M361VisualValidation.md) distinguish verified native references from unavailable causal/source links. Keep manual decisions, hidden information, existing formats/data and the Angular DOM renderer intact.
+
+After this checkpoint, the owner has queued M3.6.2's modern card-game experience: cohesive playmat-first layout, natural native-offer interactions, precise controls and responsive cross-format presentation. Preserve this milestone's zone/attachment/privacy invariants. Persistent private accounts/lobbies remain M3.7, with the previously documented Windows LAN, native-service isolation and public-deployment gates still separate. No new multi-hour endurance work is planned.
+
 ## M3.6 LAN readiness and online plan
 
 The 0.12.0 slice improves the actual host/join workflow: explicit private interface/port, scoped firewall handling, copied server identity, optional strict-TLS health diagnostics that do not consume codes, remembered own-deck selection, public readiness explanations and controlled-player identity. [Cross-machine scope](M36CrossMachineValidation.md) explicitly retains the unavailable two-Windows-OS gate; no unrelated VM infrastructure or public service is installed. [UX](M36MultiplayerUX.md), [LAN readiness](M36LANReadiness.md) and [the incremental online architecture](M36OnlineArchitecture.md) define the current boundaries and next delivery sequence.

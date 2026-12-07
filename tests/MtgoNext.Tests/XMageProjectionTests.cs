@@ -10,6 +10,25 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void PublicNativeRelationshipsAndExileGroupsRemainStructured(){
+        var card=State().Cards[0] with{Zone="battlefield",Owner="them",Controller="me",NativeParentId=Guid.NewGuid().ToString(),Attachments=[Guid.NewGuid().ToString()]};
+        XMageAdapter.ValidateProjection(State() with{Cards=[card],Zones=[new("them","exile",2),new("","exile",2,Guid.NewGuid().ToString(),"Native exile group")]});
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Cards=[card with{NativeParentId="unverified-lineage"}]}));
+    }
+    [Fact] public void HiddenCardsCannotSmuggleLineageOrAttachmentMetadata(){
+        var hidden=new Card("hidden",null,"them","them","exile",false,ZoneId:Guid.NewGuid().ToString());
+        XMageAdapter.ValidateProjection(State() with{Cards=[hidden]});
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Cards=[hidden with{NativeParentId=Guid.NewGuid().ToString()}]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Cards=[hidden with{Attachments=[Guid.NewGuid().ToString()]}]}));
+    }
+    [Fact] public void AuthorizedTopCardRevealsNeverAuthorizeAWholeLibrary(){
+        var reveal=State().Cards[0] with{Zone="revealed",ZoneId="library:me"};XMageAdapter.ValidateProjection(State() with{Cards=[reveal]});
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Cards=[reveal with{Zone="library"}]}));
+    }
+    [Fact] public void NativeZoneGroupsCannotCarryUnboundedLabelsOrNegativeCounts(){
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Zones=[new("me","exile",-1)]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Zones=[new("","exile",1,"group",new string('x',401))]}));
+    }
     [Fact] public void NativeConsentDoesNotRequireOrReplaceAnOpenGameDecision()
     {
         var request=new EngineRequest(Guid.NewGuid().ToString(),1,"handPermission","Native title","Native message","open",[new("button:1","Accept"),new("button:2","Decline")]);

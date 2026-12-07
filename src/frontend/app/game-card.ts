@@ -4,7 +4,7 @@ import {CardArtwork} from './card-artwork';
 
 @Component({
  selector:'mtgo-game-card',standalone:true,imports:[CardArtwork],changeDetection:ChangeDetectionStrategy.OnPush,styleUrl:'./game-card.css',host:{'[class.compact-card]':'compact()'},
- template:`<article class="game-card" [class.tapped]="card().tapped" [class.offered]="selectable()" [class.selected-target]="selected()" [class.attacking]="attacking()" [class.blocking]="blocking()" [class.unavailable]="!selectable()" [class.stat-change]="changed()" [class.land-card]="card().types?.includes('LAND')" [attr.data-color]="card().visible?(card().colors?.length===1?card().colors![0]:card().colors?.length?'M':'C'):'hidden'" [attr.data-object-id]="card().id"
+ template:`<article class="game-card" [class.tapped]="card().tapped" [class.relationship-highlight]="related()" [class.offered]="selectable()" [class.selected-target]="selected()" [class.attacking]="attacking()" [class.blocking]="blocking()" [class.unavailable]="!selectable()" [class.stat-change]="changed()" [class.land-card]="card().types?.includes('LAND')" [attr.data-color]="card().visible?(card().colors?.length===1?card().colors![0]:card().colors?.length?'M':'C'):'hidden'" [attr.data-object-id]="card().id"
   (mouseenter)="preview.emit(card().id)" (mouseleave)="preview.emit(null)" (focusin)="preview.emit(card().id)" (focusout)="preview.emit(null)">
   <button class="inspect-trigger" [disabled]="!card().visible" [attr.aria-label]="'Inspect '+displayName()" [attr.aria-pressed]="pinned()" (click)="pin.emit(card().id)">
     <div class="card-title"><b>{{displayName()}}</b><small class="mana-cost">{{card().visible?card().manaCost:''}}</small></div>
@@ -27,7 +27,7 @@ import {CardArtwork} from './card-artwork';
 })
 export class GameCard implements OnDestroy {
  readonly card=input.required<Card>();readonly selectable=input(false);readonly selected=input(false);readonly pinned=input(false);
- readonly attacking=input(false);readonly blocking=input(false);readonly disabled=input(false);
+ readonly related=input(false);readonly attacking=input(false);readonly blocking=input(false);readonly disabled=input(false);
  readonly preview=output<string|null>();readonly pin=output<string>();readonly choose=output<string>();
  readonly compact=input(false);
  readonly changed=signal(false);private previous='';private timer?:ReturnType<typeof setTimeout>;

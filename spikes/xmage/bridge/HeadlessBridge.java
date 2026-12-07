@@ -498,11 +498,16 @@ public final class HeadlessBridge {
         return map("id",c.getId().toString(),"name",visible?c.getName():null,"owner",owner,"controller",owner,
             "zone",zone,"visible",visible,"tapped",tapped,"power",visible&&c.getCardTypes().contains(CardType.CREATURE)?c.getPower():null,"toughness",visible&&c.getCardTypes().contains(CardType.CREATURE)?c.getToughness():null,"damage",visible&&c instanceof PermanentView p?p.getDamage():0,
             "attachedTo",visible&&c instanceof PermanentView p&&p.isAttachedTo()?p.getAttachedTo():null,
+            "nativeParentId",visible&&!c.isAbility()&&!Objects.equals(c.getParentId(),c.getId())?c.getParentId():null,"attachments",visible&&c instanceof PermanentView p?p.getAttachments():List.of(),"zoneId",null,
             "counters",counters,"manaCost",visible?plain(c.getManaCostStr()):null,"typeLine",visible?plain(c.getTypeText()):null,
             "types",visible?c.getCardTypes().stream().map(Enum::name).toList():List.of(),"rules",visible&&c.getRules()!=null?c.getRules().stream().map(HeadlessBridge::plain).toList():List.of(),
-            "printingId",printing,"colors",colors,"loyalty",visible?c.getLoyalty():null,"defense",visible?c.getDefense():null,"token",visible&&c.isToken(),"transformed",visible&&c.isTransformed(),"flipped",visible&&c instanceof PermanentView p&&p.isFlipped());
+            "printingId",printing,"colors",colors,"loyalty",visible&&c.getCardTypes().contains(CardType.PLANESWALKER)?c.getLoyalty():null,"defense",visible&&c.getCardTypes().contains(CardType.BATTLE)?c.getDefense():null,"token",visible&&c.isToken(),"transformed",visible&&c.isTransformed(),"flipped",visible&&c instanceof PermanentView p&&p.isFlipped());
     }
     private static String plain(String value){return value==null?null:value.replaceAll("(?i)<br\\s*/?>","\n").replaceAll("<[^>]*>","").replace("&nbsp;"," ").replace("&lt;","<").replace("&gt;",">").replace("&amp;","&");}
+    private static String playerByNativeName(GameView view,String name){
+        var matching=view.getPlayers().stream().filter(p->Objects.equals(p.getName(),name)).toList();
+        return matching.size()==1?matching.get(0).getPlayerId().toString():"";
+    }
     private static synchronized void publish(){
         finishRecovery();saveRecovery(false);
         if(RESTORE&&!restorationVerified)return;
@@ -523,9 +528,11 @@ public final class HeadlessBridge {
             zones.add(map("owner",id,"name","hand","count",p.getHandCount()));
             zones.add(map("owner",id,"name","library","count",p.getLibraryCount()));
             zones.add(map("owner",id,"name","graveyard","count",p.getGraveyard().size()));
+            zones.add(map("owner",id,"name","exile","count",p.getExile().size()));
             for(PermanentView c:p.getBattlefield().values()){
-                var projected=card(c,id,"battlefield",c.isTapped());projected.put("owner",v.getPlayers().stream().filter(owner->owner.getName().equals(c.getNameOwner())).map(owner->owner.getPlayerId().toString()).findFirst().orElse(""));cards.add(projected);
+                var projected=card(c,id,"battlefield",c.isTapped());String controller=playerByNativeName(v,c.getNameController());String explicitOwner=playerByNativeName(v,c.getNameOwner());projected.put("owner",explicitOwner.isEmpty()&&c.isControlledByOwner()?controller:explicitOwner);projected.put("controller",controller);cards.add(projected);
             }
+            CardView top=p.getTopCard();if(top!=null&&!top.isFaceDown()&&!top.hideInfo()){var row=card(top,id,"revealed",false);row.put("zoneId","library:"+id);cards.add(row);}
             for(SimpleCardView c:p.getGraveyard().values())if(c instanceof CardView full)cards.add(card(full,id,"graveyard",false));
             int commandCount=0;for(CommandObjectView object:p.getCommandObjectList()){
                 CardView c=object instanceof CardView full?full:object instanceof EmblemView emblem?new CardView(emblem):object instanceof DungeonView dungeon?new CardView(dungeon):object instanceof PlaneView plane?new CardView(plane):null;
@@ -533,13 +540,23 @@ public final class HeadlessBridge {
             }
             zones.add(map("owner",id,"name","command","count",commandCount));
         }
+        for(PlayerView p:ordered)zones.add(map("owner",p.getPlayerId(),"name","battlefield","count",cards.stream().filter(row->"battlefield".equals(((Map<?,?>)row).get("zone"))&&p.getPlayerId().toString().equals(((Map<?,?>)row).get("controller"))).count()));
         for(SimpleCardView c:v.getMyHand().values())if(c instanceof CardView full)cards.add(card(full,me.getPlayerId().toString(),"hand",false));
         Set<UUID> projectedIds=new HashSet<>();for(var row:cards)projectedIds.add(UUID.fromString((String)((Map<?,?>)row).get("id")));
         for(RevealedView zone:v.getCompanion())for(SimpleCardView object:zone.getCards().values())if(object instanceof CardView c&&projectedIds.add(c.getId()))cards.add(card(c,"","revealed",false));
-        // ExileView is already viewer-filtered. Its DTO has no stable owner UUID; do not invent one.
+        // ExileView supplies native groups; PlayerView.getExile supplies ownership by UUID.
+        // Never recover identity from an earlier snapshot or a card name.
         Set<UUID> exiled=new HashSet<>();
-        for(ExileView zone:v.getExile())for(SimpleCardView c:zone.values())if(c instanceof CardView full&&exiled.add(c.getId()))cards.add(card(full,"","exile",false));
+        for(ExileView zone:v.getExile()){
+            zones.add(map("owner","","name","exile","count",zone.size(),"id",zone.getId(),"label",plain(zone.getName())));
+            for(SimpleCardView c:zone.values())if(c instanceof CardView full&&exiled.add(c.getId())){
+                var owners=v.getPlayers().stream().filter(p->p.getExile().containsKey(c.getId())).toList();
+                var row=card(full,owners.size()==1?owners.get(0).getPlayerId().toString():"","exile",false);row.put("zoneId",zone.getId());cards.add(row);projectedIds.add(c.getId());
+            }
+        }
         zones.add(map("owner","","name","exile","count",exiled.size()));
+        int revealIndex=0;for(RevealedView group:v.getRevealed()){String groupId="revealed:"+(revealIndex++);zones.add(map("owner","","name","revealed","count",group.getCards().size(),"id",groupId,"label",plain(group.getName())));for(SimpleCardView object:group.getCards().values())if(object instanceof CardView c&&projectedIds.add(c.getId())){var row=card(c,"","revealed",false);row.put("zoneId",groupId);cards.add(row);}}
+        for(LookedAtView group:v.getLookedAt()){String groupId="looked-at:"+(revealIndex++);zones.add(map("owner","","name","revealed","count",group.getCards().size(),"id",groupId,"label",plain(group.getName())));for(SimpleCardView object:group.getCards().values())if(object instanceof CardView c&&projectedIds.add(c.getId())){var row=card(c,"","revealed",false);row.put("zoneId",groupId);cards.add(row);}}
         for(SimpleCardView c:v.getStack().values())if(c instanceof CardView full){
             stack.add(map("id",c.getId().toString(),"label",full.isFaceDown()||full.hideInfo()?"Face-down object":full.getName(),"controller","","kind","engine","targets",full.getTargets()==null?List.of():full.getTargets()));
             // The player-filtered native stack view supplies its own inspection metadata.

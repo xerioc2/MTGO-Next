@@ -1,0 +1,24 @@
+# M3.6.1: Zones, attachments and inspection
+
+The Angular DOM battlefield now keeps compact zone docks beside every player: Library, Graveyard, Exile, Hand and Battlefield, plus Command in Commander. Counts come from the current native player view; battlefield counts use projected native controllers. Elimination/collapse does not remove the zone dock. Zone viewers scroll inside the battlefield and leave the independent rules-decision rail accessible. Browsing, inspection, relationship links and recent-event selection submit no game command.
+
+Graveyards expose current authorized cards. Exile preserves native `ExileView` group UUIDs/names and derives owner membership only from the same snapshot's `PlayerView.getExile()` UUID map. Unknown ownership stays unknown. Individual player viewers and an all-groups viewer retain face-down backs without names, printing, rules, lineage or attachment metadata. Library viewers show the supplied count and only `PlayerView.getTopCard()` when explicitly visible. Other native revealed/looked-at groups have a separate viewer; current search choices remain in the exact current engine decision. A library count never authorizes enumerating its cards, and previously cached metadata never supplies hidden identity.
+
+## Native attachment semantics
+
+The pinned binary exposes `PermanentView.getAttachedTo()`, `getAttachments()`, `getNameController()`, `getNameOwner()` and `CardView.isControlledByOwner()`. Source inspection and `javap` confirmed two important conventions:
+
+- `PlayerView` puts an attachment beside the **host's** controller, which may differ from the attachment's controller. The containing battlefield map is therefore not controller authority. The bridge resolves the supplied native controller name against the same view's unique native player identifiers.
+- `getNameOwner()` is intentionally blank when owner equals controller. A blank owner uses the verified controller only when the native `isControlledByOwner()` flag says so; explicit differing ownership stays separate. Ambiguous/missing native references stay unknown. Application authentication/player aliases are not used to recover a native identity.
+
+Layout follows current native `attachedTo` UUIDs, not names, printing IDs or assumed shared control. Equipment/Auras appear beside their host, with a different-controller label where appropriate. Multiple attachments remain individually inspectable/selectable through current native offers. Hover, keyboard focus and pinning highlight related objects; focused relationships have connecting lines, and **Show attachment links** optionally shows all current links. Attachments to players have a separate strip, and noncreature hosts such as lands are supported by the same reference-based layout. Unknown references/cycles remain independently accessible. Host departure, reattachment and detachment use the next authoritative view rather than client-side rules.
+
+Inspection distinguishes current zone, owner and controller, shows native counters/damage/tapped/transformed state, visible attachment names/host and supplied Commander text. Loyalty/defense are shown for their native card types. Nonpermanent zones do not pretend to have a battlefield controller. Mouse hover, click-to-pin, focusable card buttons, Escape-close zone viewing and visible focus outlines are supported.
+
+## Boundary and limitations
+
+The added JSON fields are optional presentation data: `nativeParentId`, `attachments`, `zoneId`, and zone-group `id`/`label`. `nativeParentId` is an explicit **view-parent alias** only when the pinned `getParentId()` differs from `getId()`; it is not promised as a physical-card or persistent rules-object identity. Hidden objects cannot carry parent/attachment metadata. .NET validates references/bounds and retains its ban on unfiltered library-card projections. No Java engine object or serialization reaches the browser.
+
+Some stack objects have unrelated IDs and supply no cross-zone source link. They get separate neutral stack-departure and zone-arrival notices. Unsupported source attribution is not reconstructed from titles or native log suffixes. Authorized top-card reveals do not cover every library-search presentation variant. Exotic attachment/transform/mutate variants remain subject to the available native view; generic layout tests do not certify every card or Fortification/player-Aura workflow. Actual executed cases and remaining gaps are recorded in [movement validation](M361CardMovementValidation.md) and [visual validation](M361VisualValidation.md).
+
+Networking, authority, legal commands, manual human preferences, serialization quotas, recovery and artwork policy remain unchanged. Original placeholders and separately authorized local images remain available; remote Scryfall artwork stays disabled. No Canvas/PixiJS migration or public account system is part of this milestone.

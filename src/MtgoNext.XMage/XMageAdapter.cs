@@ -123,7 +123,11 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
             c.ManaCost is not null || c.TypeLine is not null || c.Rules is { Length: > 0 } || c.Types is { Length: > 0 } || c.Counters is { Count: > 0 } || c.AttachedTo is not null || c.PrintingId is not null || c.Colors is {Length:>0} || c.Loyalty is not null || c.Defense is not null || c.Token || c.Transformed || c.Flipped || c.PhasedOut)) || (c.Zone == "hand" && c.Owner != viewer)))
             throw new InvalidDataException("Bridge exposed a forbidden hidden-card projection.");
         if(state.Cards.Any(c=>c.PrintingId is { } printing&&(!printing.StartsWith("xmage:",StringComparison.Ordinal)||printing.Length>160||printing.Any(char.IsControl))||c.Colors is { } colors&&(colors.Length>5||colors.Any(color=>color is not ("W" or "U" or "B" or "R" or "G")))||c.Loyalty?.Length>30||c.Defense?.Length>30))throw new InvalidDataException("Invalid public card presentation metadata");
-        if (state.Cards.Any(c => c.Zone == "library")) throw new InvalidDataException("Library identities are not supported by the spike.");
+        if(state.Cards.Any(c=>(!c.Visible&&(c.NativeParentId is not null||c.Attachments is {Length:>0}))||
+            c.NativeParentId is {} source&&!Guid.TryParse(source,out _)||c.Attachments is {} attachments&&(attachments.IsDefault||attachments.Length>2000||attachments.Any(id=>!Guid.TryParse(id,out _)))||
+            c.ZoneId is {} zoneId&&(zoneId.Length>200||zoneId.Any(char.IsControl))))throw new InvalidDataException("Invalid authorized card relationships");
+        if(state.Zones.Length>1000||state.Zones.Any(z=>z.Count<0||z.Id?.Length>200||z.Label?.Length>400||z.Id?.Any(char.IsControl)==true||z.Label?.Any(ch=>char.IsControl(ch)&&ch!='\n')==true))throw new InvalidDataException("Invalid native zone groups");
+        if (state.Cards.Any(c => c.Zone == "library")) throw new InvalidDataException("Unfiltered library identities are forbidden; explicit native reveals use the revealed projection.");
         if (state.Engine is { } engine)
         {
             if(engine.Requests is {} requests&&(requests.IsDefault||requests.Length>4||requests.Select(r=>r.Id).Distinct().Count()!=requests.Length||requests.Any(r=>

@@ -1,4 +1,4 @@
-MTGO Next 0.12.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.12.1-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE HUMAN MULTIPLAYER (local by default; explicit private IPv4 LAN alpha)
 Open MTGO Next Server.exe, or choose Multiplayer / Host Multiplayer in the client.
@@ -41,6 +41,18 @@ its games. Remote human Limited events and spectators are not implemented.
 The validation report distinguishes same-OS installations, isolated guest transport
 checks, and genuine two-Windows-machine gameplay; LAN capability alone is not proof
 of all those environments. Public deployment has not been certified.
+
+READING THE BATTLEFIELD
+Each player has Library, Graveyard, Exile, Hand and Battlefield zone buttons,
+plus Command in Commander games. Their counts come from the native player view.
+Click a zone to browse authorized cards; libraries never reveal hidden contents.
+Revealed top cards and current search decisions remain explicitly separated.
+Equipment and Auras appear next to their host, including foreign-controlled cards.
+Hover or pin to highlight relationships; Show attachment links adds connecting lines.
+Card inspection distinguishes owner and controller and shows native attachments.
+Recent events describe observed movements; select an event to inspect its surviving
+card or destination zone. The full native game log remains in its collapsible panel.
+Animations never delay rules decisions. Reduced motion keeps static zone feedback.
 
 Extract the entire ZIP, then open MTGO Next.exe. Keep all extracted files together.
 No .NET, Node.js, Java, terminal or developer tools are required to run it.

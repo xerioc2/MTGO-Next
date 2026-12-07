@@ -1,0 +1,722 @@
+{
+  "recordedAt": "2026-12-07T07:17:18.635Z",
+  "clientDate": "2026-12-07",
+  "artifact": {
+    "version": "0.12.1-alpha.1",
+    "archive": ".local/portable/20261207T063329Z-f90604/MTGO-Next-0.12.1-alpha.1-win-x64-portable.zip",
+    "sha256": "3eff665e029cb8f62493fb519a0752df747b9cca0fa65c46315b734aaf1671f3",
+    "bytes": 660269493,
+    "runtimeFiles": 1311
+  },
+  "scope": "Actual portable human UI and real XMage on ONE Windows OS; no two-Windows or human-usability certification",
+  "pins": {
+    "xmage": "1.4.63-V2",
+    "build": "2026-11-17 17:59",
+    "archiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSource": "3094d3759325641498c084f912e33b2149e65143",
+    "binaryGitIdentity": "unproven",
+    "nativeMessageBudgets": {
+      "depth": 128,
+      "references": 200000,
+      "array": 200000,
+      "bytes": 16777216
+    }
+  },
+  "fastChecks": {
+    "dotnet": 162,
+    "frontend": 116,
+    "nativePrograms": 15,
+    "productionBuild": true,
+    "bundleWarningBytesOverTarget": 121
+  },
+  "zoneSuite": {
+    "passed": true,
+    "coverage": {
+      "spellDestination": true,
+      "combatDeath": true,
+      "foreignAttachment": true,
+      "revealedLibrary": true,
+      "equipment": true,
+      "multipleAttachments": true,
+      "multipleEquipment": true,
+      "ownershipDifference": true,
+      "detachment": true,
+      "auraGraveyard": true,
+      "bounce": true,
+      "exile": true,
+      "faceDownExile": true,
+      "multipleExileGroups": true,
+      "largeBoard": true,
+      "replacementExile": true
+    },
+    "uiDecisions": 784,
+    "independentScenarios": 2,
+    "fullMatchClaimed": false,
+    "scope": "Combined purpose evidence from two independent normal imported-deck scenarios; the first strict omnibus test remains failed at its external sideboard policy gap"
+  },
+  "replacementExile": {
+    "passed": true,
+    "started": "2026-12-07T06:55:02.144Z",
+    "finished": "2026-12-07T06:56:10.830Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 73,
+    "games": null,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Focused native Rest in Peace combat replacement; incomplete owned game intentionally stopped without a winner"
+    ],
+    "errors": 0,
+    "purposeComplete": true,
+    "movements": [
+      {
+        "name": "Fugitive Wizard",
+        "from": "battlefield",
+        "to": "exile",
+        "phase": "Combat Damage",
+        "oldPhase": "Combat Damage",
+        "nativeCombatParticipant": true
+      },
+      {
+        "name": "Elite Vanguard",
+        "from": "battlefield",
+        "to": "exile",
+        "phase": "Combat Damage",
+        "oldPhase": "Combat Damage",
+        "nativeCombatParticipant": true
+      }
+    ],
+    "coverage": {
+      "exile": true,
+      "replacementExile": true
+    },
+    "ownedIncompleteGameStoppedWithoutWinner": true
+  },
+  "zones": {
+    "passed": false,
+    "started": "2026-12-07T06:48:45.624Z",
+    "finished": "2026-12-07T06:52:23.769Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 711,
+    "games": null,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match"
+    ],
+    "errors": 0,
+    "purposeComplete": false,
+    "coverage": {
+      "spellDestination": true,
+      "combatDeath": true,
+      "foreignAttachment": true,
+      "revealedLibrary": true,
+      "equipment": true,
+      "multipleAttachments": true,
+      "multipleEquipment": true,
+      "ownershipDifference": true,
+      "detachment": true,
+      "auraGraveyard": true,
+      "bounce": true,
+      "exile": true,
+      "faceDownExile": true,
+      "multipleExileGroups": true,
+      "largeBoard": true
+    },
+    "layout": {
+      "width": 1904,
+      "height": 1015,
+      "pageScroll": 0,
+      "stage": {
+        "x": 71,
+        "y": 88,
+        "width": 1824,
+        "height": 918,
+        "top": 88,
+        "right": 1895,
+        "bottom": 1006,
+        "left": 71
+      },
+      "rail": {
+        "x": 1595,
+        "y": 88,
+        "width": 300,
+        "height": 918,
+        "top": 88,
+        "right": 1895,
+        "bottom": 1006,
+        "left": 1595
+      },
+      "zones": 10,
+      "maxNativePermanents": 40
+    },
+    "zoneViewers": [
+      {
+        "player": 1,
+        "zone": "hand",
+        "authorizedCards": 0,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 1,
+        "zone": "library",
+        "authorizedCards": 0,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 14,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 4,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "library",
+        "authorizedCards": 0,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 19,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 1,
+        "zone": "hand",
+        "authorizedCards": 6,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 5,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "exile",
+        "authorizedCards": 1,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "exile",
+        "authorizedCards": 21,
+        "gameplayPosts": 0
+      }
+    ],
+    "spellEvidence": {
+      "submittedNativeCardObservedInGraveyard": true,
+      "crossIdLinkProvided": false,
+      "meaning": "Controlled native cast/pass sequence and final placement; UI keeps unlinked stack departure and zone arrival separate"
+    }
+  },
+  "commander": {
+    "passed": true,
+    "started": "2026-12-07T06:36:31.111Z",
+    "finished": "2026-12-07T06:45:09.299Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 1718,
+    "games": 1,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Four independent human Commander sessions: natural gameplay and authoritative result without concessions"
+    ],
+    "errors": 0,
+    "result": "Human Commander 2 [1-0], Human Commander 3 [0-1], Human Commander 1 [0-1], Human Commander 4 [0-1]",
+    "natural": {
+      "turn": 41,
+      "maxBattlefield": 80,
+      "nativeEliminations": 3,
+      "commanderNames": [
+        "Purphoros, God of the Forge",
+        "Krenko, Tin Street Kingpin",
+        "Zada, Hedron Grinder",
+        "Krenko, Mob Boss"
+      ],
+      "lifeTransitions": 59,
+      "openViewObservationsAfterElimination": 412,
+      "multipleAttackers": true,
+      "multipleBlockers": true
+    },
+    "layout": {
+      "width": 1904,
+      "height": 1015,
+      "pageScroll": 0,
+      "stage": {
+        "x": 71,
+        "y": 88,
+        "width": 1824,
+        "height": 918,
+        "top": 88,
+        "right": 1895,
+        "bottom": 1006,
+        "left": 71
+      },
+      "rail": {
+        "x": 1577,
+        "y": 88,
+        "width": 300,
+        "height": 918,
+        "top": 88,
+        "right": 1877,
+        "bottom": 1006,
+        "left": 1577
+      },
+      "zones": 24,
+      "maxNativePermanents": 72
+    },
+    "reconnect": {
+      "player": 1,
+      "sameIdentity": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "concessions": 0
+  },
+  "replacement": {
+    "passed": true,
+    "started": "2026-12-07T06:45:12.302Z",
+    "finished": "2026-12-07T06:45:12.304Z",
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 0,
+    "games": null,
+    "checks": [
+      "Reuse the same-artifact full four-human run’s already verified native command-zone choice and count increase; no extra game started"
+    ],
+    "errors": 0,
+    "purposeComplete": true,
+    "reusedEvidence": {
+      "case": "commander",
+      "artifactSha256": "3eff665e029cb8f62493fb519a0752df747b9cca0fa65c46315b734aaf1671f3",
+      "newNativeGameStarted": false
+    },
+    "prompts": [
+      {
+        "player": 0,
+        "method": "GAME_ASK",
+        "prompt": "GAME_ASK: Move Krenko, Mob Boss [191] to the command zone or leave it in current zone (GRAVEYARD)?",
+        "response": "Yes"
+      },
+      {
+        "player": 1,
+        "method": "GAME_ASK",
+        "prompt": "GAME_ASK: Move Krenko, Tin Street Kingpin [b02] to the command zone or leave it in current zone (GRAVEYARD)?",
+        "response": "Yes"
+      },
+      {
+        "player": 3,
+        "method": "GAME_ASK",
+        "prompt": "GAME_ASK: Move Zada, Hedron Grinder [c6d] to the command zone or leave it in current zone (GRAVEYARD)?",
+        "response": "Yes"
+      },
+      {
+        "player": 3,
+        "method": "GAME_ASK",
+        "prompt": "GAME_ASK: Move Zada, Hedron Grinder [c6d] to the command zone or leave it in current zone (GRAVEYARD)?",
+        "response": "Yes"
+      },
+      {
+        "player": 3,
+        "method": "GAME_ASK",
+        "prompt": "GAME_ASK: Move Zada, Hedron Grinder [c6d] to the command zone or leave it in current zone (GRAVEYARD)?",
+        "response": "Yes"
+      }
+    ],
+    "return": {
+      "player": 3,
+      "nativeCountBefore": 0,
+      "nativeCountAfter": 1,
+      "reply": "Yes",
+      "objectIds": [
+        "c6d79643-0ca6-4957-863f-f8bec253b467"
+      ],
+      "crossZoneIdentityAssumed": false
+    }
+  },
+  "modern": {
+    "passed": true,
+    "started": "2026-12-07T06:45:12.538Z",
+    "finished": "2026-12-07T06:48:42.788Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 717,
+    "games": 3,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Both humans used current visible legal controls through a complete authoritative best-of-three match, with a cross-client stack response and hidden-hand isolation"
+    ],
+    "errors": 0,
+    "result": "Human Red [2-1], Human Blue [1-2]",
+    "nativeCounterspellPriorityWitnesses": [
+      1,
+      0
+    ],
+    "layout": {
+      "width": 1904,
+      "height": 1015,
+      "pageScroll": 0,
+      "stage": {
+        "x": 71,
+        "y": 88,
+        "width": 1824,
+        "height": 918,
+        "top": 88,
+        "right": 1895,
+        "bottom": 1006,
+        "left": 71
+      },
+      "rail": {
+        "x": 1595,
+        "y": 88,
+        "width": 300,
+        "height": 918,
+        "top": 88,
+        "right": 1895,
+        "bottom": 1006,
+        "left": 1595
+      },
+      "zones": 10,
+      "maxNativePermanents": 10
+    }
+  },
+  "recovery": {
+    "passed": true,
+    "started": "2026-12-07T07:13:42.178Z",
+    "finished": "2026-12-07T07:16:11.727Z",
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 15,
+    "games": 2,
+    "checks": [
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Each desktop reload retains its own selected saved deck and authenticated player/server identity; no other seat is adopted",
+      "Independent authenticated desktop profiles imported and selected distinct complete decks through the UI",
+      "Private table join, independent native deck submissions and every explicit ready confirmation started one real XMage match",
+      "Actual gateway: missing operator/player auth, foreign Origin/Host/query, expired/reused access codes, unjoined table/state, unknown fields and foreign human session command rejected; per-player burst limiting recovers",
+      "Holding priority: UI refresh, desktop relaunch and owned gateway restart preserve the same native decision; another human may wait over 15 seconds without replay or a false watchdog timeout",
+      "Explicit player UI concession produced the first native game result",
+      "Submitted sideboard stays non-actionable beyond 15 seconds; other human relaunches into the same private sideboard decision without automatic submission",
+      "Explicit lobby native match quit submitted once",
+      "Focused authenticated recovery, human sideboarding, explicit concession/quit and native result completed",
+      "Actual host UI: selected port and full fingerprint displayed; public identity copied; network refresh leaves identity/service generation intact",
+      "Separate active probe: verified owned engine loss is reported by service and both player UIs after a fresh run; old identities cannot reclaim or reconstruct the lost game"
+    ],
+    "errors": 0,
+    "mechanisms": {
+      "priorityRefresh": true,
+      "desktopRelaunch": true,
+      "stableOrigin": true,
+      "gatewayRestart": true,
+      "nativePidsPreserved": true,
+      "humanPriorityWaitSeconds": 18,
+      "gameplayReplays": 0,
+      "sideboardRelaunch": true,
+      "humanSideboardWaitSeconds": 18
+    },
+    "engineLoss": {
+      "probeGameId": "217aef40-7b3c-49f3-8f08-2e8cbb1a7a18",
+      "probeCompleted": false,
+      "serviceWindowReportsLoss": true,
+      "newGenerationRejectsOldIdentities": true,
+      "gameplayReplays": 0
+    }
+  },
+  "regressions": {
+    "offline": {
+      "passed": true,
+      "started": "2026-12-07T06:56:13.639Z",
+      "finished": "2026-12-07T06:57:32.901Z",
+      "completeMatch": true,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 306,
+      "games": 3,
+      "checks": [],
+      "errors": 0
+    },
+    "commander-local": {
+      "passed": true,
+      "started": "2026-12-07T06:57:35.161Z",
+      "finished": "2026-12-07T06:58:45.967Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 122,
+      "games": null,
+      "checks": [],
+      "errors": 0
+    },
+    "sealed": {
+      "passed": true,
+      "started": "2026-12-07T06:58:49.232Z",
+      "finished": "2026-12-07T06:59:43.793Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 5,
+      "games": null,
+      "checks": [
+        "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+      ],
+      "errors": 0
+    },
+    "draft": {
+      "passed": true,
+      "started": "2026-12-07T06:59:48.028Z",
+      "finished": "2026-12-07T07:03:40.793Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 6,
+      "games": null,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "errors": 0,
+      "draft": {
+        "complete": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "m10-draft-swiss"
+      }
+    },
+    "cube": {
+      "passed": true,
+      "started": "2026-12-07T07:03:45.022Z",
+      "finished": "2026-12-07T07:07:37.066Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 3,
+      "games": null,
+      "checks": [
+        "Actual protected API rejects a missing Origin, another seat, unoffered instance, stale revision and retired generation before a pick",
+        "All three native packs circulate through the pod, explicit picks complete, native AI barriers advance and the owned pool reaches 45 cards",
+        "Native completed picks become the authorized 45-card construction pool before any game exists",
+        "Actual UI submission of an empty deck is rejected by the native Limited validator",
+        "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay",
+        "A separate durable local deck copy preserves owned printings/allocations without native event mutation"
+      ],
+      "errors": 0,
+      "draft": {
+        "complete": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "cube-pauper-swiss"
+      }
+    },
+    "media": {
+      "passed": true,
+      "started": "2026-12-07T07:07:41.294Z",
+      "finished": "2026-12-07T07:08:57.127Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checks": [
+        "Actual packaged Settings imports and decodes original PNG, JPG and WebP playmats with no external requests",
+        "SVG import is rejected without altering accepted files or preferences",
+        "The exact native printing displays a decoded local image with attribution in the actual collection inspector",
+        "A real native two-face printing switches between separately cached original front/back images without a gameplay command",
+        "The imported playmat renders on the compact table and the actual fullscreen control enters and exits fullscreen",
+        "A cold portable restart preserves local images and table preferences without a migration or deck write",
+        "Actual image imports exceed a reduced cache budget; applying it evicts older printings and retains the newest within 16 MiB",
+        "Cache clearing and reset preserve imported playmats; no engine gameplay command is sent"
+      ],
+      "errors": 0
+    },
+    "upgrade": {
+      "passed": true,
+      "started": "2026-12-07T07:09:01.353Z",
+      "finished": "2026-12-07T07:09:33.223Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checks": [
+        "Existing three saved decks retain exact IDs, revisions and content after full native catalog import",
+        "Actual upgraded desktop browses native cards and multiple exact printings without modifying a saved deck",
+        "Preserved mock replay works through the actual portable UI",
+        "Existing menu, scale and additive table preferences remain unchanged during the ordinary-profile upgrade check"
+      ],
+      "errors": 0
+    },
+    "ordinary": {
+      "passed": true,
+      "started": "2026-12-07T07:09:33.273Z",
+      "finished": "2026-12-07T07:10:03.722Z",
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checks": [
+        "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+        "All five service ports are ready and bound exclusively to loopback",
+        "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+      ],
+      "errors": 0
+    }
+  },
+  "decisionLayout": {
+    "passed": true,
+    "presentationOnly": true,
+    "nativeGame": false,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "results": [
+      {
+        "label": "C3",
+        "artifactSha256": "bce18bc1d80d5850620a4e1c4fbf0c855cd9e05fa870995f62580dd19fc2cdba",
+        "width": 270,
+        "height": 43,
+        "hit": false,
+        "ownerHeight": 0
+      },
+      {
+        "label": "C4",
+        "artifactSha256": "3eff665e029cb8f62493fb519a0752df747b9cca0fa65c46315b734aaf1671f3",
+        "width": 270,
+        "height": 43,
+        "hit": true,
+        "ownerHeight": 43
+      }
+    ]
+  },
+  "preservation": {
+    "verifiedAt": "2026-12-07T07:16:49.492Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "developmentDatabaseSha256": "c62335c519d6cf73ebe2dcb83ba53eda836e82873ffe84a665767f42e2f8e1e4",
+    "ownerDataReadOnly": true
+  },
+  "shutdown": {
+    "unrelatedProcessesTerminated": false,
+    "ownedApplicationProcesses": 0,
+    "applicationListeners": 0,
+    "forcedCleanupRequired": false,
+    "verifiedAt": "2026-12-07T07:16:47.6447906Z"
+  },
+  "earlierAttempts": [
+    {
+      "artifactSha256": "41292d6f221132a8c97124f0a16a059699185b046909d9981c843d9ee1f5a619",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 264,
+      "result": null,
+      "classification": "264 gestures; native blank-owner convention corrected from pinned native view semantics"
+    },
+    {
+      "artifactSha256": "327844301b6da96a40334809bf5cfac6c4c8e3bebbd7e4a485eb9c1e4faf9113",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 349,
+      "result": null,
+      "classification": "349 gestures; QA inspected a duplicate name instead of the intended native UUID; exact-ID selectors added"
+    },
+    {
+      "artifactSha256": "327844301b6da96a40334809bf5cfac6c4c8e3bebbd7e4a485eb9c1e4faf9113",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 776,
+      "result": null,
+      "classification": "776 gestures; QA expected a display name where the controlled player is correctly labeled You; viewer-aware assertion added"
+    },
+    {
+      "artifactSha256": "327844301b6da96a40334809bf5cfac6c4c8e3bebbd7e4a485eb9c1e4faf9113",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 147,
+      "result": null,
+      "classification": "Legal action covered by later rail content; C3 corrects nonshrinking flow and bounded decision scrolling"
+    },
+    {
+      "artifactSha256": "3eff665e029cb8f62493fb519a0752df747b9cca0fa65c46315b734aaf1671f3",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 3,
+      "result": null,
+      "classification": "Security-observer native session creation returned 503 instead of 200; original run ended without replay. No underlying native cause established; fresh recovery run is separate"
+    },
+    {
+      "artifactSha256": "3eff665e029cb8f62493fb519a0752df747b9cca0fa65c46315b734aaf1671f3",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 711,
+      "result": null,
+      "classification": "711 gestures and fourteen purposes, then a native game result/sideboard prompt before replacement-exile combat; external policy had no sideboard branch; separate focused replacement scenario supplies missing evidence"
+    },
+    {
+      "artifactSha256": "bce18bc1d80d5850620a4e1c4fbf0c855cd9e05fa870995f62580dd19fc2cdba",
+      "passed": false,
+      "completeMatch": false,
+      "uiDecisions": 1243,
+      "result": null,
+      "classification": "77 permanents and two eliminations; many-object damage submit control shrank below other panels; C4 fixes single decision scroll ownership",
+      "maxNativeBattlefield": 77,
+      "naturalEliminations": 2
+    },
+    {
+      "artifactSha256": "bce18bc1d80d5850620a4e1c4fbf0c855cd9e05fa870995f62580dd19fc2cdba",
+      "passed": false,
+      "completeMatch": true,
+      "uiDecisions": 1290,
+      "result": "Human Commander 2 [0-1], Human Commander 3 [0-1], Human Commander 1 [0-1], Human Commander 4 [1-0]",
+      "classification": "Natural full match completed, but 29-permanent peak did not satisfy large-board purpose; retained separately",
+      "maxNativeBattlefield": 29,
+      "naturalEliminations": 3
+    }
+  ],
+  "limitations": [
+    "Unlinked stack/card identities get separate neutral events; no card-name/printing/log-suffix identity matching",
+    "No every-card, Fortification or player-Aura gameplay certification from generic reference/layout tests",
+    "Explicit library-top reveals are supported; other authorized searches remain in the native decision interface",
+    "No physical/two-Windows LAN or positive Private-profile firewall validation added",
+    "Human Limited/spectators/native-peer crash restoration/full rollback/native X-mana certification retain existing gaps",
+    "M3.6.2 is queued after this checkpoint; no public deployment or publishing"
+  ],
+  "published": false
+}

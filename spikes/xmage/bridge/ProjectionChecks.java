@@ -25,10 +25,11 @@ public final class ProjectionChecks {
         if(Boolean.TRUE.equals(result.get("visible"))||result.get("name")!=null)throw new AssertionError("Face-down projection revealed identity");
         if(result.get("power")!=null||result.get("toughness")!=null||!Integer.valueOf(0).equals(result.get("damage")))throw new AssertionError("Hidden characteristics exposed");
         if(result.get("manaCost")!=null||result.get("typeLine")!=null||result.get("attachedTo")!=null||!java.util.List.of().equals(result.get("rules"))||!java.util.List.of().equals(result.get("types"))||!Map.of().equals(result.get("counters")))throw new AssertionError("Hidden inspection metadata exposed");
-        for(String field:java.util.List.of("printingId","loyalty","defense"))if(result.get(field)!=null)throw new AssertionError("Hidden artwork or characteristics exposed: "+field);
+        for(String field:java.util.List.of("printingId","loyalty","defense","nativeParentId","zoneId"))if(result.get(field)!=null)throw new AssertionError("Hidden artwork or characteristics exposed: "+field);
+        if(!java.util.List.of().equals(result.get("attachments")))throw new AssertionError("Hidden attachment identities exposed");
         if(!java.util.List.of().equals(result.get("colors")))throw new AssertionError("Hidden colors exposed");
         for(String field:java.util.List.of("token","transformed","flipped"))if(!Boolean.FALSE.equals(result.get(field)))throw new AssertionError("Hidden presentation flag exposed: "+field);
-        if(!result.keySet().equals(java.util.Set.of("id","name","owner","controller","zone","visible","tapped","power","toughness","damage","attachedTo","manaCost","typeLine","rules","types","counters","printingId","colors","loyalty","defense","token","transformed","flipped")))throw new AssertionError("Unexpected engine field crossed projection");
+        if(!result.keySet().equals(java.util.Set.of("id","name","owner","controller","zone","visible","tapped","power","toughness","damage","attachedTo","manaCost","typeLine","rules","types","counters","printingId","colors","loyalty","defense","token","transformed","flipped","nativeParentId","attachments","zoneId")))throw new AssertionError("Unexpected engine field crossed projection");
         if(!JsonParser.parseString("{\"sequence\":17}").getAsJsonObject().get("sequence").toString().equals("17"))throw new AssertionError("Integer representation regressed");
         Class<?> peerClass=java.util.Arrays.stream(HeadlessBridge.class.getDeclaredClasses()).filter(c->c.getSimpleName().equals("Peer")).findFirst().orElseThrow();
         var constructor=peerClass.getDeclaredConstructor(String.class,boolean.class);constructor.setAccessible(true);

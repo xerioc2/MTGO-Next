@@ -367,7 +367,7 @@
         <svg class="relation-overlay" aria-hidden="true" [attr.viewBox]="'0 0 '+relationSize().width+' '+relationSize().height" preserveAspectRatio="none">
           @for(line of relations();track $index){<path [attr.d]="line.path" [attr.class]="line.kind" />}
         </svg>
-        <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
+        <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" [related]="relatedCards()" [requested]="zoneRequest()" [links]="attachmentLines()" [pulses]="feedback.pulses()" (toggleLinks)="toggleAttachmentLines()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
         @if(feedback.activity().length){<div class="table-activity" aria-live="polite">@for(message of feedback.activity();track $index){<span>{{message}}</span>}</div>}
         <aside class="match-controls">
           <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()" [attr.data-decision-id]="s.engine?.decision?.id" [attr.data-decision-status]="s.engine?.decision?.status">
@@ -407,7 +407,7 @@
             <mtgo-decision-options [state]="s" [actions]="s.actions" [excluded]="groupedActionIds()" [disabled]="busy()||!connected()" [values]="choices()" [amountReady]="amountReady()" [sideboardReady]="sideboardReady()" (dispatch)="dispatch($event)" (choose)="choose($event.id,$event.value)" (browse)="browseNative($event)" />
           </section>
           <mtgo-native-requests [requests]="s.engine?.requests??[]" [busyId]="requestBusy()" [uncertain]="uncertainRequests()" [connected]="connected()" [privacyAvailable]="engine()==='xmage'&&match()?.status==='playing'" [privacyBusy]="privacyBusy()" (revoke)="revokeHandPermissions()" (allowRequests)="revokeHandPermissions($event)" (reply)="replyNativeRequest($event)" />
-          @if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="!!pinnedId()" [ownerName]="playerName(card.controller)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}
+          @if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="!!pinnedId()" [ownerName]="card.owner?playerName(card.owner):''" [controllerName]="card.zone==='battlefield'||card.zone==='stack'?(card.controller?playerName(card.controller):''):'Not applicable in this zone'" [zoneLabel]="inspectZoneName(card)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}
           <section class="stack-panel">
             <details open><summary>Stack · {{s.stack.length}}</summary>
               @for(item of s.stack;track item.id){<div class="stack-item" [attr.data-object-id]="item.id">
@@ -423,6 +423,7 @@
               @for(id of group.blockers;track id){<p class="blocker-label">Blocked by {{objectName(id)}}</p>}
             }
           </section>}
+          <section class="recent-events" aria-label="Recent gameplay events"><h2>Recent events</h2><div class="recent-event-scroll">@for(event of feedback.recent().slice().reverse();track event.id){<button [attr.data-event-kind]="event.kind" (click)="selectRecent(event)">{{event.text}}</button>}@empty{<p>New visible changes will appear here.</p>}</div></section>
           <section class="game-log"><details><summary>Game log · {{s.log.length}}</summary>@for(line of s.log;track $index){<p>{{line}}</p>}</details></section>
         </aside>
       </div>

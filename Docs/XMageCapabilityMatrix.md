@@ -1,5 +1,9 @@
 # XMage native capability matrix
 
+## M3.6.1 native zone presentation
+
+0.12.1-alpha.1 adds native controller/owner resolution, explicit exile groups, authorized top/revealed cards, relationship metadata and player-facing zone/attachment/recent-event controls. Normal imported Modern decks validate the listed interactions; generic Fortification/player-Aura reference tests do not certify those cards. No new rules callback tier is promoted. Stack IDs without native links remain neutral separate events. See [executed evidence](Validation/M361-2026-12-07.json) and [zone boundary](M361ZoneAndAttachmentUX.md).
+
 ## M3.6 multiplayer readiness
 
 Version 0.12.0-alpha.1 adds selected LAN TCP ports, strict read-only health diagnostics, remembered own-deck setup, visible player/server identity and readiness guidance. Neither a health check nor a selectable format establishes legal gameplay. The 43-callback inventory and native rules/serialization/decision boundaries are unchanged; native X-mana emission, full rollback and unsupported variants retain their existing tiers. [Current environment](M36CrossMachineValidation.md), [readiness](M36LANReadiness.md) and [per-artifact evidence](Validation/M36-2026-12-06.json) distinguish actual gameplay, partial workflows and unavailable features.

@@ -23,6 +23,9 @@ export interface Card {
   transformed?:boolean;
   flipped?:boolean;
   phasedOut?:boolean;
+  nativeParentId?:string|null;
+  attachments?:string[]|null;
+  zoneId?:string|null;
 }
 export interface Action {
   id: string;
@@ -45,7 +48,7 @@ export interface Snapshot {
   players: { id: string; name: string; life: number; clockSeconds: number;seat?:number;active?:boolean;hasPriority?:boolean;eliminated?:boolean;human?:boolean;designations?:string[] }[];
   seatOrder?:string[];
   cards: Card[];
-  zones: { owner: string; name: string; count: number }[];
+  zones: { owner: string; name: string; count: number;id?:string|null;label?:string|null }[];
   stack: { id: string; label: string; kind: string; targets?: string[] }[];
   combat?: { attackers: string[]; blockers: string[]; defender: string; blocked: boolean }[] | null;
   actions: Action[];

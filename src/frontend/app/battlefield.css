@@ -41,3 +41,14 @@ body:has(.shell.table-focus){overflow:hidden}
 .table-focus .hold-priority{flex-direction:row!important;align-items:center;gap:6px;font-size:11px}.table-focus .hold-priority input{width:auto}
 
 .table-focus .decision-controls mtgo-decision-options{display:block;min-height:0;overflow:auto;flex:1}.table-focus .native-decision-detail{font-size:11px;white-space:pre-wrap}.player-strip.selected-target{outline:2px solid #e7c37e}
+
+.relation-overlay path.attachment{stroke:#87d6d0;stroke-width:2;stroke-dasharray:4 3;opacity:.85}.recent-events{border:1px solid #71987c40;border-radius:7px;padding:10px;background:#12272c}.recent-events h2{font-size:12px;margin:0 0 7px}.recent-event-scroll{display:flex;flex-direction:column;gap:5px;max-height:164px;overflow:auto;scrollbar-width:thin}.recent-event-scroll button{font:inherit;font-size:10px;line-height:1.5;text-align:left;padding:5px 7px;border:1px solid #71987c30;border-left:2px solid #8cb8a4;border-radius:4px;background:#193339;color:#d4e1ce;cursor:pointer}.recent-event-scroll button[data-event-kind=attachment]{border-left-color:#87d6d0}.recent-event-scroll button[data-event-kind=life]{border-left-color:#d4a58b}.recent-event-scroll button:focus-visible{outline:2px solid #d7eca2}.recent-event-scroll p{font-size:11px;color:#a4bbb0}.inspection-facts{display:grid;gap:5px;margin:9px 0;font-size:11px}.inspection-facts>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:7px}.inspection-facts dt{color:#9ab6aa}.inspection-facts dd{margin:0;overflow-wrap:anywhere}
+
+.table-focus .match-controls{display:flex!important;flex-direction:column;align-items:stretch;align-content:normal;gap:8px;overflow-y:auto!important;min-height:0}.table-focus .match-controls>*{flex:0 0 auto;min-width:0;max-width:100%;min-height:0}.table-focus .match-controls .decision-controls{position:sticky;top:0;z-index:5;flex:none;max-height:min(55vh,560px);overflow:auto!important;background:#10262cfb;scrollbar-width:thin}.table-focus .match-controls .decision-controls mtgo-decision-options{display:block;min-height:0}.table-focus .match-controls .stack-panel{flex:0 0 auto;max-height:260px;overflow:auto}.table-focus .match-controls mtgo-card-inspection{flex:0 0 auto;max-height:550px;overflow:auto}
+
+/* One scroll owner per decision: a many-object damage assignment must not shrink
+   its submit control to zero or paint it beneath the next panel. */
+.table-focus .match-controls .decision-controls{position:relative;isolation:isolate}
+.table-focus .match-controls .decision-controls>*{flex:0 0 auto;min-height:auto}
+.table-focus .match-controls .decision-controls mtgo-decision-options{flex:0 0 auto;overflow:visible;min-height:auto}
+.table-focus .decision-controls .engine-action-list{max-height:none;overflow:visible}

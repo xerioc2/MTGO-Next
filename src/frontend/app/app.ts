@@ -28,7 +28,8 @@ import {DecisionGroups} from './decision-groups';
 import {DecisionOptions} from './decision-options';import {NativeRequests} from './native-requests';
 import {EngineLibrary} from './engine-library';
 import {LimitedEventComponent} from './limited-event';
-import {BattlefieldZones} from './battlefield-zones';
+import {BattlefieldZones,ZoneSelection} from './battlefield-zones';
+import {RecentEvent,relatedObjects,zoneNames} from './battlefield-presentation';
 import {CardInspection} from './card-inspection';
 import {VisualSettings} from './visual-settings';
 import {VisualPreferencesStore} from './visual-preferences';
@@ -178,6 +179,11 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   attachmentNames(id:string){return this.attachments(id).map(c=>c.name??'Card');}
   readonly relationSize=signal({width:1,height:1});
   readonly stackExits=signal<string[]>([]);
+  readonly zoneRequest=signal<ZoneSelection|null>(null);readonly attachmentLines=signal(false);
+  readonly relatedCards=computed(()=>relatedObjects(this.state(),this.hoverId()??this.pinnedId()));
+  toggleAttachmentLines(){this.attachmentLines.update(v=>!v);this.geometryDirty=true;}
+  inspectZoneName(card:Card){const label=this.state()?.zones.find(z=>z.id&&z.id===card.zoneId)?.label;return (zoneNames[card.zone]??card.zone)+(label?' · '+label:'');}
+  selectRecent(event:RecentEvent){const s=this.state();if(!s)return;if(event.zone)this.zoneRequest.set({owner:event.owner??'',zone:event.zone,zoneId:event.zoneId,objectId:s.cards.some(c=>c.visible&&c.id===event.objectId)?event.objectId:undefined});if(event.objectId&&s.cards.some(c=>c.id===event.objectId&&c.visible))this.pinCard(event.objectId);this.geometryDirty=true;}
   private geometryDirty=true;
   private geometryFrame=0;
   private observedStage:Element|null=null;
@@ -340,7 +346,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     if(session&&this.retiredEngineGames.has(session+'/'+next.gameId)){this.deliveryTrace.record('frontend.snapshot_filtered',next,'retired_game');return;}
     if (session && this.retiredEngineSessions.has(session)){this.deliveryTrace.record('frontend.snapshot_filtered',next,'retired_session');return;}
     if (acceptSnapshot(this.state(), next)) {
-      if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.stackExits.set([]);}
+      if(current?.gameId!==next.gameId||current?.engine?.sessionId!==next.engine?.sessionId){this.closeInspection();this.stackExits.set([]);this.zoneRequest.set(null);}
       else{
         const removed=(current?.stack??[]).filter(c=>!next.stack.some(n=>n.id===c.id)).map(c=>c.label);
         if(removed.length)this.stackExits.set(removed.slice(0,3));
@@ -484,6 +490,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }
     for(const item of this.state()?.stack??[])for(const target of item.targets??[])connect(nodes.get(item.id),nodes.get(target),'target');
     for(const target of this.state()?.engine?.decision?.selectedObjects??[])connect(stage.querySelector('[data-line-origin]'),nodes.get(target),'selected');
+    for(const card of this.state()?.cards??[])if(card.visible&&card.zone==='battlefield'&&card.attachedTo&&(this.attachmentLines()||this.relatedCards().includes(card.id)))connect(nodes.get(card.id),nodes.get(card.attachedTo),'attachment');
     if(JSON.stringify(paths)!==JSON.stringify(this.relations()))this.relations.set(paths);
     const size={width:Math.max(1,Math.round(bounds.width)),height:Math.max(1,Math.round(bounds.height))};if(JSON.stringify(size)!==JSON.stringify(this.relationSize()))this.relationSize.set(size);
   }
