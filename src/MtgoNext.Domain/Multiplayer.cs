@@ -14,3 +14,5 @@ public record MultiplayerLobby(int ProtocolVersion,MultiplayerIdentity? Identity
 public record MultiplayerResult(bool Accepted,string? Error,MultiplayerLobby? Lobby);
 public record MultiplayerInvitePreview(int ProtocolVersion,string Format,int PlayerCount,int OpenSeats,DateTimeOffset ExpiresUtc);
 public record MultiplayerPreviewRequest(int ProtocolVersion,string Invite);
+public record MultiplayerConnectionSummary(string Address,string Fingerprint,DateTimeOffset ExpiresUtc,string ServiceRunId);
+public record MultiplayerConnectionCheck(int ProtocolVersion,bool Succeeded,string Code,string Message,string Address,string? ServiceRunId=null);

@@ -24,10 +24,18 @@ public sealed class PlayerConnection
     }
     public static string Encode(Uri address,string fingerprint,string code)=>"mtgonext1."+Convert.ToBase64String(JsonSerializer.SerializeToUtf8Bytes(new{address=address.AbsoluteUri,fingerprint,code})).TrimEnd('=').Replace('+','-').Replace('/','_');
     public static bool Token(string? value)=>value is {Length:43}&&value.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_');
-    public static HttpClient CreateClient(Uri address,string fingerprint){
+    public static string? CertificateError(X509Certificate2? cert,SslPolicyErrors errors,ReadOnlySpan<byte> expected,DateTime utcNow){
+        if(cert is null)return "certificate_missing";
+        if((errors&SslPolicyErrors.RemoteCertificateNameMismatch)!=0)return "certificate_name_mismatch";
+        if(cert.NotBefore.ToUniversalTime()>utcNow)return "certificate_not_yet_valid";
+        if(cert.NotAfter.ToUniversalTime()<=utcNow)return "certificate_expired";
+        if(!CryptographicOperations.FixedTimeEquals(expected,SHA256.HashData(cert.RawData)))return "certificate_pin_mismatch";
+        return (errors&~SslPolicyErrors.RemoteCertificateChainErrors)==0?null:"certificate_policy";
+    }
+    public static HttpClient CreateClient(Uri address,string fingerprint,Action<string>? rejected=null){
         // Pin the service certificate while retaining hostname and validity checks. No trust-store changes or redirects.
         var handler=new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false,SslProtocols=SslProtocols.Tls12|SslProtocols.Tls13};var expected=Convert.FromHexString(fingerprint);
-        handler.ServerCertificateCustomValidationCallback=(_,cert,_,errors)=>cert is not null&&(errors&~SslPolicyErrors.RemoteCertificateChainErrors)==0&&cert.NotBefore.ToUniversalTime()<=DateTime.UtcNow&&cert.NotAfter.ToUniversalTime()>DateTime.UtcNow&&CryptographicOperations.FixedTimeEquals(expected,SHA256.HashData(cert.RawData));
+        handler.ServerCertificateCustomValidationCallback=(_,cert,_,errors)=>{var error=CertificateError(cert,errors,expected,DateTime.UtcNow);if(error is not null)rejected?.Invoke(error);return error is null;};
         return new HttpClient(handler){BaseAddress=address,Timeout=Timeout.InfiniteTimeSpan};
     }
     public static string NewToken()=>Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)).TrimEnd('=').Replace('+','-').Replace('/','_');

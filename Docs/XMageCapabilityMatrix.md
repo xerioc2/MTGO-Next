@@ -1,5 +1,22 @@
 # XMage native capability matrix
 
+## M3.6 multiplayer readiness
+
+Version 0.12.0-alpha.1 adds selected LAN TCP ports, strict read-only health diagnostics, remembered own-deck setup, visible player/server identity and readiness guidance. Neither a health check nor a selectable format establishes legal gameplay. The 43-callback inventory and native rules/serialization/decision boundaries are unchanged; native X-mana emission, full rollback and unsupported variants retain their existing tiers. [Current environment](M36CrossMachineValidation.md), [readiness](M36LANReadiness.md) and [per-artifact evidence](Validation/M36-2026-12-06.json) distinguish actual gameplay, partial workflows and unavailable features.
+
+| Capability | M3.6 tier |
+| --- | --- |
+| Explicit private LAN interface/port and same-origin diagnostics | Implemented; diagnostic tests preserve TLS/pin/date/hostname and do not redeem codes or submit actions |
+| Independent Windows installations on separate OSes | Unavailable in this environment; no cross-machine Windows certification |
+| Real Private-profile firewall allowance/removal | Implemented workflow; policy filters tested for 5443/15443 with command doubles, actual Public refusal; no real Private-profile success claimed |
+| Two independent human Modern profiles, C2 portable | Player-facing same-OS validation: complete best-of-three, two natural games / 436 UI decisions, both humans' counterspell priority views, explicit sideboarding and hidden-hand isolation |
+| Four independent human Commander seats, C2 portable | Player-facing same-OS validation: 1,104 legal UI decisions, native turn-26 winner, three natural eliminations, no concessions; own-seat reconnect with no replay, combat and Goblin War Strike player targeting |
+| Public accounts, persistent online lobby, internet deployment | Design/implementation plan only; not implemented or deployed |
+
+M3.5's natural four-human Commander game remains valid historical evidence, with 906 decisions/three gameplay eliminations and no concessions. New M3.6 outcomes are reported separately. No new native callback is promoted by frontend/network changes or a synthetic fixture alone.
+
+The M3.6 Commander run exercised priority, mana, attackers, blockers, targets, questions, abilities, trigger order, choice and amount decisions through actual controls. The amount decision is not certification of native X-mana emission. Native player-target/commander text and authoritative eliminations remain engine projections; these observations do not establish every-card support, human Limited or a complete match in every constructed format.
+
 ## M3.5 private LAN extension
 
 Version 0.11.0-alpha.1 extends independent human sessions with explicitly selected private IPv4 LAN hosting, full fingerprint review before pairing, private invite previews and an explicit new-code workflow that preserves saved data. Only the gateway is LAN-bound. Local-only stays the default; public/DNS/IPv6 hosting remains unavailable. [Validation](M35DesktopValidation.md) and [Commander evidence](M35CommanderValidation.md) provide the authoritative per-artifact results. Older sections below retain their historical milestone scope.

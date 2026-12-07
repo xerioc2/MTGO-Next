@@ -21,7 +21,7 @@ internal static partial class Program
         using var job=new OwnedProcessJob();
         try{
             Assets=Absolute(Option(args,"--assets"));Data=Absolute(Option(args,"--data"));Secure(Data);using var parent=Process.GetProcessById(int.Parse(Option(args,"--parent")));
-            var lanAt=Array.IndexOf(args,"--lan-address");string[] lanArguments=lanAt<0?[]:["--lan-address",MtgoNext.Sdk.Multiplayer.LanPolicy.Select(args[lanAt+1]).Address];
+            var lanAt=Array.IndexOf(args,"--lan-address");var portAt=Array.IndexOf(args,"--lan-port");var lanPort=MtgoNext.Sdk.Multiplayer.LanPolicy.Port(portAt<0?5443:int.Parse(args[portAt+1]));string[] lanArguments=lanAt<0?[]:["--lan-address",MtgoNext.Sdk.Multiplayer.LanPolicy.Select(args[lanAt+1]).Address,"--lan-port",lanPort.ToString(System.Globalization.CultureInfo.InvariantCulture)];
             foreach(var port in new[]{17181,17182,5443})if(await Listening(port))throw new IOException($"Local service port {port} is already in use. Close the offline engine or other private service first.");
             await VerifyBundle();var work=await PrepareEngine();var config=XDocument.Load(Path.Combine(work,"config","config.xml"));var server=config.Root?.Element("server");if((string?)server?.Attribute("serverAddress")!="127.0.0.1"||(string?)server?.Attribute("port")!="17181"||(string?)server?.Attribute("secondaryBindPort")!="17182")throw new IOException("The native service must remain loopback-only");
             var run=Path.Combine(Data,"run-"+Guid.NewGuid().ToString("N"));Secure(run);var certificates=Path.Combine(Data,"server-private");Secure(certificates);

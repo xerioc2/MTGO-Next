@@ -15,11 +15,12 @@ var data=Path.GetFullPath(builder.Configuration["data"]??throw new ArgumentExcep
 var assets=Path.GetFullPath(builder.Configuration["assets"]??throw new ArgumentException("Missing runtime assets"));
 var certificates=Path.GetFullPath(builder.Configuration["certificate-root"]??throw new ArgumentException("Missing private certificate directory"));
 var lanText=builder.Configuration["lan-address"];var lan=string.IsNullOrEmpty(lanText)?null:LanPolicy.Select(lanText);var lanIp=lan is null?null:IPAddress.Parse(lan.Address);
+var lanPort=LanPolicy.Port(builder.Configuration.GetValue<int?>("lan-port")??5443);
 if(lan is not null)certificates=Path.Combine(certificates,"lan-"+lan.Address.Replace('.','-'));
 var material=ServiceCertificates.Load(certificates,lanIp);using var certificate=material.Leaf;
 var address=new Uri("https://127.0.0.1:5443/");var fingerprint=Convert.ToHexString(SHA256.HashData(certificate.RawData)).ToLowerInvariant();
-var advertised=lan is null?address:new Uri($"https://{lan.Address}:5443/");
-builder.WebHost.ConfigureKestrel(options=>{foreach(var bind in lanIp is null?new[]{IPAddress.Loopback}:new[]{IPAddress.Loopback,lanIp})options.Listen(bind,5443,listen=>listen.UseHttps(https=>{https.ServerCertificate=certificate;https.SslProtocols=SslProtocols.Tls12|SslProtocols.Tls13;}));options.Limits.MaxConcurrentConnections=64;options.Limits.MaxRequestBodySize=131072;options.Limits.MaxRequestHeadersTotalSize=16384;options.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(10);options.Limits.KeepAliveTimeout=TimeSpan.FromSeconds(30);});
+var advertised=lan is null?address:new Uri($"https://{lan.Address}:{lanPort}/");
+builder.WebHost.ConfigureKestrel(options=>{foreach(var bind in lanIp is null?new[]{(Address:IPAddress.Loopback,Port:5443)}:new[]{(Address:IPAddress.Loopback,Port:5443),(Address:lanIp,Port:lanPort)})options.Listen(bind.Address,bind.Port,listen=>listen.UseHttps(https=>{https.ServerCertificate=certificate;https.SslProtocols=SslProtocols.Tls12|SslProtocols.Tls13;}));options.Limits.MaxConcurrentConnections=64;options.Limits.MaxRequestBodySize=131072;options.Limits.MaxRequestHeadersTotalSize=16384;options.Limits.RequestHeadersTimeout=TimeSpan.FromSeconds(10);options.Limits.KeepAliveTimeout=TimeSpan.FromSeconds(30);});
 builder.Services.ConfigureHttpJsonOptions(o=>{o.SerializerOptions.UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow;o.SerializerOptions.MaxDepth=32;});
 builder.Services.AddRateLimiter(o=>{o.RejectionStatusCode=429;o.GlobalLimiter=PartitionedRateLimiter.Create<HttpContext,string>(_=>RateLimitPartition.GetFixedWindowLimiter("controlled-loopback",_=>new(){PermitLimit=200,Window=TimeSpan.FromSeconds(1),QueueLimit=0}));o.AddFixedWindowLimiter("bootstrap",x=>{x.PermitLimit=30;x.Window=TimeSpan.FromMinutes(1);x.QueueLimit=0;});});
 var state=new ServiceState(data);using var peers=new NativePeers(state,assets);var lobby=new LobbyService(state,peers);var app=builder.Build();

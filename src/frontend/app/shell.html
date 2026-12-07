@@ -26,6 +26,7 @@
     <header>
       <div class="breadcrumb">WORKSPACE <span>/</span> {{tab()}}</div>
       <div class="header-actions">
+        @if(multiplayerMode()&&multiplayerIdentity();as identity){<small class="network-seat" [title]="identity.server" aria-label="Controlled multiplayer identity">{{identity.name}} · {{identity.server}}</small>}
         <span
           class="connection"
           [class.offline]="!connectionHealthy()"
@@ -49,7 +50,7 @@
     </div>
     }
     <section class="content">
-      @if(tab()==='Multiplayer'){<mtgo-multiplayer [clientMode]="multiplayerMode()" (local)="navigate('Match')" (deckbuilder)="navigate('Deckbuilder')" (connected)="multiplayerConnected()" (play)="openMultiplayerGame()" />}
+      @if(tab()==='Multiplayer'){<mtgo-multiplayer [clientMode]="multiplayerMode()" (local)="navigate('Match')" (deckbuilder)="navigate('Deckbuilder')" (connected)="multiplayerConnected()" (playerIdentity)="multiplayerIdentity.set($event)" (play)="openMultiplayerGame()" />}
       @if(engine()==='xmage'&&libraryOpened()){<mtgo-engine-library [hidden]="tab()!=='Collection'&&tab()!=='Deckbuilder'" [mode]="tab()" (saved)="librarySaved($event)" />}
       @if(engine()==='xmage'&&limitedOpened()){<mtgo-limited-event [initialMode]="limitedStartMode()" [hidden]="tab()!=='Events'" (status)="limitedStatus.set($event)" (play)="openLimitedGame()" />}
       @if(tab()==='Overview'){

@@ -51,6 +51,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   async fullscreen(){try{if(window.mtgoDesktop?.toggleFullscreen){await window.mtgoDesktop.toggleFullscreen();return;}if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{this.notice.set('Use View → Toggle Full Screen in the desktop menu.');}}
   private readonly deliveryTrace=new ClientDecisionTrace();
   private presentedTrace='';
+  readonly multiplayerIdentity=signal<{name:string;server:string}|null>(null);
   readonly multiplayerMode=signal(false);
   async multiplayerConnected(){await this.selectEngine('xmage');}
   async openMultiplayerGame(){await this.selectEngine('xmage');this.navigate('Match');await this.refreshMatch();await this.synchronize();}

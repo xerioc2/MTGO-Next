@@ -1,0 +1,31 @@
+# M3.6: LAN readiness
+
+The 0.12.0-alpha.1 slice keeps local-only hosting as the launch default and makes the LAN endpoint explicit: one selected active RFC1918 IPv4 interface and an integer TCP port from 1024–65535. Ports 4200, 5274, 5280 and 17181/17182 are reserved for the existing offline/native services. The default LAN port is 5443. The operator endpoint remains **127.0.0.1:5443** even when the LAN port differs. Native remoting, H2 and per-seat bridges remain loopback.
+
+## Player-facing setup
+
+1. Extract the complete ZIP and open **MTGO Next Server.exe**, or choose **Host Multiplayer**. Stop an active offline engine explicitly before hosting on this computer. No development tools are required.
+2. Enable **Private LAN**, choose the intended network and TCP port, acknowledge ending existing tables, then **Restart Hosting**. Reconfiguration starts a new authority generation and invalidates previous player identities; it cannot restore old games.
+3. Share **Copy Server Identity** details through a trusted channel. Each player compares the entire fingerprint before pairing. **Refresh Networks** updates the displayed interfaces/profile without restarting games or rotating identity.
+4. On a trusted Private network, **Allow Selected Private LAN** requests Windows elevation for a single narrowly scoped rule. Public/unknown profiles are refused; the application never changes network trust or a router. Where no eligible Private environment exists, report that limitation rather than widening the rule.
+5. Issue a separate personal code for each human. The player opens **MTGO Next Multiplayer.exe**, enters their name/code/address, chooses **Review Server**, verifies the fingerprint and connects. **Check Connection** is optional and read-only. Then each selects their own saved deck, joins a separate private game invitation, marks **Ready**, and the owner starts.
+
+## Diagnostics and identity
+
+Reviewing a code is local-only. A LAN diagnostic requires explicit reviewed address/fingerprint approval, uses the same strict TLS pin/date/hostname validation, forbids proxies/redirects, bounds health content to 16 KiB and times out after six seconds. The authenticated local API parses the supplied code; its request to the shared service is only a health GET, without the personal code or a player Authorization header. It never redeems a code, creates credentials, joins a seat or sends a rules command. Wrong pin, wrong certificate name/date, refused port, unreachable host, timeout and protocol mismatch have separate explanations. Success verifies server identity/reachability, not code validity, native player readiness or deck legality. Editing the code/address clears trust and discards stale in-flight diagnostic results.
+
+The connected UI identifies the player, trusted endpoint and session expiry. Native clocks and priority remain authoritative. Reopen the **same** player profile to reconnect; creating a new profile/code cannot reclaim the old seat. Closing a player window leaves its native clocks running. No uncertain action or lobby mutation is automatically replayed. A service-generation change reports the previous game lost; a snapshot is not restored authority. Native-player bootstrap failure receives a specific setup explanation; its M3.5 underlying cause remains unproven, not silently declared fixed.
+
+## Firewall scope and cleanup
+
+The helper requires Private profile and limits program path, interface alias, local private IP, local subnet, selected TCP port, inbound direction and blocked edge traversal. A deterministic owned rule name includes path/address and a custom-port suffix; default 5443 preserves the earlier rule key. The helper rechecks current Windows state at application time even if a UI profile label was cached. Network-profile discovery is cached briefly for responsiveness and can be explicitly refreshed.
+
+Use **Remove LAN Allowance** while the same installation is still configured for that endpoint, before changing its interface/port, moving/deleting the folder or replacing the executable path. Then explicitly allow the new endpoint if needed. Rules are not silently migrated or globally removed. No Public/Any rule, forwarding, blanket permission or unrelated rule deletion is performed. [Windows' firewall rule filters](https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule) describe these constraints. Tests of the real helper with command doubles establish filter construction only; actual administrator-approved allowance/removal on a genuine Private network remains unverified on this host.
+
+Executed checks verified exact filters for both **5443 and 15443**, distinct owned rule identities and real Public-profile refusal without changing the owned-rule count. The custom-port Linux guest probe timed out; same-host gameplay is not a firewall acceptance certificate. This environmental limitation remains visible rather than being addressed by broadening ingress.
+
+## Availability and remaining work
+
+All player decisions remain manual. The existing six constructed choices, local Commander, Sealed, Draft/Cube, collection/decks, original/local artwork and preferences are retained. Do not promote every-card support, other complete human-format matches, human Limited, spectators, native X-mana emission, full rollback or native-peer crash restoration from the common gateway path. Same-OS and Linux guest transport evidence remains distinct from [two-Windows validation](M36CrossMachineValidation.md). Public hosting/accounts are only a [future architecture plan](M36OnlineArchitecture.md), not enabled features. Build/results and exact coverage belong to the final machine evidence.
+
+Final 0.12.0-alpha.1 C2 passed a two-human Modern match (two natural games / 436 decisions), a four-human Commander game (1,104 decisions / three natural eliminations / no concessions), same-seat reconnect and the separate deliberate recovery/loss probes. Eight targeted regression workflows retain offline play, local Commander, Sealed, Draft, Cube, media, the existing library and ordinary EXE startup/shutdown. [Progress](Progress.md) and [whitelisted evidence](Validation/M36-2026-12-06.json) identify the exact ZIP, observed coverage, failed C1 attempt and unavailable environment gates.

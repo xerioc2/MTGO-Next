@@ -1,17 +1,21 @@
-MTGO Next 0.11.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.12.0-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE HUMAN MULTIPLAYER (local by default; explicit private IPv4 LAN alpha)
 Open MTGO Next Server.exe, or choose Multiplayer / Host Multiplayer in the client.
 Hosting needs this computer's local engine; stop an offline game explicitly first.
 Keep the server window running. Local-only hosting is selected on every launch.
-To host on a LAN, enable Private LAN, select the intended private IPv4 interface,
+To host on a LAN, enable Private LAN, select the intended private IPv4 interface
+and an unreserved TCP port (5443 by default),
 acknowledge ending any existing tables, then select Restart Hosting. This creates
 a new service generation; previous games and player identities cannot be restored.
 The server displays its HTTPS address and full SHA-256 certificate fingerprint.
 Allow Private-network access requests an administrator-approved, narrow firewall
-rule for this executable, interface, address, subnet and TCP 5443 only. It refuses
+rule for this executable, interface, address, subnet and selected TCP port only. It refuses
 Public/unknown profiles and never changes your network profile or router settings.
 Remove the allowance from this same portable installation when no longer needed.
+Remove it before changing the port/interface or replacing the extracted folder.
+The service's operator control remains on 127.0.0.1:5443 regardless of the LAN port;
+the application manages that protected connection for you.
 Public internet hosting, DNS names and IPv6 are unavailable in this alpha.
 
 Issue a separate personal player code for each human. Each player opens MTGO Next
@@ -20,7 +24,12 @@ and display name. Select Review Server, verify the full fingerprint directly wit
 the host through a trusted channel, acknowledge that verification, then Connect.
 The code alone is not proof of host identity. TLS certificate/date/hostname/pin
 verification stays enabled; never bypass a warning. Share codes privately.
+Check Connection is optional: after reviewing and verifying the fingerprint it
+tests only the server's public health endpoint. It never redeems the player code
+or submits a game action. Certificate, port/refusal and timeout explanations are
+shown separately. A green check does not mean the player code or deck is valid.
 Each profile has its own library and credentials; the Players menu reopens it.
+Your last saved-deck choice and format are remembered in that local profile.
 Import/select your own deck, create a private game or Check Private Table using
 its separate game invitation, join, mark Ready, then the owner selects Start Match.
 Two/four human Commander and two-human constructed games use actual XMage decisions.

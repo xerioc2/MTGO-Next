@@ -12,6 +12,7 @@ public sealed record LanInterface(string Name,int Index,string Address,int Prefi
 }
 public static class LanPolicy
 {
+    public static int Port(int value)=>value is >=1024 and <=65535&&value is not (4200 or 5274 or 5280 or 17181 or 17182)?value:throw new ArgumentException("Choose a port from 1024 to 65535, excluding the offline application and native engine ports.");
     public static bool Private(IPAddress ip){if(ip.AddressFamily!=AddressFamily.InterNetwork)return false;var b=ip.GetAddressBytes();return b[0]==10||b[0]==172&&b[1]>=16&&b[1]<=31||b[0]==192&&b[1]==168;}
     public static bool Endpoint(IPAddress ip)=>ip.Equals(IPAddress.Loopback)||Private(ip);
     public static bool SameSubnet(IPAddress address,IPAddress peer,int prefix){if(prefix<8||prefix>30||!Private(address)||!Private(peer))return false;var a=address.GetAddressBytes();var b=peer.GetAddressBytes();for(var i=0;i<4;i++){var bits=Math.Clamp(prefix-i*8,0,8);var mask=(byte)(255<<(8-bits));if((a[i]&mask)!=(b[i]&mask))return false;}return true;}

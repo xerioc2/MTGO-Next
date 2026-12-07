@@ -1,5 +1,13 @@
 # Development roadmap
 
+## M3.6 LAN readiness and online plan
+
+The 0.12.0 slice improves the actual host/join workflow: explicit private interface/port, scoped firewall handling, copied server identity, optional strict-TLS health diagnostics that do not consume codes, remembered own-deck selection, public readiness explanations and controlled-player identity. [Cross-machine scope](M36CrossMachineValidation.md) explicitly retains the unavailable two-Windows-OS gate; no unrelated VM infrastructure or public service is installed. [UX](M36MultiplayerUX.md), [LAN readiness](M36LANReadiness.md) and [the incremental online architecture](M36OnlineArchitecture.md) define the current boundaries and next delivery sequence.
+
+Final C2 same-OS evidence includes a two-human Modern match (two natural games / 436 decisions) and four-human Commander (1,104 decisions, three natural eliminations, no concessions, own-seat interruption/reconnect). Preserve these exact-artifact outcomes and the failed C1 click/response attempt rather than treating UI/network work as new native callback or every-card certification.
+
+Next: real two-Windows/Private-firewall validation when an appropriate environment exists, then stable private accounts/lobbies with system-browser PKCE and protected credentials, independently validated seat recovery, native-service isolation and certificate/revocation operations. Public deployment requires separate explicit authorization and security review. Preserve native authority, manual choices, local data and all existing offline/Limited workflows. No new multi-hour soak or renderer rewrite is planned.
+
 ## M3.5 private LAN and natural human Commander
 
 Version 0.11.0-alpha.1 adds explicit selected-interface private IPv4 hosting, a visible server address/fingerprint trust workflow, personal-code pairing, private-table previews and explicit local connection replacement without deleting the library. The gateway alone may bind LAN; native remoting/H2/bridges/operator control remain loopback. Firewall access is explicit, scoped and Private-only. [LAN instructions](M35LANMultiplayer.md), [security](M35NetworkSecurity.md), [Commander evidence](M35CommanderValidation.md) and [desktop validation](M35DesktopValidation.md) distinguish feature availability from exact executed evidence and environment limits.
