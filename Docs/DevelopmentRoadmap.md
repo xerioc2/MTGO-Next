@@ -1,5 +1,17 @@
 # Development roadmap
 
+## Approved product sequence after M3.7
+
+Deliver these milestones independently, with focused automated player-UI acceptance, a new portable artifact and an honest capability report for each. The product priority below supersedes earlier next-feature suggestions in the milestone history.
+
+M3.8 is delivered as **0.14.0-alpha.1**, with [native desktop evidence](M38DesktopValidation.md), preserved account/deck/offline/Limited functionality and a local portable artifact. **M3.9 is the next implementation milestone; M4.0 follows it.** The shared service remains a [design](CommunityCompetitionPlan.md), not an implemented competition or spectator system.
+
+1. **M3.8 — Modern Gameplay Presentation.** Polish the battlefield-first DOM client: native-backed card/zone/attachment movement, combat/life/marked-damage feedback, responsive targeting, expandable inspection and opt-in original sound. Preserve precise manual priority, stack responses, triggers, mana and combat, authorized optional artwork, reduced motion, hidden-information filtering and snapshot/animation independence. Retain accounts, private lobbies, offline and Limited play. See the [presentation plan](M38GameplayPresentation.md).
+2. **M3.9 — Community Tournaments.** Private organizer-hosted invitations, registration, independent deck submission/readiness, verified native Swiss/elimination workflows, standings/brackets, authoritative result ingestion, round progression, organizer controls and history. Add consent-aware read-only spectator/broadcaster roles, feature-match switching, OBS-friendly display and configurable server-side broadcast delay. Capability verification is a delivery gate; selectable is not validated support.
+3. **M4.0 — Persistent Leagues and Trophy Profiles.** Account-linked five-match constructed courses, formats, authoritative match/history/standings, 5–0 cosmetic trophies, seasons/leaderboards/profiles and optional private community leagues. Include duplicate-result, repeated-opponent, win-trading and administrative-authorization protections. No monetary entry, redeemable prize or payment infrastructure.
+
+M3.9/M4.0 share the planned [competition/results/audit service](CommunityCompetitionPlan.md), reusing M3.7 identity/membership boundaries. They are future milestones, not current endpoints or demonstrated native support. Private LAN remains opt-in; public/internet-scale hosting and the outstanding two-Windows/Private-firewall gate remain separate. Do not start multi-hour endurance campaigns or rewrite the renderer for these feature slices.
+
 ## M3.7 private accounts and persistent lobbies
 
 Version **0.13.0-alpha.1** adds host-enrolled private-server identities, optional Windows-protected remembered sessions, member-only named lobbies, independent saved-deck selection, explicit readiness and native match/return lifecycle. A normal server restart retains accounts/membership while invalidating transport credentials/invitations and marking unrecoverable matches lost. Same-generation gateway recovery remains tied to verified living native authority. [Account design](M37PlayerAccounts.md), [lobby boundary](M37PrivateLobbies.md), [security](M37SecurityValidation.md) and [executed desktop evidence](M37DesktopValidation.md) define the private first-party increment; external OIDC/public hosting remain separate future design.

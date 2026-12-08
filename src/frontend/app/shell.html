@@ -362,11 +362,12 @@
         <strong class="phase-badge">Turn {{s.turn}} · {{s.phase==='null'?'Pregame':s.phase}}</strong><span>Active: <b>{{playerName(s.activePlayer)}}</b></span><span class="priority-badge">Priority: <b>{{playerName(s.priorityPlayer)}}</b></span><span class="snapshot-number">Snapshot #{{s.sequence}}</span>
        </div>
        <ol class="phase-track" aria-label="Phase progress">@for(phase of tablePhases;track phase){<li [class.current-phase]="phaseIndex()===$index" [attr.aria-current]="phaseIndex()===$index?'step':null">{{phase}}</li>}</ol>
-       <div class="table-toolbar"><button (click)="shortcutHelp.set(!shortcutHelp())" aria-label="Gameplay shortcuts" title="Keyboard shortcuts">?</button>@if(match()?.canRecover||recovering()){<button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">Recover session</button>}<button (click)="synchronize()" aria-label="Synchronize game state" title="Read current state">↻</button><button (click)="navigate('Settings')" aria-label="Table settings" title="Table appearance">⚙</button><button (click)="fullscreen()" aria-label="Toggle fullscreen" title="Full screen">⛶</button></div>
+       <div class="table-toolbar"><button class="sound-toggle" aria-label="Toggle gameplay sound" [attr.aria-pressed]="visual.value().sound" [title]="visual.value().sound?'Mute gameplay sounds':'Enable original gameplay sounds'" (click)="toggleSound($event)">{{visual.value().sound?'Sound on':'Muted'}}</button><button (click)="shortcutHelp.set(!shortcutHelp())" aria-label="Gameplay shortcuts" title="Keyboard shortcuts">?</button>@if(match()?.canRecover||recovering()){<button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">Recover session</button>}<button (click)="synchronize()" aria-label="Synchronize game state" title="Read current state">↻</button><button (click)="navigate('Settings')" aria-label="Table settings" title="Table appearance">⚙</button><button (click)="fullscreen()" aria-label="Toggle fullscreen" title="Full screen">⛶</button></div>
       </div>
       <div class="match-layout battlefield-stage">
         <svg class="relation-overlay" aria-hidden="true" [attr.viewBox]="'0 0 '+relationSize().width+' '+relationSize().height" preserveAspectRatio="none">
-          @for(line of relations();track $index){<path [attr.d]="line.path" [attr.class]="line.kind" />}
+          <defs><marker id="native-relation-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#b9ded3" stroke-width="1.5" /></marker></defs>
+          @for(line of relations();track $index){<path [attr.d]="line.path" marker-end="url(#native-relation-arrow)" [attr.class]="line.kind" />}
         </svg>
         <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" [related]="relatedCards()" [requested]="zoneRequest()" [links]="attachmentLines()" [pulses]="feedback.pulses()" [grouping]="visual.value().groupCards" (toggleLinks)="toggleAttachmentLines()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
         @if(feedback.activity().length){<div class="table-activity" aria-live="polite">@for(message of feedback.activity();track $index){<span>{{message}}</span>}</div>}
@@ -450,8 +451,8 @@
       }
     </section>
     <footer>
-      <span>MTGO NEXT / RESEARCH & DEVELOPMENT</span
-      ><span>{{engine()==='xmage'?'XMage local spike':'Mock mode'}} · Original placeholder assets</span>
+      <span>MTGO NEXT / PRIVATE PLAY</span
+      ><span>{{engine()==='xmage'?'Powered by XMage':'Mock mode'}} · Original placeholder assets</span>
     </footer>
   </main>
 </div>

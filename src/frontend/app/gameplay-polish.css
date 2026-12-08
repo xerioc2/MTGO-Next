@@ -1,0 +1,52 @@
+/* Presentation only. Authoritative objects and live action targets keep their geometry. */
+.shell.table-focus .battlefield-stage{border-color:#91aaa24d;box-shadow:inset 0 0 110px #0006,0 10px 40px #0003;background:#10272c}
+.shell.table-focus .battlefield-stage:before{background-image:var(--table-image,radial-gradient(ellipse at 48% 49%,#435746,#163b42 55%,#081920))}
+.shell.table-focus .battlefield-stage:after{background-image:radial-gradient(ellipse at 50% 50%,transparent 45%,#02141c88);opacity:var(--mat-dim,.35)}
+.shell.table-focus .battlefield{box-shadow:inset 0 1px #d8e2c50c,inset 0 -1px #c0cda52b;border-radius:12px}
+.shell.table-focus .own-battlefield{background:linear-gradient(0deg,#a7bd7017,transparent 70%)!important}
+.shell.table-focus .player-strip{font-variant-numeric:tabular-nums}.shell.table-focus .player-strip.has-priority{background:linear-gradient(90deg,#cbdc9128,transparent 68%);box-shadow:inset 0 1px #d2dfa51a}
+.shell.table-focus .life-total{letter-spacing:-1.5px;text-shadow:0 2px 12px #d7e5a21c}.shell.table-focus .player-clock{font-variant-numeric:tabular-nums;opacity:.9}
+.shell.table-focus .game-card{background:linear-gradient(160deg,color-mix(in srgb,var(--frame) 27%,#1b2829),#101d21 76%);border:1px solid color-mix(in srgb,var(--frame) 72%,#1a292c);box-shadow:0 6px 10px #0007,inset 0 0 0 2px #ffffff05!important}
+.shell.table-focus .game-card .card-title{background:linear-gradient(100deg,#09191d55,transparent);border-radius:4px;padding-left:4px;padding-right:4px}
+.shell.table-focus .game-card .mana-cost{color:#f0e8d1;text-shadow:0 1px 2px #000}
+.shell.table-focus .game-card .original-illustration{background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--frame) 29%,transparent),transparent 76%),linear-gradient(150deg,#24383c,#071820)}
+.shell.table-focus .game-card .card-visual{border-color:#e1e2c32e;border-radius:5px;box-shadow:inset 0 0 14px #0005}
+.shell.table-focus .game-card.offered{outline-color:#d8e8ab;box-shadow:0 0 0 2px #d8e8ab33,0 0 18px #bdda6920,0 5px 14px #0008!important}
+.shell.table-focus .game-card.selected-target{outline-color:#ffc07b;box-shadow:0 0 0 3px #f0b37345,0 0 20px #e9ac5a25!important}
+.shell.table-focus .game-card.attacking{border-bottom:3px solid #f8b878}.shell.table-focus .game-card.blocking{border-bottom:3px solid #8ed9e1}
+.shell.table-focus .hand-area{background:radial-gradient(ellipse at 50% 100%,#25434588,transparent 75%),linear-gradient(0deg,#061b23e8,#0d2b3044);box-shadow:inset 0 1px #c2d3b01a}
+.shell.table-focus .hand-heading{gap:12px}.shell.table-focus .hand-heading b{display:inline-block;background:#bdd6b322;border:1px solid #bfd5af33;padding:1px 6px;border-radius:8px}
+.shell.table-focus .hand .game-card{border-radius:9px;box-shadow:0 7px 14px #0009!important}.shell.table-focus .hand .card-title b{font-size:14px!important;color:#fff1dc;letter-spacing:.01em}
+.shell.table-focus .hand .card-select{border-top:1px solid #e2edbd88;background:linear-gradient(#e0e8b4,#b2c88b);font-weight:650}
+.shell.table-focus .attachment-row{display:flex;flex-wrap:nowrap;gap:7px;margin-top:11px;padding:8px 6px;border:1px solid #aad0bc4a;border-left:3px solid #aacdb9;background:linear-gradient(90deg,#82bea41f,#0b262630);overflow:auto;max-width:320px;border-radius:9px}
+.shell.table-focus .attachment-row .attached-card{width:106px;flex:0 0 106px;max-width:106px;--card-scale:.9}
+.shell.table-focus .attachment-row .attached-card>small{font-size:8px;color:#b7d6c9}.shell.table-focus .attachment-row .game-card{width:96px}
+.shell.table-focus .zone-dock .zone-marker{border-color:#a5beae44;background:linear-gradient(150deg,#25464bb5,#091e29e0)!important;box-shadow:0 2px #07151b,1px 3px #bac4a92b!important}
+.shell.table-focus .zone-dock .zone-marker b{color:#e6e9bd;min-width:12px;font-variant-numeric:tabular-nums}
+.shell.table-focus .zone-open{outline:1px solid #d3dfac}.shell.table-focus .zone-viewer{box-shadow:0 16px 55px #0009,0 0 0 1px #d0e3bb33;backdrop-filter:blur(10px)}
+.shell.table-focus .zone-viewer header{padding-bottom:10px;border-bottom:1px solid #c2d4b533}.shell.table-focus .zone-card-scroll{padding:14px 5px}
+.shell.table-focus .match-controls>section{border-color:#a3bdb344;background:linear-gradient(140deg,#17363ceb,#0b232bef);box-shadow:0 4px 14px #0004}
+.shell.table-focus .decision-controls{border-top:2px solid #c6daa0!important}.shell.table-focus .decision-heading{font-size:16px;letter-spacing:.01em;color:#f0ecd1}
+.shell.table-focus .priority-control{min-height:46px!important;border:1px solid #e3edb4!important;box-shadow:0 5px 16px #0004,inset 0 1px #f3f4d155!important}
+.shell.table-focus .priority-control:focus-visible{outline:2px solid #fff3cb;outline-offset:3px}
+.shell.table-focus .stack-item{border-left:3px solid #b8d5c5;background:linear-gradient(115deg,#35544ed4,#17383c99);padding:12px;border-radius:9px}
+.shell.table-focus .stack-item b{font-size:15px}.shell.table-focus .stack-item small{display:block;margin-top:5px;line-height:1.5}
+.shell.table-focus .relation-overlay{filter:drop-shadow(0 1px 3px #0009)}
+.shell.table-focus .relation-overlay>path{stroke:#f1b56f;stroke-width:2.3;opacity:.85;stroke-linecap:round;stroke-dasharray:8 7}
+.shell.table-focus .relation-overlay marker path{stroke:#b9ded3;stroke-width:1.5;opacity:1;stroke-dasharray:none}
+.shell.table-focus .relation-overlay path.target,.shell.table-focus .relation-overlay path.selected,.shell.table-focus .relation-overlay path.aim{stroke:#9ee4e7;stroke-width:2;stroke-dasharray:none}
+.shell.table-focus .relation-overlay path.aim{opacity:.55;stroke-dasharray:4 5}.shell.table-focus .relation-overlay path.attachment{stroke:#aed4b7;opacity:.6}
+.shell.table-focus .table-toolbar .sound-toggle{font-size:11px;min-width:30px;letter-spacing:0}
+.shell.table-focus .table-activity{background:transparent;border:0;box-shadow:none;max-width:300px;font-size:11px;color:#efedcf}
+.shell.table-focus .table-activity span{display:block;padding:5px 9px;background:#112f36eb;border:1px solid #a8bca944;border-radius:8px;margin:3px}
+.gameplay-effect{contain:layout style;display:grid;place-items:center;min-height:42px;padding:5px;box-sizing:border-box;color:#e5edcc;isolation:isolate;pointer-events:none!important;user-select:none;font:600 11px/1.2 'Segoe UI',sans-serif;filter:drop-shadow(0 3px 5px #0006)}
+.gameplay-effect:before{content:'';position:absolute;inset:1px;border:1px solid #c6ddad88;border-radius:12px;background:radial-gradient(ellipse,#8eae7e35,#0b2832b8 80%);box-shadow:0 0 15px #bacb8c22;z-index:-1}
+.gameplay-effect span{padding:4px 7px;text-align:center;text-shadow:0 1px 3px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gameplay-effect.fx-life,.gameplay-effect.fx-damage{font-size:21px;min-height:46px;letter-spacing:.02em;color:#ffe1b9}.gameplay-effect.fx-damage{color:#ffb8a4}
+.gameplay-effect.fx-life:before,.gameplay-effect.fx-damage:before{background:radial-gradient(ellipse,#b65f4433,#251f29cc);border-color:#e5ad8270;box-shadow:0 0 24px #d39f7133}
+.gameplay-effect.fx-attach:before,.gameplay-effect.fx-detach:before{border-radius:24px;border-style:dashed;background:linear-gradient(100deg,#294c3c,#123439);border-color:#c1dfbf}
+.gameplay-effect.fx-tap,.gameplay-effect.fx-untap{color:#f4d7a3;font-size:10px;min-height:30px}
+.gameplay-effect.fx-priority{color:#e7f0ba}.gameplay-effect.fx-combat{color:#ffc894}.gameplay-effect.fx-depart{font-size:10px;opacity:.7}.gameplay-effect.fx-phase{color:#b4ddd9}
+@media(max-width:1550px){.shell.table-focus .hand .card-title b{font-size:12px!important}.shell.table-focus .attachment-row{max-width:260px}}
+@media(max-height:850px){.shell.table-focus .hand .card-title b{font-size:11px!important}.shell.table-focus .decision-heading{font-size:14px}.shell.table-focus .attachment-row{margin-top:7px;padding:5px}}
+@media(prefers-reduced-motion:reduce){.gameplay-effect{display:none!important}.shell.table-focus .relation-overlay path{transition:none!important}}

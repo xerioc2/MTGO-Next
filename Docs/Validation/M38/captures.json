@@ -1,0 +1,173 @@
+{
+  "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+  "captures": [
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-m38-original-sound-settings.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1889,
+      "height": 1937,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-m38-expanded-native-inspection.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-m38-native-target-tether.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-m38-effect-attach.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-m38-effect-detach.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-m38-effect-life.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-after-multiple-attachments.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-after-multiple-equipment.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-after-foreign-controlled-aura.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "zones-c4d",
+      "file": "zones-c4d-after-equipment-detached.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "modern-c4",
+      "file": "modern-c4-constructed-1080-window.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "modern-c4",
+      "file": "modern-c4-constructed-1440-window.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 2544,
+      "height": 1375,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "modern-c4",
+      "file": "modern-c4-native-stack.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "modern-c4",
+      "file": "modern-c4-native-combat.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "commander-c4",
+      "file": "commander-c4-commander-1080-window.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "commander-c4",
+      "file": "commander-c4-commander-1440-window.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 2544,
+      "height": 1375,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "commander-c4",
+      "file": "commander-c4-native-combat.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "commander-c4",
+      "file": "commander-c4-m38-native-target-tether.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1904,
+      "height": 1015,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "sealed",
+      "file": "sealed-native-pool.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1469,
+      "height": 1989,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "draft",
+      "file": "draft-native-first-pack.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1469,
+      "height": 1699,
+      "nativePackagedApplication": true
+    },
+    {
+      "case": "cube",
+      "file": "cube-native-first-pack.png",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "width": 1469,
+      "height": 1996,
+      "nativePackagedApplication": true
+    }
+  ]
+}

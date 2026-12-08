@@ -28,7 +28,12 @@ export function zones(p,s,r){
     const creatures=own.filter(x=>x.types?.includes('CREATURE')),host=creatures.find(x=>x.name==='Memnite')??creatures[0],attached=host?own.filter(x=>x.attachedTo===host.id):[];
     if(!creatures.length||!c.combatDeath)a=choose('Memnite')??choose('Ornithopter');
     if(!a&&c.combatDeath){
-     a=choose('Memnite')??choose('Bonesplitter')??choose('Short Sword');
+     // External QA: finish the observed attachment purpose before spending the
+     // turn cycling every other Equipment. Use only an offered native spell and
+     // an actual visible host; the engine still decides costs and legal targets.
+     const readyHost=creatures.find(x=>{const attached=own.filter(a=>a.attachedTo===x.id);return attached.filter(a=>a.types?.includes('ARTIFACT')).length>=2&&s.cards.some(a=>a.attachedTo===x.id&&a.visible&&a.types?.includes('ENCHANTMENT'));});
+     if(readyHost&&c.foreignAttachment&&!c.bounce){a=choose('Unsummon')??choose('Boomerang');if(a)p.intent={kind:'bounce-host',target:readyHost.id};}
+     a??=choose('Memnite')??choose('Bonesplitter')??choose('Short Sword');
      if(!a&&!c.ownershipDifference&&s.cards.some(x=>x.zone==='battlefield'&&x.controller===enemy?.id&&x.types?.includes('CREATURE'))){a=choose('Threads of Disloyalty');if(a)p.intent={kind:'control',target:s.cards.find(x=>x.zone==='battlefield'&&x.controller===enemy?.id&&x.types?.includes('CREATURE')).id};}
      const equipment=own.find(x=>['Bonesplitter','Short Sword'].includes(x.name)&&x.attachedTo!==host?.id&&offered(x)&&!q.tried.has(key(x.id)));
      if(!a&&equipment&&host){a=offered(equipment);p.intent={kind:'equip',target:host.id,source:equipment.id};}

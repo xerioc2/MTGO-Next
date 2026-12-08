@@ -1,5 +1,21 @@
 # XMage native capability matrix
 
+## M3.8 presentation layer
+
+Version **0.14.0-alpha.1** adds native-backed inert movement/attachment, combat/life/marked-damage, tap, stack, phase and priority feedback, offered-target tethers, expanded inspection and opt-in original sound. Accepted snapshots and live command targets remain independent of decoration. The C4 packaged client passes **15 native zone purposes / 1,483 UI decisions**, a complete **two-game Modern match / 523 decisions** with account/lobby/recovery/security checks, focused **four-account Commander / 596 decisions** with two combat defenders/two spell-player targets followed by deliberate native engine loss without a winner, and **all nine packaged regressions**. [Per-artifact validation](M38DesktopValidation.md) records exact scope and limits.
+
+| Capability | Scope and boundary |
+| --- | --- |
+| Card/zone movement | Exact native UUID or unique explicit parent link; unlinked arrivals/departures remain neutral. Hidden endpoints supply no copied identity or artwork. |
+| Equipment/Aura feedback | Native `attachedTo`, including multiple/foreign attachments, detach, bounce and Aura graveyard placement, demonstrated in the actual UI. Unknown references stay unresolved. |
+| Combat/life/damage | Native combat paths and life deltas demonstrated; marked-damage increments have focused source/unit coverage. Life changes do not imply a damage cause. |
+| Targeting/inspection | Tethers for currently offered native targets; expandable visible-card inspection with zero game commands. |
+| Sound/motion | Original synthesized sound is muted by default, trusted-gesture enabled, volume controlled and bounded; OS reduced motion disables decoration. Automated audio-node checks do not certify audible output on every device. |
+| Artwork | Original placeholders and separately authorized exact-printing local images; remote Scryfall remains disabled. |
+| Community competition | M3.9 tournaments, spectators/broadcasters and M4.0 leagues/trophies remain planned under the [shared service design](CommunityCompetitionPlan.md). Existing native AI Limited-event evidence is separate. |
+
+The **43 native callback inventory and all existing partial format tiers remain unchanged**. Presentation does not prove additional native rules, cards, human-versus-human Limited events, native peer-crash restoration, two-Windows/Private-firewall gameplay or internet-scale hosting. Existing offline human-controlled Limited workflows against native computers remain available. Manual player decisions, authentication, hidden projections and uncertain-action safeguards remain in place.
+
 ## M3.7 private accounts and persistent lobbies
 
 The **0.13.0-alpha.1** private-server workflow adds enrolled first-party accounts, protected expiring sessions, named member-only lobbies, independent saved-deck selection/readiness and explicit return after a native result. The final archive completes **two natural human Modern games / 728 UI decisions**, with account/lobby persistence across normal server restart, own-seat desktop/gateway recovery and later sign-in. Account authentication does not grant membership or another native projection. [Accounts](M37PlayerAccounts.md), [lobbies](M37PrivateLobbies.md), [security](M37SecurityValidation.md) and [per-artifact desktop evidence](M37DesktopValidation.md) retain exact scope. The **43 native callbacks and all existing partial format tiers remain unchanged**; accounts do not establish human Limited, native bridge-crash restoration, two-Windows LAN gameplay or public hosting.

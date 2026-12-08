@@ -78,10 +78,10 @@ describe('local visual media boundary',()=>{
  });
  it('keeps motion ghosts inert and independent of the live action hit target',()=>{
   vi.stubGlobal('matchMedia',()=>({matches:false}));const stage=document.createElement('div');stage.className='battlefield-stage';stage.innerHTML='<mtgo-game-card><article data-object-id="card"><button data-card-action="uuid:card">Play</button></article></mtgo-game-card>';document.body.append(stage);
-  vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockReturnValue({left:20,top:20,width:96,height:136} as DOMRect);
-  vi.stubGlobal('Animation',class{});Object.defineProperty(HTMLElement.prototype,'animate',{configurable:true,value:vi.fn(()=>({onfinish:null,oncancel:null}))});
+  vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockReturnValue(new DOMRect(20,20,96,136));
+  vi.stubGlobal('Animation',class{});Object.defineProperty(HTMLElement.prototype,'animate',{configurable:true,value:vi.fn(()=>({onfinish:null,oncancel:null,cancel:vi.fn()}))});
   const card={id:'card',name:'Forest',owner:'you',controller:'you',zone:'hand',visible:true,tapped:false};
-  const before={gameId:'game',players:[{id:'you',name:'You',life:20}],cards:[card],stack:[]} as unknown as Snapshot,next={...before,cards:[{...card,zone:'battlefield'}]};const fx=new BattlefieldFeedback();fx.prepare(before,next,visualDefaults);fx.flush();
+  const before={gameId:'game',sequence:1,connection:'connected',players:[{id:'you',name:'You',life:20}],cards:[card],stack:[],zones:[],log:[]} as unknown as Snapshot,next={...before,sequence:2,cards:[{...card,zone:'battlefield'}]};const fx=new BattlefieldFeedback();fx.prepare(before,next,visualDefaults);fx.flush();
   const ghost=document.querySelector<HTMLElement>('.card-motion-ghost');expect(ghost?.hasAttribute('inert')).toBe(true);expect(ghost?.getAttribute('aria-hidden')).toBe('true');expect(ghost?.querySelector('[data-card-action]')).toBeNull();expect(stage.querySelector('button[data-card-action]')?.textContent).toBe('Play');fx.clear();expect(document.querySelector('.card-motion-ghost')).toBeNull();delete (HTMLElement.prototype as any).animate;
  });
  it('loads printed faces through the existing guarded lookup and never fetches hidden identities',async()=>{
@@ -89,5 +89,11 @@ describe('local visual media boundary',()=>{
   const f=TestBed.createComponent(CardInspection),card={id:'instance',printingId:'xmage:isd:51',name:'Delver of Secrets',owner:'you',controller:'you',zone:'hand',visible:true,tapped:false};f.componentRef.setInput('card',card);f.detectChanges();await vi.waitFor(()=>expect(f.componentInstance.faces().length).toBe(2));f.detectChanges();
   expect(lookup).toHaveBeenCalledOnce();expect(lookup.mock.calls[0]).toMatchObject(['/api/cards/inspect',{method:'POST',body:JSON.stringify({id:'xmage:isd:51'})}]);expect(f.nativeElement.querySelector('[aria-label="Inspect printed card face"]')).not.toBeNull();
   f.componentRef.setInput('card',{...card,visible:false,name:null});f.detectChanges();expect(f.nativeElement.textContent).not.toContain('Delver');expect(lookup).toHaveBeenCalledOnce();f.destroy();
+ });
+ it('expands inspection without submitting actions or fetching a second identity',async()=>{
+  const lookup=vi.fn(async(_url:unknown)=>new Response(JSON.stringify({faces:[{name:'Forest'}]})));vi.stubGlobal('fetch',lookup);
+  const f=TestBed.createComponent(CardInspection);f.componentRef.setInput('card',{id:'native',name:'Forest',printingId:'xmage:m10:247',owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false});f.componentRef.setInput('pinned',true);f.detectChanges();await f.whenStable();await vi.waitFor(()=>expect(lookup).toHaveBeenCalledOnce());
+  f.nativeElement.querySelector('[aria-label="Expand card inspection"]').click();f.detectChanges();expect(f.nativeElement.querySelector('.inspection-expanded')).not.toBeNull();expect(lookup).toHaveBeenCalledOnce();expect(lookup.mock.calls[0][0]).toBe('/api/cards/inspect');
+  f.nativeElement.querySelector('[aria-label="Compact card inspection"]').click();f.detectChanges();expect(f.nativeElement.querySelector('.inspection-expanded')).toBeNull();f.destroy();
  });
 });

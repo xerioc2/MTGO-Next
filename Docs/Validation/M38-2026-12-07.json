@@ -1,0 +1,1137 @@
+{
+  "milestone": "M3.8",
+  "version": "0.14.0-alpha.1",
+  "verifiedAt": "2026-12-08T01:00:02.046Z",
+  "baselineCheckpoint": "7db934a",
+  "artifact": {
+    "sha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+    "bytes": 660349218,
+    "runtimeFiles": 1311,
+    "archive": ".local/portable/20261208T000545Z-fcfd2c/MTGO-Next-0.14.0-alpha.1-win-x64-portable.zip"
+  },
+  "checks": {
+    "backendTests": 186,
+    "frontendTests": 155,
+    "nativeCheckPrograms": 16,
+    "portableBuild": true,
+    "initialBundleKB": 579.65,
+    "unchangedWarningTargetKB": 500,
+    "externalPlannerRegressions": 3
+  },
+  "zones": {
+    "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+    "started": "2026-12-08T00:25:40.683Z",
+    "finished": "2026-12-08T00:33:30.329Z",
+    "passed": true,
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 1483,
+    "games": null,
+    "checks": 6,
+    "purpose": "Focused native zone and attachment purpose; unfinished match ended by owned service shutdown without a winner",
+    "nativeCoverage": {
+      "spellDestination": true,
+      "combatDeath": true,
+      "multipleAttachments": true,
+      "foreignAttachment": true,
+      "equipment": true,
+      "multipleEquipment": true,
+      "detachment": true,
+      "auraGraveyard": true,
+      "bounce": true,
+      "revealedLibrary": true,
+      "exile": true,
+      "faceDownExile": true,
+      "multipleExileGroups": true,
+      "replacementExile": true,
+      "largeBoard": true,
+      "ownershipDifference": true
+    },
+    "presentation": {
+      "sound": {
+        "mutedByDefault": true,
+        "contexts": 1,
+        "oscillators": 2,
+        "volume": 0.25,
+        "muteStopsVoices": true,
+        "gameplayPosts": 0
+      },
+      "reducedMotion": true,
+      "inspection": {
+        "inspector": {
+          "x": 976,
+          "y": 75,
+          "width": 620,
+          "height": 905
+        },
+        "rail": {
+          "x": 1606,
+          "y": 88,
+          "width": 280,
+          "height": 909
+        },
+        "overlapsControls": false,
+        "overflow": 0,
+        "gameplayPosts": 0
+      },
+      "playmatControls": {
+        "fit": "contain, contain",
+        "dim": "0.85",
+        "tile": "auto",
+        "restored": true,
+        "gameplayPosts": 0
+      },
+      "offeredTargetTether": true,
+      "observationsScope": "Samples from the final renderer instance of each QA player; restarts do not imply match-wide performance measurement",
+      "observations": [
+        {
+          "player": 0,
+          "effects": 798,
+          "kinds": {
+            "arrive": 57,
+            "priority": 592,
+            "move": 32,
+            "stack": 49,
+            "tap": 44,
+            "combat": 5,
+            "depart": 8,
+            "untap": 3,
+            "detach": 8
+          },
+          "maxActive": 12,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 643,
+          "shiftedStableTargets": 0,
+          "durationSamples": 798,
+          "minDurationMs": 390,
+          "maxDurationMs": 390,
+          "audioContexts": 1,
+          "oscillators": 1302,
+          "maxVoices": 3
+        },
+        {
+          "player": 1,
+          "effects": 898,
+          "kinds": {
+            "arrive": 70,
+            "stack": 76,
+            "priority": 580,
+            "combat": 12,
+            "move": 15,
+            "tap": 71,
+            "untap": 47,
+            "depart": 12,
+            "detach": 8,
+            "attach": 6,
+            "life": 1
+          },
+          "maxActive": 12,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 722,
+          "shiftedStableTargets": 0,
+          "durationSamples": 898,
+          "minDurationMs": 390,
+          "maxDurationMs": 650,
+          "audioContexts": 0,
+          "oscillators": 0,
+          "maxVoices": 0
+        }
+      ],
+      "viewportSamples": [
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.39999999999418,
+            "fps": 239.61661341853593,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 4.30000000000291
+          },
+          "heap": {
+            "used": 10688248,
+            "total": 15866272
+          }
+        },
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.29999999999563,
+            "fps": 239.71234518578126,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 4.30000000000291
+          },
+          "heap": {
+            "used": 9648762,
+            "total": 15003670
+          }
+        }
+      ],
+      "inputSamples": [
+        {
+          "player": 0,
+          "eventToNextAnimationFrameMs": {
+            "samples": 500,
+            "p50": 2.7000000029802322,
+            "p95": 4.9000000059604645
+          },
+          "eventToFetchStartMs": {
+            "samples": 500,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 500,
+            "p50": 6.299999997019768,
+            "p95": 7.700000002980232
+          },
+          "eventToNewDecisionMs": {
+            "samples": 500,
+            "p50": 281.59999999403954,
+            "p95": 1084.9000000059605
+          }
+        },
+        {
+          "player": 1,
+          "eventToNextAnimationFrameMs": {
+            "samples": 500,
+            "p50": 2.300000011920929,
+            "p95": 4.299999997019768
+          },
+          "eventToFetchStartMs": {
+            "samples": 500,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 500,
+            "p50": 6.5,
+            "p95": 8.100000008940697
+          },
+          "eventToNewDecisionMs": {
+            "samples": 499,
+            "p50": 282.59999999403954,
+            "p95": 1086.699999988079
+          }
+        }
+      ]
+    },
+    "zoneViewerChecks": [
+      {
+        "player": 0,
+        "zone": "hand",
+        "authorizedCards": 0,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "library",
+        "authorizedCards": 0,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 4,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 8,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "graveyard",
+        "authorizedCards": 1,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "hand",
+        "authorizedCards": 2,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "library",
+        "authorizedCards": 0,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "exile",
+        "authorizedCards": 1,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "exile",
+        "authorizedCards": 2,
+        "gameplayPosts": 0
+      },
+      {
+        "player": 0,
+        "zone": "exile",
+        "authorizedCards": 12,
+        "gameplayPosts": 0
+      }
+    ],
+    "gameNumbersWithUICommands": [
+      1,
+      2
+    ]
+  },
+  "modern": {
+    "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+    "started": "2026-12-08T00:33:33.333Z",
+    "finished": "2026-12-08T00:37:11.177Z",
+    "passed": true,
+    "completeMatch": true,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 523,
+    "games": 2,
+    "checks": 6,
+    "accountPersistence": {
+      "accounts": 2,
+      "stableIds": true,
+      "normalServerRestart": true,
+      "lobbyIdAndMembershipRetained": true,
+      "nativeGameRestored": false,
+      "rememberedCredentialsEncrypted": true
+    },
+    "accountReconnect": {
+      "player": 1,
+      "sameIdentity": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "gatewayRecovery": {
+      "sameAccount": true,
+      "sameNativePids": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "returnToLobby": {
+      "nativeMatchResult": "Account Human 2 [0-2], Account Human 1 [2-0]",
+      "sameLobby": true,
+      "membershipPreserved": true,
+      "readinessCleared": true
+    },
+    "laterSignInSameAccount": true,
+    "security": {
+      "invalidAndUnknownCredentialsRejected": true,
+      "oneUseEnrollment": true,
+      "expiredEnrollment": true,
+      "unauthorizedLobbyAndNativeView": true,
+      "legacyGuestCannotBypassAccountLobby": true,
+      "displayNameDoesNotRecoverIdentity": true,
+      "tamperedTicketRejected": true,
+      "accountIdIsNotCredential": true,
+      "explicitSessionReplacement": true,
+      "oldTicketRevoked": true,
+      "signOutRevocation": true,
+      "duplicateReceiptNoMutation": true,
+      "changedDuplicateRejected": true
+    },
+    "hiddenHandIsolation": true,
+    "crossClientCounterspell": true,
+    "presentation": {
+      "sound": {
+        "mutedByDefault": true,
+        "contexts": 1,
+        "oscillators": 2,
+        "volume": 0.25,
+        "muteStopsVoices": true,
+        "gameplayPosts": 0
+      },
+      "reducedMotion": true,
+      "inspection": {
+        "inspector": {
+          "x": 976,
+          "y": 75,
+          "width": 620,
+          "height": 905
+        },
+        "rail": {
+          "x": 1606,
+          "y": 88,
+          "width": 280,
+          "height": 909
+        },
+        "overlapsControls": false,
+        "overflow": 0,
+        "gameplayPosts": 0
+      },
+      "playmatControls": {
+        "fit": "contain, contain",
+        "dim": "0.85",
+        "tile": "auto",
+        "restored": true,
+        "gameplayPosts": 0
+      },
+      "offeredTargetTether": true,
+      "observationsScope": "Samples from the final renderer instance of each QA player; restarts do not imply match-wide performance measurement",
+      "observations": [
+        {
+          "player": 0,
+          "effects": 333,
+          "kinds": {
+            "arrive": 24,
+            "priority": 217,
+            "move": 8,
+            "stack": 18,
+            "tap": 31,
+            "combat": 17,
+            "untap": 14,
+            "life": 3,
+            "depart": 1
+          },
+          "maxActive": 7,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 255,
+          "shiftedStableTargets": 0,
+          "durationSamples": 333,
+          "minDurationMs": 390,
+          "maxDurationMs": 650,
+          "audioContexts": 1,
+          "oscillators": 422,
+          "maxVoices": 3
+        },
+        {
+          "player": 1,
+          "effects": 258,
+          "kinds": {
+            "priority": 193,
+            "move": 8,
+            "arrive": 19,
+            "stack": 12,
+            "tap": 12,
+            "combat": 3,
+            "life": 3,
+            "depart": 5,
+            "untap": 3
+          },
+          "maxActive": 7,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 218,
+          "shiftedStableTargets": 0,
+          "durationSamples": 258,
+          "minDurationMs": 390,
+          "maxDurationMs": 650,
+          "audioContexts": 0,
+          "oscillators": 0,
+          "maxVoices": 0
+        }
+      ],
+      "viewportSamples": [
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 250.1999999999971,
+            "fps": 239.80815347722103,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 4.299999999995634
+          },
+          "heap": {
+            "used": 10217631,
+            "total": 15016995
+          }
+        },
+        {
+          "label": "constructed",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 249.40000000000146,
+            "fps": 240.57738572574038,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 4.30000000000291
+          },
+          "heap": {
+            "used": 10320881,
+            "total": 15018041
+          }
+        }
+      ],
+      "inputSamples": [
+        {
+          "player": 0,
+          "eventToNextAnimationFrameMs": {
+            "samples": 280,
+            "p50": 2.2999999970197678,
+            "p95": 4.200000002980232
+          },
+          "eventToFetchStartMs": {
+            "samples": 280,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 280,
+            "p50": 5.399999991059303,
+            "p95": 7.0999999940395355
+          },
+          "eventToNewDecisionMs": {
+            "samples": 280,
+            "p50": 228.59999999403954,
+            "p95": 448
+          }
+        },
+        {
+          "player": 1,
+          "eventToNextAnimationFrameMs": {
+            "samples": 225,
+            "p50": 2.0999999940395355,
+            "p95": 3.3999999910593033
+          },
+          "eventToFetchStartMs": {
+            "samples": 225,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 225,
+            "p50": 5.300000011920929,
+            "p95": 6.799999997019768
+          },
+          "eventToNewDecisionMs": {
+            "samples": 224,
+            "p50": 233.29999999701977,
+            "p95": 1021.0999999940395
+          }
+        }
+      ]
+    }
+  },
+  "commander": {
+    "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+    "started": "2026-12-08T00:37:14.018Z",
+    "finished": "2026-12-08T00:42:42.607Z",
+    "passed": true,
+    "completeMatch": false,
+    "completeEvent": false,
+    "openingOnly": false,
+    "uiDecisions": 596,
+    "games": null,
+    "checks": 6,
+    "purpose": "Four-account combat/targeting and deliberate owned native engine loss; no completed match or winner claimed",
+    "accountPersistence": {
+      "accounts": 4,
+      "stableIds": true,
+      "normalServerRestart": true,
+      "lobbyIdAndMembershipRetained": true,
+      "nativeGameRestored": false,
+      "rememberedCredentialsEncrypted": true
+    },
+    "reconnect": {
+      "player": 3,
+      "sameIdentity": true,
+      "sameNativeDecision": true,
+      "gameplayReplays": 0
+    },
+    "distinctNativeCombatDefenders": 2,
+    "distinctSpellPlayerTargets": 2,
+    "maximumNativeBattlefieldObjects": 15,
+    "engineLoss": {
+      "explicitOwnedServerRestart": true,
+      "sameAccountsAndMembership": true,
+      "previousMatchMarkedLost": true,
+      "noWinnerInvented": true,
+      "noNativeGameRestored": true,
+      "explicitReturnToLobby": true
+    },
+    "viewport": [
+      {
+        "player": 0,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      },
+      {
+        "player": 1,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      },
+      {
+        "player": 2,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      },
+      {
+        "player": 3,
+        "width": 1904,
+        "height": 1015,
+        "pageOverflow": 0,
+        "zoneDocks": 4
+      }
+    ],
+    "presentation": {
+      "sound": {
+        "mutedByDefault": true,
+        "contexts": 1,
+        "oscillators": 2,
+        "volume": 0.25,
+        "muteStopsVoices": true,
+        "gameplayPosts": 0
+      },
+      "reducedMotion": true,
+      "inspection": {
+        "inspector": {
+          "x": 976,
+          "y": 75,
+          "width": 620,
+          "height": 905
+        },
+        "rail": {
+          "x": 1606,
+          "y": 88,
+          "width": 280,
+          "height": 909
+        },
+        "overlapsControls": false,
+        "overflow": 0,
+        "gameplayPosts": 0
+      },
+      "playmatControls": {
+        "fit": "contain, contain",
+        "dim": "0.85",
+        "tile": "auto",
+        "restored": true,
+        "gameplayPosts": 0
+      },
+      "offeredTargetTether": true,
+      "observationsScope": "Samples from the final renderer instance of each QA player; restarts do not imply match-wide performance measurement",
+      "observations": [
+        {
+          "player": 0,
+          "effects": 171,
+          "kinds": {
+            "arrive": 18,
+            "priority": 133,
+            "move": 4,
+            "stack": 5,
+            "tap": 9,
+            "untap": 2
+          },
+          "maxActive": 7,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 137,
+          "shiftedStableTargets": 0,
+          "durationSamples": 171,
+          "minDurationMs": 390,
+          "maxDurationMs": 390,
+          "audioContexts": 1,
+          "oscillators": 248,
+          "maxVoices": 2
+        },
+        {
+          "player": 1,
+          "effects": 136,
+          "kinds": {
+            "priority": 128,
+            "move": 2,
+            "arrive": 2,
+            "stack": 2,
+            "tap": 2
+          },
+          "maxActive": 3,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 130,
+          "shiftedStableTargets": 0,
+          "durationSamples": 136,
+          "minDurationMs": 390,
+          "maxDurationMs": 390,
+          "audioContexts": 0,
+          "oscillators": 0,
+          "maxVoices": 0
+        },
+        {
+          "player": 2,
+          "effects": 151,
+          "kinds": {
+            "priority": 130,
+            "life": 1,
+            "move": 3,
+            "arrive": 3,
+            "stack": 3,
+            "tap": 5,
+            "untap": 4,
+            "depart": 1,
+            "combat": 1
+          },
+          "maxActive": 3,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 137,
+          "shiftedStableTargets": 0,
+          "durationSamples": 151,
+          "minDurationMs": 390,
+          "maxDurationMs": 650,
+          "audioContexts": 0,
+          "oscillators": 0,
+          "maxVoices": 0
+        },
+        {
+          "player": 3,
+          "effects": 155,
+          "kinds": {
+            "priority": 126,
+            "move": 4,
+            "arrive": 5,
+            "stack": 5,
+            "tap": 11,
+            "life": 1,
+            "depart": 1,
+            "combat": 2
+          },
+          "maxActive": 4,
+          "inertViolations": 0,
+          "animatedLiveControls": 0,
+          "stableHitTargetSamples": 132,
+          "shiftedStableTargets": 0,
+          "durationSamples": 155,
+          "minDurationMs": 390,
+          "maxDurationMs": 650,
+          "audioContexts": 0,
+          "oscillators": 0,
+          "maxVoices": 0
+        }
+      ],
+      "viewportSamples": [
+        {
+          "label": "commander",
+          "requestedOuter": {
+            "width": 1920,
+            "height": 1080
+          },
+          "content": {
+            "width": 1904,
+            "height": 1015
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 265.40000000000873,
+            "fps": 226.07385079125103,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 8.19999999999709
+          },
+          "heap": {
+            "used": 11327176,
+            "total": 16163560
+          }
+        },
+        {
+          "label": "commander",
+          "requestedOuter": {
+            "width": 2560,
+            "height": 1440
+          },
+          "content": {
+            "width": 2544,
+            "height": 1375
+          },
+          "permanents": 3,
+          "frame": {
+            "frames": 60,
+            "elapsedMs": 249.5,
+            "fps": 240.4809619238477,
+            "p50FrameMs": 4.19999999999709,
+            "p95FrameMs": 4.30000000000291
+          },
+          "heap": {
+            "used": 11432132,
+            "total": 16163560
+          }
+        }
+      ],
+      "inputSamples": [
+        {
+          "player": 0,
+          "eventToNextAnimationFrameMs": {
+            "samples": 156,
+            "p50": 2.8999999910593033,
+            "p95": 4.5
+          },
+          "eventToFetchStartMs": {
+            "samples": 156,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 156,
+            "p50": 5.5,
+            "p95": 7.0999999940395355
+          },
+          "eventToNewDecisionMs": {
+            "samples": 155,
+            "p50": 991.9000000059605,
+            "p95": 2453.800000011921
+          }
+        },
+        {
+          "player": 1,
+          "eventToNextAnimationFrameMs": {
+            "samples": 135,
+            "p50": 2.7999999970197678,
+            "p95": 4.5
+          },
+          "eventToFetchStartMs": {
+            "samples": 135,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 135,
+            "p50": 5.5999999940395355,
+            "p95": 6.800000011920929
+          },
+          "eventToNewDecisionMs": {
+            "samples": 134,
+            "p50": 995.5,
+            "p95": 2961
+          }
+        },
+        {
+          "player": 2,
+          "eventToNextAnimationFrameMs": {
+            "samples": 143,
+            "p50": 2.7000000029802322,
+            "p95": 4.5
+          },
+          "eventToFetchStartMs": {
+            "samples": 143,
+            "p50": 0.29999999701976776,
+            "p95": 0.3999999910593033
+          },
+          "fetchDurationMs": {
+            "samples": 143,
+            "p50": 5.5,
+            "p95": 7.300000011920929
+          },
+          "eventToNewDecisionMs": {
+            "samples": 142,
+            "p50": 993.4000000059605,
+            "p95": 2739.5999999940395
+          }
+        },
+        {
+          "player": 3,
+          "eventToNextAnimationFrameMs": {
+            "samples": 154,
+            "p50": 2.9000000059604645,
+            "p95": 4.5
+          },
+          "eventToFetchStartMs": {
+            "samples": 154,
+            "p50": 0.29999999701976776,
+            "p95": 0.4000000059604645
+          },
+          "fetchDurationMs": {
+            "samples": 154,
+            "p50": 5.5999999940395355,
+            "p95": 7.299999997019768
+          },
+          "eventToNewDecisionMs": {
+            "samples": 154,
+            "p50": 991.3999999910593,
+            "p95": 2344.2999999970198
+          }
+        }
+      ]
+    }
+  },
+  "regressions": {
+    "offline": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:42:45.521Z",
+      "finished": "2026-12-08T00:44:11.385Z",
+      "passed": true,
+      "completeMatch": true,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 412,
+      "games": 3,
+      "checks": 0
+    },
+    "commander-local": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:44:13.623Z",
+      "finished": "2026-12-08T00:45:06.528Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 62,
+      "games": null,
+      "checks": 0
+    },
+    "guest-opening": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:45:09.771Z",
+      "finished": "2026-12-08T00:46:34.461Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 142,
+      "games": null,
+      "checks": 5
+    },
+    "sealed": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:46:37.235Z",
+      "finished": "2026-12-08T00:47:31.659Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 14,
+      "games": null,
+      "checks": 3
+    },
+    "draft": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:47:35.892Z",
+      "finished": "2026-12-08T00:51:26.393Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 11,
+      "games": null,
+      "checks": 6,
+      "draft": {
+        "completed": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "m10-draft-swiss"
+      }
+    },
+    "cube": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:51:30.627Z",
+      "finished": "2026-12-08T00:55:24.353Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": true,
+      "uiDecisions": 4,
+      "games": null,
+      "checks": 6,
+      "draft": {
+        "completed": true,
+        "explicitHumanPicks": 45,
+        "nativeMandatorySelections": 0,
+        "players": 4,
+        "product": "cube-pauper-swiss"
+      }
+    },
+    "media": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:55:28.589Z",
+      "finished": "2026-12-08T00:56:42.408Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checks": 8
+    },
+    "upgrade": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:56:46.636Z",
+      "finished": "2026-12-08T00:57:18.596Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checks": 4
+    },
+    "ordinary": {
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "started": "2026-12-08T00:57:18.645Z",
+      "finished": "2026-12-08T00:57:50.069Z",
+      "passed": true,
+      "completeMatch": false,
+      "completeEvent": false,
+      "openingOnly": false,
+      "uiDecisions": 0,
+      "games": null,
+      "checks": 3
+    }
+  },
+  "attempts": [
+    {
+      "name": "zones",
+      "started": "2026-12-07T23:46:51.538Z",
+      "finished": "2026-12-07T23:46:52.631Z",
+      "artifactSha256": "391ef750e11741580dff62b890ef0286558a07cdb9baee44f70e6b5eb60b166a",
+      "exitCode": 3221226505,
+      "reportProduced": false,
+      "passed": false
+    },
+    {
+      "name": "zones-tty",
+      "started": "2026-12-07T23:47:27.912Z",
+      "finished": "2026-12-07T23:49:24.414Z",
+      "artifactSha256": "391ef750e11741580dff62b890ef0286558a07cdb9baee44f70e6b5eb60b166a",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    },
+    {
+      "name": "zones-clean",
+      "started": "2026-12-07T23:49:34.222Z",
+      "finished": "2026-12-07T23:57:13.699Z",
+      "artifactSha256": "391ef750e11741580dff62b890ef0286558a07cdb9baee44f70e6b5eb60b166a",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    },
+    {
+      "name": "zones-c2",
+      "started": "2026-12-07T23:57:32.977Z",
+      "finished": "2026-12-07T23:58:59.920Z",
+      "artifactSha256": "4e8825ee9ea42b2d764baf3795d642504f7f7fa8a3c8d11466fc698f2527c631",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    },
+    {
+      "name": "zones-c3",
+      "started": "2026-12-08T00:03:01.605Z",
+      "finished": "2026-12-08T00:04:10.562Z",
+      "artifactSha256": "5c6aae0f974d31494cc8412e7f6298cc492d18dae257c3d414b89f6a0d496092",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    },
+    {
+      "name": "zones-c4",
+      "started": "2026-12-08T00:09:39.467Z",
+      "finished": "2026-12-08T00:11:39.933Z",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    },
+    {
+      "name": "zones-c4b",
+      "started": "2026-12-08T00:13:16.643Z",
+      "finished": "2026-12-08T00:22:20.060Z",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    },
+    {
+      "name": "zones-c4c",
+      "started": "2026-12-08T00:22:42.841Z",
+      "finished": "2026-12-08T00:24:25.635Z",
+      "artifactSha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+      "exitCode": 1,
+      "reportProduced": true,
+      "passed": false
+    }
+  ],
+  "preservation": {
+    "verifiedAt": "2026-12-08T00:58:33.991Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "shutdown": {
+    "unrelatedProcessesTerminated": false,
+    "ownedApplicationProcesses": 0,
+    "applicationListeners": 0,
+    "forcedCleanupRequired": false,
+    "verifiedAt": "2026-12-08T00:58:34.6677492Z"
+  },
+  "initialFailedStartCleanup": {
+    "reason": "External automation exited before attaching; normal close did not exit the owned server",
+    "pid": 36908,
+    "forcedOwnedParentTermination": true,
+    "unrelatedProcessesTerminated": false
+  },
+  "archiveIntegrity": {
+    "sha256": "efcb5ee35fc4b3302039e2d448f6ac5d28499fb651b72e804b7321260de2650d",
+    "unchanged": true,
+    "bytes": 660349218,
+    "verifiedAt": "2026-12-08T00:58:31.7926389Z"
+  },
+  "limits": {
+    "singleWindowsOS": true,
+    "twoWindowsLANValidated": false,
+    "privateFirewallAllowanceValidated": false,
+    "publicHosting": false,
+    "spectators": false,
+    "leagues": false,
+    "allFormatTiers": "partial",
+    "nativeCallbackInventory": 43,
+    "nativeCrashRestoration": false,
+    "automaticHumanDecisionsInPlayerMode": false,
+    "longEnduranceRun": false,
+    "pushOrPublication": false,
+    "communityTournaments": false,
+    "humanVersusHumanLimited": false
+  }
+}

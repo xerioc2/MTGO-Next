@@ -36,8 +36,10 @@ import {VisualSettings} from './visual-settings';
 import {VisualPreferencesStore} from './visual-preferences';
 import {LocalMediaStore} from './local-media';
 import {BattlefieldFeedback} from './battlefield-feedback';
+import {GameplaySound} from './gameplay-sound';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 import {pairingHelp} from './desktop';
+class RetiredPlayerContext extends Error {}
 @Component({
   selector: "mtgo-app",
   standalone: true,
@@ -46,7 +48,7 @@ import {pairingHelp} from './desktop';
   templateUrl: "./shell.html",
 })
 export class App implements OnInit, OnDestroy, AfterViewChecked {
-  readonly visual=inject(VisualPreferencesStore);readonly media=inject(LocalMediaStore);readonly feedback=new BattlefieldFeedback();
+  readonly visual=inject(VisualPreferencesStore);readonly media=inject(LocalMediaStore);readonly sound=inject(GameplaySound);readonly feedback=new BattlefieldFeedback();
   readonly inGame=computed(()=>this.tab()==='Match'&&!!this.state()&&(this.engine()==='mock'||!['idle','failed','finished','terminated'].includes(this.match()?.status??'')));
   readonly offeredIds=computed(()=>this.state()?.engine?.decision?.status==='open'?this.state()!.engine!.decision!.selectableObjects:[]);
   readonly selectedIds=computed(()=>this.state()?.engine?.decision?.selectedObjects??[]);
@@ -55,7 +57,14 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   private presentedTrace='';
   readonly multiplayerIdentity=signal<{name:string;server:string}|null>(null);
   readonly multiplayerMode=signal(false);
-  async multiplayerConnected(){await this.selectEngine('xmage');}
+  private connectionEpoch=0;private pendingConnectionRead=false;
+  async multiplayerConnected(){
+    const epoch=++this.connectionEpoch;this.events?.close();this.events=undefined;if(this.matchTimer)clearInterval(this.matchTimer);
+    this.feedback.clear();this.sound.stop();this.state.set(null);this.match.set(null);this.connected.set(false);this.matchAvailable.set(false);this.error.set('');this.connectionFault.set(null);this.closeInspection();
+    try{const network=await this.request<{lobby:{connected:boolean;identity:unknown}}>('/multiplayer');if(epoch!==this.connectionEpoch||!network.lobby.connected||!network.lobby.identity)return;
+      if(this.switchingEngine()||this.busy()||this.initializing()){this.pendingConnectionRead=true;return;}await this.selectEngine('xmage');
+    }catch(e){if(epoch===this.connectionEpoch)this.fail(e);}
+  }
   async openMultiplayerGame(){await this.selectEngine('xmage');this.navigate('Match');await this.refreshMatch();await this.synchronize();}
   readonly tabs = [
     "Multiplayer",
@@ -267,7 +276,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     } finally {
       this.initializing.set(false);
     }
-    try{const network=await this.request<{clientMode:boolean;lobby:{connected:boolean}}>('/multiplayer');if(network.clientMode){this.multiplayerMode.set(true);this.events?.close();this.engine.set('xmage');this.state.set(null);this.tab.set('Multiplayer');await this.loadLibrary();if(network.lobby.connected)await this.selectEngine('xmage');return;}}catch{}
+    try{const network=await this.request<{clientMode:boolean;lobby:{connected:boolean}}>('/multiplayer');if(network.clientMode){this.multiplayerMode.set(true);this.events?.close();this.engine.set('xmage');this.state.set(null);this.tab.set('Multiplayer');await this.loadLibrary();if(network.lobby.connected)await this.selectEngine('xmage');return;}}catch(e){if(e instanceof RetiredPlayerContext)return;}
     if(localStorage.getItem('mtgo-game-source')==='xmage'||window.mtgoDesktop?.playerMode) {this.tab.set('Match');await this.selectEngine('xmage');}
   }
   private enginePath(path: string) {
@@ -319,11 +328,13 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   async selectEngine(mode: "mock" | "xmage") {
     if (this.initializing() || this.busy() || this.switchingEngine()) return;
     this.switchingEngine.set(true);
+    const contextEpoch=this.connectionEpoch;
     try {
       let state:Snapshot|null=null,lobby:MatchInfo|null=null;
       try{state=await this.request<Snapshot>((mode==='xmage'?'/xmage':'')+'/state');}
       catch(error){if(mode!=='xmage'||error instanceof LocalServiceError&&error.status!==404)throw error;lobby=await this.request<MatchInfo>('/xmage/match');if(!lobby.enabled)throw error;}
       if(state?.engine?.match?.enabled)lobby=state.engine.match;
+      if(contextEpoch!==this.connectionEpoch)return;
       const previousSession=this.match()?.sessionId;if(previousSession&&lobby?.sessionId&&previousSession!==lobby.sessionId)this.retiredEngineSessions.add(previousSession);
       this.events?.close();this.events=undefined;
       this.engine.set(mode);
@@ -340,6 +351,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       // An idle lobby has no GameView. Poll its authenticated lifecycle until a game starts.
       if(mode==='mock'||state||!['idle','finished','failed'].includes(lobby?.status??''))this.openEvents();
     } catch (e) {
+      if(contextEpoch!==this.connectionEpoch)return;
       this.connected.set(false);this.matchAvailable.set(false);
       this.fail(e);
     } finally {
@@ -348,6 +360,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   }
   ngOnDestroy() {
     this.feedback.clear();
+    this.sound.dispose();
     this.deliveryTrace.close();
     if(this.matchTimer)clearInterval(this.matchTimer);
     document.removeEventListener('scroll',this.onScroll,true);this.stageObserver?.disconnect();cancelAnimationFrame(this.geometryFrame);
@@ -374,8 +387,9 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
         if(next.engine.decision?.category==='sideboard'&&current?.engine?.decision?.id!==next.engine.decision.id)
           this.sideboardMain.set(Object.fromEntries(next.engine.match.sideboard.map(r=>[r.id,r.main])));
       }
-      this.feedback.prepare(current,next,this.visual.value());
+      const presentation=this.feedback.prepare(current,next,this.visual.value());
       this.state.set(next);
+      this.sound.play(presentation,this.visual.value());
       this.deliveryTrace.record('frontend.snapshot_applied',next,'current');
       this.geometryDirty=true;
       if (!next.engine || current?.engine?.decision?.id !== next.engine.decision?.id) {this.choices.set({});this.holdPriority.set(false);}
@@ -387,6 +401,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }else this.deliveryTrace.record('frontend.snapshot_filtered',next,'older_or_equal');
   }
   async request<T>(path: string, body?: unknown): Promise<T> {
+    const contextEpoch=this.connectionEpoch;
     let response:Response;
     try{response = await fetch("/api" + path, {
       signal: this.abort.signal,
@@ -397,13 +412,16 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           }),
-    });}catch(e){if(this.abort.signal.aborted)throw e;throw transportFailure();}
+    });}catch(e){if(contextEpoch!==this.connectionEpoch)throw new RetiredPlayerContext();if(this.abort.signal.aborted)throw e;throw transportFailure();}
+    if(contextEpoch!==this.connectionEpoch)throw new RetiredPlayerContext();
     if (!response.ok) {
       const problem = await response.json().catch(() => null);
-      if(response.status===401){this.connected.set(false);this.events?.close();}
+      if(contextEpoch!==this.connectionEpoch)throw new RetiredPlayerContext();
+      if(response.status===401&&contextEpoch===this.connectionEpoch){this.connected.set(false);this.events?.close();}
       throw responseFailure(response.status,problem);
     }
-    try{return await response.json() as T;}catch{throw new LocalServiceError('synchronization','Invalid local API response. Synchronize before acting.');}
+    let value:T;try{value=await response.json() as T;}catch{if(contextEpoch!==this.connectionEpoch)throw new RetiredPlayerContext();throw new LocalServiceError('synchronization','Invalid local API response. Synchronize before acting.');}
+    if(contextEpoch!==this.connectionEpoch)throw new RetiredPlayerContext();return value;
   }
   async dispatch(action: Action) {
     const state = this.state();
@@ -465,6 +483,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   hoverCard(id:string|null){this.hoverId.set(id);this.geometryDirty=true;}
   pinCard(id:string){if(!this.visibleObjects().some(c=>c.id===id&&c.visible))return;this.pinnedId.set(this.pinnedId()===id?null:id);this.geometryDirty=true;}
   @HostListener('document:keydown',['$event']) tableKey(event:KeyboardEvent){
+    this.sound.unlock(event,this.visual.value());
     if(!this.inGame()||!this.visual.value().shortcuts||event.repeat||event.altKey||event.ctrlKey||event.metaKey)return;
     const target=event.target instanceof Element?event.target:null;if(target?.closest('input,textarea,select,[contenteditable=true]'))return;const key=event.key.toLowerCase(),s=this.state();if(!s)return;
     if(key==='?'){event.preventDefault();this.shortcutHelp.update(v=>!v);return;}
@@ -475,9 +494,13 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   }
   @HostListener('document:keydown.escape') closeInspection(){this.shortcutHelp.set(false);this.pinnedId.set(null);this.hoverId.set(null);this.geometryDirty=true;}
   @HostListener('window:resize') resizeBoard(){this.queueRelations();}
+  @HostListener('document:pointerdown',['$event']) soundGesture(event:PointerEvent){this.sound.unlock(event,this.visual.value());}
+  @HostListener('document:visibilitychange') visibilityChanged(){if(document.hidden){this.feedback.cancelEffects();this.sound.stop();}}
+  toggleSound(event:Event){this.visual.update({sound:!this.visual.value().sound});if(this.visual.value().sound)this.sound.unlock(event,this.visual.value());else this.sound.stop();}
   @HostListener('document:click') presentationClick(){this.geometryDirty=true;}
   ngAfterViewChecked(){
-    this.feedback.flush();
+    this.feedback.flush(this.visual.value());if(!this.sound.enabled(this.visual.value()))this.sound.stop();
+    if(this.pendingConnectionRead&&!this.switchingEngine()&&!this.busy()&&!this.initializing()){this.pendingConnectionRead=false;queueMicrotask(()=>{if(!this.abort.signal.aborted)void this.selectEngine('xmage');});}
     if(this.deliveryTrace.enabled){const s=this.state(),el=document.querySelector<HTMLElement>('.match-meta');if(s?.engine&&el?.dataset.sessionId===s.engine.sessionId&&el?.dataset.gameId===s.gameId&&el.textContent?.includes('Snapshot #'+s.sequence)){const key=s.engine.sessionId+'/'+s.sequence;if(key!==this.presentedTrace){this.presentedTrace=key;this.deliveryTrace.record('frontend.ui_presented',s,'dom_committed');}}}
     const stage=document.querySelector('.battlefield-stage');
     if(stage!==this.observedStage){
@@ -505,7 +528,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       if(!from||!to||paths.length>=40)return;
       const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width)return;
       const x1=Math.round(a.left+a.width/2-bounds.left),y1=Math.round(a.top+a.height/2-bounds.top),x2=Math.round(b.left+b.width/2-bounds.left),y2=Math.round(b.top+b.height/2-bounds.top);
-      if([x1,x2].some(x=>x<0||x>bounds.width))return;
+      if([x1,x2].some(x=>x<0||x>bounds.width)||[y1,y2].some(y=>y<0||y>bounds.height))return;
       paths.push({path:`M ${x1} ${y1} Q ${(x1+x2)/2+24} ${(y1+y2)/2} ${x2} ${y2}`,kind});
     };
     for(const g of this.state()?.combat??[])for(const attacker of g.attackers){
@@ -514,11 +537,13 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     }
     for(const item of this.state()?.stack??[])for(const target of item.targets??[])connect(nodes.get(item.id),nodes.get(target),'target');
     for(const target of this.state()?.engine?.decision?.selectedObjects??[])connect(stage.querySelector('[data-line-origin]'),nodes.get(target),'selected');
+    const decision=this.state()?.engine?.decision;if(decision?.category==='target'&&decision.status==='open'&&this.connected()&&this.hoverId()&&this.offeredIds().includes(this.hoverId()!))connect(stage.querySelector('[data-line-origin]'),nodes.get(this.hoverId()!),'aim');
     for(const card of this.state()?.cards??[])if(card.visible&&card.zone==='battlefield'&&card.attachedTo&&(this.attachmentLines()||this.relatedCards().includes(card.id)))connect(nodes.get(card.id),nodes.get(card.attachedTo),'attachment');
     if(JSON.stringify(paths)!==JSON.stringify(this.relations()))this.relations.set(paths);
     const size={width:Math.max(1,Math.round(bounds.width)),height:Math.max(1,Math.round(bounds.height))};if(JSON.stringify(size)!==JSON.stringify(this.relationSize()))this.relationSize.set(size);
   }
   async synchronize() {
+    if(this.connectionFault()==='account'){this.navigate('Multiplayer');this.notice.set('Sign in to the private server with the same account. Local desktop pairing remains separate.');return;}
     if(window.mtgoDesktop&&['authentication','pairing'].includes(this.connectionFault()??'')){await window.mtgoDesktop.repairSession();return;}
     if(this.engine()==='xmage'&&!this.state()){await this.selectEngine('xmage');return;}
     try {
@@ -539,7 +564,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   async selectSavedDeck(id:string){this.selectedDeck.set(id);const details=await this.request<DeckDetails>('/decks/'+id);this.deckDetails.set(details);if(this.match()?.formats.includes(details.deck.format))this.matchFormat.set(details.deck.format);}
   async refreshMatch(){
     if(this.engine()!=='xmage'||!this.match()?.enabled||this.matchPolling)return;this.matchPolling=true;
-    try{const info=await this.request<MatchInfo>('/xmage/match'),previous=this.match();if(info.sessionId!==previous?.sessionId){
+    const contextEpoch=this.connectionEpoch;
+    try{const info=await this.request<MatchInfo>('/xmage/match'),previous=this.match();if(contextEpoch!==this.connectionEpoch)return;if(info.sessionId!==previous?.sessionId){
       this.connected.set(false);this.matchAvailable.set(false);
       if(info.recovery&&info.recovery.fromSessionId===previous?.sessionId&&(info.tableId===previous?.tableId||(info.format==='Limited'&&info.eventId&&info.eventId===previous?.eventId))){
         if(info.recovery.stage==='restored'){await this.selectEngine('xmage');this.notice.set(info.recovery.hadUncertainSubmission?'Session restored. An earlier submission had an uncertain outcome; only the current engine decision is available.':'Session restored. Current engine state and decisions are ready.');}
@@ -547,7 +573,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       }else this.notice.set('Engine bridge changed. Select XMage again to bind the new session.');return;
     }if(info.revision>=previous!.revision){if(info.sideboardDecisionId&&info.sideboardDecisionId!==previous?.sideboardDecisionId)this.sideboardMain.set(Object.fromEntries(info.sideboard.map(r=>[r.id,r.main])));this.match.set(info);}this.matchAvailable.set(!['disconnected','unknown','restoring','recoveryFailed'].includes(info.status));
       if(!this.events&&['starting','playing','sideboarding'].includes(info.status))this.openEvents();}
-    catch(e){this.connected.set(false);this.matchAvailable.set(false);this.fail(e);}finally{this.matchPolling=false;}
+    catch(e){if(contextEpoch===this.connectionEpoch){this.connected.set(false);this.matchAvailable.set(false);this.fail(e);}}finally{this.matchPolling=false;}
   }
   async recoverSession(){
     const s=this.state(),m=this.match(),e=s?.engine;if(!s||!e?.decision||!m?.canRecover||this.matchBusy()||this.recovering())return;
@@ -720,6 +746,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
     localStorage.setItem("mtgo-scale", value);
   }
   fail(e: unknown) {
+    if(e instanceof RetiredPlayerContext)return;
     if (!this.abort.signal.aborted){
       if(e instanceof LocalServiceError){this.connectionFault.set(e.fault);this.connected.set(false);this.matchAvailable.set(false);}
       this.error.set(

@@ -398,6 +398,29 @@ describe("application interaction contract", () => {
     const app=(await setup()).componentInstance;app.engine.set('xmage');app.matchAvailable.set(true);
     app.apply({...engineFrame(),connection:'disconnected',actions:[]});expect(app.connectionLabel()).toBe('Session disconnected');expect(app.connected()).toBe(false);
   });
+  it('routes remote account expiry to sign-in without repairing local desktop pairing',async()=>{
+    const app=(await setup()).componentInstance,repairSession=vi.fn(async()=>{});
+    Object.defineProperty(window,'mtgoDesktop',{configurable:true,value:{playerMode:true,version:'alpha',repairSession}});
+    vi.mocked(fetch).mockResolvedValueOnce({ok:false,status:401,json:async()=>({code:'player_authentication_required'})} as Response);await app.synchronize();expect(app.connectionLabel()).toBe('Private sign-in required');expect(app.connected()).toBe(false);
+    const before=vi.mocked(fetch).mock.calls.length;await app.synchronize();expect(app.tab()).toBe('Multiplayer');expect(repairSession).not.toHaveBeenCalled();expect(vi.mocked(fetch).mock.calls).toHaveLength(before);
+  });
+  it('clears old player presentation and ignores a retired connection authentication failure',async()=>{
+    const app=(await setup()).componentInstance;let release!:(response:Response)=>void;
+    vi.mocked(fetch).mockImplementationOnce(()=>new Promise(resolve=>release=resolve));const old=app.selectEngine('xmage');
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>({lobby:{connected:false,identity:null}})} as Response);await app.multiplayerConnected();expect(app.state()).toBeNull();expect(app.match()).toBeNull();
+    app.connected.set(true);release({ok:false,status:401,json:async()=>({code:'player_authentication_required'})} as Response);await old;expect(app.error()).toBe('');expect(app.connected()).toBe(true);
+  });
+  it('discards a late decoded private snapshot after the player connection changes',async()=>{
+    const app=(await setup()).componentInstance;let release!:(value:Snapshot)=>void;
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:()=>new Promise(resolve=>release=resolve)} as Response);const old=app.synchronize();await vi.waitFor(()=>expect(release).toBeDefined());
+    vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>({lobby:{connected:false,identity:null}})} as Response);await app.multiplayerConnected();const current={...snapshot,gameId:'new-account-game',cards:[]};app.apply(current);app.connected.set(true);
+    release({...snapshot,sequence:99,cards:[{...snapshot.cards[0],visible:true,name:'Old private card'}]});await old;expect(app.state()).toBe(current);expect(app.error()).toBe('');expect(app.connected()).toBe(true);
+  });
+  it('keeps private lobby navigation when sign-in retires a startup library read',async()=>{
+    let release!:(value:unknown)=>void;vi.mocked(fetch).mockImplementation(async input=>{const url=String(input);return {ok:true,json:()=>url.endsWith('/multiplayer')?Promise.resolve({clientMode:true,lobby:{connected:false,identity:null}}):url.endsWith('/decks')?new Promise(resolve=>release=resolve):Promise.resolve(url.endsWith('/collection')?[]:url.endsWith('/deck')?{name:'Draft',entries:[]}:snapshot)} as Response;});
+    const app=TestBed.runInInjectionContext(()=>new App()),startup=app.ngOnInit();await vi.waitFor(()=>expect(release).toBeDefined());expect(app.multiplayerMode()).toBe(true);
+    await app.multiplayerConnected();release({decks:[],activeId:null});await startup;expect(app.tab()).toBe('Multiplayer');expect(vi.mocked(fetch).mock.calls.some(c=>String(c[0]).endsWith('/xmage/state'))).toBe(false);app.ngOnDestroy();
+  });
   it('shows a non-green synchronization status for failed or unknown native decisions',async()=>{
     const app=(await setup()).componentInstance;app.engine.set('xmage');const frame=engineFrame();
     for(const [i,status]of ['unknown','failed'].entries()){app.apply({...frame,sequence:i+10,actions:[],engine:{...frame.engine!,decision:{...frame.engine!.decision!,status}}});expect(app.connectionLabel()).toBe('Synchronization required');expect(app.connectionHealthy()).toBe(false);}
