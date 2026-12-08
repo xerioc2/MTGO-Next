@@ -60,7 +60,7 @@ public sealed class PersistentLobbies(ServiceState state,NativePeers peers)
     },ct);
     public Task<MultiplayerResult> Control(PlayerLease p,MultiplayerControl r,CancellationToken ct)=>Mutate(p,r.Id,r.ProtocolVersion,r,async()=>{
         var t=state.OwnedTable(p,r.TableId);
-        if(!t.Persistent||p.TableId!=t.Id)throw new UnauthorizedAccessException();
+        if(!t.Persistent||p.TableId!=t.Id||t.CompetitionId is not null)throw new UnauthorizedAccessException();
         if(t.Revision!=r.ExpectedRevision)return Result(p,false,"The lobby changed. Synchronize before another operation.");
         switch(r.Operation) {
             case "ready":case "notReady":

@@ -1,0 +1,30 @@
+// Public evidence is an explicit whitelist. Raw credentials, private profiles and invitation captures stay local.
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';
+const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+const pkg=read('.local/m39-package.json'),invocation=read('.local/m39/events-c7d-invocation.json'),pointer=read('.local/m39-events-c7d.json'),run=read(pointer.result);
+assert.equal(run.passed,true);assert.equal(run.archiveSha256,pkg.sha256);assert.equal(invocation.passed,true);assert.ok(run.started>=invocation.started);assert.equal(run.events.length,2);assert.ok(run.events.every(e=>e.completed));
+const cases=['offline','commander-local','guest-opening','sealed','draft','cube','media','upgrade','ordinary'];
+const regressions=cases.map(name=>{
+ const invocation=read('.local/m39/'+name+'-invocation.json'),p=read('.local/m39-'+name+'.json'),r=p.result?read(p.result):p;
+ assert.equal(invocation.passed,true,name);assert.equal(r.passed,true,name);assert.equal(r.archiveSha256,pkg.sha256,name);assert.ok(r.started>=invocation.started,name);
+ return {name,passed:true,started:r.started,finished:r.finished,sourceReport:path.relative(process.cwd(),p.result??'.local/m39-'+name+'.json').replaceAll('\\','/'),
+  decisions:r.commands?.length??r.runs?.reduce((n,g)=>n+(g.commands?.length??0),0)??null,
+  nativeGames:r.runs?.reduce((n,g)=>n+(g.gameCount??(g.completeGame?1:0)),0)??r.gameCount??null,picks:r.picks?.length??null,humanEngineSelections:r.humanEngineSelections??null,
+  checks:typeof r.checks==='number'?r.checks:Array.isArray(r.checks)?r.checks.length:null};
+});
+const preservation=read('.local/m39/preservation.json'),shutdown=read('.local/m39/shutdown.json'),gallery=read('Docs/Validation/M39/captures.json');
+assert.equal(preservation.exactRawDeckRecordsUnchanged,true);assert.equal(shutdown.ownedApplicationProcesses,0);assert.equal(shutdown.applicationListeners,0);assert.equal(gallery.artifactSha256,pkg.sha256);
+const hash=crypto.createHash('sha256');for await(const bytes of fs.createReadStream(pkg.archive))hash.update(bytes);assert.equal(hash.digest('hex'),pkg.sha256);
+const report={milestone:'M3.9',validatedAt:new Date().toISOString(),artifact:{version:pkg.version,sha256:pkg.sha256,bytes:pkg.bytes,runtimeFiles:pkg.runtimeFiles,archive:path.relative(process.cwd(),pkg.archive).replaceAll('\\','/'),extractedDirectory:path.relative(process.cwd(),pkg.directory).replaceAll('\\','/')},
+ checks:{dotnet:199,frontend:159,nativePrograms:17,initialBundleKilobytes:625.49,unchangedWarningBudgetKilobytes:500},
+ gameplay:{started:run.started,finished:run.finished,accounts:5,visibleControlDecisions:run.commands.length,nativePlayedMatches:run.events.reduce((n,e)=>n+e.nativeResults.length,0),nativePlayedGames:run.events.reduce((n,e)=>n+e.nativeResults.reduce((m,r)=>m+r.gameIds.length,0),0),
+  deckCoverage:'Four independently imported saved copies of Docs/Examples/M33/Aggro-Modern.txt; representative mono-red coverage, not every-card/deck certification.',
+  categories:Object.fromEntries([...new Set(run.commands.map(c=>c.category))].map(c=>[c,run.commands.filter(x=>x.category===c).length])),frontendErrors:run.errors,
+  events:run.events.map(e=>({structure:e.structure,participants:e.participants,completed:e.completed,winner:e.winner,standings:e.standings,pairings:e.pairings.map(p=>({round:p.round,slot:p.slot,first:p.firstName,second:p.secondName,bye:p.bye,status:p.status,winner:p.winner,score:p.result})),nativeResults:e.nativeResults})),
+  noClientWinnerClaims:true,noConcessionOrForcedOutcomeForCompletedEvents:true},
+ publicWatching:run.publicWatch,featureSwitch:run.featureSwitch,persistence:run.persistence,packagedSecurityChecks:run.checks,regressions,preservation,shutdown,captures:gallery.captures,
+ limitations:['Modern community events only; 2–4 accounts.','Native Swiss pairing with explicitly published community standings, not official MTR tiebreak percentages.','Completed event evidence is best-of-one; best-of-three configuration is not a complete-event certificate.','Structured ambiguous draw/early-quit outcomes require review; no disconnect/drop win.','Private hands unavailable; event metadata outside public battlefield-feed delay stays live.','Only five-second delay timed in this packaged event; other configured delays share policy.','Late watchers wait for a post-init native update.','No full native constructed TournamentView lifecycle, replay archive, public hosting, two-Windows-machine or human usability certification.','Existing callback/card/format tiers remain partial; leagues/trophies are future work.'],
+ failedAttempts:['Early implicit-label/automation selector failures before game creation.','Owned external-runner exits without a report; stale pointers rejected; exactly verified orphan apps exited through their own inspectors.','Native watcher username exceeded pinned 14-character bound; corrected and checked.','Late watcher received pregame GAME_INIT cache; bridge withholds it until a real subsequent native update.','Local tournament error mappings corrected after revoke/malformed-request probes.','QA stale snapshot after its own watcher-attachment move; corrected with a fresh read before continuing.','An empty response during rapid QA did not record its HTTP status; no claimed proven rate-limit cause and no action replay.','First Commander shuffle ended with two lands before the unchanged command-zone cast witness; fresh shuffle passed.','Initial Sealed read reset retained separately; final passing evidence is required above.'],
+ ownerManualTesting:false,multiHourEndurance:false,pushOrPublication:false};
+fs.mkdirSync('Docs/Validation',{recursive:true});fs.writeFileSync('Docs/Validation/M39-2026-12-08.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({passed:true,events:report.gameplay.events.length,matches:report.gameplay.nativePlayedMatches,games:report.gameplay.nativePlayedGames,decisions:run.commands.length,regressions:regressions.length,captures:gallery.captures.length}));

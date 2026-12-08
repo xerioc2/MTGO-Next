@@ -52,7 +52,7 @@ public sealed class LobbyService(ServiceState state,NativePeers peers)
     }
     public async Task<MultiplayerResult> Control(PlayerLease p,MultiplayerControl request,CancellationToken ct){
         CheckVersion(request.Id,request.ProtocolVersion);await state.Mutations.WaitAsync(ct);try{
-            var t=state.OwnedTable(p,request.TableId);if(p.TableId!=t.Id||t.Revision!=request.ExpectedRevision)return new(false,"The table changed. Refresh before another operation.",state.Lobby(p));
+            var t=state.OwnedTable(p,request.TableId);if(t.CompetitionId is not null)throw new UnauthorizedAccessException();if(p.TableId!=t.Id||t.Revision!=request.ExpectedRevision)return new(false,"The table changed. Refresh before another operation.",state.Lobby(p));
             if(request.Operation is "ready" or "notReady"){
                 if(t.Status!="lobby"||!t.Joined.Contains(p.Id))return new(false,"Submit your own native-valid deck before readiness",state.Lobby(p));
                 lock(state.Gate){if(request.Operation=="ready")t.Ready.Add(p.Id);else t.Ready.Remove(p.Id);}

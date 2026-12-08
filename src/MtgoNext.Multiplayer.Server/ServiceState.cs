@@ -14,6 +14,9 @@ public sealed class ServiceDatabase
     public string Generation {get;set;}="";
     public List<PrivateAccount> Accounts {get;set;}=[];
     public List<LobbyReceipt> LobbyReceipts {get;set;}=[];
+    public List<CompetitionRecord> Competitions {get;set;}=[];
+    public List<CompetitionReceipt> CompetitionReceipts {get;set;}=[];
+    public NativeBinding? Observer {get;set;}
 }
 public sealed class PlayerLease
 {
@@ -41,6 +44,7 @@ public sealed class PrivateTable
     public string? LastResult {get;set;}
     public Dictionary<Guid,MultiplayerDeck> Decks {get;set;}=[];
     public Dictionary<Guid,string> DeckErrors {get;set;}=[];
+    public Guid? CompetitionId {get;set;}public Guid? PairingId {get;set;}
 }
 public sealed class ServiceState
 {
@@ -54,7 +58,13 @@ public sealed class ServiceState
         var generation=Path.GetFileName(DirectoryPath);
         if(Database.Generation.Length>0&&Database.Generation!=generation){
             Database.OperatorToken=PlayerConnection.NewToken();Database.PairingCodes.Clear();
+            Database.Observer=null;
             for(var i=0;i<Database.LobbyReceipts.Count;i++)if(Database.LobbyReceipts[i].Status=="pending")Database.LobbyReceipts[i]=Database.LobbyReceipts[i] with{Status="unknown"};
+            for(var i=0;i<Database.CompetitionReceipts.Count;i++)if(Database.CompetitionReceipts[i].State=="pending")Database.CompetitionReceipts[i]=Database.CompetitionReceipts[i] with{State="unknown"};
+            foreach(var e in Database.Competitions.Where(e=>e.Status is not("complete" or "cancelled"))){
+                foreach(var pair in e.Pairings.Where(p=>p.Status is "starting" or "playing")){pair.Status="review";pair.Error="The rules-engine run ended. No game was restored and no winner was awarded.";}
+                if(e.CurrentRound>0){e.Status="paused";e.NextRoundAt=null;e.Notice="Previous engine run ended. History and locked decks survive; interrupted matches require an audited replacement.";e.Revision++;}
+            }
             foreach(var p in Database.Players){p.Native=null;p.AccessHash="";p.AccountSessionId=null;p.ExpiresUtc=DateTimeOffset.MinValue;p.SeenUtc=DateTimeOffset.MinValue;}
             foreach(var t in Database.Tables){
                 if(t.Status is not("finished" or "terminated" or "failed" or "closed" or "lost")){

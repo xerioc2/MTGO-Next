@@ -1,0 +1,25 @@
+namespace MtgoNext.Domain;
+
+public record CompetitionCreate(Guid Id,int ProtocolVersion,string Name,string Description,string Format,string Structure,int MaximumPlayers,int Rounds,int WinsNeeded,bool AutomaticRounds,int RoundDelaySeconds=0,int BroadcastDelaySeconds=0);
+public record CompetitionJoin(Guid Id,int ProtocolVersion,string Invitation);
+public record CompetitionCommand(Guid Id,int ProtocolVersion,Guid CompetitionId,long ExpectedRevision,string Operation,Guid? SubjectId=null,string Reason="",bool Confirmed=false);
+public record CompetitionDeckCommand(Guid Id,int ProtocolVersion,Guid CompetitionId,long ExpectedRevision,MultiplayerDeck Deck);
+public record CompetitionDirectory(int ProtocolVersion,bool Available,CompetitionSummary[] Events,string[] Formats,int MaximumPlayers,string? Notice=null);
+public record CompetitionSummary(Guid Id,string Name,string Format,string Structure,string Status,int Participants,int MaximumPlayers,bool Organizer,int Round);
+public record CompetitionEntryView(Guid AccountId,string Name,int Seed,bool Registered,bool CheckedIn,bool Dropped,bool You,bool DeckSubmitted,Guid? OwnDeckId,long? OwnDeckRevision,string? OwnDeckError);
+public record CompetitionPairView(Guid Id,int Round,int Slot,Guid First,string FirstName,Guid? Second,string? SecondName,string Status,Guid? Winner,int? FirstWins,int? SecondWins,bool Bye,Guid? TableId,bool YourMatch,string? Result,string? Error);
+public record CompetitionStanding(Guid AccountId,string Name,int Rank,int Points,int Wins,int Losses,int Draws,int Byes,int OpponentPoints,int GameWins,int GameLosses,bool Dropped);
+public record CompetitionAuditView(long Sequence,DateTimeOffset At,string Actor,string Operation,string Reason,Guid? Subject);
+public record CompetitionView(int ProtocolVersion,Guid Id,long Revision,string Name,string Description,string Format,string Structure,string Status,int MaximumPlayers,int Rounds,int WinsNeeded,bool AutomaticRounds,int RoundDelaySeconds,int CurrentRound,DateTimeOffset? NextRoundAt,bool Organizer,bool Participant,string? Invitation,DateTimeOffset? InvitationExpiresUtc,Guid? Winner,string? Notice,CompetitionEntryView[] Entries,CompetitionPairView[] Pairings,CompetitionStanding[] Standings,CompetitionAuditView[] Audit,bool Spectator,bool Broadcaster,int BroadcastDelaySeconds);
+public record CompetitionResponse(bool Accepted,string? Error,CompetitionView? Event);
+public record NativePairingPlayer(Guid Id,int Points);
+public record NativePairingHistory(Guid[][] Pairs,Guid[] Byes);
+public record NativeSwissRequest(NativePairingPlayer[] Players,NativePairingHistory[] History,bool LastRound);
+public record NativeSwissResult(Guid[][] Pairs,Guid[] Byes,string Implementation);
+public record NativeDeckValidation(bool Valid,string Error);
+public record CompetitionNativeStart(Guid PairingId,string Format,int WinsNeeded,Guid First,Guid Second,MultiplayerDeck FirstDeck,MultiplayerDeck SecondDeck);
+public record CompetitionNativeBinding(Guid TableId,string SessionId,string NativeTableId,string Generation,string SecondSessionId="");
+public record CompetitionNativeResult(string Key,Guid TableId,string NativeTableId,string Generation,string SessionId,string[] GameIds,Guid First,Guid Second,int FirstWins,int SecondWins,Guid Winner,string Description);
+public record CompetitionNativeProgress(string Status,CompetitionNativeResult? Result,string? Error=null);
+public record NativePublicFrame(GameSnapshot Snapshot,MatchScore[] Scores);
+public record CompetitionSpectatorView(int ProtocolVersion,Guid CompetitionId,Guid PairingId,string EventName,string MatchName,string Status,bool Broadcaster,int DelaySeconds,DateTimeOffset? CapturedAt,NativePublicFrame? Frame,string Notice);

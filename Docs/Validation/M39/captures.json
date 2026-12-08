@@ -1,0 +1,42 @@
+{
+  "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27",
+  "sourceStarted": "2026-12-08T14:44:06.641Z",
+  "captures": [
+    {
+      "file": "swiss-public-obs.png",
+      "width": 1904,
+      "height": 1015,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "swiss-completed-bracket-standings.png",
+      "width": 1889,
+      "height": 1943,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "swiss-history-after-server-restart.png",
+      "width": 1889,
+      "height": 1943,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "elimination-public-obs.png",
+      "width": 1904,
+      "height": 1015,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "elimination-feature-match-switch.png",
+      "width": 1889,
+      "height": 1068,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "elimination-completed-bracket-standings.png",
+      "width": 1889,
+      "height": 2049,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    }
+  ]
+}

@@ -34,7 +34,10 @@ builder.Services.AddSingleton(state);builder.Services.AddSingleton<AccountSessio
 builder.Services.AddIdentityCore<PrivateAccount>(o=>{o.User.AllowedUserNameCharacters="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-";o.Password.RequiredLength=12;o.Password.RequireDigit=false;o.Password.RequireLowercase=false;o.Password.RequireUppercase=false;o.Password.RequireNonAlphanumeric=false;o.Lockout.MaxFailedAccessAttempts=5;o.Lockout.DefaultLockoutTimeSpan=TimeSpan.FromMinutes(5);}).AddUserStore<PrivateUserStore>();
 builder.Services.Configure<PasswordHasherOptions>(o=>o.IterationCount=210000);
 builder.Services.AddAuthentication().AddBearerToken(AccountSessions.Scheme,o=>o.BearerTokenExpiration=TimeSpan.FromHours(8));
-using var peers=new NativePeers(state,assets);var lobby=new LobbyService(state,peers);var persistentLobbies=new PersistentLobbies(state,peers);var app=builder.Build();var sessions=app.Services.GetRequiredService<AccountSessions>();
+using var peers=new NativePeers(state,assets);var lobby=new LobbyService(state,peers);var persistentLobbies=new PersistentLobbies(state,peers);
+builder.Services.AddSingleton(new CompetitionService(state,new NativeCompetitionEngine(state,peers,assets)));builder.Services.AddHostedService<CompetitionWorker>();
+builder.Services.AddSingleton(new CompetitionSpectators(state,peers,assets));builder.Services.AddHostedService<SpectatorWorker>();
+var app=builder.Build();var sessions=app.Services.GetRequiredService<AccountSessions>();
 var playerLimits=new System.Collections.Concurrent.ConcurrentDictionary<Guid,TokenBucketRateLimiter>();
 app.Lifetime.ApplicationStarted.Register(()=>PrivateMultiplayerFiles.Write(Path.Combine(data,"control.json"),JsonSerializer.Serialize(new{api=address.AbsoluteUri,advertisedAddress=advertised.AbsoluteUri,lanInterface=lan,fingerprint,certificatePem=material.AuthorityPem,operatorToken=state.Database.OperatorToken,pid=Environment.ProcessId,protocolVersion=1})));
 app.UseRateLimiter();
@@ -69,6 +72,8 @@ app.MapPost("/v1/tables/preview",(MultiplayerPreviewRequest request)=>{if(reques
 app.MapPost("/v1/tables/control",(MultiplayerControl request,HttpContext c)=>state.OwnedTable(Player(c),request.TableId).Persistent?persistentLobbies.Control(Player(c),request,c.RequestAborted):lobby.Control(Player(c),request,c.RequestAborted));
 PrivateAccountEndpoints.Map(app,state,sessions);
 persistentLobbies.Map(app);
+app.Services.GetRequiredService<CompetitionService>().Map(app);
+app.Services.GetRequiredService<CompetitionSpectators>().Map(app);
 EngineEndpoints.Map(app,state,peers);
 await app.RunAsync();
 record AccessCodeRequest(int Seconds=600);

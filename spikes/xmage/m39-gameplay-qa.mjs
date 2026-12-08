@@ -1,0 +1,24 @@
+// External QA only: selects from the current native offers; never packaged.
+import assert from 'node:assert/strict';
+const zoneScenario=false,replacementExileOnly=false,commanderFour=false,commanderReplacementOnly=false,largeBoardOnly=false,priorityProbe=false;
+const report={spellResponse:true},redNames=['Goblin Guide','Monastery Swiftspear','Lightning Bolt','Lava Spike','Rift Bolt','Skewer the Critics','Searing Blaze'];
+export function choose(p,s){if(zoneScenario||replacementExileOnly)return zonePolicy(p,s,report);if(commanderFour||commanderReplacementOnly){if(largeBoardOnly&&s.engine.decision.category==='attackers'&&(report.natural?.maxBattlefield??0)<40){const pass=s.actions.find(a=>a.id==='boolean:false');if(pass)return {a:pass,amounts:[]};}return commanderPolicy(p,s,report);}const d=s.engine.decision,me=s.engine.playerId,enemy=s.players.find(x=>x.id!==me&&!x.eliminated),pass=s.actions.find(a=>a.id==='boolean:false'),offered=c=>c&&s.actions.find(a=>a.id==='uuid:'+c.id),own=s.cards.filter(c=>c.zone==='battlefield'&&c.controller===me),hand=s.cards.filter(c=>c.zone==='hand'&&offered(c));let a,amounts=[];
+ if(d.category==='sideboard')a=s.actions.find(a=>a.id==='sideboard');
+ else if(s.scenario.includes('Select a starting player'))a=s.actions.find(a=>a.id==='uuid:'+me);
+ else if(s.scenario.startsWith('GAME_ASK: Mulligan')){if(commanderFour&&p.index===0&&!p.mulliganTaken){a=s.actions.find(a=>a.id==='boolean:true');p.mulliganTaken=true;report.explicitMulligan=true;}else a=pass;}
+ else if(d.category==='priority'){
+  const focusReady=own.filter(c=>c.types?.includes('LAND')&&!c.tapped).length>=2&&s.cards.filter(c=>c.zone==='battlefield'&&c.controller===enemy?.id&&c.types?.includes('LAND')&&!c.tapped).length>=3&&hand.some(c=>c.name==='Lightning Bolt');const available=hand.filter(c=>!p.attempted.has(s.gameId+':'+s.turn+':'+s.phase+':'+c.id)&&(!priorityProbe||p.index!==0||report.holdWitness||c.name!=='Lightning Bolt')&&(!report.requireYieldInterruption||p.index!==0||report.holdRequest||focusReady||!['Goblin Guide','Monastery Swiftspear','Lava Spike'].includes(c.name)));const counter=p.index===1&&(!report.requireYieldInterruption||report.stackYieldRequested&&!report.stackCancelSent)&&s.stack.some(x=>redNames.includes(x.label))?available.find(c=>['Counterspell','Negate','Cancel','Mana Leak','Essence Scatter','Dissolve'].includes(c.name)):null;
+  const holdCandidate=priorityProbe&&p.index===0&&!report.holdRequest&&(!report.requireYieldInterruption||focusReady)&&own.filter(c=>c.types?.includes('LAND')&&!c.tapped).length>=2&&hand.some(c=>c.name==='Lightning Bolt')?available.find(c=>['Goblin Guide','Monastery Swiftspear','Lava Spike'].includes(c.name)):null;
+  const selfInstant=priorityProbe&&p.index===0&&report.holdWitness&&!report.selfResponseWitness&&s.stack.length?available.find(c=>c.name==='Lightning Bolt'):null;
+  if(selfInstant)report.selfResponseSelection={player:p.index,sourceNativeCardId:selfInstant.id,gameId:s.gameId,sequence:s.sequence,priorStackCount:s.stack.length,commandIndex:report.commands.length};
+  a=offered(selfInstant)??offered(holdCandidate)??offered(counter)??offered(available.find(c=>c.types.includes('LAND')))??(p.index===1&&!report.spellResponse?pass:offered(available.find(c=>c.types.includes('CREATURE')))??offered(available.find(c=>!['Counterspell','Negate','Cancel'].includes(c.name)))??pass);if(a?.id.startsWith('uuid:'))p.attempted.add(s.gameId+':'+s.turn+':'+s.phase+':'+a.id.slice(5));
+ }else if(d.category==='mana')a=s.actions.find(a=>a.id.startsWith('mana:'))??offered(own.find(c=>!c.tapped&&c.types.includes('LAND')&&offered(c)))??s.actions.find(a=>a.id==='boolean:true')??pass;
+ else if(d.category==='ability')a=s.actions[0];
+ else if(['choice','triggerOrder','pile'].includes(d.category))a=s.actions[0];
+ else if(d.category==='target')a=(d.selectedObjects?.length??0)>0&&pass?pass:s.actions.find(a=>s.stack.some(x=>'uuid:'+x.id===a.id))??s.actions.find(a=>a.id==='uuid:'+enemy?.id)??offered(s.cards.find(c=>c.zone==='battlefield'&&c.controller===enemy?.id&&offered(c)))??s.actions.find(a=>a.id.startsWith('uuid:'))??pass;
+ else if(d.category==='question')a=s.actions.find(a=>a.id==='boolean:true')??pass;
+ else if(d.category==='amount'){amounts=d.amounts.map(x=>x.min);let left=Math.max(0,d.totalMin-amounts.reduce((n,x)=>n+x,0));for(let i=0;i<amounts.length;i++){const add=Math.min(left,d.amounts[i].max-amounts[i]);amounts[i]+=add;left-=add;}assert.equal(left,0);a=s.actions.find(a=>a.id==='amount');}
+ else if(d.category==='attackers'){a=s.actions.find(a=>a.id.startsWith('uuid:')&&!p.attacked.has(s.gameId+':'+s.turn+':'+a.id));if(a)p.attacked.add(s.gameId+':'+s.turn+':'+a.id);a??=pass;}
+ else if(d.category==='blockers')a=pass;
+ else throw Error('Unsupported external QA strategy: '+d.category+' '+s.scenario);return {a,amounts};
+}

@@ -522,21 +522,7 @@ public final class HeadlessBridge {
         if(cards.size()>1000)throw new IllegalArgumentException("Native card group exceeds projection bound");
         return cards.values().stream().map(c->(Object)(c instanceof CardView full?card(full,"","choice",false):map("id",c.getId(),"name",null,"owner","","controller","","zone","choice","visible",false,"tapped",false))).toList();
     }
-    private static Map<String,Object> card(CardView c,String owner,String zone,boolean tapped){
-        // Only explicitly projected fields cross the JSON boundary. Face-down objects never expose identity.
-        boolean visible=!c.isFaceDown()&&!c.hideInfo();
-        Map<String,Integer> counters=new LinkedHashMap<>();
-        if(visible&&c.getCounters()!=null)c.getCounters().forEach(counter->counters.put(counter.getName(),counter.getCount()));
-        var colors=new ArrayList<String>();if(visible&&c.getColor()!=null){if(c.getColor().isWhite())colors.add("W");if(c.getColor().isBlue())colors.add("U");if(c.getColor().isBlack())colors.add("B");if(c.getColor().isRed())colors.add("R");if(c.getColor().isGreen())colors.add("G");}
-        String printing=visible&&c.getExpansionSetCode()!=null&&!c.getExpansionSetCode().isBlank()&&c.getCardNumber()!=null&&!c.getCardNumber().isBlank()?"xmage:"+c.getExpansionSetCode().toLowerCase(Locale.ROOT)+":"+c.getCardNumber():null;
-        return map("id",c.getId().toString(),"name",visible?c.getName():null,"owner",owner,"controller",owner,
-            "zone",zone,"visible",visible,"tapped",tapped,"power",visible&&c.getCardTypes().contains(CardType.CREATURE)?c.getPower():null,"toughness",visible&&c.getCardTypes().contains(CardType.CREATURE)?c.getToughness():null,"damage",visible&&c instanceof PermanentView p?p.getDamage():0,
-            "attachedTo",visible&&c instanceof PermanentView p&&p.isAttachedTo()?p.getAttachedTo():null,
-            "nativeParentId",visible&&!c.isAbility()&&!Objects.equals(c.getParentId(),c.getId())?c.getParentId():null,"attachments",visible&&c instanceof PermanentView p?p.getAttachments():List.of(),"zoneId",null,
-            "counters",counters,"manaCost",visible?plain(c.getManaCostStr()):null,"typeLine",visible?plain(c.getTypeText()):null,
-            "types",visible?c.getCardTypes().stream().map(Enum::name).toList():List.of(),"rules",visible&&c.getRules()!=null?c.getRules().stream().map(HeadlessBridge::plain).toList():List.of(),
-            "printingId",printing,"colors",colors,"loyalty",visible&&c.getCardTypes().contains(CardType.PLANESWALKER)?c.getLoyalty():null,"defense",visible&&c.getCardTypes().contains(CardType.BATTLE)?c.getDefense():null,"token",visible&&c.isToken(),"transformed",visible&&c.isTransformed(),"flipped",visible&&c instanceof PermanentView p&&p.isFlipped());
-    }
+    private static Map<String,Object> card(CardView c,String owner,String zone,boolean tapped){return VisibleCardProjection.card(c,owner,zone,tapped);}
     private static String plain(String value){return value==null?null:value.replaceAll("(?i)<br\\s*/?>","\n").replaceAll("<[^>]*>","").replace("&nbsp;"," ").replace("&lt;","<").replace("&gt;",">").replace("&amp;","&");}
     private static String playerByNativeName(GameView view,String name){
         var matching=view.getPlayers().stream().filter(p->Objects.equals(p.getName(),name)).toList();
@@ -908,7 +894,11 @@ public final class HeadlessBridge {
             Set<String> fields=new HashSet<>(Set.of("id","operation","protocolVersion"));
             if(Set.of("create","join").contains(operation)){
                 fields.addAll(Set.of("format","playerCount","displayName","password","deckId","deckRevision","entries"));if(operation.equals("join"))fields.add("tableId");
+                if(input.has("winsNeeded"))fields.add("winsNeeded");if(input.has("allowSpectators"))fields.add("allowSpectators");
                 if(!input.keySet().equals(fields))throw new IllegalArgumentException("Invalid private deck request");
+                int wins=input.has("winsNeeded")?input.get("winsNeeded").getAsBigDecimal().intValueExact():0;
+                if(input.has("winsNeeded")&&wins!=1&&wins!=2)throw new IllegalArgumentException("Invalid match length");
+                boolean watching=input.has("allowSpectators")&&input.get("allowSpectators").getAsBoolean();
                 String format=input.get("format").getAsString(),name=input.get("displayName").getAsString(),password=input.get("password").getAsString();
                 int count=input.get("playerCount").getAsBigDecimal().intValueExact();
                 if(!MATCH.formats.contains(format)||!(count==2||format.equals("Commander")&&count==4)||name.isBlank()||name.length()>32||name.codePoints().anyMatch(Character::isISOControl)||!password.matches("[A-Za-z0-9_-]{43}"))throw new IllegalArgumentException("Unsupported private table configuration");
@@ -917,7 +907,7 @@ public final class HeadlessBridge {
                 var deck=MatchLane.resolve(input.getAsJsonArray("entries"),format);UUID table;
                 if(operation.equals("create")){
                     var options=new MatchOptions("MTGO Next private human table",ConstructedFormats.gameType(format,count),true);
-                    options.setDeckType(ConstructedFormats.nativeName(format));options.setLimited(false);options.setWinsNeeded(format.equals("Commander")?1:2);options.setRange(RangeOfInfluence.ALL);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);options.setMatchTimeLimit(MatchTimeLimit.MIN__60);options.setMullgianType(mage.game.mulligan.MulliganType.LONDON);options.setSpectatorsAllowed(false);options.setRated(false);options.setPassword(password);
+                    options.setDeckType(ConstructedFormats.nativeName(format));options.setLimited(false);options.setWinsNeeded(wins==0?(format.equals("Commander")?1:2):wins);options.setRange(RangeOfInfluence.ALL);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);options.setMatchTimeLimit(MatchTimeLimit.MIN__60);options.setMullgianType(mage.game.mulligan.MulliganType.LONDON);options.setSpectatorsAllowed(watching);options.setRated(false);options.setPassword(password);
                     for(int seat=0;seat<count;seat++)options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);
                     var created=viewer.session.createTable(MATCH.roomId,options);if(created==null)throw new IllegalStateException("Native table creation uncertain");table=created.getTableId();
                 }else table=UUID.fromString(input.get("tableId").getAsString());

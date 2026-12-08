@@ -1,0 +1,511 @@
+{
+  "milestone": "M3.9",
+  "validatedAt": "2026-12-08T15:18:24.523Z",
+  "artifact": {
+    "version": "0.15.0-alpha.1",
+    "sha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27",
+    "bytes": 660476782,
+    "runtimeFiles": 1311,
+    "archive": ".local/portable/20261208T143052Z-0da1db/MTGO-Next-0.15.0-alpha.1-win-x64-portable.zip",
+    "extractedDirectory": ".local/M39 G/6f182e742deb/MTGO Next-win32-x64"
+  },
+  "checks": {
+    "dotnet": 199,
+    "frontend": 159,
+    "nativePrograms": 17,
+    "initialBundleKilobytes": 625.49,
+    "unchangedWarningBudgetKilobytes": 500
+  },
+  "gameplay": {
+    "started": "2026-12-08T14:44:06.641Z",
+    "finished": "2026-12-08T14:52:08.668Z",
+    "accounts": 5,
+    "visibleControlDecisions": 1257,
+    "nativePlayedMatches": 5,
+    "nativePlayedGames": 5,
+    "deckCoverage": "Four independently imported saved copies of Docs/Examples/M33/Aggro-Modern.txt; representative mono-red coverage, not every-card/deck certification.",
+    "categories": {
+      "target": 65,
+      "question": 13,
+      "priority": 968,
+      "mana": 146,
+      "attackers": 52,
+      "amount": 6,
+      "triggerOrder": 4,
+      "blockers": 3
+    },
+    "frontendErrors": [],
+    "events": [
+      {
+        "structure": "swiss",
+        "participants": 3,
+        "completed": true,
+        "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+        "standings": [
+          {
+            "accountId": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "name": "Account Human 1",
+            "rank": 1,
+            "points": 6,
+            "wins": 2,
+            "losses": 0,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 6,
+            "gameWins": 2,
+            "gameLosses": 0,
+            "dropped": false
+          },
+          {
+            "accountId": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "name": "Account Human 2",
+            "rank": 2,
+            "points": 3,
+            "wins": 0,
+            "losses": 1,
+            "draws": 0,
+            "byes": 1,
+            "opponentPoints": 6,
+            "gameWins": 0,
+            "gameLosses": 1,
+            "dropped": false
+          },
+          {
+            "accountId": "2469c3dc-df08-4234-9c1b-b23e8efe219b",
+            "name": "Account Human 3",
+            "rank": 3,
+            "points": 3,
+            "wins": 0,
+            "losses": 1,
+            "draws": 0,
+            "byes": 1,
+            "opponentPoints": 6,
+            "gameWins": 0,
+            "gameLosses": 1,
+            "dropped": false
+          }
+        ],
+        "pairings": [
+          {
+            "round": 1,
+            "slot": 1,
+            "first": "Account Human 3",
+            "second": "Account Human 1",
+            "bye": false,
+            "status": "complete",
+            "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "score": "0–1"
+          },
+          {
+            "round": 1,
+            "slot": 2,
+            "first": "Account Human 2",
+            "second": null,
+            "bye": true,
+            "status": "complete",
+            "winner": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "score": null
+          },
+          {
+            "round": 2,
+            "slot": 1,
+            "first": "Account Human 1",
+            "second": "Account Human 2",
+            "bye": false,
+            "status": "complete",
+            "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "score": "1–0"
+          },
+          {
+            "round": 2,
+            "slot": 2,
+            "first": "Account Human 3",
+            "second": null,
+            "bye": true,
+            "status": "complete",
+            "winner": "2469c3dc-df08-4234-9c1b-b23e8efe219b",
+            "score": null
+          }
+        ],
+        "nativeResults": [
+          {
+            "key": "8D2428B722984F3859CC2004DE2B005EF02DF3AB568EB7A6FE495E59CA38EF09",
+            "tableId": "e29e991c-67b0-4c65-a398-0c45f2b59f9b",
+            "gameIds": [
+              "4e33db07-9e3f-448a-aedb-4f896e28c76e"
+            ],
+            "first": "2469c3dc-df08-4234-9c1b-b23e8efe219b",
+            "second": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "firstWins": 0,
+            "secondWins": 1
+          },
+          {
+            "key": "B09762C18C2F0B33C6AAD51DB39C9F440ED67117A6E075FD56607E033E6438B5",
+            "tableId": "8d114180-933d-401d-a400-7e3a7053e271",
+            "gameIds": [
+              "0f0ee8ea-a5cb-4223-8ed8-386a70287080"
+            ],
+            "first": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "second": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "firstWins": 1,
+            "secondWins": 0
+          }
+        ]
+      },
+      {
+        "structure": "elimination",
+        "participants": 4,
+        "completed": true,
+        "winner": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+        "standings": [
+          {
+            "accountId": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "name": "Account Human 2",
+            "rank": 1,
+            "points": 6,
+            "wins": 2,
+            "losses": 0,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 3,
+            "gameWins": 2,
+            "gameLosses": 0,
+            "dropped": false
+          },
+          {
+            "accountId": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "name": "Account Human 1",
+            "rank": 2,
+            "points": 3,
+            "wins": 1,
+            "losses": 1,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 6,
+            "gameWins": 1,
+            "gameLosses": 1,
+            "dropped": false
+          },
+          {
+            "accountId": "2469c3dc-df08-4234-9c1b-b23e8efe219b",
+            "name": "Account Human 3",
+            "rank": 3,
+            "points": 0,
+            "wins": 0,
+            "losses": 1,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 6,
+            "gameWins": 0,
+            "gameLosses": 1,
+            "dropped": false
+          },
+          {
+            "accountId": "3d788d54-591a-4280-8ee2-8c026a08b9a9",
+            "name": "Account Human 4",
+            "rank": 4,
+            "points": 0,
+            "wins": 0,
+            "losses": 1,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 3,
+            "gameWins": 0,
+            "gameLosses": 1,
+            "dropped": false
+          }
+        ],
+        "pairings": [
+          {
+            "round": 1,
+            "slot": 1,
+            "first": "Account Human 1",
+            "second": "Account Human 4",
+            "bye": false,
+            "status": "complete",
+            "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "score": "1–0"
+          },
+          {
+            "round": 1,
+            "slot": 2,
+            "first": "Account Human 2",
+            "second": "Account Human 3",
+            "bye": false,
+            "status": "complete",
+            "winner": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "score": "1–0"
+          },
+          {
+            "round": 2,
+            "slot": 1,
+            "first": "Account Human 1",
+            "second": "Account Human 2",
+            "bye": false,
+            "status": "complete",
+            "winner": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "score": "0–1"
+          }
+        ],
+        "nativeResults": [
+          {
+            "key": "12F22954A033646612A2E78CBB895AF91387CFBA5A6A2BA4DB2F4313826CB160",
+            "tableId": "370ba6c4-4e9e-4b1a-9d73-b780d5fd6557",
+            "gameIds": [
+              "d59b69cb-db2c-45eb-8b75-391bb6e1e6d9"
+            ],
+            "first": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "second": "2469c3dc-df08-4234-9c1b-b23e8efe219b",
+            "winner": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "firstWins": 1,
+            "secondWins": 0
+          },
+          {
+            "key": "F7ECD19E102D734C7E306EC59665E8036CB4B83BCC23EC432D85ED098DFC7383",
+            "tableId": "cf3b5fdc-9c40-404c-bde0-5e01a344946c",
+            "gameIds": [
+              "b6cd1307-aacf-4ce2-af5a-9669e515fe36"
+            ],
+            "first": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "second": "3d788d54-591a-4280-8ee2-8c026a08b9a9",
+            "winner": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "firstWins": 1,
+            "secondWins": 0
+          },
+          {
+            "key": "982326CCD8ABBFF9675B61325053A5FCE9FEE6CCAC42E22768102A126027F7EF",
+            "tableId": "eb1a8beb-4340-44e8-96d8-1400e5ffd559",
+            "gameIds": [
+              "22fbf47b-a93e-47a4-b0f7-057a9556f6dc"
+            ],
+            "first": "2f23d6cd-5bc4-4ca8-a2d4-0137d209b199",
+            "second": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "winner": "6bc8caf3-47ce-48b0-b37e-c05f6fe717db",
+            "firstWins": 0,
+            "secondWins": 1
+          }
+        ]
+      }
+    ],
+    "noClientWinnerClaims": true,
+    "noConcessionOrForcedOutcomeForCompletedEvents": true
+  },
+  "publicWatching": {
+    "nativeGameId": "d59b69cb-db2c-45eb-8b75-391bb6e1e6d9",
+    "delaySeconds": 5,
+    "actualAgeMs": 5088,
+    "publicCards": 2,
+    "handCountsOnly": true,
+    "readOnly": true
+  },
+  "featureSwitch": {
+    "differentNativeGames": true,
+    "authorizedPairingContext": true,
+    "noPrivateHands": true
+  },
+  "persistence": {
+    "normalEngineRestart": true,
+    "stableAccounts": true,
+    "entriesAndLockedRevisionsRetained": true,
+    "completedPairingsScoresStandingsRetained": true,
+    "activeGameRestored": false
+  },
+  "packagedSecurityChecks": [
+    "Packaged API rejected outsider reads/organizer controls, stale revisions, altered duplicate and browser winner claim; exact accepted start receipt created no additional native table",
+    "Event-scoped broadcaster received only an independent watcher projection after server-held delay; revoke scrubbed its actual UI; no game-command membership",
+    "Packaged API rejected outsider reads/organizer controls, stale revisions, altered duplicate and browser winner claim; exact accepted start receipt created no additional native table",
+    "Event-scoped broadcaster received only an independent watcher projection after server-held delay; revoke scrubbed its actual UI; no game-command membership"
+  ],
+  "regressions": [
+    {
+      "name": "offline",
+      "passed": true,
+      "started": "2026-12-08T14:53:29.927Z",
+      "finished": "2026-12-08T14:54:44.725Z",
+      "sourceReport": ".local/m33-gameplay-qa/2026-12-08T14-53-29-926Z/report.json",
+      "decisions": 249,
+      "nativeGames": 2,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": null
+    },
+    {
+      "name": "commander-local",
+      "passed": true,
+      "started": "2026-12-08T14:56:45.649Z",
+      "finished": "2026-12-08T14:57:43.177Z",
+      "sourceReport": ".local/commander-qa/2026-12-08T14-56-45-648Z/report.json",
+      "decisions": 98,
+      "nativeGames": 0,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": null
+    },
+    {
+      "name": "guest-opening",
+      "passed": true,
+      "started": "2026-12-08T14:58:50.791Z",
+      "finished": "2026-12-08T15:00:08.006Z",
+      "sourceReport": ".local/m362-player-qa/2026-12-08T14-58-50-788Z/report.json",
+      "decisions": 121,
+      "nativeGames": null,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": 5
+    },
+    {
+      "name": "sealed",
+      "passed": true,
+      "started": "2026-12-08T15:04:09.384Z",
+      "finished": "2026-12-08T15:05:00.804Z",
+      "sourceReport": ".local/sealed-qa/2026-12-08T15-04-09-383Z/report.json",
+      "decisions": 11,
+      "nativeGames": null,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": 3
+    },
+    {
+      "name": "draft",
+      "passed": true,
+      "started": "2026-12-08T15:05:05.024Z",
+      "finished": "2026-12-08T15:08:54.136Z",
+      "sourceReport": ".local/draft-qa/2026-12-08T15-05-05-023Z/report.json",
+      "decisions": 4,
+      "nativeGames": null,
+      "picks": 45,
+      "humanEngineSelections": 0,
+      "checks": 6
+    },
+    {
+      "name": "cube",
+      "passed": true,
+      "started": "2026-12-08T15:08:58.373Z",
+      "finished": "2026-12-08T15:12:47.710Z",
+      "sourceReport": ".local/draft-qa/2026-12-08T15-08-58-372Z/report.json",
+      "decisions": 4,
+      "nativeGames": null,
+      "picks": 45,
+      "humanEngineSelections": 0,
+      "checks": 6
+    },
+    {
+      "name": "media",
+      "passed": true,
+      "started": "2026-12-08T15:12:51.935Z",
+      "finished": "2026-12-08T15:14:01.972Z",
+      "sourceReport": ".local/m33/media-2026-12-08T15-12-51-934Z/report.json",
+      "decisions": null,
+      "nativeGames": null,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": 8
+    },
+    {
+      "name": "upgrade",
+      "passed": true,
+      "started": "2026-12-08T15:14:06.200Z",
+      "finished": "2026-12-08T15:14:37.304Z",
+      "sourceReport": ".local/delivery-preserve/2026-12-07T07-23-56-941Z/upgrade-result.json",
+      "decisions": null,
+      "nativeGames": null,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": 4
+    },
+    {
+      "name": "ordinary",
+      "passed": true,
+      "started": "2026-12-08T15:14:37.355Z",
+      "finished": "2026-12-08T15:15:07.999Z",
+      "sourceReport": ".local/m39-ordinary.json",
+      "decisions": null,
+      "nativeGames": null,
+      "picks": null,
+      "humanEngineSelections": null,
+      "checks": 3
+    }
+  ],
+  "preservation": {
+    "verifiedAt": "2026-12-08T15:16:23.543Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "shutdown": {
+    "finalForcedCleanupRequired": false,
+    "applicationListeners": 0,
+    "earlierFailedRunnerInspectorCleanupPreserved": true,
+    "ownedApplicationProcesses": 0,
+    "verifiedAt": "2026-12-08T15:16:24.1946415Z",
+    "unrelatedProcessesTerminated": false
+  },
+  "captures": [
+    {
+      "file": "swiss-public-obs.png",
+      "width": 1904,
+      "height": 1015,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "swiss-completed-bracket-standings.png",
+      "width": 1889,
+      "height": 1943,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "swiss-history-after-server-restart.png",
+      "width": 1889,
+      "height": 1943,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "elimination-public-obs.png",
+      "width": 1904,
+      "height": 1015,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "elimination-feature-match-switch.png",
+      "width": 1889,
+      "height": 1068,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    },
+    {
+      "file": "elimination-completed-bracket-standings.png",
+      "width": 1889,
+      "height": 2049,
+      "artifactSha256": "6f182e742debe0b1c3cb3f80519a885194c8c14e8c0c5b02fad054756f036d27"
+    }
+  ],
+  "limitations": [
+    "Modern community events only; 2–4 accounts.",
+    "Native Swiss pairing with explicitly published community standings, not official MTR tiebreak percentages.",
+    "Completed event evidence is best-of-one; best-of-three configuration is not a complete-event certificate.",
+    "Structured ambiguous draw/early-quit outcomes require review; no disconnect/drop win.",
+    "Private hands unavailable; event metadata outside public battlefield-feed delay stays live.",
+    "Only five-second delay timed in this packaged event; other configured delays share policy.",
+    "Late watchers wait for a post-init native update.",
+    "No full native constructed TournamentView lifecycle, replay archive, public hosting, two-Windows-machine or human usability certification.",
+    "Existing callback/card/format tiers remain partial; leagues/trophies are future work."
+  ],
+  "failedAttempts": [
+    "Early implicit-label/automation selector failures before game creation.",
+    "Owned external-runner exits without a report; stale pointers rejected; exactly verified orphan apps exited through their own inspectors.",
+    "Native watcher username exceeded pinned 14-character bound; corrected and checked.",
+    "Late watcher received pregame GAME_INIT cache; bridge withholds it until a real subsequent native update.",
+    "Local tournament error mappings corrected after revoke/malformed-request probes.",
+    "QA stale snapshot after its own watcher-attachment move; corrected with a fresh read before continuing.",
+    "An empty response during rapid QA did not record its HTTP status; no claimed proven rate-limit cause and no action replay.",
+    "First Commander shuffle ended with two lands before the unchanged command-zone cast witness; fresh shuffle passed.",
+    "Initial Sealed read reset retained separately; final passing evidence is required above."
+  ],
+  "ownerManualTesting": false,
+  "multiHourEndurance": false,
+  "pushOrPublication": false
+}

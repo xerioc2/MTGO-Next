@@ -1,5 +1,24 @@
 # XMage native capability matrix
 
+## M3.9 private community events
+
+Version **0.15.0-alpha.1** adds a persistent application coordinator around independent native human matches, pinned XMage Swiss pairing and explicit community standings. The final portable player UI completed **three-account Modern Swiss (two rounds, two played games, two byes)** and **four-account Modern elimination (two semifinals and a final)** with **1,257 visible-control decisions**. History survives an owned server restart. This is not a claim that a native constructed `TournamentView` lifecycle, official MTR tiebreaks or arbitrary event formats are fully supported. See [architecture](M39TournamentArchitecture.md), [executed validation](M39TournamentValidation.md) and [broadcast scope](M39SpectatorBroadcast.md).
+
+| Community capability | Listed / validation / creation | Actual player-facing evidence | Limits |
+| --- | --- | --- | --- |
+| Modern Swiss | Native constructed Swiss listed; native Modern deck validation and native pairing helper used; application events 2–4 accounts | Complete three-player, two-round best-of-one event, two distinct byes, native results and final standings | Community opponent-points/game-differential/seed tiebreaks; structured draws/ambiguous quits require review |
+| Modern elimination | Native constructed elimination inspected; Modern validation and application seeded bracket creation | Complete four-player best-of-one semifinals/final, authoritative winner advancement | Elimination byes have unit coverage, not a separate packaged complete-event certificate |
+| Best of three | Verified native wins-needed interface; selectable and manual sideboarding pipeline retained | Existing ordinary match evidence remains separate | No completed best-of-three community tournament claimed |
+| Other formats / larger fields | Existing native and ordinary format capabilities remain as previously documented | Unavailable in community-event creation | No Commander, Limited, team, cross-format or large-field tournament claim |
+| Registration / private decks | Invitation/account scope, native validation, explicit check-in, locked saved revision | Actual create/join/import/submit/check-in/open-match/standings workflow | Signed-in free seats required; a drop/disconnect does not award a win |
+| Results / history | Both native peer scores/session/table/game lineage; persistent unique result keys and audit | Five accepted native results; exact start duplicate has no new table; completed Swiss survives engine restart | No browser winner/score operation; no lost-game reconstruction |
+| Organizer controls | Separate organizer authorization; registration, seeding, manual/automatic progression, pause/cancel/remove and latest-round void/replay | Core creation/round controls and authorization negatives packaged; other branches covered by focused tests | Not every administrative combination independently demonstrated; no downstream historical winner rewrite |
+| Public spectators / broadcaster | Separate native watcher; whitelisted public DTO and server-held bounded delay | Actual public battlefield, hands count-only, denied command, five-second delay, two-game feature switching and revoke scrub | Other delay values share policy but were not individually timed; late watchers wait for a post-init native update |
+| Private hands / full broadcast delay | Unavailable | No consent/private-hand claim | Native user grants need per-broadcaster consent/revocation; live event standings/schedules are outside the delayed battlefield feed |
+| Leagues / trophies | Planned M4.0 | Unavailable | No fees, redeemable prizes, payments or public hosting |
+
+All native callback/card and earlier format tiers remain partial. Existing packaged offline/guest/Commander/Limited/media/upgrade launch evidence is listed separately by archive in the validation report.
+
 ## M3.8 presentation layer
 
 Version **0.14.0-alpha.1** adds native-backed inert movement/attachment, combat/life/marked-damage, tap, stack, phase and priority feedback, offered-target tethers, expanded inspection and opt-in original sound. Accepted snapshots and live command targets remain independent of decoration. The C4 packaged client passes **15 native zone purposes / 1,483 UI decisions**, a complete **two-game Modern match / 523 decisions** with account/lobby/recovery/security checks, focused **four-account Commander / 596 decisions** with two combat defenders/two spell-player targets followed by deliberate native engine loss without a winner, and **all nine packaged regressions**. [Per-artifact validation](M38DesktopValidation.md) records exact scope and limits.
@@ -12,7 +31,7 @@ Version **0.14.0-alpha.1** adds native-backed inert movement/attachment, combat/
 | Targeting/inspection | Tethers for currently offered native targets; expandable visible-card inspection with zero game commands. |
 | Sound/motion | Original synthesized sound is muted by default, trusted-gesture enabled, volume controlled and bounded; OS reduced motion disables decoration. Automated audio-node checks do not certify audible output on every device. |
 | Artwork | Original placeholders and separately authorized exact-printing local images; remote Scryfall remains disabled. |
-| Community competition | M3.9 tournaments, spectators/broadcasters and M4.0 leagues/trophies remain planned under the [shared service design](CommunityCompetitionPlan.md). Existing native AI Limited-event evidence is separate. |
+| Community competition | M3.8 itself added none; the later bounded M3.9 event/public-watcher slice is reported above. M4.0 leagues/trophies remain planned. Existing native AI Limited-event evidence is separate. |
 
 The **43 native callback inventory and all existing partial format tiers remain unchanged**. Presentation does not prove additional native rules, cards, human-versus-human Limited events, native peer-crash restoration, two-Windows/Private-firewall gameplay or internet-scale hosting. Existing offline human-controlled Limited workflows against native computers remain available. Manual player decisions, authentication, hidden projections and uncertain-action safeguards remain in place.
 

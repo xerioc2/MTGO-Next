@@ -1,6 +1,6 @@
 # Community competition boundary — M3.9 and M4.0 plan
 
-This is a shared design for the owner's next two competition milestones, not implemented competition or spectator capability. M3.8 presentation is delivered and validated first. Reuse the M3.7 account ID, expiring transport session, private membership and owned native-seat boundaries; keep .NET as the application authority and XMage as the rules authority.
+M3.9 now implements the bounded private Modern coordinator and public spectator boundary described in [architecture](M39TournamentArchitecture.md) and [validation](M39TournamentValidation.md). The original shared design below remains a staged plan: M4.0 leagues/trophies, private-hand broadcasting, official tiebreaks and broader competition capacity are not implemented. M3.8 presentation remains preserved. Reuse the M3.7 account ID, expiring transport session, private membership and owned native-seat boundaries; keep .NET as the application authority and XMage as the rules authority.
 
 ## Shared service
 
