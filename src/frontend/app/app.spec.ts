@@ -333,6 +333,12 @@ describe("application interaction contract", () => {
     expect(app.pinnedId()).toBe('visible');expect(vi.mocked(fetch).mock.calls.length).toBe(before);
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));f.detectChanges();expect(app.inspected()).toBeNull();
   });
+  it('keeps hover out of the scrolling control rail and opens details only for an explicit pin',async()=>{
+    const f=await setup(),app=f.componentInstance;app.tab.set('Match');
+    app.apply({...snapshot,sequence:2,cards:[{id:'visible',name:'Island',owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false}]});app.hoverCard('visible');f.detectChanges();
+    expect(f.nativeElement.querySelector('mtgo-card-preview[inert]')).not.toBeNull();expect(f.nativeElement.querySelector('.rail-interactions>mtgo-card-inspection')).toBeNull();
+    app.pinCard('visible');f.detectChanges();expect(f.nativeElement.querySelector('.rail-interactions>mtgo-card-inspection')).not.toBeNull();expect(f.nativeElement.querySelector('mtgo-card-preview')).toBeNull();
+  });
   it('never retains inspection when the object becomes hidden or the session changes',async()=>{
     const app=(await setup()).componentInstance;
     const card={id:'card',name:'Known',owner:'you',controller:'you',zone:'battlefield',visible:true,tapped:false};

@@ -15,6 +15,7 @@ public interface IEngineInteractionProvider
     Task<CommandResult> ReplyToRequestAsync(EngineRequestReply reply,CancellationToken cancellationToken);
     Task<CommandResult> RevokeHandPermissionsAsync(HandPrivacyCommand command,CancellationToken cancellationToken);
     Task<CommandResult> ControlPriorityAsync(PriorityControl command,CancellationToken cancellationToken);
+    Task<CommandResult> ControlTriggerOrderAsync(TriggerOrderControl command,CancellationToken cancellationToken);
 }
 public interface ILimitedEventProvider
 {

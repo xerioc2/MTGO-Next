@@ -27,6 +27,17 @@ public sealed partial class XMageAdapter : IEngineInteractionProvider
            (command.Operation=="configure"?(command.Stops?.Mine is null||command.Stops.Opponents is null):command.Stops is not null))throw new ArgumentException("Invalid priority preference command");
         return InteractionAsync("priority",command,command.ProtocolVersion,command.SessionId,command.PlayerId,ct);
     }
+    public async Task<CommandResult> ControlTriggerOrderAsync(TriggerOrderControl command,CancellationToken ct)
+    {
+        if(command.Id==Guid.Empty||command.ExpectedSequence<0||!Guid.TryParse(command.GameId,out _)||!Guid.TryParse(command.PlayerId,out _)||
+           string.IsNullOrWhiteSpace(command.DecisionId)||command.Operation is not ("first" or "last" or "bulk" or "game-first" or "game-last" or "reset")||
+           (command.Operation=="reset"?command.AbilityId is not null:!Guid.TryParse(command.AbilityId,out _)))throw new ArgumentException("Invalid trigger ordering command");
+        var current=snapshot??await ReadAsync(ct);var decision=current.Engine?.Decision;
+        if(current.GameId!=command.GameId||current.Sequence!=command.ExpectedSequence||current.Engine?.SessionId!=command.SessionId||
+           current.Engine.PlayerId!=command.PlayerId||decision?.Id!=command.DecisionId||decision.Status!="open"||current.Engine.TriggerOrdering?.ResetPending==true||
+           (command.Operation!="reset"&&(decision.Category!="triggerOrder"||!decision.Choices.Any(c=>c.Id=="uuid:"+command.AbilityId))))return new(false,"Stale, foreign or unavailable pending trigger decision",current);
+        return await InteractionAsync("triggers",command,command.ProtocolVersion,command.SessionId,command.PlayerId,ct);
+    }
     private async Task<CommandResult> InteractionAsync<T>(string route,T body,int version,string session,string player,CancellationToken ct)
     {
         var credential=credentials();

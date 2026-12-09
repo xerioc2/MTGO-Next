@@ -34,6 +34,7 @@ public static class EngineEndpoints
         app.MapPost("/v1/engine/requests",async(EngineRequestReply command,HttpContext c)=>{return await(await Peer(c)).Adapter.ReplyToRequestAsync(command,c.RequestAborted);});
         app.MapPost("/v1/engine/privacy",async(HandPrivacyCommand command,HttpContext c)=>{return await(await Peer(c)).Adapter.RevokeHandPermissionsAsync(command,c.RequestAborted);});
         app.MapPost("/v1/engine/priority",async(PriorityControl command,HttpContext c)=>{return await(await Peer(c)).Adapter.ControlPriorityAsync(command,c.RequestAborted);});
+        app.MapPost("/v1/engine/triggers",async(TriggerOrderControl command,HttpContext c)=>{return await(await Peer(c)).Adapter.ControlTriggerOrderAsync(command,c.RequestAborted);});
         app.MapGet("/v1/engine/events",async(HttpContext c)=>{
             var player=Player(c);var slots=streams.GetOrAdd(player.Id,_=>new(2));if(!slots.Wait(0)){c.Response.StatusCode=429;return;}
             var revoked=c.Items["revocation"] is CancellationToken r?r:CancellationToken.None;

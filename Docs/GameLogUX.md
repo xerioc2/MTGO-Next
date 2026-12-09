@@ -1,0 +1,13 @@
+# Authorized game timeline
+
+The right rail includes a compact always-visible history with an expanded searchable/filterable timeline, repeated-entry expansion, native sequence markers and supplied timestamps. Turn and phase identify the view at receipt; they are not inferred historical causes. Player attribution remains unknown unless the native contract supplies it. Original native event order is retained.
+
+`GameHistoryEntry` contains sequence, game ID, text, kind, optional received turn/phase/player/time and native-linked object IDs. The bridge records received owned-game native chat/information prose, rather than reconstructing casts, damage, attachments, movement or resolutions from snapshot differences. The UI's spell/ability/trigger/damage/combat/zone categories are conservative presentation labels for explicit prose, with a generic fallback. They are not new rules events or outcome claims.
+
+Native `GameLog` supplies `object_id` tags. The bridge accepts exact UUID links only for authorized visible objects/players in the supplied view. The UI rechecks current visibility before highlighting or opening inspection. It never associates old and new objects by card name, printing or log suffix. Departed stack objects remain discoverable in received prose without being displayed as active.
+
+Player history and public watcher history originate in independent native perspectives. The public history collector never reads private hands, consented hands, looked-at collections or choices. The existing delayed spectator pipeline carries the public snapshot and its public history together; no player feed is a fallback. Shared presentation components offer no spectator commands.
+
+Retention is explicitly bounded to **2,000 native entries**, with an omitted-entry count, and **4,000 text characters per entry**. A live bridge retains available previous-game entries across game transitions and UI reconnects. This is not a complete durable replay archive. Native engine memory cannot be restored from history. Automatic private-history persistence across shutdown/account changes is unavailable; existing result/course history persists separately. Copy and local text export preserve the currently permitted retained history without upload. Save an export to retain that history beyond the bridge session.
+
+Legacy mock/older snapshots without structured history use their existing authorized text log. An intentionally empty structured history never falls back to adapter diagnostic strings. New display features do not widen the original projection or native serialization limits. See [StackValidation.md](StackValidation.md).

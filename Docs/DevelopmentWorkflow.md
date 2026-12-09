@@ -12,6 +12,8 @@ The owner's December 8 testing directive applies immediately. Select the smalles
 
 ## Independently executable groups
 
+`scripts/Test-Development.ps1 -Group Fast|Integration|Desktop|RealEngine|FullEvent|Release` lists that group's cases and executes nothing. Select an explicit `-Case`, with `-PackageFile` for desktop/engine work. For example, `-Group Fast -Case StackUI`, `-Group Integration -Case NativeStack`, or `-Group Desktop -Case StackVisual`. Native checks also accept `scripts/Test-XMageBridge.ps1 -Checks StackInteractionChecks,ObserverChecks`. No UI command implicitly runs a full event. Release cases remain explicit; existing M2.7 endurance programs are preserved separately and require a specific authorized defect/release purpose during feature work.
+
 - **Fast units:** `dotnet test --filter FullyQualifiedName~LeagueSeasonTests`; frontend CLI inclusion selects relevant spec files. Run the complete unit suite when a broad contract change justifies it.
 - **Focused integration:** native projection/protocol/decision programs in `spikes/xmage/bridge`; the existing `scripts/Test-XMageBridge.ps1` runs the bounded native suite. Programs can be run individually against its compiled classes and owned pinned dependencies.
 - **Desktop UI/screenshots:** use an isolated portable profile with the actual affected component; retain image, viewport, geometry, input and artifact identity. Deterministic synthetic states are appropriate for visual stress and are labeled synthetic.

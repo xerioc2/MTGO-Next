@@ -9,6 +9,7 @@ export function attachmentRoot(card:Card,s:Snapshot):string{
 }
 export function relatedObjects(s:Snapshot|null,id:string|null):string[]{
  if(!s||!id)return [];const result=new Set([id]);const card=s.cards.find(c=>c.id===id&&c.visible);if(card?.attachedTo)result.add(card.attachedTo);
+ const stack=s.stack.find(item=>item.id===id);if(stack){for(const target of stack.targets??[])if(s.cards.some(c=>c.id===target&&c.visible)||s.players.some(p=>p.id===target))result.add(target);if(stack.source?.visible&&s.cards.some(c=>c.visible&&c.id===stack.source!.id))result.add(stack.source.id);}
  for(const c of s.cards)if(c.visible&&c.zone==='battlefield'&&(c.attachedTo===id||card?.attachedTo&&c.attachedTo===card.attachedTo))result.add(c.id);
  return [...result];
 }

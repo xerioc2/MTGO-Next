@@ -183,6 +183,7 @@ app.MapPost("/api/xmage/choices",(DecisionBrowse query,XMageAdapter adapter,Canc
 app.MapPost("/api/xmage/requests",(EngineRequestReply reply,XMageAdapter adapter,CancellationToken ct)=>adapter.ReplyToRequestAsync(reply,ct));
 app.MapPost("/api/xmage/privacy",(HandPrivacyCommand command,XMageAdapter adapter,CancellationToken ct)=>adapter.RevokeHandPermissionsAsync(command,ct));
 app.MapPost("/api/xmage/priority",(PriorityControl command,XMageAdapter adapter,CancellationToken ct)=>adapter.ControlPriorityAsync(command,ct));
+app.MapPost("/api/xmage/triggers",(TriggerOrderControl command,XMageAdapter adapter,CancellationToken ct)=>adapter.ControlTriggerOrderAsync(command,ct));
 app.MapGet("/api/xmage/events", async (HttpContext context, XMageAdapter adapter) =>
 {
     context.Response.ContentType = "text/event-stream";

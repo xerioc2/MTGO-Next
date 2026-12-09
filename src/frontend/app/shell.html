@@ -377,10 +377,12 @@
         @if(hoverPreview();as card){<mtgo-card-preview class="hover-magnifier" [card]="card" />}
         @if(shortcutHelp()){<aside class="table-help" role="dialog" aria-label="Gameplay shortcuts"><button (click)="shortcutHelp.set(false)" aria-label="Close shortcut help">×</button><h2>At your command</h2><p>Space · Pass at an open priority prompt</p><p>H · Hold priority after your next offered play</p><p>G / E · Your graveyard / exile</p><p>Escape · Close inspection or zone viewer</p><p>? · This help · F11 · Desktop fullscreen</p><p>Shortcuts never run in text fields. Native card, mana, target and combat decisions remain explicit.</p></aside>}
         <aside class="match-controls">
+          <div class="rail-interactions">
           <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()" [attr.data-decision-id]="s.engine?.decision?.id" [attr.data-decision-status]="s.engine?.decision?.status">
             <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
             <h2 class="decision-heading" role="status">{{decisionPrompt()}}</h2>
             @if(s.engine?.notice){<p class="engine-notice" role="status" aria-label="Engine message">{{s.engine?.notice}}</p>}
+            @if(s.engine?.decision?.category==='triggerOrder'&&s.engine?.triggerOrdering){<mtgo-trigger-ordering [state]="s" [disabled]="busy()||!connected()" (submit)="orderTriggers($event)" (choose)="pickTrigger($event)" />}
             @if(s.engine?.decision?.groups?.length){<mtgo-decision-groups [groups]="s.engine?.decision?.groups??[]" [disabled]="busy()||!connected()" (choose)="chooseGroup($event)" (preview)="hoverCard($event)" (pin)="pinCard($event)" />}
             @if(decisionCards().length){<div class="decision-cards" aria-label="Cards offered by the engine">@for(card of decisionCards();track card.id){
               <mtgo-game-card [card]="card" [selectable]="offeredObject(card.id)" [pinned]="pinnedId()===card.id" [disabled]="busy()||!connected()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" />
@@ -415,29 +417,26 @@
           </section>
           @if(prioritySupported()){<mtgo-priority-controls [state]="s" [busy]="busy()" [connected]="connected()" [active]="match()?.status==='playing'" [uncertain]="priorityUncertain()" (submit)="controlPriority($event)" />}
           <mtgo-native-requests [requests]="s.engine?.requests??[]" [busyId]="requestBusy()" [uncertain]="uncertainRequests()" [connected]="connected()" [privacyAvailable]="engine()==='xmage'&&match()?.status==='playing'" [privacyBusy]="privacyBusy()" (revoke)="revokeHandPermissions()" (allowRequests)="revokeHandPermissions($event)" (reply)="replyNativeRequest($event)" />
-          @if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="!!pinnedId()" [ownerName]="card.owner?playerName(card.owner):''" [controllerName]="card.zone==='battlefield'||card.zone==='stack'?(card.controller?playerName(card.controller):''):'Not applicable in this zone'" [zoneLabel]="inspectZoneName(card)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}
-          <section class="stack-panel">
-            <details [open]="s.stack.length>0"><summary>Stack · {{s.stack.length}}</summary>
-              @for(item of s.stack;track item.id){<div class="stack-item" [attr.data-object-id]="item.id">
-                <b>{{item.label}}</b><small>Engine order {{$index+1}} · {{item.kind}}</small>
-                @if(inspectable(item.id)){<button (mouseenter)="hoverCard(item.id)" (mouseleave)="hoverCard(null)" (click)="pinCard(item.id)" [attr.aria-label]="'Inspect stack '+item.label">Inspect</button>}
-                @for(target of item.targets??[];track $index){<small>→ {{objectName(target)}}</small>}
-              </div>}@empty{<p class="empty">The stack is empty.</p>}
-              @for(label of stackExits();track $index){<p class="stack-exit">Left the stack: {{label}}. See the authoritative board and log for the result.</p>}
-            </details>
-          </section>
+          @if(pinnedId()){@if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="true" [ownerName]="card.owner?playerName(card.owner):''" [controllerName]="card.zone==='battlefield'||card.zone==='stack'?(card.controller?playerName(card.controller):''):'Not applicable in this zone'" [zoneLabel]="inspectZoneName(card)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}}
+          <mtgo-visual-stack [state]="s" (preview)="hoverCard($event)" (inspect)="pinCard($event)" (highlight)="highlightNative($event)" />
           @if(s.combat?.length){<section class="combat-panel" aria-label="Combat assignments"><h2>Combat</h2>
             @for(group of s.combat??[];track $index){<p>@for(id of group.attackers;track id){<strong>{{objectName(id)}} </strong>} → {{objectName(group.defender)}}</p>
               @for(id of group.blockers;track id){<p class="blocker-label">Blocked by {{objectName(id)}}</p>}
             }
           </section>}
           <section class="recent-events" aria-label="Recent gameplay events"><details><summary>Recent events</summary><div class="recent-event-scroll">@for(event of feedback.recent().slice().reverse();track event.id){<button [attr.data-event-kind]="event.kind" (click)="selectRecent(event)">{{event.text}}</button>}@empty{<p>New visible changes will appear here.</p>}</div></details></section>
-          <section class="game-log"><details><summary>Game log · {{s.log.length}}</summary>@for(line of s.log;track $index){<p>{{line}}</p>}</details></section>
+          </div>
+          <mtgo-game-timeline [state]="s" (highlight)="highlightNative($event)" />
         </aside>
       </div>
       } </section> } @if(tab()==='Settings'){
       <div class="settings-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Your table. Your pace.</h1></div><button (click)="navigate('Match')">Return to game</button><button (click)="changeTheme()">Menu theme: {{theme()}}</button></div>
       <mtgo-visual-settings [printingId]="inspected()?.printingId??''" />
+      <section class="saved-yield-settings" aria-label="Saved priority preferences"><h2>Priority and trigger preferences</h2><p>Saved phase stops are a profile only. Starting a game never activates a yield. Trigger-specific automatic priority yields are unavailable in the pinned engine interface; targets, optional effects and costs remain manual.</p>
+      @if(state();as current){<mtgo-priority-controls [state]="current" [busy]="busy()" [connected]="connected()" [active]="engine()==='xmage'&&match()?.status==='playing'" [uncertain]="priorityUncertain()" (submit)="controlPriority($event)" />
+       <h3>Native trigger ordering · current game only</h3>@for(preference of current.engine?.triggerOrdering?.preferences??[];track $index){<p>{{preference.position}} · {{preference.label}}</p>}@empty{<p>No game-only trigger ordering preferences.</p>}
+       <button [disabled]="busy()||!connected()||!current.engine?.decision||current.engine?.decision?.status!=='open'" (click)="resetTriggerOrdering()">Reset game trigger ordering</button>
+      }</section>
       } @if(tab()==='Events'&&engine()!=='xmage'){
       <div class="eyebrow">PLAY / LIMITED</div><h1>Sealed events</h1><p>Enter Player Mode to open native boosters and play a local Sealed tournament.</p><button class="primary" (click)="enableLimited()">Open Sealed in Player Mode</button>
       } @if(tab()==='Trading'){

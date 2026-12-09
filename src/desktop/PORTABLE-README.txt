@@ -1,4 +1,4 @@
-MTGO Next 0.17.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.17.1-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE LEAGUES
 Sign in to your private server account, then open Leagues. An organizer can

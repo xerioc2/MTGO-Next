@@ -1,0 +1,21 @@
+import {ChangeDetectionStrategy,Component,computed,effect,input,output,signal} from '@angular/core';
+import {Snapshot} from './models';
+export type TriggerOperation='first'|'last'|'bulk'|'game-first'|'game-last'|'reset';
+export interface TriggerOrderRequest {operation:TriggerOperation;abilityId:string|null;decisionId:string;sequence:number;}
+@Component({selector:'mtgo-trigger-ordering',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,template:`
+ <section aria-label="Pending trigger ordering"><h3>Order pending triggers</h3><p>Placed first means lower on the stack, resolving later. XMage controls each player's ordering rights.</p>
+ @if(state().engine?.triggerOrdering?.resetPending){<p role="status">Restoring native trigger preferences…</p>}
+ @for(choice of choices();track choice.id){<div class="pending-trigger" (contextmenu)="context($event,choice.id)"><button class="pick-trigger" [disabled]="blocked()" (click)="choose.emit(choice.id)">{{choice.label}}</button><button [disabled]="blocked()" [attr.aria-expanded]="menu()===choice.id" [attr.aria-label]="'Ordering options for '+choice.label" (click)="menu.set(menu()===choice.id?null:choice.id)">⋯</button>
+ @if(menu()===choice.id){<div class="trigger-menu" aria-label="Trigger ordering options" (keydown.escape)="menu.set(null)"><button [disabled]="blocked()" (click)="send('first',choice.id)">Put this ability first · once</button><button [disabled]="blocked()" (click)="send('last',choice.id)">Put this ability last · once</button><button [disabled]="blocked()" (click)="send('bulk',choice.id)">Put matching triggers on stack · once</button><button [disabled]="blocked()" (click)="send('game-first',choice.id)">Matching triggers first · this game</button><button [disabled]="blocked()" (click)="send('game-last',choice.id)">Matching triggers last · this game</button><button (click)="menu.set(null)">Close</button><p>Exact native rules text defines matching. Targets, modes, costs and optional effects still ask you.</p></div>}
+ </div>}
+ <button class="reset-trigger-order" [disabled]="blocked()" (click)="send('reset',null)">Reset native trigger ordering</button>
+ @if(state().engine?.triggerOrdering?.preferences?.length){<small>{{state().engine!.triggerOrdering!.preferences.length}} game-only ordering preferences active.</small>}
+ </section>`,styles:`:host{display:block}section{border:1px solid #c4b98655;border-radius:8px;background:#2e362655;padding:10px}h3{font:13px Georgia,serif;color:#e2dfb6;margin:0 0 7px}p{font:10px/1.6 'Segoe UI',sans-serif;color:#b6c4b4;margin:5px 0 9px}.pending-trigger{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.pick-trigger{flex:1;text-align:left}button{background:#2a443a;color:#e5ead6;border:1px solid #a0b78455;border-radius:5px;padding:8px;font:11px/1.4 'Segoe UI',sans-serif;cursor:pointer;min-height:32px}button:disabled{opacity:.45;cursor:default}.trigger-menu{flex-basis:100%;padding:7px;display:grid;gap:5px;border:1px solid #9aa88366;border-radius:7px;background:#14252c}.trigger-menu button{text-align:left;background:#243b3d}.trigger-menu p{font-size:9px;margin:4px}.reset-trigger-order{font-size:10px;margin-top:8px}small{display:block;font:9px 'Segoe UI',sans-serif;color:#c5d7ac;margin:7px 0}button:focus-visible{outline:2px solid #d4dfa4;outline-offset:1px}`})
+export class TriggerOrderingControls {
+ readonly state=input.required<Snapshot>();readonly disabled=input(false);readonly submit=output<TriggerOrderRequest>();readonly choose=output<string>();readonly menu=signal<string|null>(null);
+ readonly choices=computed(()=>{const d=this.state().engine?.decision;return d?.category==='triggerOrder'&&d.status==='open'?d.choices.filter(c=>c.id.startsWith('uuid:')):[];});
+ readonly blocked=computed(()=>this.disabled()||this.state().engine?.triggerOrdering?.resetPending===true||!this.choices().length);
+ constructor(){effect(()=>{this.state().engine?.decision?.id;this.state().sequence;this.menu.set(null);});}
+ context(event:MouseEvent,id:string){event.preventDefault();if(!this.blocked())this.menu.set(id);}
+ send(operation:TriggerOperation,id:string|null){if(this.blocked())return;const s=this.state(),d=s.engine?.decision;if(!d||id&&!this.choices().some(c=>c.id===id))return;this.menu.set(null);this.submit.emit({operation,abilityId:id?.replace(/^uuid:/,'')??null,decisionId:d.id,sequence:s.sequence});}
+}

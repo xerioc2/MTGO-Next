@@ -16,6 +16,11 @@ describe('private community tournament UI',()=>{
  it('submits only an explicitly selected saved-deck revision from the player UI',async()=>{
   const f=TestBed.createComponent(Tournaments);await f.whenStable();f.componentInstance.event.set(event());f.componentInstance.decks.set([{id:'deck',revision:7,name:'Saved',format:'Modern'} as never]);f.componentInstance.deckId='deck';const fetch=vi.mocked(globalThis.fetch);fetch.mockClear();fetch.mockResolvedValue({ok:true,json:async()=>({accepted:true,event:event()})} as Response);await f.componentInstance.submitDeck();const body=JSON.parse(fetch.mock.calls[0][1]!.body as string);expect(body.deckId).toBe('deck');expect(body.deckRevision).toBe(7);expect(body).not.toHaveProperty('entries');
  });
+ it('keeps public hover magnification inert and reserves the inspector for an explicit pin',async()=>{
+  const f=TestBed.createComponent(TournamentSpectator);f.componentRef.setInput('eventId','event');f.componentRef.setInput('pairId','pair');await f.whenStable();const component=f.componentInstance;
+  component.view.set({eventName:'Public fixture',matchName:'Alice vs Bob',frame:{snapshot:{players:[],cards:[{id:'c',name:'Island',visible:true}],zones:[],stack:[],actions:[],log:[]},scores:[]}} as unknown as SpectatorView);component.preview.set('c');f.detectChanges();
+  expect(f.nativeElement.querySelector('mtgo-card-inspection')).toBeNull();expect(f.nativeElement.querySelector('mtgo-card-preview[inert]')).not.toBeNull();component.inspect.set('c');f.detectChanges();expect(f.nativeElement.querySelector('mtgo-card-inspection')).not.toBeNull();expect(f.nativeElement.querySelector('mtgo-card-preview')).toBeNull();
+ });
  it('erases a public frame and inspection when spectator authorization ends, without posting a command',async()=>{
   const f=TestBed.createComponent(TournamentSpectator);f.componentRef.setInput('eventId','event');f.componentRef.setInput('pairId','pair');await f.whenStable();const component=f.componentInstance;
   component.view.set({eventName:'Private Modern',matchName:'Alice vs Bob',frame:{snapshot:{players:[],cards:[{id:'c',name:'Island',visible:true}],zones:[],stack:[],actions:[],log:[]},scores:[]}} as unknown as SpectatorView);component.inspect.set('c');

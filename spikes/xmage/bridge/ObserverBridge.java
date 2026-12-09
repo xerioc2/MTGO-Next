@@ -19,7 +19,7 @@ public final class ObserverBridge implements MageClient {
     final int port=Integer.parseInt(System.getenv("MTGONEXT_BRIDGE_HTTP_PORT"));
     final BridgeAccess authentication=new BridgeAccess(System.getenv("MTGONEXT_BRIDGE_TOKEN"),port,false);
     volatile boolean live;HttpServer server;long callbacks,rejected;String lastMethod="none",lastFailure="none";
-    static final class Row{final CallbackOrder order=new CallbackOrder();GameView view;boolean updated;long sequence;List<String> log=new ArrayList<>();}
+    static final class Row{final CallbackOrder order=new CallbackOrder();final NativeHistory history=new NativeHistory(true);GameView view;boolean updated;long sequence;List<String> log=new ArrayList<>();}
     static String username(){return "w"+UUID.randomUUID().toString().replace("-","").substring(0,13);}
     public MageVersion getVersion(){return new MageVersion(MageClient.class);}
     public void connected(String message){live=true;}public synchronized void disconnected(boolean ask,boolean keep){live=false;for(var row:games.values())row.sequence++;}
@@ -30,7 +30,7 @@ public final class ObserverBridge implements MageClient {
         if(!Set.of("GAME_INIT","GAME_UPDATE","GAME_UPDATE_AND_INFORM","GAME_OVER").contains(method))return;
         try{callback.decompressData();Object data=callback.getData();GameView view=data instanceof GameView v?v:data instanceof GameClientMessage m?m.getGameView():null;
             if(view!=null&&!view.isPlayer()&&view.getMyPlayer()==null){row.view=view;row.sequence++;if(!method.equals("GAME_INIT"))row.updated=true;}
-            if(data instanceof GameClientMessage message&&message.getMessage()!=null){String text=VisibleCardProjection.plain(message.getMessage());row.log.add(text.substring(0,Math.min(2000,text.length())));while(row.log.size()>80)row.log.remove(0);}
+            if(data instanceof GameClientMessage message&&message.getMessage()!=null){String text=VisibleCardProjection.plain(message.getMessage());row.log.add(text.substring(0,Math.min(2000,text.length())));while(row.log.size()>80)row.log.remove(0);row.history.add(callback.getObjectId(),row.view,message.getMessage(),method,null);}
         }catch(RuntimeException failure){rejected++;lastFailure=failure.getClass().getSimpleName();live=false;}
     }
     void reply(HttpExchange e,int status,Object body)throws IOException{byte[] bytes=json.toJson(body).getBytes(StandardCharsets.UTF_8);e.getResponseHeaders().set("Content-Type","application/json");e.getResponseHeaders().set("Cache-Control","no-store");e.sendResponseHeaders(status,bytes.length);e.getResponseBody().write(bytes);e.close();}
@@ -45,7 +45,7 @@ public final class ObserverBridge implements MageClient {
             if(path.equals("/health")&&method.equals("GET")){synchronized(this){reply(e,200,Map.of("connected",live,"games",games.size(),"views",games.values().stream().filter(r->r.view!=null).count(),"callbacks",callbacks,"rejected",rejected,"lastMethod",lastMethod,"lastFailure",lastFailure));}return;}
             // The pinned server seeds a late watcher with its cached pregame GAME_INIT view.
             // Wait for a subsequent native update; never label that initial cache as a current battlefield.
-            if(path.startsWith("/view/")&&method.equals("GET")){UUID id=UUID.fromString(path.substring(6));Object frame;synchronized(this){Row row=games.get(id);frame=row==null||row.view==null||!row.updated?null:ObserverProjection.frame(id,row.sequence,row.view,row.log,live);}reply(e,frame==null?404:200,frame);return;}
+            if(path.startsWith("/view/")&&method.equals("GET")){UUID id=UUID.fromString(path.substring(6));Object frame;synchronized(this){Row row=games.get(id);frame=row==null||row.view==null||!row.updated?null:ObserverProjection.frameWithHistory(id,row.sequence,row.view,row.log,live,row.history);}reply(e,frame==null?404:200,frame);return;}
             if(!path.equals("/watch")||!method.equals("POST")){reply(e,404,Map.of());return;}
             if(!"application/json".equalsIgnoreCase(String.valueOf(e.getRequestHeaders().getFirst("Content-Type")).split(";")[0].trim())){reply(e,415,Map.of());return;}
             byte[] bytes=e.getRequestBody().readNBytes(2049);if(bytes.length>2048){reply(e,413,Map.of());return;}

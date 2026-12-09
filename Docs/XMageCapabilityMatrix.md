@@ -1,5 +1,21 @@
 # XMage native capability matrix
 
+## M4.1.1 visual stack, pending triggers and history
+
+Version **0.17.1-alpha.1** adds shared player/public stack and history presentation and an owned native ordering lane. It does not promote any format to every-card support. [Validation](StackValidation.md) separates native rules, synthetic presentation and ordinary portable transport evidence; historical full-course/match tiers below retain their original archive identities.
+
+| Capability | Implemented / player-facing evidence | Limits |
+|---|---|---|
+| Visual stack, controllers, sources, targets | Native top-first order; pinned public controller metadata extension; real 43-object stack from two controllers grouped into three piles | Unknown source/controller objects stay separate; no inferred cause or on-stack reorder |
+| Large repeated abilities | 43 actual native objects; 80-object portable visual fixture; 100-ID component check | Presentation grouping only; no merged rules resolution |
+| Pending trigger first/last | Verified native `ABILITY_FIRST/LAST` through current offered UUIDs | Native placement order differs from resolution order; temporary preferences reset at the next non-ordering human prompt |
+| Bulk and game-only matching order | Native exact resolved-rule matching; `NAME_FIRST/LAST`; explicit Settings reset | Raw `AbilityView` handled; individual Man-o'-War target remains unanswered; conflicting temporary policy requires reset |
+| Manual priority and safe yields | Ordinary two-human portable hold/self-response, phase stop, current-stack yield interrupted by new native objects, explicit cancel | No stack-ignoring yield; saved phase profiles remain inactive until explicitly used |
+| Always yield to matching trigger / cross-game automatic trigger policy | Unavailable | No verified safe pinned native priority contract or stable cross-game identity; question auto-answer is not a substitute |
+| Searchable chronological timeline | Native owned prose, sequence/time/received view context, adjacent repeat expansion, current-visible exact links, local copy/export | 2,000 entries / 4,000 chars per entry; actor often unknown; no durable cross-shutdown private archive or fabricated causal events |
+| Public stack/history | Independent delayed native watcher projection and shared read-only presentation; privacy contract regressions | No private-hand broadcast or player-feed fallback; new live broadcast event not replayed for this UI milestone |
+| Reconnection and authorization | Same pending native choice retained across desktop reload; stale/foreign/unoffered commands rejected; existing credential/origin/method gates preserved | Uncertain commands never replayed; engine-memory restoration remains outside this feature |
+
 ## M4.1 multi-format leagues and seasons
 
 Version **0.17.0-alpha.1** implements one six-format league coordinator, linked seasons, archived standings/champions, casual badges and richer account records. All six installed validators and the actual packaged player UI have been exercised. Genuine M4.0 data migration, protected desktop relaunch and nine packaged regression purposes passed; Cube was intentionally deferred under the owner's [change-scoped testing policy](DevelopmentWorkflow.md). See [M4.1 evidence](M41LeagueValidation.md), [architecture](M41MultiFormatLeagues.md), [lifecycle](M41SeasonLifecycle.md) and [integrity](M41CompetitiveIntegrity.md).

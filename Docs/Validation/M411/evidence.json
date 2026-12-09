@@ -1,0 +1,1692 @@
+{
+  "milestone": "M4.1.1",
+  "baselineCheckpoint": "e74fbe8",
+  "recordedAt": "2026-12-09T05:55:02.469Z",
+  "release": {
+    "version": "0.17.1-alpha.1",
+    "archive": ".local/portable/20261209T054238Z-e0d5f9/MTGO-Next-0.17.1-alpha.1-win-x64-portable.zip",
+    "sha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+    "bytes": 660630102,
+    "runtimeFiles": 1311,
+    "localOnly": true,
+    "published": false
+  },
+  "build": {
+    "passed": true,
+    "initialBundleKB": 707.2,
+    "initialWarningBudgetKB": 500,
+    "warningRetained": true
+  },
+  "units": {
+    "dotnet": {
+      "passed": 235,
+      "failed": 0,
+      "command": "dotnet test --no-restore --verbosity quiet"
+    },
+    "frontend": {
+      "passed": 186,
+      "files": 18,
+      "failed": 0,
+      "command": "npm.cmd test"
+    },
+    "native": {
+      "withServer": false,
+      "programs": [
+        "ProjectionChecks",
+        "ProtocolChecks",
+        "NativeDecisionChecks",
+        "GeneralChoiceChecks",
+        "PriorityPreferenceChecks",
+        "StackInteractionChecks",
+        "ChoiceTransportChecks",
+        "AmountChecks",
+        "SerializationChecks",
+        "FramePolicyChecks",
+        "MatchChecks",
+        "RecoveryChecks",
+        "SelectionChecks",
+        "TraceChecks",
+        "CommanderChecks",
+        "LimitedChecks",
+        "DraftChecks",
+        "ObserverChecks",
+        "CompetitionValidationChecks"
+      ],
+      "verifiedAt": "2026-12-09T05:12:06.0053508Z",
+      "passed": true
+    }
+  },
+  "nativeExtension": {
+    "patchedSourceSha256": "1ef199c82f4596addfc9500e9973ba2016c52b66d82224e0bcca6a0d9732a3f8",
+    "originalJarsModified": false,
+    "sourcePath": "Mage.Common/src/main/java/mage/view/GameView.java",
+    "sourceSha256": "c9c2768c16d3084a2a499cdf9e0db310b27c712e2ea97b83fc88ac851349680f",
+    "sourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "purpose": "Project native public stack controller IDs; unchanged rules and serialized UID"
+  },
+  "componentEquivalence": {
+    "passed": true,
+    "eArchiveSha256": "5fb3ca33909872e761ecae3f2c7b8d184d66815de981c32c5e56cf3ba27531d8",
+    "files": [
+      {
+        "fSha256": "a1c6a98f3685cc246a76278cfcde4bf32cd6db992cbe7e8a7fe98bd0e384691b",
+        "eSha256": "a1c6a98f3685cc246a76278cfcde4bf32cd6db992cbe7e8a7fe98bd0e384691b",
+        "file": "backend/MtgoNext.Application.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "a64335efe70f61584ff8d9890bf9c8f6a559aac1b87dc1e179fa1b613497174e",
+        "eSha256": "a64335efe70f61584ff8d9890bf9c8f6a559aac1b87dc1e179fa1b613497174e",
+        "file": "backend/MtgoNext.Data.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "b8758dfcc3e31f66706794c6db75c036f02f9680729ab42506b0698d5e3d387b",
+        "eSha256": "b8758dfcc3e31f66706794c6db75c036f02f9680729ab42506b0698d5e3d387b",
+        "file": "backend/MtgoNext.Domain.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "a3694147be3555e4a20f68943c2f1aa5cfe9c8bd8936a0e32d0aef148ea38265",
+        "eSha256": "a3694147be3555e4a20f68943c2f1aa5cfe9c8bd8936a0e32d0aef148ea38265",
+        "file": "backend/MtgoNext.Host.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "0e8a36d4e5a6405a13d692acb5bd7050d8b40411f801c5722949bcd72c79ecd4",
+        "eSha256": "0e8a36d4e5a6405a13d692acb5bd7050d8b40411f801c5722949bcd72c79ecd4",
+        "file": "backend/MtgoNext.Host.exe",
+        "equal": true
+      },
+      {
+        "fSha256": "c3917b02955a3d54316796bdf98d2b739770c550573d0c3fb09def192453d59f",
+        "eSha256": "c3917b02955a3d54316796bdf98d2b739770c550573d0c3fb09def192453d59f",
+        "file": "backend/MtgoNext.Mock.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "1c1f88007f42bf88b55bb32b7114b6e045b0be04bee1b56939ad9631629ec0d5",
+        "eSha256": "1c1f88007f42bf88b55bb32b7114b6e045b0be04bee1b56939ad9631629ec0d5",
+        "file": "backend/MtgoNext.Sdk.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "300c05af456571fcac5fd410106be45af54f63b72f06d7df5892fcdd9075efde",
+        "eSha256": "300c05af456571fcac5fd410106be45af54f63b72f06d7df5892fcdd9075efde",
+        "file": "backend/MtgoNext.XMage.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "a1c6a98f3685cc246a76278cfcde4bf32cd6db992cbe7e8a7fe98bd0e384691b",
+        "eSha256": "a1c6a98f3685cc246a76278cfcde4bf32cd6db992cbe7e8a7fe98bd0e384691b",
+        "file": "gateway/MtgoNext.Application.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "b8758dfcc3e31f66706794c6db75c036f02f9680729ab42506b0698d5e3d387b",
+        "eSha256": "b8758dfcc3e31f66706794c6db75c036f02f9680729ab42506b0698d5e3d387b",
+        "file": "gateway/MtgoNext.Domain.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "fb4fd9bf440a95ec46f996f12d34b092b5a3e70e67a5060ea5ed33af5c645694",
+        "eSha256": "fb4fd9bf440a95ec46f996f12d34b092b5a3e70e67a5060ea5ed33af5c645694",
+        "file": "gateway/MtgoNext.Multiplayer.Server.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "f293892a8547b11812418b6c567bb857f94b866cf416c20d1933b5fc23648360",
+        "eSha256": "f293892a8547b11812418b6c567bb857f94b866cf416c20d1933b5fc23648360",
+        "file": "gateway/MtgoNext.Multiplayer.Server.exe",
+        "equal": true
+      },
+      {
+        "fSha256": "1c1f88007f42bf88b55bb32b7114b6e045b0be04bee1b56939ad9631629ec0d5",
+        "eSha256": "1c1f88007f42bf88b55bb32b7114b6e045b0be04bee1b56939ad9631629ec0d5",
+        "file": "gateway/MtgoNext.Sdk.dll",
+        "equal": true
+      },
+      {
+        "fSha256": "300c05af456571fcac5fd410106be45af54f63b72f06d7df5892fcdd9075efde",
+        "eSha256": "300c05af456571fcac5fd410106be45af54f63b72f06d7df5892fcdd9075efde",
+        "file": "gateway/MtgoNext.XMage.dll",
+        "equal": true
+      },
+      {
+        "file": "engine/server/lib/mage-1.4.63.jar",
+        "eSha256": "ac6cc8b6ff75a1d67b2371396a7ab142787742c3f3e0456af165cd6bcae8a3fe",
+        "fSha256": "ac6cc8b6ff75a1d67b2371396a7ab142787742c3f3e0456af165cd6bcae8a3fe",
+        "equal": true
+      },
+      {
+        "file": "engine/server/lib/mage-common-1.4.63.jar",
+        "eSha256": "8e581de84ccec48c69ce63e3a4dc653b4152e0aa83a2d82f75f91256dacc4772",
+        "fSha256": "8e581de84ccec48c69ce63e3a4dc653b4152e0aa83a2d82f75f91256dacc4772",
+        "equal": true
+      },
+      {
+        "file": "engine/server/lib/mage-player-ai-1.4.63.jar",
+        "eSha256": "808f458c13de00c11d8efb72d40cd9f8f28caec9d9e5923a472cb8e1393bbcb3",
+        "fSha256": "808f458c13de00c11d8efb72d40cd9f8f28caec9d9e5923a472cb8e1393bbcb3",
+        "equal": true
+      },
+      {
+        "file": "engine/server/lib/mage-server-1.4.63.jar",
+        "eSha256": "97c95e553c5bc60395c8c35a1ee5ed14a6d058ab6e0bf99c46ac763800ec3fc4",
+        "fSha256": "97c95e553c5bc60395c8c35a1ee5ed14a6d058ab6e0bf99c46ac763800ec3fc4",
+        "equal": true
+      },
+      {
+        "file": "engine/server/lib/mage-sets-1.4.63.jar",
+        "eSha256": "029e6e185c5528c8a4575d68d7386e04122bd838596dc9bf4809a7cfc33837a4",
+        "fSha256": "029e6e185c5528c8a4575d68d7386e04122bd838596dc9bf4809a7cfc33837a4",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-deck-constructed-1.4.63.jar",
+        "eSha256": "b9a29524aa12b8b348d17fe5b2e625922974e0ede3aa23f2a38f022f53cfd2dd",
+        "fSha256": "b9a29524aa12b8b348d17fe5b2e625922974e0ede3aa23f2a38f022f53cfd2dd",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-deck-limited-1.4.63.jar",
+        "eSha256": "0ec2cda93e1b58f4382e47dcc3f83bae648890b96f502805dcbe294d0f5d2194",
+        "fSha256": "0ec2cda93e1b58f4382e47dcc3f83bae648890b96f502805dcbe294d0f5d2194",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-brawlduel-1.4.63.jar",
+        "eSha256": "a2c13ffe6f048d03b32cf9093ae55d89f082bd3470881deebbf6f48bbb73bfee",
+        "fSha256": "a2c13ffe6f048d03b32cf9093ae55d89f082bd3470881deebbf6f48bbb73bfee",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-brawlfreeforall-1.4.63.jar",
+        "eSha256": "ff5a26345c607b67e0a6cde6b18d2f620cfbbf403eabc00ffb2c643c0416f2a1",
+        "fSha256": "ff5a26345c607b67e0a6cde6b18d2f620cfbbf403eabc00ffb2c643c0416f2a1",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-canadianhighlanderduel-1.4.63.jar",
+        "eSha256": "f899a8d488676d673b33a764e86cf1db730c6f3a88994167fbff3e972f7b9cd7",
+        "fSha256": "f899a8d488676d673b33a764e86cf1db730c6f3a88994167fbff3e972f7b9cd7",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-commanderduel-1.4.63.jar",
+        "eSha256": "c3487979d55f4163f941d0bd519249023455142bd5948b37b8294c003085a29a",
+        "fSha256": "c3487979d55f4163f941d0bd519249023455142bd5948b37b8294c003085a29a",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-commanderfreeforall-1.4.63.jar",
+        "eSha256": "93f1aafa7a377fb4157a799c6f87b1f30d2cd5569624bd7d3bf53701ad4648ee",
+        "fSha256": "93f1aafa7a377fb4157a799c6f87b1f30d2cd5569624bd7d3bf53701ad4648ee",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-custompillaroftheparunsduel-1.4.63.jar",
+        "eSha256": "9d42689aba9642678998e6853ad44430941597ae387346d17131ec7f14754694",
+        "fSha256": "9d42689aba9642678998e6853ad44430941597ae387346d17131ec7f14754694",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-freeforall-1.4.63.jar",
+        "eSha256": "2a78aa5c1ba91f504926f3f11de76fbd3913b693c591f663b2b119ab8261cade",
+        "fSha256": "2a78aa5c1ba91f504926f3f11de76fbd3913b693c591f663b2b119ab8261cade",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-freeformcommanderduel-1.4.63.jar",
+        "eSha256": "7c15fa6fb7db164c66ef55d110beda62b2a2cf183d789fb5a5a2d909a9720bb0",
+        "fSha256": "7c15fa6fb7db164c66ef55d110beda62b2a2cf183d789fb5a5a2d909a9720bb0",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-freeformcommanderfreeforall-1.4.63.jar",
+        "eSha256": "cd1bb0294a7b07cbd12281569be5b886de2fbcaf799aaf3b15e42c6371ab00f6",
+        "fSha256": "cd1bb0294a7b07cbd12281569be5b886de2fbcaf799aaf3b15e42c6371ab00f6",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-freeformunlimitedcommander-1.4.63.jar",
+        "eSha256": "43f9f8174ad23d489f24bbe50fa495f71e0d32ba8a0067e29cfb2c0eea744c54",
+        "fSha256": "43f9f8174ad23d489f24bbe50fa495f71e0d32ba8a0067e29cfb2c0eea744c54",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-momirduel-1.4.63.jar",
+        "eSha256": "588d41c0bf4693ee5a2d6c00e8cf100ec59ecf196dc7534ff8c5f0e53367bf8a",
+        "fSha256": "588d41c0bf4693ee5a2d6c00e8cf100ec59ecf196dc7534ff8c5f0e53367bf8a",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-momirfreeforall-1.4.63.jar",
+        "eSha256": "fd4b636348da0e3ae35abb7236d40f1380a53a39054575e9ab576bb8e370fb97",
+        "fSha256": "fd4b636348da0e3ae35abb7236d40f1380a53a39054575e9ab576bb8e370fb97",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-oathbreakerduel-1.4.63.jar",
+        "eSha256": "123a0b1c17ab0a67f11e49654ac7b59294c2aa42e42dfd4df20c47c1e4736f1f",
+        "fSha256": "123a0b1c17ab0a67f11e49654ac7b59294c2aa42e42dfd4df20c47c1e4736f1f",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-oathbreakerfreeforall-1.4.63.jar",
+        "eSha256": "90cc6d921fb6990226143f19e93f53df80d3f56c79b7ab334e2ec7a9d02cc9ea",
+        "fSha256": "90cc6d921fb6990226143f19e93f53df80d3f56c79b7ab334e2ec7a9d02cc9ea",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-pennydreadfulcommanderfreeforall-1.4.63.jar",
+        "eSha256": "2135fd8cc8e43647078809cd4dddcc0ff5dfba37caba054504bee411bd90e5aa",
+        "fSha256": "2135fd8cc8e43647078809cd4dddcc0ff5dfba37caba054504bee411bd90e5aa",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-tinyleadersduel-1.4.63.jar",
+        "eSha256": "fb5cc52511152464072cffa4cfcf6096d1eb4575a25e2efa1d568bae88a73168",
+        "fSha256": "fb5cc52511152464072cffa4cfcf6096d1eb4575a25e2efa1d568bae88a73168",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-game-twoplayerduel-1.4.63.jar",
+        "eSha256": "a7391eeaf6109ea1ee91069bfb5dd5d6c8bf1b961237e9d2fdd4eab6b398e82d",
+        "fSha256": "a7391eeaf6109ea1ee91069bfb5dd5d6c8bf1b961237e9d2fdd4eab6b398e82d",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-player-ai-draftbot-1.4.63.jar",
+        "eSha256": "2895ef61972cf655180f0dc04dcffe638f5d2417cd37526f7834d93dc38e62e0",
+        "fSha256": "2895ef61972cf655180f0dc04dcffe638f5d2417cd37526f7834d93dc38e62e0",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-player-ai-mad-1.4.63.jar",
+        "eSha256": "27d423aaf8708b8b9c47b6d04f8eead2c2014b0c7a8e88a0ee2d625f5911367d",
+        "fSha256": "27d423aaf8708b8b9c47b6d04f8eead2c2014b0c7a8e88a0ee2d625f5911367d",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-player-ai-mcts-1.4.63.jar",
+        "eSha256": "a298e71a0202f1d9beee8942b6465c822acd9b17a1e8356df12d0117f55d9249",
+        "fSha256": "a298e71a0202f1d9beee8942b6465c822acd9b17a1e8356df12d0117f55d9249",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-player-human-1.4.63.jar",
+        "eSha256": "54660f639d885a0063b4ac0802b67c291e9b5565f7f7d14277a3558888eec692",
+        "fSha256": "54660f639d885a0063b4ac0802b67c291e9b5565f7f7d14277a3558888eec692",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-tournament-boosterdraft-1.4.63.jar",
+        "eSha256": "a07476eb51fe1f0c0b38c6a17a4f1cc2752764a507ba2a9ad0800467a9567e46",
+        "fSha256": "a07476eb51fe1f0c0b38c6a17a4f1cc2752764a507ba2a9ad0800467a9567e46",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-tournament-constructed-1.4.63.jar",
+        "eSha256": "221a1f29d3de878a52abcc8dd5ea03d9a4d890d06d7ad37d3556ae85f4412def",
+        "fSha256": "221a1f29d3de878a52abcc8dd5ea03d9a4d890d06d7ad37d3556ae85f4412def",
+        "equal": true
+      },
+      {
+        "file": "engine/server/plugins/mage-tournament-sealed-1.4.63.jar",
+        "eSha256": "60f953708c0f95dc272d6c10582bb9cdedd8e7687bbb6e6272c1cb11a3b07942",
+        "fSha256": "60f953708c0f95dc272d6c10582bb9cdedd8e7687bbb6e6272c1cb11a3b07942",
+        "equal": true
+      }
+    ],
+    "bridge": {
+      "otherClasses": 60,
+      "differences": [],
+      "classes": 60
+    },
+    "fArchiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b"
+  },
+  "visualBefore": {
+    "started": "2026-12-09T04:06:42.489Z",
+    "finished": "2026-12-09T04:07:20.646Z",
+    "archiveSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+    "passed": true,
+    "provenance": ".local/m411/visual-before-1796789202489/report.json",
+    "fixture": "Synthetic presentation only",
+    "geometry": [
+      {
+        "name": "normal-stack-before",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1286,
+            "y": 230.5625,
+            "width": 278,
+            "height": 260,
+            "scrollHeight": 302,
+            "clientHeight": 258
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 498.5625,
+            "width": 278,
+            "height": 38,
+            "scrollHeight": 36,
+            "clientHeight": 36
+          },
+          ".rail-interactions": null
+        }
+      },
+      {
+        "name": "large-stack-before",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1286,
+            "y": 230.5625,
+            "width": 278,
+            "height": 260,
+            "scrollHeight": 9040,
+            "clientHeight": 258
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 498.5625,
+            "width": 278,
+            "height": 38,
+            "scrollHeight": 36,
+            "clientHeight": 36
+          },
+          ".rail-interactions": null
+        }
+      }
+    ]
+  },
+  "visualAfter": {
+    "started": "2026-12-09T05:45:26.781Z",
+    "finished": "2026-12-09T05:45:36.825Z",
+    "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+    "passed": true,
+    "provenance": ".local/m411/visual-after-1796795126780/report.json",
+    "fixture": "Synthetic presentation only",
+    "checks": [
+      "Stack hover uses inert magnification and leaves action hit targets stationary",
+      "Keyboard expansion and mouse pin/close inspection in actual portable component",
+      "Exact visible stack-target link opens the supplied target, without a game command",
+      "Native-prose fixture search, filter and chronological sequence labels",
+      "Repeated history expands to all eight original sequence markers",
+      "Copy and actual local text download preserve all twelve permitted entries; OS clipboard untouched",
+      "80 individual object IDs retained, expandable with keyboard and addressable at bottom of pile",
+      "Reduced motion removes stack decoration",
+      "Synthetic four-seat layout retains 48 independently addressable permanents beside the grouped stack and history"
+    ],
+    "gameplayPosts": 0,
+    "hoverStability": {
+      "beforeY": 231.5625,
+      "afterY": 231.5625,
+      "deltaY": 0,
+      "inlineInspectors": 0,
+      "probeOnly": false
+    },
+    "presentationSample": {
+      "rafMeanMs": 4.1450000000000005,
+      "rafMaxMs": 4.300000000000182,
+      "heap": 15123395
+    },
+    "geometry": [
+      {
+        "name": "normal-stack-after",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1288,
+            "y": 231.5625,
+            "width": 274,
+            "height": 270.59375,
+            "scrollHeight": 269,
+            "clientHeight": 269
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 719,
+            "width": 278,
+            "height": 198,
+            "scrollHeight": 196,
+            "clientHeight": 196
+          },
+          ".rail-interactions": {
+            "x": 1286,
+            "y": 88,
+            "width": 278,
+            "height": 623,
+            "scrollHeight": 623,
+            "clientHeight": 623
+          }
+        }
+      },
+      {
+        "name": "hover-stack-after",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1288,
+            "y": 231.5625,
+            "width": 274,
+            "height": 270.59375,
+            "scrollHeight": 269,
+            "clientHeight": 269
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 719,
+            "width": 278,
+            "height": 198,
+            "scrollHeight": 196,
+            "clientHeight": 196
+          },
+          ".rail-interactions": {
+            "x": 1286,
+            "y": 88,
+            "width": 278,
+            "height": 623,
+            "scrollHeight": 623,
+            "clientHeight": 623
+          }
+        }
+      },
+      {
+        "name": "history-search-after",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1288,
+            "y": 231.5625,
+            "width": 264,
+            "height": 407.59375,
+            "scrollHeight": 406,
+            "clientHeight": 406
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 519.09375,
+            "width": 263,
+            "height": 448,
+            "scrollHeight": 446,
+            "clientHeight": 446
+          },
+          ".rail-interactions": {
+            "x": 1286,
+            "y": 88,
+            "width": 278,
+            "height": 423.09375,
+            "scrollHeight": 552,
+            "clientHeight": 423
+          }
+        }
+      },
+      {
+        "name": "large-stack-after",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1288,
+            "y": 231.5625,
+            "width": 274,
+            "height": 176.296875,
+            "scrollHeight": 174,
+            "clientHeight": 174
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 719,
+            "width": 278,
+            "height": 198,
+            "scrollHeight": 196,
+            "clientHeight": 196
+          },
+          ".rail-interactions": {
+            "x": 1286,
+            "y": 88,
+            "width": 278,
+            "height": 623,
+            "scrollHeight": 623,
+            "clientHeight": 623
+          }
+        }
+      },
+      {
+        "name": "large-stack-expanded-after",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1288,
+            "y": 231.5625,
+            "width": 274,
+            "height": 407.59375,
+            "scrollHeight": 406,
+            "clientHeight": 406
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 719,
+            "width": 278,
+            "height": 198,
+            "scrollHeight": 196,
+            "clientHeight": 196
+          },
+          ".rail-interactions": {
+            "x": 1286,
+            "y": 88,
+            "width": 278,
+            "height": 623,
+            "scrollHeight": 623,
+            "clientHeight": 623
+          }
+        }
+      },
+      {
+        "name": "dense-four-seat-after",
+        "geometry": {
+          ".battlefield-stage": {
+            "x": 56,
+            "y": 78,
+            "width": 1520,
+            "height": 849,
+            "scrollHeight": 855,
+            "clientHeight": 847
+          },
+          ".match-controls": {
+            "x": 1286,
+            "y": 88,
+            "width": 280,
+            "height": 829,
+            "scrollHeight": 829,
+            "clientHeight": 829
+          },
+          ".stack-panel": {
+            "x": 1288,
+            "y": 231.5625,
+            "width": 274,
+            "height": 176.296875,
+            "scrollHeight": 174,
+            "clientHeight": 174
+          },
+          ".game-log": {
+            "x": 1286,
+            "y": 719,
+            "width": 278,
+            "height": 198,
+            "scrollHeight": 196,
+            "clientHeight": 196
+          },
+          ".rail-interactions": {
+            "x": 1286,
+            "y": 88,
+            "width": 278,
+            "height": 623,
+            "scrollHeight": 623,
+            "clientHeight": 623
+          }
+        }
+      }
+    ]
+  },
+  "nativeLarge": {
+    "started": "2026-12-09T05:09:14.786Z",
+    "finished": "2026-12-09T05:12:36.372Z",
+    "archiveSha256": "5fb3ca33909872e761ecae3f2c7b8d184d66815de981c32c5e56cf3ba27531d8",
+    "passed": true,
+    "provenance": ".local/m411/native-1796792954786/report.json",
+    "scenario": "Native Freeform Unlimited QA; custom opening hands, no seeded battlefield or outcomes",
+    "transport": "External QA HTTP forwarding to the real owned .NET API; authoritative native DTO polling instead of SSE. Production desktop origin/URL restrictions remain intact.",
+    "actions": 571,
+    "maxStack": 43,
+    "checks": [
+      "Real owned API rejects stale/foreign/unoffered trigger contexts; native route retains credential/origin/method protections",
+      "Desktop reload retains the same live owned pending trigger, no response replay",
+      "At least forty actual native stack objects rendered with controller/source/order/individual identity",
+      "Native last-order preference is reflected in exact authoritative top/bottom source identities"
+    ],
+    "triggerCommands": [
+      {
+        "operation": "bulk",
+        "decisionId": "991755d0-1f5c-4c76-831a-60cd8199c2b1",
+        "abilityId": "1b74fd20-379b-42e9-875c-8b7a73efd974",
+        "sequence": 2404
+      },
+      {
+        "operation": "last",
+        "decisionId": "9a18f9f3-3c45-4b40-b0be-4f695835bb50",
+        "abilityId": "2929c4e5-3e5d-4e38-ae95-9f757e9e66f8",
+        "sequence": 2712
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "c825e370-5a10-4018-8494-8067ecd8e9c0",
+        "abilityId": "69b12ec1-96dd-443c-9e2c-e50d03ccf007",
+        "sequence": 2715
+      }
+    ],
+    "security": {
+      "staleOrForeignRejected": 5,
+      "noCredential": 401,
+      "wrongOrigin": 403,
+      "wrongMethod": 405,
+      "pendingDecisionUnchanged": true
+    },
+    "largeStack": {
+      "count": 43,
+      "ids": [
+        "ef26c0a3-26fc-4913-ba0c-cec09bc16dbf",
+        "b2ad2552-353e-4f0f-84bf-d42765afa0b3",
+        "a9b362bb-9c63-45e2-be48-2723428111bb",
+        "0ead8feb-0751-4862-b1a0-d7b4afbf6871",
+        "ce8aec59-3cc9-4c28-8aed-76a4def122dd",
+        "e316e325-1f07-4395-9bff-9090f0c82940",
+        "da856d81-850a-446c-975b-a7c13411d42b",
+        "5f8eab95-2efd-4eaa-ae83-72e7bff92b93",
+        "5dc0ae35-15cf-49c2-82dc-59b5c5d668bc",
+        "b2627ed2-3263-4982-9b5c-87779d5b24cb",
+        "aea381c2-cbef-43bf-8395-67a144918dae",
+        "2775b2df-da83-4f2c-ac9a-c350761fe907",
+        "5f49f48a-2995-4887-a25e-697447b8362b",
+        "2b10bbf4-2b42-4f4b-8418-30c4a52ec68c",
+        "f7a34f88-396c-48a5-adb8-3d30df255f59",
+        "3bb5ef3a-21bd-4388-98de-4afc7ab2f3bc",
+        "9aa31efd-271c-4e64-8d51-670a452a4bef",
+        "66aa7e6e-7eb0-41c3-b717-2b57010d5219",
+        "ef411d88-a96c-4852-88a5-9a68acb0e951",
+        "53ac3e62-eab0-44de-beff-3a9e7de6b1bc",
+        "8f498a1d-8fef-46ec-b552-afa8d76af67c",
+        "2929c4e5-3e5d-4e38-ae95-9f757e9e66f8",
+        "8e4a5b01-24ce-473e-b158-228dcb69e6a4",
+        "87cafc07-0c5c-4075-b0d9-0a6abaa48858",
+        "a426b1a5-8c0a-41cb-a4c9-c007bf786453",
+        "f9723248-2f07-4c0e-a57e-4401175e4ddd",
+        "e778cbec-7ea8-4a4b-b147-e33ad8968861",
+        "4280549c-b68a-44e1-bf59-15768d30e99a",
+        "0d173742-b2d3-4b3e-a2ec-c360f2cd4000",
+        "c9add0eb-edeb-47b6-a632-1bffdb2fb130",
+        "757d4f89-7493-4d25-8842-1a74ef6c5d71",
+        "0a06b11b-a78c-4b33-89e5-179dd80510e9",
+        "2059e993-56c4-426d-bba7-d91d55775f47",
+        "63699b4a-915e-445f-b3ad-5ff4a66a4bbf",
+        "e59084cd-add9-42a2-937a-a1e647892a03",
+        "db4ad320-0c1e-43d2-8514-1b53f41ae50e",
+        "35063e1d-dcf3-4209-8ebc-ed9ba8907194",
+        "4b1e83af-9479-4904-9f0c-a4ac5028caf1",
+        "9cdfd2d1-d5df-4cb1-8bd6-8635fff1d35c",
+        "9da60a58-8653-47fa-8540-dc28010260b7",
+        "1ad6fe39-590e-4f8f-a830-020166863db5",
+        "0f05119a-f00e-4628-912d-6616c5cb4b11",
+        "69b12ec1-96dd-443c-9e2c-e50d03ccf007"
+      ],
+      "controllers": [
+        "9f3f54ea-fbff-4b40-a3f7-473c9d29cb62",
+        "8a44c26f-6844-4eb5-b440-7c80e7489ba5"
+      ],
+      "groups": 3,
+      "objects": [
+        {
+          "id": "ef26c0a3-26fc-4913-ba0c-cec09bc16dbf",
+          "controller": "9f3f54ea-fbff-4b40-a3f7-473c9d29cb62",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "9cbebd7d-4374-4796-b812-f9dac4ac6054",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "b2ad2552-353e-4f0f-84bf-d42765afa0b3",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "a9b362bb-9c63-45e2-be48-2723428111bb",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "0ead8feb-0751-4862-b1a0-d7b4afbf6871",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "ce8aec59-3cc9-4c28-8aed-76a4def122dd",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "e316e325-1f07-4395-9bff-9090f0c82940",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "da856d81-850a-446c-975b-a7c13411d42b",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "5f8eab95-2efd-4eaa-ae83-72e7bff92b93",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "5dc0ae35-15cf-49c2-82dc-59b5c5d668bc",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "b2627ed2-3263-4982-9b5c-87779d5b24cb",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "aea381c2-cbef-43bf-8395-67a144918dae",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "2775b2df-da83-4f2c-ac9a-c350761fe907",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "5f49f48a-2995-4887-a25e-697447b8362b",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "2b10bbf4-2b42-4f4b-8418-30c4a52ec68c",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "f7a34f88-396c-48a5-adb8-3d30df255f59",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "3bb5ef3a-21bd-4388-98de-4afc7ab2f3bc",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "9aa31efd-271c-4e64-8d51-670a452a4bef",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "66aa7e6e-7eb0-41c3-b717-2b57010d5219",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "ef411d88-a96c-4852-88a5-9a68acb0e951",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "53ac3e62-eab0-44de-beff-3a9e7de6b1bc",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "8f498a1d-8fef-46ec-b552-afa8d76af67c",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "2929c4e5-3e5d-4e38-ae95-9f757e9e66f8",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "a639ba74-8b11-4b80-9320-0ed44c08cb7f",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "8e4a5b01-24ce-473e-b158-228dcb69e6a4",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "87cafc07-0c5c-4075-b0d9-0a6abaa48858",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "a426b1a5-8c0a-41cb-a4c9-c007bf786453",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "f9723248-2f07-4c0e-a57e-4401175e4ddd",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "e778cbec-7ea8-4a4b-b147-e33ad8968861",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "4280549c-b68a-44e1-bf59-15768d30e99a",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "0d173742-b2d3-4b3e-a2ec-c360f2cd4000",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "c9add0eb-edeb-47b6-a632-1bffdb2fb130",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "757d4f89-7493-4d25-8842-1a74ef6c5d71",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "0a06b11b-a78c-4b33-89e5-179dd80510e9",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "2059e993-56c4-426d-bba7-d91d55775f47",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "63699b4a-915e-445f-b3ad-5ff4a66a4bbf",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "e59084cd-add9-42a2-937a-a1e647892a03",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "db4ad320-0c1e-43d2-8514-1b53f41ae50e",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "35063e1d-dcf3-4209-8ebc-ed9ba8907194",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "4b1e83af-9479-4904-9f0c-a4ac5028caf1",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "9cdfd2d1-d5df-4cb1-8bd6-8635fff1d35c",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "9da60a58-8653-47fa-8540-dc28010260b7",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "1ad6fe39-590e-4f8f-a830-020166863db5",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "0f05119a-f00e-4628-912d-6616c5cb4b11",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "69b12ec1-96dd-443c-9e2c-e50d03ccf007",
+          "controller": "8a44c26f-6844-4eb5-b440-7c80e7489ba5",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "fc853172-9917-40bb-bc6b-ca9ad0208a17",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        }
+      ]
+    },
+    "historyWitness": {
+      "retained": 742,
+      "omitted": 0,
+      "strictSequence": true
+    },
+    "incompletePurposeOnly": true,
+    "cleanup": [
+      {
+        "name": "backend",
+        "explicitStop": true
+      },
+      {
+        "name": "bridge",
+        "explicitStop": false
+      },
+      {
+        "name": "engine",
+        "explicitStop": true
+      }
+    ]
+  },
+  "nativeTargeted": {
+    "started": "2026-12-09T05:05:45.487Z",
+    "finished": "2026-12-09T05:06:23.674Z",
+    "archiveSha256": "5fb3ca33909872e761ecae3f2c7b8d184d66815de981c32c5e56cf3ba27531d8",
+    "passed": true,
+    "provenance": ".local/m411/native-1796792745486/report.json",
+    "scenario": "Native Freeform Unlimited QA; custom opening hands, no seeded battlefield or outcomes",
+    "transport": "External QA HTTP forwarding to the real owned .NET API; authoritative native DTO polling instead of SSE. Production desktop origin/URL restrictions remain intact.",
+    "actions": 70,
+    "maxStack": 5,
+    "checks": [
+      "Real owned API rejects stale/foreign/unoffered trigger contexts; native route retains credential/origin/method protections",
+      "Desktop reload retains the same live owned pending trigger, no response replay",
+      "Small native setup for targeted-trigger and saved ordering policy",
+      "Matching native trigger bulk stops for an individual target, which remains unsubmitted"
+    ],
+    "triggerCommands": [
+      {
+        "operation": "first",
+        "decisionId": "f255cacc-d432-4e71-b14d-dfc8ada7e0ae",
+        "abilityId": "498975f0-4a31-4dfc-bed2-91274090256a",
+        "sequence": 235
+      },
+      {
+        "operation": "game-first",
+        "decisionId": "adde68e6-8bb0-4c77-94e4-88f952985fe5",
+        "abilityId": "6ebfa45e-f516-4ec5-bd47-0867811e75a2",
+        "sequence": 269
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "87b8c150-5c11-432d-b641-f87f96515b09",
+        "abilityId": "d2d2d759-d5cb-43ef-a36b-782cb7a843f2",
+        "sequence": 274
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "40db8cdc-b842-40b1-8013-322a25af4975",
+        "abilityId": "543d4c6e-f2cf-4919-8fb2-e91fd00cf0fc",
+        "sequence": 345
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "f1f4bdc1-f860-4f15-a0e7-3ecfc143ebb1",
+        "abilityId": "b763da07-8a8a-402d-9f28-a09ccf4f6a80",
+        "sequence": 350
+      }
+    ],
+    "security": {
+      "staleOrForeignRejected": 5,
+      "noCredential": 401,
+      "wrongOrigin": 403,
+      "wrongMethod": 405,
+      "pendingDecisionUnchanged": true
+    },
+    "largeStack": {
+      "count": 4,
+      "ids": [
+        "7216e1e2-f278-488d-92f5-bc1367bec99a",
+        "d2d2d759-d5cb-43ef-a36b-782cb7a843f2",
+        "05a085fa-53a4-4bdd-9317-e304b491e303",
+        "6ebfa45e-f516-4ec5-bd47-0867811e75a2"
+      ],
+      "controllers": [
+        "7244ed1b-f079-433c-915f-3ff1b837f403"
+      ],
+      "groups": 2,
+      "objects": [
+        {
+          "id": "7216e1e2-f278-488d-92f5-bc1367bec99a",
+          "controller": "7244ed1b-f079-433c-915f-3ff1b837f403",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "d3f15e8d-378e-4c5e-8814-7c16fa57bbc9",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "d2d2d759-d5cb-43ef-a36b-782cb7a843f2",
+          "controller": "7244ed1b-f079-433c-915f-3ff1b837f403",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "d3f15e8d-378e-4c5e-8814-7c16fa57bbc9",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "05a085fa-53a4-4bdd-9317-e304b491e303",
+          "controller": "7244ed1b-f079-433c-915f-3ff1b837f403",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "9a83dd9a-05ba-4aa5-b29e-edbf603d4c13",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "6ebfa45e-f516-4ec5-bd47-0867811e75a2",
+          "controller": "7244ed1b-f079-433c-915f-3ff1b837f403",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "9a83dd9a-05ba-4aa5-b29e-edbf603d4c13",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        }
+      ]
+    },
+    "targetStop": {
+      "decisionId": "765251b2-e4b5-4f89-9050-64552fe2150b",
+      "offered": 4,
+      "status": "open",
+      "method": "GAME_TARGET"
+    },
+    "incompletePurposeOnly": true,
+    "cleanup": [
+      {
+        "name": "backend",
+        "explicitStop": true
+      },
+      {
+        "name": "bridge",
+        "explicitStop": false
+      },
+      {
+        "name": "engine",
+        "explicitStop": true
+      }
+    ]
+  },
+  "nativeSavedLast": {
+    "started": "2026-12-09T05:46:01.971Z",
+    "finished": "2026-12-09T05:46:54.392Z",
+    "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+    "passed": true,
+    "provenance": ".local/m411/native-1796795161971/report.json",
+    "scenario": "Native Freeform Unlimited QA; custom opening hands, no seeded battlefield or outcomes",
+    "transport": "External QA HTTP forwarding to the real owned .NET API; authoritative native DTO polling instead of SSE. Production desktop origin/URL restrictions remain intact.",
+    "actions": 87,
+    "maxStack": 5,
+    "checks": [
+      "Real owned API rejects stale/foreign/unoffered trigger contexts; native route retains credential/origin/method protections",
+      "Desktop reload retains the same live owned pending trigger, no response replay",
+      "Small native setup for targeted-trigger and saved ordering policy",
+      "Matching native trigger bulk stops for an individual target, which remains unsubmitted",
+      "Settings reset cleared game ordering preferences without answering or replacing the pending native target"
+    ],
+    "triggerCommands": [
+      {
+        "operation": "first",
+        "decisionId": "27579ad7-6416-4dc3-a9ad-6c81bb38c3d6",
+        "abilityId": "fe9cd9a1-43f1-4cac-a4d1-c98115f84fa3",
+        "sequence": 592
+      },
+      {
+        "operation": "game-last",
+        "decisionId": "a4502801-4882-4e97-8673-fb6df0e3b7a3",
+        "abilityId": "483fa371-89c2-456d-80f3-4ee1ab76a430",
+        "sequence": 634
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "d3dd6418-a917-4b2c-8034-b7eceb430fef",
+        "abilityId": "0ff552b9-2d07-45b4-807b-c5e2b654e0a2",
+        "sequence": 637
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "e5967f80-2dcd-4aa3-875f-7510a071d28f",
+        "abilityId": "7b44afa7-c62e-461d-a687-f5675b93fd46",
+        "sequence": 716
+      },
+      {
+        "operation": "bulk",
+        "decisionId": "dddc3e8a-bfda-4b33-b2d8-b0f4fa271d80",
+        "abilityId": "2b32efd2-477a-49be-aadb-e58c67d66527",
+        "sequence": 721
+      }
+    ],
+    "security": {
+      "staleOrForeignRejected": 5,
+      "noCredential": 401,
+      "wrongOrigin": 403,
+      "wrongMethod": 405,
+      "pendingDecisionUnchanged": true
+    },
+    "largeStack": {
+      "count": 5,
+      "ids": [
+        "b1bc0afa-c542-461c-880a-1a1f51aacad0",
+        "c5775f16-1623-4328-a277-004919fb5519",
+        "483fa371-89c2-456d-80f3-4ee1ab76a430",
+        "dcf440a5-db54-4ddc-9358-6aade5fb4d99",
+        "0ff552b9-2d07-45b4-807b-c5e2b654e0a2"
+      ],
+      "controllers": [
+        "aeb438aa-11d9-43d2-8f6e-a112656b20b4",
+        "1729ec0e-d653-4178-aa7d-f2e6791d9f29"
+      ],
+      "groups": 3,
+      "objects": [
+        {
+          "id": "b1bc0afa-c542-461c-880a-1a1f51aacad0",
+          "controller": "aeb438aa-11d9-43d2-8f6e-a112656b20b4",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "7fd3486c-4a8c-4d22-8b06-d2c44c508b00",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "c5775f16-1623-4328-a277-004919fb5519",
+          "controller": "1729ec0e-d653-4178-aa7d-f2e6791d9f29",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "afbcbd9c-3456-4bd2-8dff-11be7838e300",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "483fa371-89c2-456d-80f3-4ee1ab76a430",
+          "controller": "1729ec0e-d653-4178-aa7d-f2e6791d9f29",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "afbcbd9c-3456-4bd2-8dff-11be7838e300",
+          "sourceName": "Soul's Attendant",
+          "targets": []
+        },
+        {
+          "id": "dcf440a5-db54-4ddc-9358-6aade5fb4d99",
+          "controller": "1729ec0e-d653-4178-aa7d-f2e6791d9f29",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "33609021-e757-4e40-8c16-3849bf1f267d",
+          "sourceName": "Soul Warden",
+          "targets": []
+        },
+        {
+          "id": "0ff552b9-2d07-45b4-807b-c5e2b654e0a2",
+          "controller": "1729ec0e-d653-4178-aa7d-f2e6791d9f29",
+          "kind": "TRIGGERED_NONMANA",
+          "sourceId": "33609021-e757-4e40-8c16-3849bf1f267d",
+          "sourceName": "Soul Warden",
+          "targets": []
+        }
+      ]
+    },
+    "targetStop": {
+      "decisionId": "8ff1d010-ec55-4633-83cd-64963ad5d267",
+      "offered": 6,
+      "status": "open",
+      "method": "GAME_TARGET"
+    },
+    "settingsReset": true,
+    "incompletePurposeOnly": true,
+    "cleanup": [
+      {
+        "name": "backend",
+        "explicitStop": true
+      },
+      {
+        "name": "bridge",
+        "explicitStop": false
+      },
+      {
+        "name": "engine",
+        "explicitStop": true
+      }
+    ]
+  },
+  "productionPriority": {
+    "started": "2026-12-09T05:17:12.053Z",
+    "finished": "2026-12-09T05:21:19.669Z",
+    "archiveSha256": "5fb3ca33909872e761ecae3f2c7b8d184d66815de981c32c5e56cf3ba27531d8",
+    "passed": true,
+    "provenance": ".local/m362-player-qa/2026-12-09T05-17-12-049Z/report.json",
+    "transport": "Ordinary independent desktop sessions, production pinned TLS/gateway/SSE; no native QA transport shim",
+    "commands": 764,
+    "humanSessions": 2,
+    "completeMatch": false,
+    "spellResponse": true,
+    "priorityProbeComplete": true,
+    "nativeStopWitness": {
+      "phase": "Declare Attackers",
+      "turn": 2,
+      "category": "priority",
+      "configuredBeforeCombat": false,
+      "expectedConfiguredStopOrCombatGuard": true,
+      "noBrowserAutoPass": true
+    },
+    "holdWitness": {
+      "phase": "Precombat Main",
+      "turn": 42,
+      "ownPriority": true,
+      "stack": [
+        "Lava Spike"
+      ],
+      "nativeSourceLinkAssumed": false
+    },
+    "selfResponseWitness": {
+      "phase": "Precombat Main",
+      "turn": 42,
+      "priorStackCount": 1,
+      "newStackCount": 2,
+      "stack": [
+        "Lightning Bolt",
+        "Lava Spike"
+      ],
+      "meaning": "Two explicit own-hand offered actions and a later expanded native stack; no unprovided cross-ID source link"
+    },
+    "yieldInterruptedWitness": {
+      "phase": "Precombat Main",
+      "turn": 42,
+      "ownPriority": true,
+      "originalNativeStackStillPresent": true,
+      "addedObjects": [
+        {
+          "id": "a7789be3-7a5e-42c5-a7e6-60588b83e563",
+          "label": "Dissolve"
+        },
+        {
+          "id": "f0d1a191-173b-4d14-a2d0-d7a7b673bad6",
+          "label": "Negate"
+        },
+        {
+          "id": "c44c4e7b-3308-4549-8551-e5dd74667f52",
+          "label": "Negate"
+        },
+        {
+          "id": "9e939133-5969-49a3-a68f-20a64ca49b6a",
+          "label": "Counterspell"
+        },
+        {
+          "id": "926f0e4c-2195-4ae1-adcb-7b010426047b",
+          "label": "Negate"
+        }
+      ],
+      "stack": [
+        "Dissolve",
+        "Negate",
+        "Negate",
+        "Counterspell",
+        "Negate",
+        "Lightning Bolt",
+        "Lava Spike"
+      ]
+    },
+    "stackCancelSent": true,
+    "streamRenewalCount": 12
+  },
+  "commander": {
+    "started": "2026-12-09T05:47:22.318Z",
+    "finished": "2026-12-09T05:48:17.824Z",
+    "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+    "passed": true,
+    "provenance": ".local/commander-qa/2026-12-09T05-47-22-317Z/report.json",
+    "runs": [
+      {
+        "players": 2,
+        "commands": 57,
+        "commanderCast": true,
+        "startHandSeen": true,
+        "commandSeen": true
+      }
+    ],
+    "completeMatchClaimed": false
+  },
+  "sealed": {
+    "started": "2026-12-09T05:48:39.176Z",
+    "finished": "2026-12-09T05:49:33.771Z",
+    "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+    "passed": true,
+    "provenance": ".local/sealed-qa/2026-12-09T05-48-39-175Z/report.json",
+    "commands": 4,
+    "checks": [
+      "Player UI creates a real native Sealed event and receives a private engine-generated pool before any game exists",
+      "Actual UI submission of an empty deck is rejected by the native Limited validator",
+      "Manual pool allocations and basic lands survive WebView reload without native gameplay or submission replay"
+    ],
+    "product": "m10-six",
+    "players": 2,
+    "openingOnly": true,
+    "completeEvent": false
+  },
+  "ordinary": {
+    "started": "2026-12-09T05:50:10.594Z",
+    "finished": "2026-12-09T05:50:42.501Z",
+    "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+    "passed": true,
+    "provenance": ".local/m411-ordinary.json",
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ],
+    "qaFlags": false,
+    "debuggingFlags": false,
+    "developerToolsInPath": false
+  },
+  "savedData": {
+    "verifiedAt": "2026-12-09T05:49:51.387Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "deferred": [
+    {
+      "group": "FullEvent",
+      "reason": "No league/tournament/match lifecycle, results, matching or persistence changes. Preserve M4.1 full-course and M3.9 event evidence on their original hashes."
+    },
+    {
+      "group": "Extended endurance",
+      "reason": "No critical soak-only defect; feature milestone uses bounded focused tests."
+    },
+    {
+      "group": "All cards/formats and new live broadcast event",
+      "reason": "No every-card or new event certification from stack fixtures; relevant contract/authorization regression tests retained."
+    }
+  ],
+  "captures": [
+    {
+      "file": "before-normal-stack-before.png",
+      "archiveSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "before-large-stack-before.png",
+      "archiveSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "after-normal-stack-after.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "after-hover-stack-after.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "after-history-search-after.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "after-large-stack-after.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "after-large-stack-expanded-after.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "after-dense-four-seat-after.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": true,
+      "width": 1584,
+      "height": 935
+    },
+    {
+      "file": "native-large-native-large-stack.png",
+      "archiveSha256": "5fb3ca33909872e761ecae3f2c7b8d184d66815de981c32c5e56cf3ba27531d8",
+      "synthetic": false,
+      "width": 1704,
+      "height": 1015
+    },
+    {
+      "file": "native-target-native-individual-target.png",
+      "archiveSha256": "2a3f44ebae487f789f02b8ac6ec7f6c570023f832a787e715d19470959f2bb1b",
+      "synthetic": false,
+      "width": 1704,
+      "height": 1015
+    }
+  ],
+  "finalCleanup": {
+    "verifiedAt": "2026-12-09T05:55:20.4244240Z",
+    "reservedListeners": 0,
+    "matchingOwnedProcesses": 0,
+    "inspectionOnly": true
+  }
+}

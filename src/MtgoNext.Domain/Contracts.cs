@@ -12,18 +12,25 @@ public record Card(string Id, string? Name, string Owner, string Controller, str
 public record Zone(string Owner, string Name, int Count,string? Id=null,string? Label=null);
 public record Choice(string Id, string Label);
 public record AvailableAction(string Id, string Label, string Kind, ImmutableArray<Choice> Choices, int MinChoices = 0, int MaxChoices = 0);
-public record StackObject(string Id, string Label, string Controller, string Kind, ImmutableArray<string> Targets);
+public record StackObject(string Id, string Label, string Controller, string Kind, ImmutableArray<string> Targets,
+ Card? Source=null,ImmutableArray<string>? Rules=null);
+// Native prose and native links only. Missing context is unknown, never reconstructed from board differences.
+public record GameHistoryEntry(long Sequence,string GameId,string Text,string Kind,int? Turn=null,string? Phase=null,
+ string? PlayerId=null,string? OccurredAt=null,ImmutableArray<string>? ObjectIds=null);
 public record GameSnapshot(string GameId, long Sequence, string Scenario, int Turn, string Phase, string ActivePlayer,
  string? PriorityPlayer, string Connection, ImmutableArray<Player> Players, ImmutableArray<Card> Cards,
  ImmutableArray<Zone> Zones, ImmutableArray<StackObject> Stack, ImmutableArray<AvailableAction> Actions, ImmutableArray<string> Log,
- EngineContext? Engine = null, ImmutableArray<CombatGroup>? Combat = null,ImmutableArray<string>? SeatOrder=null);
+ EngineContext? Engine = null, ImmutableArray<CombatGroup>? Combat = null,ImmutableArray<string>? SeatOrder=null,
+ ImmutableArray<GameHistoryEntry>? History=null,long HistoryOmitted=0);
 public record CombatGroup(ImmutableArray<string> Attackers, ImmutableArray<string> Blockers, string Defender, bool Blocked);
 public record AmountInput(string Label, int Min, int Max);
 public record DecisionCardGroup(string Id,string Label,ImmutableArray<Card> Cards);
 public record GameCommand(Guid Id, string GameId, long ExpectedSequence, string ActionId, ImmutableArray<string> Choices,
  EngineCommandContext? Engine = null,bool HoldPriority=false);
 public record EngineCommandContext(int ProtocolVersion, string SessionId, string PlayerId, string DecisionId);
-public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null,string? Notice=null,ImmutableArray<EngineRequest>? Requests=null);
+public record EngineContext(int ProtocolVersion, string SessionId, string PlayerId, GameDecision? Decision, EngineSubmission? Submission,MatchInfo? Match=null,string? Notice=null,ImmutableArray<EngineRequest>? Requests=null,TriggerOrderingState? TriggerOrdering=null);
+public record TriggerOrderingPreference(string Label,string Position);
+public record TriggerOrderingState(bool ResetPending,ImmutableArray<TriggerOrderingPreference> Preferences);
 public record GameDecision(string Id, string Category, string Status, long Revision, int MinSelections, int MaxSelections,
  bool Optional, ImmutableArray<Choice> Choices, ImmutableArray<string> SelectableObjects,
  ImmutableArray<AmountInput>? Amounts = null, int? TotalMin = null, int? TotalMax = null, ImmutableArray<string>? SelectedObjects = null,ImmutableArray<Card>? Candidates=null,ImmutableArray<DecisionCardGroup>? Groups=null,
@@ -37,6 +44,7 @@ public record HandPrivacyCommand(Guid Id,int ProtocolVersion,string SessionId,st
 public record PhaseStops(bool Upkeep,bool Draw,bool Main1,bool BeforeCombat,bool EndOfCombat,bool Main2,bool EndOfTurn);
 public record PriorityStops(PhaseStops Mine,PhaseStops Opponents);
 public record PriorityControl(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,long ExpectedSequence,string Operation,PriorityStops? Stops=null);
+public record TriggerOrderControl(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,long ExpectedSequence,string DecisionId,string Operation,string? AbilityId=null);
 public record EngineSubmission(string CommandId, string DecisionId, string Status, string EngineAcceptance, long? ObservedRevision);
 public record CommandResult(bool Accepted, string? Error, GameSnapshot Snapshot);
 public record CollectionCard(string Id, string Name, string Type, string Color, int Quantity);

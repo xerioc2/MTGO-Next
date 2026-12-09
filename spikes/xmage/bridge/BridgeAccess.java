@@ -16,8 +16,8 @@ final class BridgeAccess {
         if(!("127.0.0.1:"+port).equals(e.getRequestHeaders().getFirst("Host")))return 403;
         if(e.getRequestURI().getRawQuery()!=null)return 400;
         String path=e.getRequestURI().getPath();
-        if(!Set.of("/state","/events","/commands","/choices","/requests","/privacy","/priority","/shutdown","/match","/limited","/draft","/sideboard","/diagnostics","/capabilities","/recover","/test/miss-next-decision","/test/decision-fault").contains(path)&&!(multiplayer&&path.equals("/multiplayer")))return 404;
-        boolean write=path.equals("/commands")||path.equals("/choices")||path.equals("/requests")||path.equals("/privacy")||path.equals("/priority")||path.equals("/shutdown")||path.equals("/sideboard")||path.equals("/recover")||path.equals("/test/miss-next-decision")||path.equals("/test/decision-fault")||((path.equals("/multiplayer")||path.equals("/match")||path.equals("/limited")||path.equals("/draft"))&&e.getRequestMethod().equals("POST"));
+        if(!Set.of("/state","/events","/commands","/choices","/requests","/privacy","/priority","/triggers","/shutdown","/match","/limited","/draft","/sideboard","/diagnostics","/capabilities","/recover","/test/miss-next-decision","/test/decision-fault").contains(path)&&!(multiplayer&&path.equals("/multiplayer")))return 404;
+        boolean write=path.equals("/commands")||path.equals("/choices")||path.equals("/requests")||path.equals("/privacy")||path.equals("/priority")||path.equals("/triggers")||path.equals("/shutdown")||path.equals("/sideboard")||path.equals("/recover")||path.equals("/test/miss-next-decision")||path.equals("/test/decision-fault")||((path.equals("/multiplayer")||path.equals("/match")||path.equals("/limited")||path.equals("/draft"))&&e.getRequestMethod().equals("POST"));
         if(!e.getRequestMethod().equals(write?"POST":"GET"))return 405;
         if(write&&!"application/json".equalsIgnoreCase(String.valueOf(e.getRequestHeaders().getFirst("Content-Type")).split(";")[0].trim()))return 415;
         if(write&&e.getRequestHeaders().getFirst("Content-Length")!=null){

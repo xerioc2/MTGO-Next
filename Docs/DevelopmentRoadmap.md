@@ -1,10 +1,16 @@
 # Development roadmap
 
+## M4.1.1 stack and decision usability
+
+The **0.17.1-alpha.1** increment adds card-based stack inspection, adjacent equivalent trigger piles with every native ID retained, explicit native pending-trigger ordering and game-only matching policies, managed safe phase/yield preferences and searchable authorized history. [Stack design](StackUX.md), [ordering semantics](TriggerOrdering.md), [yield limits](YieldPreferences.md), [history](GameLogUX.md) and [focused validation](StackValidation.md) define the exact player-facing scope. The Angular DOM table, manual choices, local artwork restrictions, private hosting and existing saved data remain.
+
+Next priorities are richer typed native event attribution and an explicitly owned durable history/export library, remaining generalized card/decision gaps and clearer phase/priority language. Trigger-specific automatic priority yields require a verified native contract before implementation; do not substitute remembered question answers. Broader competitive/event workflows should be exercised when those features change or at release readiness, using the [change-scoped workflow](DevelopmentWorkflow.md). No routine repeat of complete leagues/tournaments or multi-hour soak is planned.
+
 ## M4.1 multi-format leagues and continuing seasons
 
 The current increment generalizes the existing league coordinator across six constructed formats, adds linked Planned/Registration/Active/Closed/Archived seasons, pinned legality attribution, casual badges, archived champions/corrections and multi-format profiles. [Architecture](M41MultiFormatLeagues.md), [lifecycle](M41SeasonLifecycle.md), [integrity policy](M41CompetitiveIntegrity.md) and [executed validation](M41LeagueValidation.md) separate implemented behavior from played-format evidence. The independent portable acceptance passed at the documented format/course tiers. Retain manual native decisions, private hosting and existing tournament/Commander/Limited/offline workflows.
 
-The next authorized milestone is M4.1.1 visual stack, native trigger ordering/safe yields and searchable history, validated with focused interaction/native scenarios and screenshots under DevelopmentWorkflow.md. After that, prioritize more representative competitive courses/decks in the remaining formats, clearer waiting-opponent context, paged historical course/deck inspection, and structured native draw/ambiguous-result handling. Broader tournament formats/fields and consent-aware private-hand broadcasts remain separate features. Public hosting, two-Windows/Private-firewall validation and beta endurance retain their existing gates.
+M4.1.1's focused stack/ordering/history increment is documented above. Future league work includes broader competitive deck/course coverage, clearer waiting-opponent context, paged historical course/deck inspection and structured native draw/ambiguous-result handling. Broader tournament formats/fields and consent-aware private-hand broadcasts remain separate features. Public hosting, two-Windows/Private-firewall validation and beta endurance retain their existing gates.
 
 ## Approved product sequence after M3.7
 

@@ -98,13 +98,23 @@
 .shell.table-focus .priority-alternatives>summary:focus-visible{outline:2px solid #d2e8a1;outline-offset:2px}
 .shell.table-focus .priority-alternatives mtgo-decision-options{min-height:auto;overflow:visible}
 .shell.table-focus .priority-alternatives .engine-action-list{max-height:none;overflow:visible}
-.shell.table-focus .stack-panel{max-height:260px;flex:none}
-.shell.table-focus .stack-panel:has(details:not([open])){min-height:0;padding:10px}
-.shell.table-focus .stack-panel summary{font-size:12px;line-height:1.5;color:#d8dcb7}
+.shell.table-focus .match-controls>section.stack-panel{max-height:260px;flex:none}
+.shell.table-focus .match-controls>section.stack-panel:has(details:not([open])){min-height:0;padding:10px}
+.shell.table-focus .match-controls>section.stack-panel summary{font-size:12px;line-height:1.5;color:#d8dcb7}
 .shell.table-focus .stack-item{border-left:3px solid #a8d3cf;box-shadow:0 4px 10px #0003;border-radius:7px;padding:10px;font-size:12px;background:#214143ab;animation:activity-appear var(--motion-ms,160ms) ease-out}
 .shell.table-focus .stack-item>b{display:block;font:600 15px Georgia,serif;margin-bottom:6px}
 .shell.table-focus .stack-item button{margin-top:7px}
 .shell.table-focus .stack-exit{display:none}
+.shell.table-focus .match-controls{overflow:hidden!important}
+.shell.table-focus .match-controls>.rail-interactions{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding:1px 2px}
+.shell.table-focus .rail-interactions>*{flex:0 0 auto;min-width:0}
+.shell.table-focus .rail-interactions>section{border:1px solid #8ba99038;border-radius:12px;background:#0d262dbd;padding:11px}
+.shell.table-focus .match-controls mtgo-visual-stack .stack-panel{max-height:none;min-height:0;padding:0;overflow:hidden;flex:none}
+.shell.table-focus mtgo-visual-stack .stack-panel summary{color:inherit}
+.shell.table-focus mtgo-visual-stack .stack-exit{display:block}
+.shell.table-focus .match-controls>mtgo-game-timeline{flex:0 0 auto;max-height:48%;min-height:80px;overflow:auto}
+.shell.table-focus .match-controls mtgo-game-timeline .game-log{max-height:none;height:auto;min-height:0;overflow:hidden;resize:none;padding:0}
+.saved-yield-settings{max-width:780px;border:1px solid #78998455;border-radius:12px;padding:20px;margin:20px 0;font-size:12px;line-height:1.7}
 .shell.table-focus .recent-events{display:none}
 .shell.table-focus.show-recent .recent-events,.shell.table-focus[data-panels=expanded] .recent-events{display:block}
 .shell.table-focus .recent-events summary{font-size:11px;cursor:pointer}

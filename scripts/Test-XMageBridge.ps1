@@ -1,4 +1,4 @@
-param([string]$SpikeRoot=(Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'),[switch]$WithServer)
+param([string]$SpikeRoot=(Join-Path ([IO.Path]::GetTempPath()) 'mtgonext-xmage-1.4.63v2'),[switch]$WithServer,[string[]]$Checks=@())
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $classes=Join-Path $workspace '.local/xmage-check-classes'
@@ -11,9 +11,12 @@ $sources+=Join-Path $workspace 'spikes/xmage/native/ConsentProbe.java'
 if($LASTEXITCODE -ne 0){throw 'Bridge check compilation failed.'}
 & (Join-Path $PSScriptRoot 'Prepare-XMageLimited.ps1') -Classes $classes -SpikeRoot $SpikeRoot
 & (Join-Path $PSScriptRoot 'Prepare-XMageChoices.ps1') -Classes $classes -SpikeRoot $SpikeRoot
-$checks=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','PriorityPreferenceChecks','ChoiceTransportChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks','ObserverChecks','CompetitionValidationChecks')
-if($WithServer){$checks+=@('RemotingChecks','RestoreChecks','CrashRestoreChecks')}
-foreach($check in $checks){
+& (Join-Path $PSScriptRoot 'Prepare-XMageStack.ps1') -Classes $classes -SpikeRoot $SpikeRoot
+$available=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','PriorityPreferenceChecks','StackInteractionChecks','ChoiceTransportChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks','ObserverChecks','CompetitionValidationChecks')
+if($WithServer){$available+=@('RemotingChecks','RestoreChecks','CrashRestoreChecks')}
+$selectedChecks=if($Checks.Count){$Checks}else{$available}
+foreach($name in $selectedChecks){if($name -notin $available){throw ('Unknown or unavailable native check: '+$name)}}
+foreach($check in $selectedChecks){
     # Native Deck.load requires the real initialized card database. Isolate its writable H2 copy.
     $validatorRoot=$null
     if($check -eq 'CompetitionValidationChecks'){
@@ -28,4 +31,4 @@ foreach($check in $checks){
     }finally{if($validatorRoot){Pop-Location}}
 }
 $evidence=Join-Path $workspace '.local/xmage-evidence';New-Item -ItemType Directory -Force $evidence|Out-Null
-[IO.File]::WriteAllText((Join-Path $evidence 'm26-java-checks.json'),(@{verifiedAt=[DateTime]::UtcNow.ToString('O');passed=$true;withServer=[bool]$WithServer;programs=$checks}|ConvertTo-Json -Depth 3),(New-Object Text.UTF8Encoding($false)))
+[IO.File]::WriteAllText((Join-Path $evidence 'm26-java-checks.json'),(@{verifiedAt=[DateTime]::UtcNow.ToString('O');passed=$true;withServer=[bool]$WithServer;programs=$selectedChecks}|ConvertTo-Json -Depth 3),(New-Object Text.UTF8Encoding($false)))

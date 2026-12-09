@@ -49,12 +49,17 @@ export interface Snapshot {
   seatOrder?:string[];
   cards: Card[];
   zones: { owner: string; name: string; count: number;id?:string|null;label?:string|null }[];
-  stack: { id: string; label: string; kind: string; targets?: string[] }[];
+  stack: StackItem[];
   combat?: { attackers: string[]; blockers: string[]; defender: string; blocked: boolean }[] | null;
   actions: Action[];
   log: string[];
+  history?:GameHistoryEntry[]|null;
+  historyOmitted?:number;
 }
+export interface StackItem {id:string;label:string;controller?:string;kind:string;targets?:string[];source?:Card|null;rules?:string[]|null;}
+export interface GameHistoryEntry {sequence:number;gameId:string;text:string;kind:string;turn?:number|null;phase?:string|null;playerId?:string|null;occurredAt?:string|null;objectIds?:string[]|null;}
 export interface EngineContext {
+  triggerOrdering?:{resetPending:boolean;preferences:{label:string;position:string}[]};
   requests?:EngineRequest[];
   notice?: string | null;
   match?: MatchInfo | null;

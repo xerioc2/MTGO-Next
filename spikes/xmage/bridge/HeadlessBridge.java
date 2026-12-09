@@ -30,6 +30,8 @@ public final class HeadlessBridge {
     private static void trace(String stage,String status,Integer callback,int count){TRACE.record(stage,PROTOCOL.sessionId,viewer==null?null:viewer.gameId,viewer==null?null:viewer.playerId,PROTOCOL.decisionId,SEQUENCE.get(),PROTOCOL.commandId,callback,status,count);}
     private static final AtomicLong SEQUENCE = new AtomicLong();
     private static final List<String> LOG = new ArrayList<>();
+    private static final NativeHistory HISTORY=new NativeHistory();
+    private static final TriggerOrdering TRIGGERS=new TriggerOrdering();
     private static long logOmitted;
     private static final Map<String, Reply> ALLOWED = new LinkedHashMap<>();
     private static final Map<String, String> RECEIPTS = new LinkedHashMap<>();
@@ -220,15 +222,17 @@ public final class HeadlessBridge {
                 boolean newView=candidate!=null && order.view(callback.getMessageId());
                 if(!harness&&candidate!=null&&!newView)trace("native.view_filtered","outdated",callback.getMessageId(),0);
                 if(newView)view=candidate;
-                if(!harness && method.equals("CHATMESSAGE") && Objects.equals(chatId,callback.getObjectId()) && data instanceof ChatMessage message && message.getMessageType()==ChatMessage.MessageType.GAME)
-                    log("GAME " + message.getMessage().replaceAll("<[^>]*>",""));
-                if(!harness && method.equals("GAME_UPDATE_AND_INFORM") && data instanceof GameClientMessage message)
-                    log("ENGINE " + message.getMessage().replaceAll("<[^>]*>",""));
+                if(!harness && method.equals("CHATMESSAGE") && Objects.equals(chatId,callback.getObjectId()) && data instanceof ChatMessage message && message.getMessageType()==ChatMessage.MessageType.GAME){
+                    log("GAME " + message.getMessage().replaceAll("<[^>]*>",""));HISTORY.add(gameId,view,message.getMessage(),method,message.getTime());
+                }
+                if(!harness && method.equals("GAME_UPDATE_AND_INFORM") && Objects.equals(gameId,callback.getObjectId()) && data instanceof GameClientMessage message){
+                    log("ENGINE " + message.getMessage().replaceAll("<[^>]*>",""));HISTORY.add(gameId,view,message.getMessage(),method,null);
+                }
                 if(!harness && method.equals("GAME_INFORM_PERSONAL") && Objects.equals(gameId,callback.getObjectId()) && data instanceof GameClientMessage message){
                     String notice=plain(message.getMessage());nativeNotice=notice==null?null:notice.substring(0,Math.min(2048,notice.length()));
                     if(nativeNotice!=null)log("ENGINE NOTICE " + nativeNotice);
                 }
-                if(method.equals("GAME_INIT")) gameId=callback.getObjectId();
+                if(method.equals("GAME_INIT")){gameId=callback.getObjectId();if(!harness){TRIGGERS.saved.clear();TRIGGERS.temporary=true;}}
                 boolean decision=NativeDecisionRegistry.supported(callback.getMethod());
                 if(!harness&&PLAYABLE&&MATCH.status.equals("terminated")){ALLOWED.clear();PROTOCOL.invalidate("completed");inFlight=false;return;}
                 if(TEST_CONTROL&&!harness&&missNextDecision&&decision){missNextDecision=false;trace("test.prompt_dropped","intentional",callback.getMessageId(),0);log("TEST one native decision delivery intentionally missed");return;}
@@ -317,6 +321,8 @@ public final class HeadlessBridge {
                         PROTOCOL.observe(callback.getMessageId(),SEQUENCE.get()+1);
                     if(newView)trace("native.authoritative_view","observed",callback.getMessageId(),decision?1:0);
                     if(decision){
+                        boolean triggerDialog=method.equals("GAME_TARGET")&&data instanceof GameClientMessage trigger&&trigger.getMessage().startsWith("Pick triggered ability");
+                        if(TRIGGERS.temporary&&!triggerDialog){TRIGGERS.temporary=false;TRIGGERS.temporaryRules.clear();resetTriggerPreferences(this,gameId);}
                         if(stopYieldActive){stopYieldActive=false;Peer waiting=this;UUID waitingGame=gameId;RESPONSES.execute(()->{boolean safe=false;try{safe=waiting.live()&&restoreManualPriority(waiting,waitingGame,false);}catch(RuntimeException failure){log("Native manual stop restoration outcome unknown");}finally{synchronized(HeadlessBridge.class){priorityResetResult(waiting,safe);if(viewer==waiting){if(safe)nativeNotice="Native decision reached; manual phase stops restored.";publish();}}}});}
                         if(!Objects.equals(gameId,callback.getObjectId()))throw new IllegalStateException("Decision for another game");
                         if(method.equals("GAME_CHOOSE_PILE")&&data instanceof GameClientMessage piles){
@@ -365,6 +371,7 @@ public final class HeadlessBridge {
                         if(method.equals("GAME_SELECT") && ((message.getOptions()!=null&&message.getOptions().containsKey(Constants.Option.POSSIBLE_ATTACKERS))||message.getMessage().equals("Select attackers")))category="attackers";
                         if(method.equals("GAME_SELECT") && ((message.getOptions()!=null&&message.getOptions().containsKey(Constants.Option.POSSIBLE_BLOCKERS))||message.getMessage().equals("Select blockers")))category="blockers";
                         if(method.equals("GAME_TARGET") && message.getMessage().startsWith("Pick triggered ability"))category="triggerOrder";
+                        TRIGGERS.offered.clear();if(category.equals("triggerOrder"))TRIGGERS.offer(message);
                         PROTOCOL.open(gameId.toString(),playerId.toString(),callback.getMessageId(),category,method.equals("GAME_TARGET")&&!message.isFlag());PROTOCOL.nativeMethod=method;
                         Object selected=message.getOptions()==null?null:message.getOptions().get("chosenTargets");
                         if(selected instanceof Collection<?> ids)PROTOCOL.selected=ids.stream().filter(UUID.class::isInstance).map(Object::toString).toList();
@@ -381,6 +388,7 @@ public final class HeadlessBridge {
                             if(offeredTargets!=null) for(UUID id:offeredTargets){
                                 String label=labelFor(id,view).replace("Play / activate ","Target ");
                                 if(message.getCardsView1()!=null && message.getCardsView1().get(id) instanceof CardView c && !c.isFaceDown()&&!c.hideInfo())label="Select "+c.getName();
+                                if(category.equals("triggerOrder")&&TRIGGERS.offered.containsKey(id))label="Order "+TRIGGERS.offered.get(id).label();
                                 allow("uuid:"+id,label,new Reply("uuid",id,gameId));
                             }
                             // HumanPlayer's target loops accept chosenTargets UUIDs to remove an earlier
@@ -450,6 +458,41 @@ public final class HeadlessBridge {
     private static boolean gameInteractive(){return viewer!=null&&viewer.live()&&viewer.gameId!=null&&(!PLAYABLE||MATCH.status.equals("playing"));}
     private static boolean interactionOwner(JsonObject input){return gameInteractive()&&input.get("protocolVersion").getAsBigDecimal().intValueExact()==1&&PROTOCOL.sessionId.equals(input.get("sessionId").getAsString())&&viewer.gameId.toString().equals(input.get("gameId").getAsString())&&viewer.playerId.toString().equals(input.get("playerId").getAsString())&&input.get("expectedSequence").getAsBigDecimal().longValueExact()==SEQUENCE.get();}
     private static String interactionResult(boolean accepted,String error){return JSON.toJson(map("accepted",accepted,"error",error,"snapshot",currentJson==null?null:JsonParser.parseString(currentJson)));}
+    private static void resetTriggerPreferences(Peer owner,UUID game){
+        TRIGGERS.resetPending=true;
+        var saved=new LinkedHashMap<>(TRIGGERS.saved);
+        RESPONSES.execute(()->{boolean sent=false;try{sent=owner.live()&&TriggerOrdering.applySaved(saved,(action,data)->owner.session.sendPlayerAction(action,game,data));}catch(RuntimeException failure){log("Native trigger reset outcome unknown");}
+            finally{synchronized(HeadlessBridge.class){if(viewer==owner&&Objects.equals(owner.gameId,game)){TRIGGERS.resetPending=false;if(!sent){ALLOWED.clear();PROTOCOL.invalidate("unknown");nativeNotice="Trigger preference reset uncertain. Recover; no automatic replay.";}publish();}}}});
+    }
+    private static synchronized String controlTriggers(JsonObject input){
+        var command=TriggerOrdering.parse(input);String id=command.id(),payload="triggers|"+input;
+        if(REQUEST_RECEIPTS.containsKey(id))return Objects.equals(REQUEST_PAYLOADS.get(id),payload)?REQUEST_RECEIPTS.get(id):interactionResult(false,"Command identity reused");
+        if(!interactionOwner(input)||TRIGGERS.resetPending||inFlight||!Objects.equals(PROTOCOL.decisionId,input.get("decisionId").getAsString())||!PROTOCOL.status.equals("open"))return interactionResult(false,"Stale, busy or foreign trigger context");
+        boolean reset=command.operation().equals("reset");var offered=TRIGGERS.offered.get(command.ability());
+        if(!reset&&(!PROTOCOL.category.equals("triggerOrder")||offered==null||!ALLOWED.containsKey("uuid:"+command.ability())))return interactionResult(false,"This is not an offered pending trigger");
+        boolean named=Set.of("bulk","game-first","game-last").contains(command.operation());
+        if(named&&offered.rule()==null)return interactionResult(false,"XMage did not supply an exact trigger rule");
+        boolean hadTemporary=TRIGGERS.temporary;
+        if(hadTemporary&&command.operation().startsWith("game-"))return interactionResult(false,"Reset one-time ordering before saving a game preference");
+        boolean last=command.operation().endsWith("last");
+        if(!reset&&!command.operation().startsWith("game-")&&offered.rule()!=null&&TRIGGERS.temporaryRules.containsKey(offered.rule())&&TRIGGERS.temporaryRules.get(offered.rule())==last)return interactionResult(false,"Reset one-time ordering before reversing this matching rule");
+        if(command.operation().startsWith("game-")&&TRIGGERS.saved.size()>=64&&!TRIGGERS.saved.containsKey(offered.rule()))return interactionResult(false,"Reset existing trigger preferences before adding more");
+        Peer owner=viewer;UUID game=owner.gameId;
+        if(reset){TRIGGERS.saved.clear();TRIGGERS.temporaryRules.clear();TRIGGERS.temporary=false;TRIGGERS.resetPending=true;}
+        else {if(command.operation().startsWith("game-"))TRIGGERS.saved.put(offered.rule(),command.operation().equals("game-first"));else{TRIGGERS.temporary=true;if(offered.rule()!=null)TRIGGERS.temporaryRules.put(offered.rule(),!last);}inFlight=true;submittedAt=System.nanoTime();PROTOCOL.submitted(id);ALLOWED.clear();}
+        var saved=new LinkedHashMap<>(TRIGGERS.saved);if(!reset&&!command.operation().startsWith("game-")&&offered.rule()!=null)saved.remove(offered.rule());
+        nativeNotice=reset?"Native trigger preferences resetting.":"Native trigger ordering requested. Targets, costs and choices remain manual.";publish();String receipt=interactionResult(true,null);
+        REQUEST_RECEIPTS.put(id,receipt);REQUEST_PAYLOADS.put(id,payload);if(REQUEST_RECEIPTS.size()>256){String oldest=REQUEST_RECEIPTS.keySet().iterator().next();REQUEST_RECEIPTS.remove(oldest);REQUEST_PAYLOADS.remove(oldest);}
+        RESPONSES.execute(()->{boolean sent=false;try{
+            if(owner.live()){
+                if(reset)sent=TriggerOrdering.applySaved(saved,(action,data)->owner.session.sendPlayerAction(action,game,data));
+                else {
+                    PlayerAction action=named?(last?PlayerAction.TRIGGER_AUTO_ORDER_NAME_LAST:PlayerAction.TRIGGER_AUTO_ORDER_NAME_FIRST):(last?PlayerAction.TRIGGER_AUTO_ORDER_ABILITY_LAST:PlayerAction.TRIGGER_AUTO_ORDER_ABILITY_FIRST);
+                    sent=(hadTemporary||TriggerOrdering.applySaved(saved,(preference,data)->owner.session.sendPlayerAction(preference,game,data)))&&owner.session.sendPlayerAction(action,game,named?offered.rule():command.ability())&&owner.session.sendPlayerUUID(game,last?null:command.ability());
+                }
+            }
+        }catch(RuntimeException failure){log("Native trigger ordering outcome unknown");}finally{synchronized(HeadlessBridge.class){if(viewer==owner&&Objects.equals(owner.gameId,game)){if(reset)TRIGGERS.resetPending=false;else PROTOCOL.sent(id,sent);if(!sent){ALLOWED.clear();PROTOCOL.invalidate("unknown");nativeNotice="Trigger ordering outcome uncertain. No replay; recover the session.";}publish();}}}});return receipt;
+    }
     private static synchronized String answerRequest(JsonObject input){
         if(!input.keySet().equals(Set.of("id","protocolVersion","sessionId","gameId","playerId","requestId","expectedSequence","choiceId")))throw new IllegalArgumentException("Invalid request fields");
         String id=input.get("id").getAsString();if(UUID.fromString(id).equals(new UUID(0,0)))throw new IllegalArgumentException("Request command identity required");
@@ -485,7 +528,7 @@ public final class HeadlessBridge {
     private static synchronized String controlPriority(JsonObject input){
         var command=PriorityPreferences.parse(input);String id=command.id(),payload="priority|"+input.toString();
         if(REQUEST_RECEIPTS.containsKey(id))return Objects.equals(REQUEST_PAYLOADS.get(id),payload)?REQUEST_RECEIPTS.get(id):interactionResult(false,"Command identity reused");
-        if(!interactionOwner(input))return interactionResult(false,"Stale or foreign priority context");
+        if(!interactionOwner(input)||TRIGGERS.resetPending)return interactionResult(false,"Stale, busy or foreign priority context");
         if(command.yields()&&(viewer.priorityResetUncertain||inFlight||!PROTOCOL.status.equals("open")||!PROTOCOL.category.equals("priority")||!ALLOWED.containsKey("boolean:false")))return interactionResult(false,"A current owned priority decision is required");
         if(command.operation().equals("yield-stack")&&(viewer.view==null||viewer.view.getStack().isEmpty()))return interactionResult(false,"There is no native stack to yield through");
         Peer owner=viewer;UUID game=owner.gameId;
@@ -578,15 +621,15 @@ public final class HeadlessBridge {
         int revealIndex=0;for(RevealedView group:v.getRevealed()){String groupId="revealed:"+(revealIndex++);zones.add(map("owner","","name","revealed","count",group.getCards().size(),"id",groupId,"label",plain(group.getName())));for(SimpleCardView object:group.getCards().values())if(object instanceof CardView c&&projectedIds.add(c.getId())){var row=card(c,"","revealed",false);row.put("zoneId",groupId);cards.add(row);}}
         for(LookedAtView group:v.getLookedAt()){String groupId="looked-at:"+(revealIndex++);zones.add(map("owner","","name","revealed","count",group.getCards().size(),"id",groupId,"label",plain(group.getName())));for(SimpleCardView object:group.getCards().values())if(object instanceof CardView c&&projectedIds.add(c.getId())){var row=card(c,"","revealed",false);row.put("zoneId",groupId);cards.add(row);}}
         for(SimpleCardView c:v.getStack().values())if(c instanceof CardView full){
-            stack.add(map("id",c.getId().toString(),"label",full.isFaceDown()||full.hideInfo()?"Face-down object":full.getName(),"controller","","kind","engine","targets",full.getTargets()==null?List.of():full.getTargets()));
+            stack.add(StackProjection.item(v,full));
             // The player-filtered native stack view supplies its own inspection metadata.
             // No ownership/controller is inferred from a label or a previous zone.
-            if(cards.stream().noneMatch(existing->c.getId().toString().equals(((Map<?,?>)existing).get("id"))))cards.add(card(full,"","stack",false));
+            if(cards.stream().noneMatch(existing->c.getId().toString().equals(((Map<?,?>)existing).get("id")))){var row=card(full,"","stack",false);row.put("controller",StackProjection.controller(v,c.getId()));cards.add(row);}
         }
-        if(!inFlight && viewer.live())for(String id:ALLOWED.keySet())actions.add(map("id",id,"label",LABELS.getOrDefault(id,id),"kind","xmage","choices",List.of(),"minChoices",id.equals("amount")?PROTOCOL.amount.inputs.size():0,"maxChoices",id.equals("amount")?PROTOCOL.amount.inputs.size():0));
+        if(!inFlight && !TRIGGERS.resetPending && viewer.live())for(String id:ALLOWED.keySet())actions.add(map("id",id,"label",LABELS.getOrDefault(id,id),"kind","xmage","choices",List.of(),"minChoices",id.equals("amount")?PROTOCOL.amount.inputs.size():0,"maxChoices",id.equals("amount")?PROTOCOL.amount.inputs.size():0));
         String priority=ordered.stream().filter(PlayerView::hasPriority).map(p->p.getPlayerId().toString()).findFirst().orElse(null);
         List<Object> choices=new ArrayList<>();List<String> objects=new ArrayList<>();
-        if(!inFlight && peersLive())for(String id:ALLOWED.keySet()){
+        if(!inFlight && !TRIGGERS.resetPending && peersLive())for(String id:ALLOWED.keySet()){
             choices.add(map("id",id,"label",LABELS.getOrDefault(id,id)));if(id.startsWith("uuid:"))objects.add(id.substring(5));
         }
         if(!peersLive()){actions.clear();choices.clear();objects.clear();PROTOCOL.invalidate("disconnected");}
@@ -595,7 +638,7 @@ public final class HeadlessBridge {
         trace("bridge.snapshot_assigned",PROTOCOL.status,PROTOCOL.callbackId,ALLOWED.size());
         currentJson=JSON.toJson(map("gameId",viewer.gameId.toString(),"sequence",revision,"scenario",viewer.prompt,
             "turn",v.getTurn(),"phase",String.valueOf(v.getStep()),"activePlayer",String.valueOf(v.getActivePlayerId()),"priorityPlayer",priority,
-            "connection",peersLive()?"connected":"disconnected","players",players,"seatOrder",v.getPlayers().stream().map(p->p.getPlayerId().toString()).toList(),"cards",cards,"zones",zones,"stack",stack,"actions",actions,"log",visibleLog(),"combat",v.getCombat().stream().map(g->map("attackers",g.getAttackers().keySet(),"blockers",g.getBlockers().keySet(),"defender",g.getDefenderId(),"blocked",g.isBlocked())).toList(),"engine",engineContext(revision,choices,objects)));
+            "connection",peersLive()?"connected":"disconnected","players",players,"seatOrder",v.getPlayers().stream().map(p->p.getPlayerId().toString()).toList(),"cards",cards,"zones",zones,"stack",stack,"actions",actions,"log",visibleLog(),"history",HISTORY.entries(),"historyOmitted",HISTORY.omitted(),"combat",v.getCombat().stream().map(g->map("attackers",g.getAttackers().keySet(),"blockers",g.getBlockers().keySet(),"defender",g.getDefenderId(),"blocked",g.isBlocked())).toList(),"engine",engineContext(revision,choices,objects)));
         publishedCount++;for(ArrayBlockingQueue<String> q:STREAMS){if(q.poll()!=null)coalescedCount++;q.offer(currentJson);}
     }
 
@@ -801,7 +844,7 @@ public final class HeadlessBridge {
     }
     private static List<String> visibleLog(){var lines=new ArrayList<String>();if(PLAYABLE&&logOmitted>0)lines.add("Adapter: "+logOmitted+" earlier log entries omitted (bounded history).");lines.addAll(LOG);return lines;}
     private static Map<String,Object> engineContext(long revision,List<Object> choices,List<String> objects){
-        var context=PROTOCOL.context(revision,choices,objects);context.put("notice",nativeNotice);context.put("requests",REQUESTS.projection(viewer.gameId,revision,gameInteractive()));if(PLAYABLE)context.put("match",matchProjection());return context;
+        var context=PROTOCOL.context(revision,choices,objects);context.put("triggerOrdering",TRIGGERS.projection());context.put("notice",nativeNotice);context.put("requests",REQUESTS.projection(viewer.gameId,revision,gameInteractive()));if(PLAYABLE)context.put("match",matchProjection());return context;
     }
     private static synchronized String matchControl(JsonObject input){
         Set<String> fields=Set.of("id","protocolVersion","sessionId","expectedRevision","operation","deckId","deckRevision","opponent","tableId","gameId","playerId","deck");
@@ -959,7 +1002,7 @@ public final class HeadlessBridge {
         String action=input.get("actionId").getAsString(); Reply reply=ALLOWED.get(action);
         long expected=input.get("expectedSequence").getAsLong();
         String rejection=PROTOCOL.reject(input,SEQUENCE.get(),ALLOWED.keySet());
-        if(!peersLive() || inFlight || rejection!=null || reply==null)
+        if(!peersLive() || inFlight || TRIGGERS.resetPending || rejection!=null || reply==null)
             return JSON.toJson(map("accepted",false,"error",rejection==null?"Session unavailable":rejection,"snapshot",JsonParser.parseString(currentJson)));
         Object answer=reply.value;
         if(action.equals("amount")){
@@ -1120,6 +1163,7 @@ public final class HeadlessBridge {
         context("/choices",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,browseChoices(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native choice query\"}");}});
         context("/requests",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,answerRequest(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native request response\"}");}});
         context("/priority",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,controlPriority(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native priority preference\"}");}});
+        context("/triggers",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,controlTriggers(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native trigger ordering\"}");}});
         context("/privacy",e->{try{byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}json(e,200,revokeHandPermissions(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject()));}catch(Exception invalid){json(e,400,"{\"error\":\"Invalid native privacy command\"}");}});
         context("/commands",e->{
             if(state()==null){json(e,503,"{\"error\":\"Game not ready\"}");return;}

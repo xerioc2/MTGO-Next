@@ -10,6 +10,14 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void StackSourcesMustBeExplicitlyVisibleAndHistoryMustRemainChronological()
+    {
+        var source=new Card("source",null,"","","source",false);var item=new StackObject("ability","Ability","me","TRIGGERED",[],source,[]);
+        XMageAdapter.ValidateProjection(State() with{Stack=[item],History=[new(1,"engine-game","Native event","game"),new(2,"engine-game","Native event","game")]});
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Stack=[item with{Source=source with{Name="HIDDEN_SOURCE"}}]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{Stack=[item,item]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(State() with{History=[new(2,"engine-game","later","game"),new(1,"engine-game","earlier","game")]}));
+    }
     [Fact] public void PublicNativeRelationshipsAndExileGroupsRemainStructured(){
         var card=State().Cards[0] with{Zone="battlefield",Owner="them",Controller="me",NativeParentId=Guid.NewGuid().ToString(),Attachments=[Guid.NewGuid().ToString()]};
         XMageAdapter.ValidateProjection(State() with{Cards=[card],Zones=[new("them","exile",2),new("","exile",2,Guid.NewGuid().ToString(),"Native exile group")]});

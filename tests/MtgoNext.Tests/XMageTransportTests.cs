@@ -56,6 +56,21 @@ public sealed class XMageTransportTests
         await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ControlPriorityAsync(command with{Operation="cancel",ExpectedSequence=-1},default));
     }
 
+    [Fact] public async Task TriggerCommandsRequireFreshOwnedPendingOffersAndUseAuthenticatedStructuredTransport()
+    {
+        var game=Guid.NewGuid().ToString();var player=Guid.NewGuid().ToString();var ability=Guid.NewGuid().ToString();var decision=Guid.NewGuid().ToString();var posts=0;
+        GameSnapshot View(long seq)=>State(seq) with{GameId=game,ActivePlayer=player,PriorityPlayer=player,Players=[new(player,"You",20,900,ImmutableDictionary<string,int>.Empty),State(1).Players[1]],Actions=[new("uuid:"+ability,"Native trigger","xmage",[])],Engine=new(1,Credential.SessionId,player,new(decision,"triggerOrder","open",seq,1,1,false,[new("uuid:"+ability,"Native trigger")],[ability]),null)};
+        using var adapter=Adapter(new Handler(async(request,_)=>{if(request.Method==HttpMethod.Get)return Response(View(4));posts++;Assert.Equal("/triggers",request.RequestUri!.AbsolutePath);Assert.Equal(Credential.Token,request.Headers.Authorization!.Parameter);using var body=JsonDocument.Parse(await request.Content!.ReadAsStringAsync());Assert.Equal("bulk",body.RootElement.GetProperty("operation").GetString());Assert.Equal(ability,body.RootElement.GetProperty("abilityId").GetString());return Response(new CommandResult(true,null,View(5)));}));
+        await adapter.ReadAsync(default);var command=new TriggerOrderControl(Guid.NewGuid(),1,Credential.SessionId,game,player,4,decision,"bulk",ability);
+        foreach(var invalid in new[]{command with{PlayerId=Guid.NewGuid().ToString()},command with{ExpectedSequence=3},command with{DecisionId=Guid.NewGuid().ToString()},command with{AbilityId=Guid.NewGuid().ToString()},command with{GameId=Guid.NewGuid().ToString()}})Assert.False((await adapter.ControlTriggerOrderAsync(invalid,default)).Accepted);
+        Assert.Equal(0,posts);Assert.True((await adapter.ControlTriggerOrderAsync(command,default)).Accepted);Assert.Equal(1,posts);Assert.Equal(5,adapter.Snapshot.Sequence);
+    }
+    [Theory][InlineData("CONCEDE")][InlineData("REQUEST_AUTO_ANSWER_TEXT_YES")][InlineData("yield-trigger")]
+    public async Task TriggerCommandsCannotInvokeUnrelatedNativePolicies(string operation)
+    {
+        using var adapter=Adapter(new Handler((_,_)=>throw new Xunit.Sdk.XunitException("Invalid trigger policy was forwarded")));
+        await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ControlTriggerOrderAsync(new(Guid.NewGuid(),1,Credential.SessionId,Guid.NewGuid().ToString(),Guid.NewGuid().ToString(),1,"decision",operation,Guid.NewGuid().ToString()),default));
+    }
     [Fact] public async Task CapabilityReadUsesAuthenticatedTypedMetadataWithoutChangingGameplay()
     {
         var capabilities=new EngineCapabilities(1,Credential.SessionId,true,1,[new("GAME_ASK","DIALOG","partial","Engine offered boolean",false,false)],[new("Constructed - Modern","partial","Validated subset")],[],[],[]);
