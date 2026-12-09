@@ -10,6 +10,7 @@ public static class LeagueClientEndpoints {
   app.MapGet("/api/leagues",(MultiplayerClient r,CancellationToken ct)=>r.Get<LeagueDirectory>("v1/leagues",ct));
   app.MapGet("/api/leagues/{id:guid}",(Guid id,MultiplayerClient r,CancellationToken ct)=>r.Get<LeagueView>($"v1/leagues/{id}",ct));
   app.MapPost("/api/leagues/create",(LeagueCreate body,MultiplayerClient r,CancellationToken ct)=>r.Post<LeagueResponse>("v1/leagues/create",body,ct));
+  app.MapPost("/api/leagues/season",(LeagueSeasonCreate body,MultiplayerClient r,CancellationToken ct)=>r.Post<LeagueResponse>("v1/leagues/season",body,ct));
   app.MapPost("/api/leagues/join",(LeagueJoin body,MultiplayerClient r,CancellationToken ct)=>r.Post<LeagueResponse>("v1/leagues/join",body,ct));
   app.MapPost("/api/leagues/control",(LeagueCommand body,MultiplayerClient r,CancellationToken ct)=>r.Post<LeagueResponse>("v1/leagues/control",body,ct));
   app.MapPost("/api/leagues/course",(LocalLeagueCourse body,LocalStore store,MultiplayerClient r,CancellationToken ct)=>{

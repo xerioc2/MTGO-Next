@@ -9,15 +9,23 @@ import java.util.*;
 /** Stateless private coordinator helpers. Native validation/pairing only; never plays or simulates a game. */
 public final class CompetitionTool {
  static final Gson JSON=new Gson();
+ static Map<String,List<String>> legality()throws Exception{
+  var policies=new LinkedHashMap<String,List<String>>();for(String format:ConstructedFormats.NAMES){if(format.equals("Commander"))continue;var validator=(Constructed)Class.forName("mage.deck."+format).getConstructor().newInstance();policies.put(format,validator.getSetCodes().stream().sorted().toList());}return policies;
+ }
+ static Map<String,Object> validate(String format,JsonArray entries)throws Exception{
+   if(!ConstructedFormats.NAMES.contains(format)||format.equals("Commander"))throw new IllegalArgumentException("Choose an installed two-player constructed league format");
+   try{var deck=Deck.load(MatchLane.resolve(entries,format));
+    var validator=(DeckValidator)Class.forName("mage.deck."+format).getConstructor().newInstance();boolean valid=validator.validate(deck);
+    String error=validator.getErrorsListInfo().replaceAll("<[^>]*>","");return Map.of("valid",valid,"error",valid?"":error.substring(0,Math.min(2000,error.length())));
+   }catch(IllegalArgumentException invalid){String error=invalid.getMessage();return Map.of("valid",false,"error",error==null?"XMage rejected this card or printing.":error.substring(0,Math.min(2000,error.length())));}
+ }
  public static void main(String[] args)throws Exception{
   var input=JsonParser.parseString(new java.io.BufferedReader(new java.io.InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)).readLine()).getAsJsonObject();
   Object result;
   if(input.get("operation").getAsString().equals("validate")){
-   if(!input.get("format").getAsString().equals("Modern"))throw new IllegalArgumentException("Only Modern community events are verified");
-   try{var deck=Deck.load(MatchLane.resolve(input.getAsJsonArray("entries"),"Modern"));
-    var validator=(DeckValidator)Class.forName("mage.deck.Modern").getConstructor().newInstance();boolean valid=validator.validate(deck);
-    String error=validator.getErrorsListInfo().replaceAll("<[^>]*>","");result=Map.of("valid",valid,"error",valid?"":error.substring(0,Math.min(2000,error.length())));
-   }catch(IllegalArgumentException invalid){String error=invalid.getMessage();result=Map.of("valid",false,"error",error==null?"XMage rejected this card or printing.":error.substring(0,Math.min(2000,error.length())));}
+   result=validate(input.get("format").getAsString(),input.getAsJsonArray("entries"));
+  }else if(input.get("operation").getAsString().equals("legality")){
+   result=legality();
   }else if(input.get("operation").getAsString().equals("swiss")){
    var players=new LinkedHashMap<String,TournamentPlayer>();var identifiers=new IdentityHashMap<TournamentPlayer,String>();
    for(var row:input.getAsJsonArray("players")){var p=row.getAsJsonObject();String id=UUID.fromString(p.get("id").getAsString()).toString();

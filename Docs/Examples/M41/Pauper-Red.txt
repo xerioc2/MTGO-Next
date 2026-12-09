@@ -1,0 +1,12 @@
+24 Mountain
+4 Raging Goblin
+4 Goblin Arsonist
+4 Goblin Piker
+4 Lightning Bolt
+4 Chain Lightning
+4 Lava Spike
+4 Shock
+4 Incinerate
+4 Firebolt
+Sideboard
+15 Mountain

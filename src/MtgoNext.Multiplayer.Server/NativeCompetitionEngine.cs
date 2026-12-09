@@ -9,6 +9,22 @@ namespace MtgoNext.Multiplayer.Server;
 /// <summary>Scheduling uses pinned native Swiss pairing; every game and score uses owned native seats.</summary>
 public sealed class NativeCompetitionEngine(ServiceState state,NativePeers peers,string assets) : ICompetitionEngine
 {
+    private static readonly string[] LegalityJars=["lib/mage-1.4.63.jar","lib/mage-common-1.4.63.jar","lib/mage-sets-1.4.63.jar","plugins/mage-deck-constructed-1.4.63.jar"];
+    private static readonly string[] M40LegalityHashes=["ac6cc8b6ff75a1d67b2371396a7ab142787742c3f3e0456af165cd6bcae8a3fe","8e581de84ccec48c69ce63e3a4dc653b4152e0aa83a2d82f75f91256dacc4772","029e6e185c5528c8a4575d68d7386e04122bd838596dc9bf4809a7cfc33837a4","b9a29524aa12b8b348d17fe5b2e625922974e0ede3aa23f2a38f022f53cfd2dd"];
+    private string[]? legalityHashes;
+    private string[] LegalityHashes=>legalityHashes??=LegalityJars.Select(path=>Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(state.DirectoryPath)!,"engine","1.4.63-V2",path))))).ToArray();
+    private readonly object policyGate=new();private DateTime policyDate;private string? policyStamp;
+    private string PolicyStamp {get{lock(policyGate){
+        // Native Standard/Pioneer/Modern set lists can depend on the host's calendar. Ask XMage;
+        // do not duplicate its release/rotation rules. Refresh on its local calendar boundary.
+        var today=DateTime.Today;if(policyStamp is null||policyDate!=today){var policies=Tool<Dictionary<string,string[]>>(new{operation="legality"},CancellationToken.None).GetAwaiter().GetResult();
+            if(!LeagueService.AvailableFormats.SequenceEqual(policies.Keys)||policies.Values.Any(v=>v is null))throw new InvalidDataException("Native legality metadata is incomplete.");
+            policyStamp=Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(policies,ServiceState.Json)));policyDate=today;
+        }return policyStamp;
+    }}}
+    public string LegalityVersion=>"XMage-1.4.63-V2/"+Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.ASCII.GetBytes(string.Join("/",LegalityHashes))))+"/sets/"+PolicyStamp;
+    // M4.0 did not store a stamp. Its exact shipped binaries and Dec 8 effective set lists are known.
+    public bool LegacyLeagueLegalityCompatible=>LegalityHashes.SequenceEqual(M40LegalityHashes)&&PolicyStamp=="0c0b4313cc42ede5d8848eebe246e277b6cfab3f8023e0bcf2fd7c592007e9cb";
     private async Task<T> Tool<T>(object body,CancellationToken ct) {
         var cwd=Path.Combine(Path.GetDirectoryName(state.DirectoryPath)!,"engine","1.4.63-V2");
         var info=new ProcessStartInfo(Path.Combine(assets,"java","bin","java.exe")){WorkingDirectory=cwd,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};

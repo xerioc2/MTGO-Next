@@ -1,6 +1,21 @@
 # XMage native capability matrix
 
-## M4.0 private Modern leagues
+## M4.1 multi-format leagues and seasons
+
+Version **0.17.0-alpha.1** implements one six-format league coordinator, linked seasons, archived standings/champions, casual badges and richer account records. All six installed validators and the actual packaged player UI have been exercised. Genuine M4.0 data migration, protected desktop relaunch and nine packaged regression purposes passed; Cube was intentionally deferred under the owner's [change-scoped testing policy](DevelopmentWorkflow.md). See [M4.1 evidence](M41LeagueValidation.md), [architecture](M41MultiFormatLeagues.md), [lifecycle](M41SeasonLifecycle.md) and [integrity](M41CompetitiveIntegrity.md).
+
+| League format | Native validation / match creation | Player UI gameplay on M4.1 archive | Full-course evidence / limits |
+|---|---|---|---|
+| Standard | Yes, exact printing lists | One complete best-of-three / two games | No final-archive five-match course; pinned native legality, representative list only |
+| Pioneer | Yes | One best-of-three / two games, including spell/ability choice | No final-archive five-match course |
+| Modern | Yes; original M4.0 identities retained | One targeted best-of-three / two games | Historical M4.0 full courses remain separate artifact evidence |
+| Legacy | Yes | Nine best-of-three matches / 18 games | Competitive **5–0 and 2–3**, five distinct opponents each; one trophy, restart persistence and audited archived revocation |
+| Vintage | Yes | One best-of-three / two games, including coin-flip choices | No final-archive five-match course |
+| Pauper | Yes | Five best-of-three matches / ten games | Casual **5–0 and 0–5**, one opponent each, two finisher badges and zero competitive trophies; competitive five-opponent trophy not yet played |
+
+Planned/Registration/Active/Closed/Archived transitions, linked successor membership, old deck revision retention, revised future submission, private season filtering, server restart, archived leaderboard/champion recalculation and multi-format profiles are player-facing validated. No card/format tier above certifies every implemented card. Commander/Limited/human-event and tournament tiers below remain separate. Draw ambiguity, Sybil/collusion defenses, private-hand broadcasts, public hosting and two-Windows/firewall validation remain bounded as documented.
+
+## M4.0 private Modern leagues (historical artifact)
 
 Version **0.16.0-alpha.1** adds account-owned five-match courses using the shared native match/result boundary. [Executed validation](M40LeagueValidation.md) distinguishes full-course and final-package evidence; [architecture](M40LeagueArchitecture.md), [matching](M40LeagueMatchmaking.md) and [security](M40LeagueSecurity.md) define the bounded policies.
 

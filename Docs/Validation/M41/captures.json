@@ -1,0 +1,59 @@
+{
+  "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+  "captures": [
+    {
+      "file": "M41/four-wins-no-early-trophy.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "75640651b4a4493ccc8d041095bf63afca7254448718ab97464e593ad338684d",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/Legacy-course-finish.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "009037b29e40f4f24728b1c54e54142c2a2667c36e9059217b10638183968de8",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/Legacy-archived.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "38a59858a325f57b587bd4430b9a0eb196f0e7227e9cabd6da61eb9187fd9920",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/new-season-and-preserved-history.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "76863dbd8bf2063729e88ffbf21db1fd6c129659ad2af38993007fac3212c8fe",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/Pauper-course-finish.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "ee421f046fb81a532982389262e493396cd08b5fa97ee390868d50de9fc405d7",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/multi-format-career-and-season-profile.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "aec2e2a519f5ff791318edd109f1a53c8492cf406c683f579421165401a484c7",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/archived-native-result-correction.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "8aa4ddfdda1fbdb4c5af77be2f1e42831eff658a03ff06da8d1b248f888bb37b",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/final-candidate-native-league-match.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "498dd540741d41cf193a168132dab7fe4936a96fcb938012fe8fd14eea544ca4",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M41/final-client-restart-course.png",
+      "artifactSha256": "80b7d2c49911f309eb6c73e02e59b396679e32a5b56a25cbda40850daa122b3e",
+      "sha256": "2c8c85c9d9e3ef90c380880dc4878981bf0a5f38df111b1659a2de7243de7497",
+      "invitationFieldRedacted": true
+    }
+  ]
+}

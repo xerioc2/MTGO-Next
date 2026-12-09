@@ -1,5 +1,11 @@
 # Progress and validation
 
+## M4.1 multi-format leagues and seasons - December 8, 2026
+
+Version **0.17.0-alpha.1** adds six native-validated constructed league formats, stable league identity across seasons, explicit closure/archival/rollover, immutable legality/deck attribution, casual badges, archived champion correction and expanded profiles/leaderboards. On the delivery archive, **Legacy 5–0 / 2–3 competitive courses and Pauper 5–0 / 0–5 casual courses** completed through **14 native matches / 28 games / 8,470 UI decisions**. Exactly one competitive trophy survived restart, then a reasoned archived void revoked it and recalculated records under archive revision 2. Casual rematches earned two badges and no competitive trophy.
+
+Targeted Standard/Pioneer/Modern/Vintage best-of-three checks passed **four matches / eight games / 2,652 decisions**. A genuine copied M4.0 registry retained its nine prior native results, six courses, revoked trophy and privacy, then played a new Modern match (**two games / 500 decisions**) and passed actual desktop relaunch with protected account/course recovery. **230 .NET tests, 171 frontend tests, 18 native programs and nine packaged regression purposes pass.** The owner testing-efficiency directive intentionally deferred Cube; existing evidence/tests remain, and full events are no longer a universal UI gate. Original **three saved decks / 58 inventory rows / development DB hash** remain exact; final **owned processes/listeners = 0**, with no forced kill. [M4.1 validation](M41LeagueValidation.md) and [machine evidence](Validation/M41-2026-12-08.json) separate format tiers, exact artifact identity, failed/stopped probes and remaining limits.
+
 ## M4.0 persistent private leagues - December 8, 2026
 
 Implemented **0.16.0-alpha.1** with private Modern seasons, five-match native best-of-three courses, exact validated deck locks, independent queue/ready checks, profiles/privacy, seasonal standings and cosmetic trophies. The actual C3 player UI completed **5–0 and 1–4 courses: nine native matches / 20 games / 7,127 decisions**. Exactly one five-opponent trophy survived restart, then a reasoned organizer void retained native history and revoked that award. No disconnect, bye, mock action or client winner claim supplies a result.

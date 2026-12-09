@@ -1,8 +1,9 @@
-MTGO Next 0.16.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.17.0-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE LEAGUES
 Sign in to your private server account, then open Leagues. An organizer can
-create a Modern season and share its private invitation. Select a saved deck
+create a Standard, Pioneer, Modern, Legacy, Vintage or Pauper season and share
+its private invitation. Select a saved deck
 and start a five-match course; XMage validates and locks the submitted revision.
 Find a match, accept the independent ready check, then open the assigned game.
 All gameplay, priority and sideboarding remain under the player's control.
@@ -10,6 +11,16 @@ Return to Leagues after each best-of-three match. Courses and result history
 persist between sessions. Five wins against five distinct accounts earn one
 cosmetic trophy. Small-population rematches are optional and cannot earn that
 course an undefeated trophy. No fees, prizes or payments exist.
+At least six eligible accounts are needed for five distinct opponents. Casual
+seasons allow delayed rematches and grant five-match completion badges only.
+Choose planned dates or start now; closing registration does not end a season.
+Closing a season lets started native matches finish, then explicitly expires
+unused slots without outcomes. Resolve interruptions before archival. The
+organizer can plan a successor from the latest archived season; old records,
+trophies and private membership remain intact. Audited corrections recalculate
+archived standings and champion recognition. Format selection is not every-card
+certification. Legality follows the installed native dataset; a changed dataset
+pauses new course/match starts until a new season is explicitly created.
 
 
 PRIVATE HUMAN MULTIPLAYER (local by default; explicit private IPv4 LAN alpha)

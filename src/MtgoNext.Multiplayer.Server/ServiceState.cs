@@ -62,6 +62,9 @@ public sealed class ServiceState
         var generation=Path.GetFileName(DirectoryPath);
         // A process restart never resubmits a pending external operation or silently requeues a player.
         foreach(var league in Database.Leagues){
+            // Additive M4.0 migration: the existing season selector and every native/result ID stay intact.
+            if(league.LeagueId==Guid.Empty)league.LeagueId=league.Id;
+            if(league.SeasonState.Length==0)league.SeasonState=league.Status=="ended"||league.EndsAt<=DateTimeOffset.UtcNow?"closed":league.StartsAt<=DateTimeOffset.UtcNow?"active":league.RegistrationOpens<=DateTimeOffset.UtcNow?"registration":"planned";
             foreach(var course in league.Courses){course.QueuedAt=null;course.QueueExpiresUtc=null;}
             foreach(var match in league.Matches.Where(m=>m.Status=="offered")){match.Status="cancelled";match.Notice="Server restarted before both players accepted. Join the queue again.";}
             foreach(var match in league.Matches.Where(m=>m.Status=="starting")){match.Status="review";match.Notice="Server restarted during native preparation. The uncertain start was not repeated.";}

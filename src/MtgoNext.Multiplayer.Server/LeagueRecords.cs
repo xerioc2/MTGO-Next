@@ -3,6 +3,10 @@ namespace MtgoNext.Multiplayer.Server;
 
 public sealed class LeagueRecord {
  public Guid Id {get;set;}=Guid.NewGuid();public long Revision {get;set;}=1;public Guid Organizer {get;set;}
+ public Guid LeagueId {get;set;}public int SeasonNumber {get;set;}=1;public Guid? PreviousSeason {get;set;}
+ public string SeasonState {get;set;}="";public string CompetitionPolicy {get;set;}="competitive";public string ClosurePolicy {get;set;}="finish-started-then-expire";
+ public string LegalityVersion {get;set;}="";public DateTimeOffset? ClosedAt {get;set;}public DateTimeOffset? ArchivedAt {get;set;}public long ArchiveRevision {get;set;}
+ public Guid? Champion {get;set;}public LeagueStanding[] ArchivedStandings {get;set;}=[];
  public string Name {get;set;}="";public string Format {get;set;}="Modern";public Guid SeasonId {get;set;}=Guid.NewGuid();public string Season {get;set;}="";public string Status {get;set;}="open";
  public DateTimeOffset RegistrationOpens {get;set;}public DateTimeOffset RegistrationCloses {get;set;}public DateTimeOffset StartsAt {get;set;}public DateTimeOffset EndsAt {get;set;}
  public int MatchesPerCourse {get;set;}=5;public int WinsNeeded {get;set;}=2;public string DeckPolicy {get;set;}="native-validated-locked-course";public bool AllowRematches {get;set;}
@@ -13,6 +17,7 @@ public sealed class LeagueRecord {
 public sealed class LeagueMemberRecord {public Guid AccountId {get;set;}public string Name {get;set;}="";public bool Eligible {get;set;}=true;public DateTimeOffset JoinedAt {get;set;}=DateTimeOffset.UtcNow;}
 public sealed class LeagueCourseRecord {
  public Guid Id {get;set;}=Guid.NewGuid();public Guid AccountId {get;set;}public MultiplayerDeck Deck {get;set;}=null!;public string Status {get;set;}="active";
+ public string LegalityVersion {get;set;}="";public string? CompletionNotice {get;set;}
  public DateTimeOffset StartedAt {get;set;}=DateTimeOffset.UtcNow;public DateTimeOffset? CompletedAt {get;set;}public DateTimeOffset? QueuedAt {get;set;}public DateTimeOffset? QueueExpiresUtc {get;set;}
 }
 public sealed class LeagueMatchRecord {
