@@ -34,14 +34,16 @@ public sealed class NativeCompetitionEngine(ServiceState state,NativePeers peers
         lock(state.Gate){
             first=state.Database.Players.Single(p=>p.Id==r.First&&p.AccountId==r.First);second=state.Database.Players.Single(p=>p.Id==r.Second&&p.AccountId==r.Second);
             foreach(var p in new[]{first,second})if(p.ExpiresUtc<=DateTimeOffset.UtcNow||state.Database.Tables.Any(t=>t.Members.Contains(p.Id)&&t.Status is "creating" or "lobby" or "starting" or "playing" or "unknown" or "disconnected"))throw new IOException("Each player must be signed in and free of an unfinished table.");
-            var competition=state.Database.Competitions.Single(e=>e.Pairings.Any(p=>p.Id==r.PairingId));
-            t=new(){OwnerId=first.Id,Format=r.Format,PlayerCount=2,Name=competition.Name,Status="starting",Members=[first.Id,second.Id],CompetitionId=competition.Id,PairingId=r.PairingId,CreationCommand=Guid.NewGuid()};
+            var competition=state.Database.Competitions.SingleOrDefault(e=>e.Pairings.Any(p=>p.Id==r.PairingId));
+            var league=state.Database.Leagues.SingleOrDefault(e=>e.Matches.Any(m=>m.Id==r.PairingId&&m.First==r.First&&m.Second==r.Second&&m.Status=="starting"));
+            if((competition is null)==(league is null))throw new InvalidDataException("One competition must own this native match.");
+            t=new(){OwnerId=first.Id,Format=r.Format,PlayerCount=2,Name=competition?.Name??league!.Name,Status="starting",Members=[first.Id,second.Id],CompetitionId=competition?.Id,LeagueId=league?.Id,PairingId=r.PairingId,CreationCommand=Guid.NewGuid()};
             state.Database.Tables.Add(t);first.TableId=t.Id;second.TableId=t.Id;state.Save();
         }
         try {
             foreach(var p in new[]{first,second}){
                 var peer=await peers.GetAsync(p,ct);var deck=p.Id==first.Id?r.FirstDeck:r.SecondDeck;var id=p.Id==first.Id?t.CreationCommand:Guid.NewGuid();
-                var fields=new Dictionary<string,object?>{{"id",id},{"protocolVersion",1},{"operation",p.Id==first.Id?"create":"join"},{"format",r.Format},{"playerCount",2},{"displayName",p.DisplayName},{"password",t.Password},{"deckId",deck.Id},{"deckRevision",deck.Revision},{"entries",deck.Entries},{"winsNeeded",r.WinsNeeded},{"allowSpectators",true}};
+                var fields=new Dictionary<string,object?>{{"id",id},{"protocolVersion",1},{"operation",p.Id==first.Id?"create":"join"},{"format",r.Format},{"playerCount",2},{"displayName",p.DisplayName},{"password",t.Password},{"deckId",deck.Id},{"deckRevision",deck.Revision},{"entries",deck.Entries},{"winsNeeded",r.WinsNeeded},{"allowSpectators",t.CompetitionId is not null}};
                 if(p.Id!=first.Id)fields["tableId"]=t.NativeId;
                 var response=await peer.OperateAsync(fields,ct);
                 if(!response.GetProperty("accepted").GetBoolean())throw new IOException("XMage rejected the locked deck or seat; this pairing needs review.");
@@ -72,7 +74,9 @@ public sealed class NativeCompetitionEngine(ServiceState state,NativePeers peers
         var left=a.Scores.SingleOrDefault(s=>s.PlayerId==ownA);var right=a.Scores.SingleOrDefault(s=>s.PlayerId==ownZ);
         if(left is null||right is null||!a.Scores.All(s=>z.Scores.Any(t=>t.PlayerId==s.PlayerId&&t.Wins==s.Wins))||left.Wins<0||right.Wins<0||Math.Max(left.Wins,right.Wins)!=winsNeeded||left.Wins==right.Wins)return new("review",null,"A unique native score winner was not verified. No result was awarded.");
         var key=PlayerConnection.Digest(string.Join('|',b.Generation,b.NativeTableId,b.SessionId,b.SecondSessionId,string.Join(',',a.GameIds)));
-        return new("complete",new(key,b.TableId,b.NativeTableId,b.Generation,b.SessionId,a.GameIds.ToArray(),first,second,left.Wins,right.Wins,left.Wins>right.Wins?first:second,a.Result??"Native completed match"));
+        // Per-game prose is retained as native history, never parsed to choose a winner.
+        var games=a.Games.IsDefault?[]:a.Games.Where(g=>a.GameIds.Contains(g.GameId)).ToArray();
+        return new("complete",new(key,b.TableId,b.NativeTableId,b.Generation,b.SessionId,a.GameIds.ToArray(),first,second,left.Wins,right.Wins,left.Wins>right.Wins?first:second,a.Result??"Native completed match",games));
     }
     public async Task CloseAsync(CompetitionNativeBinding b,CancellationToken ct){
         PrivateTable t;lock(state.Gate)t=state.Database.Tables.Single(t=>t.Id==b.TableId);

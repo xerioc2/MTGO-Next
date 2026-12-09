@@ -76,6 +76,7 @@ public static class AccountClientEndpoints
 {
     public static void Map(WebApplication app) {
         CompetitionClientEndpoints.Map(app);
+        LeagueClientEndpoints.Map(app);
         app.MapGet("/api/multiplayer/servers",(MultiplayerClient remote)=>remote.RememberedServers());
         app.MapPost("/api/multiplayer/server/review",(AccountServer r,MultiplayerClient remote)=>remote.ReviewAccountServer(r));
         app.MapPost("/api/multiplayer/accounts/register",(LocalAccountRegister r,MultiplayerClient remote,CancellationToken ct)=>remote.Register(r,ct));

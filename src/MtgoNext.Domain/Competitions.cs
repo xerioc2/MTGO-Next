@@ -19,7 +19,7 @@ public record NativeSwissResult(Guid[][] Pairs,Guid[] Byes,string Implementation
 public record NativeDeckValidation(bool Valid,string Error);
 public record CompetitionNativeStart(Guid PairingId,string Format,int WinsNeeded,Guid First,Guid Second,MultiplayerDeck FirstDeck,MultiplayerDeck SecondDeck);
 public record CompetitionNativeBinding(Guid TableId,string SessionId,string NativeTableId,string Generation,string SecondSessionId="");
-public record CompetitionNativeResult(string Key,Guid TableId,string NativeTableId,string Generation,string SessionId,string[] GameIds,Guid First,Guid Second,int FirstWins,int SecondWins,Guid Winner,string Description);
+public record CompetitionNativeResult(string Key,Guid TableId,string NativeTableId,string Generation,string SessionId,string[] GameIds,Guid First,Guid Second,int FirstWins,int SecondWins,Guid Winner,string Description,MatchGameResult[]? Games=null);
 public record CompetitionNativeProgress(string Status,CompetitionNativeResult? Result,string? Error=null);
 public record NativePublicFrame(GameSnapshot Snapshot,MatchScore[] Scores);
 public record CompetitionSpectatorView(int ProtocolVersion,Guid CompetitionId,Guid PairingId,string EventName,string MatchName,string Status,bool Broadcaster,int DelaySeconds,DateTimeOffset? CapturedAt,NativePublicFrame? Frame,string Notice);

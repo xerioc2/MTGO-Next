@@ -1,0 +1,20 @@
+namespace MtgoNext.Domain;
+
+public record LeagueCreate(Guid Id,int ProtocolVersion,string Name,string Format,string SeasonName,DateTimeOffset RegistrationOpens,DateTimeOffset RegistrationCloses,DateTimeOffset StartsAt,DateTimeOffset EndsAt,bool AllowRematches=false);
+public record LeagueJoin(Guid Id,int ProtocolVersion,string Invitation);
+public record LeagueCommand(Guid Id,int ProtocolVersion,Guid LeagueId,long ExpectedRevision,string Operation,Guid? SubjectId=null,string Reason="",bool Confirmed=false);
+public record LeagueCourseStart(Guid Id,int ProtocolVersion,Guid LeagueId,long ExpectedRevision,MultiplayerDeck Deck);
+public record LeagueDirectory(int ProtocolVersion,LeagueSummary[] Leagues,string[] Formats,string Notice);
+public record LeagueSummary(Guid Id,string Name,string Format,string Season,string Status,bool Organizer,int Participants);
+public record LeagueResponse(bool Accepted,string? Error,LeagueView? League);
+public record LeagueMemberView(Guid AccountId,string Name,bool Eligible,bool You);
+public record LeagueSlot(int Number,Guid? MatchId,string Status,string? Opponent,Guid? OpponentId,string? Outcome,int? YourGames,int? OpponentGames,DateTimeOffset? CompletedAt);
+public record LeagueCourseView(Guid Id,Guid AccountId,string Name,string Status,DateTimeOffset StartedAt,DateTimeOffset? CompletedAt,int Wins,int Losses,int Draws,int Remaining,bool TrophyEligible,string TrophyNotice,Guid? OwnDeckId,long? OwnDeckRevision,LeagueSlot[] Slots);
+public record LeagueMatchView(Guid Id,string Status,Guid First,Guid Second,string FirstName,string SecondName,bool FirstReady,bool SecondReady,bool YourMatch,Guid? OwnTableId,DateTimeOffset OfferedAt,DateTimeOffset? ReadyUntil,string? Result,string? Notice,MatchGameResult[] Games);
+public record LeagueStanding(Guid AccountId,string Name,int Rank,int Trophies,int CompletedCourses,int Wins,int Losses,int Draws);
+public record LeagueTrophyView(Guid Id,Guid AccountId,string Name,Guid LeagueId,string LeagueName,Guid SeasonId,string Season,string Format,Guid CourseId,DateTimeOffset AwardedAt,DateTimeOffset? RevokedAt,string? RevocationReason);
+public record LeagueView(int ProtocolVersion,Guid Id,long Revision,string Name,string Format,Guid SeasonId,string Season,string Status,int MatchesPerCourse,int WinsNeeded,string DeckPolicy,DateTimeOffset RegistrationOpens,DateTimeOffset RegistrationCloses,DateTimeOffset StartsAt,DateTimeOffset EndsAt,bool AllowRematches,bool Organizer,bool Member,bool Eligible,string? Invitation,DateTimeOffset? InvitationExpiresUtc,bool Queued,DateTimeOffset? QueueExpiresUtc,string Notice,LeagueCourseView? Course,LeagueCourseView[] PreviousCourses,LeagueMatchView[] Matches,LeagueMemberView[] Members,LeagueStanding[] Standings,LeagueTrophyView[] Trophies,CompetitionAuditView[] Audit);
+public record PlayerProfileView(Guid AccountId,string Name,bool You,bool DetailsVisible,string Visibility,string[] PreferredFormats,LeagueCourseView[] Courses,LeagueTrophyView[] Trophies,PlayerFormatRecord[] Formats,PlayerHistoryMatch[] RecentMatches);
+public record PlayerFormatRecord(string Format,int Wins,int Losses,int Draws,int Trophies);
+public record PlayerHistoryMatch(Guid MatchId,Guid LeagueId,string League,string Format,Guid CourseId,string Opponent,string Outcome,int YourGames,int OpponentGames,DateTimeOffset CompletedAt);
+public record ProfileCommand(Guid Id,int ProtocolVersion,string Visibility,string[] PreferredFormats);

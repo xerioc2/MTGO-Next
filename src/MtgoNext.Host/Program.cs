@@ -98,7 +98,7 @@ app.Use(async (context, next) =>
 });
 app.Use(async(context,next)=>{
     try{if(multiplayerClient&&context.Request.Path.StartsWithSegments("/api/xmage")){await context.RequestServices.GetRequiredService<MultiplayerClient>().ForwardEngine(context);return;}await next(context);}
-    catch(Exception error)when((context.Request.Path.StartsWithSegments("/api/multiplayer")||context.Request.Path.StartsWithSegments("/api/competitions"))&&error is ArgumentException or InvalidOperationException or HttpRequestException or IOException){if(!context.Response.HasStarted){context.Response.StatusCode=error is ArgumentException?400:503;await context.Response.WriteAsJsonAsync(new{error=error is ArgumentException or InvalidOperationException?error.Message:"Private service unavailable. Reconnect without replaying uncertain commands."});}}
+    catch(Exception error)when((context.Request.Path.StartsWithSegments("/api/multiplayer")||context.Request.Path.StartsWithSegments("/api/competitions")||context.Request.Path.StartsWithSegments("/api/leagues")||context.Request.Path.StartsWithSegments("/api/profiles"))&&error is ArgumentException or InvalidOperationException or HttpRequestException or IOException){if(!context.Response.HasStarted){context.Response.StatusCode=error is ArgumentException?400:503;await context.Response.WriteAsJsonAsync(new{error=error is ArgumentException or InvalidOperationException?error.Message:"Private service unavailable. Reconnect without replaying uncertain commands."});}}
 });
 MultiplayerClientEndpoints.Map(app);
 app.MapGet("/api/state", (ReplayAdapter a) => a.Snapshot);

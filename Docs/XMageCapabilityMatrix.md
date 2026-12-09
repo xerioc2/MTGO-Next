@@ -1,5 +1,19 @@
 # XMage native capability matrix
 
+## M4.0 private Modern leagues
+
+Version **0.16.0-alpha.1** adds account-owned five-match courses using the shared native match/result boundary. [Executed validation](M40LeagueValidation.md) distinguishes full-course and final-package evidence; [architecture](M40LeagueArchitecture.md), [matching](M40LeagueMatchmaking.md) and [security](M40LeagueSecurity.md) define the bounded policies.
+
+| League capability | Implemented / validated | Remaining limits |
+| --- | --- | --- |
+| Modern best of three | Native validation, independent human matches; full 5–0 and 1–4 courses, nine matches / 20 games | Two representative deck lists, not every-card certification |
+| Courses and awards | Exactly five played matches; locked private revision; one five-opponent 5–0 trophy; server restart and audited revocation demonstrated | No monetary value, fake byes or disconnect wins |
+| Queue / readiness | Closest available records, default new opponents, explicit two-account acceptance | Small-population rematches after a wait are trophy-ineligible; some timer/eligibility permutations have unit evidence only |
+| Profiles / seasons | Account histories, optional private profile detail, format records and explicit community leaderboard policy | Required league results/awards remain member-visible; initial format-preference UI is Modern only |
+| Other league formats | Unavailable in league creation | Ordinary constructed, Commander and Limited tiers below remain separate |
+| Draws / interruptions | Preserve/review uncertain native outcomes, no replay | Structured match draws and lost-game restoration not certified |
+| League watching / public hosting | Unavailable | Existing event-scoped public-only tournament watcher remains separate |
+
 ## M3.9 private community events
 
 Version **0.15.0-alpha.1** adds a persistent application coordinator around independent native human matches, pinned XMage Swiss pairing and explicit community standings. The final portable player UI completed **three-account Modern Swiss (two rounds, two played games, two byes)** and **four-account Modern elimination (two semifinals and a final)** with **1,257 visible-control decisions**. History survives an owned server restart. This is not a claim that a native constructed `TournamentView` lifecycle, official MTR tiebreaks or arbitrary event formats are fully supported. See [architecture](M39TournamentArchitecture.md), [executed validation](M39TournamentValidation.md) and [broadcast scope](M39SpectatorBroadcast.md).
@@ -15,7 +29,7 @@ Version **0.15.0-alpha.1** adds a persistent application coordinator around inde
 | Organizer controls | Separate organizer authorization; registration, seeding, manual/automatic progression, pause/cancel/remove and latest-round void/replay | Core creation/round controls and authorization negatives packaged; other branches covered by focused tests | Not every administrative combination independently demonstrated; no downstream historical winner rewrite |
 | Public spectators / broadcaster | Separate native watcher; whitelisted public DTO and server-held bounded delay | Actual public battlefield, hands count-only, denied command, five-second delay, two-game feature switching and revoke scrub | Other delay values share policy but were not individually timed; late watchers wait for a post-init native update |
 | Private hands / full broadcast delay | Unavailable | No consent/private-hand claim | Native user grants need per-broadcaster consent/revocation; live event standings/schedules are outside the delayed battlefield feed |
-| Leagues / trophies | Planned M4.0 | Unavailable | No fees, redeemable prizes, payments or public hosting |
+| Leagues / trophies | Delivered separately in M4.0 | See the league evidence above | No fees, redeemable prizes, payments or public hosting |
 
 All native callback/card and earlier format tiers remain partial. Existing packaged offline/guest/Commander/Limited/media/upgrade launch evidence is listed separately by archive in the validation report.
 

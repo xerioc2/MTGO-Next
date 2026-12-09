@@ -24,6 +24,7 @@ import {
 } from "./models";
 import {MultiplayerComponent} from './multiplayer';
 import {Tournaments} from './tournaments';
+import {Leagues} from './leagues';
 import {GameCard} from './game-card';
 import {DecisionGroups} from './decision-groups';
 import {DecisionOptions} from './decision-options';import {NativeRequests} from './native-requests';
@@ -44,7 +45,7 @@ class RetiredPlayerContext extends Error {}
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,PriorityControls,CardPreview,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent,Tournaments],
+  imports: [FormsModule,PriorityControls,CardPreview,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent,Tournaments,Leagues],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
@@ -70,6 +71,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly tabs = [
     "Multiplayer",
     "Tournaments",
+    "Leagues",
     "Overview",
     "Collection",
     "Deckbuilder",

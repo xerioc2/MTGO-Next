@@ -9,7 +9,7 @@ public sealed partial class MultiplayerClient
 {
     public async Task<T> Get<T>(string route,CancellationToken ct){
         HttpClient active;lock(gate)active=client??throw new InvalidOperationException("Sign in to a private server first.");using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(15));using var response=await active.GetAsync(route,timeout.Token);
-        if(response.StatusCode==System.Net.HttpStatusCode.NotFound)throw new ArgumentException("This tournament or spectator role is unavailable to your account.");
+        if(response.StatusCode==System.Net.HttpStatusCode.NotFound)throw new ArgumentException("This private event, league, profile or viewing role is unavailable to your account.");
         if(response.StatusCode==System.Net.HttpStatusCode.Unauthorized)throw new InvalidOperationException("Your private-server session expired. Sign in again; no operation was replayed.");response.EnsureSuccessStatusCode();return await response.Content.ReadFromJsonAsync<T>(Json,timeout.Token)??throw new InvalidDataException();
     }
 }

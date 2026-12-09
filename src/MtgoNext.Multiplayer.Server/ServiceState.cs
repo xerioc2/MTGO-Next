@@ -17,6 +17,9 @@ public sealed class ServiceDatabase
     public List<CompetitionRecord> Competitions {get;set;}=[];
     public List<CompetitionReceipt> CompetitionReceipts {get;set;}=[];
     public NativeBinding? Observer {get;set;}
+    public List<LeagueRecord> Leagues {get;set;}=[];
+    public List<LeagueReceipt> LeagueReceipts {get;set;}=[];
+    public List<PlayerProfileRecord> Profiles {get;set;}=[];
 }
 public sealed class PlayerLease
 {
@@ -45,6 +48,7 @@ public sealed class PrivateTable
     public Dictionary<Guid,MultiplayerDeck> Decks {get;set;}=[];
     public Dictionary<Guid,string> DeckErrors {get;set;}=[];
     public Guid? CompetitionId {get;set;}public Guid? PairingId {get;set;}
+    public Guid? LeagueId {get;set;}
 }
 public sealed class ServiceState
 {
@@ -56,9 +60,20 @@ public sealed class ServiceState
         PrivateMultiplayerFiles.Secure(DirectoryPath);PrivateMultiplayerFiles.Secure(PersistentPath);PrivateMultiplayerFiles.NoLinks(FilePath);
         Database=File.Exists(FilePath)?JsonSerializer.Deserialize<ServiceDatabase>(File.ReadAllText(FilePath),Json)??throw new InvalidDataException("Invalid private service registry"):new();
         var generation=Path.GetFileName(DirectoryPath);
+        // A process restart never resubmits a pending external operation or silently requeues a player.
+        foreach(var league in Database.Leagues){
+            foreach(var course in league.Courses){course.QueuedAt=null;course.QueueExpiresUtc=null;}
+            foreach(var match in league.Matches.Where(m=>m.Status=="offered")){match.Status="cancelled";match.Notice="Server restarted before both players accepted. Join the queue again.";}
+            foreach(var match in league.Matches.Where(m=>m.Status=="starting")){match.Status="review";match.Notice="Server restarted during native preparation. The uncertain start was not repeated.";}
+            league.Revision++;
+        }
+        for(var i=0;i<Database.LeagueReceipts.Count;i++)if(Database.LeagueReceipts[i].State=="pending")Database.LeagueReceipts[i]=Database.LeagueReceipts[i] with{State="unknown"};
         if(Database.Generation.Length>0&&Database.Generation!=generation){
             Database.OperatorToken=PlayerConnection.NewToken();Database.PairingCodes.Clear();
             Database.Observer=null;
+            foreach(var league in Database.Leagues){
+                foreach(var match in league.Matches.Where(m=>m.Status is "starting" or "playing")){match.Status="review";match.Notice="The rules-engine run ended. No game was restored and no result was awarded.";}
+            }
             for(var i=0;i<Database.LobbyReceipts.Count;i++)if(Database.LobbyReceipts[i].Status=="pending")Database.LobbyReceipts[i]=Database.LobbyReceipts[i] with{Status="unknown"};
             for(var i=0;i<Database.CompetitionReceipts.Count;i++)if(Database.CompetitionReceipts[i].State=="pending")Database.CompetitionReceipts[i]=Database.CompetitionReceipts[i] with{State="unknown"};
             foreach(var e in Database.Competitions.Where(e=>e.Status is not("complete" or "cancelled"))){

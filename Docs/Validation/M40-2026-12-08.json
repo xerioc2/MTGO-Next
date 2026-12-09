@@ -1,0 +1,751 @@
+{
+  "finalArtifactTournaments": {
+    "decisions": 1170,
+    "events": [
+      {
+        "structure": "swiss",
+        "completed": true,
+        "matches": 2
+      },
+      {
+        "structure": "elimination",
+        "completed": true,
+        "matches": 3
+      }
+    ],
+    "publicWatch": {
+      "nativeGameId": "4a8e0218-7c64-4680-9406-fae2d703357b",
+      "delaySeconds": 5,
+      "actualAgeMs": 5022,
+      "publicCards": 2,
+      "handCountsOnly": true,
+      "readOnly": true
+    },
+    "featureSwitch": {
+      "differentNativeGames": true,
+      "authorizedPairingContext": true,
+      "noPrivateHands": true
+    },
+    "persistence": {
+      "normalEngineRestart": true,
+      "stableAccounts": true,
+      "entriesAndLockedRevisionsRetained": true,
+      "completedPairingsScoresStandingsRetained": true,
+      "activeGameRestored": false
+    }
+  },
+  "componentIdentity": {
+    "comparedAt": "2026-12-08T23:53:17.764Z",
+    "courseArtifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+    "finalArtifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+    "unchangedRuntimeFiles": 1307,
+    "unchangedBackendGatewaySupervisorJreEngine": true,
+    "electronShellIdentical": true,
+    "normalizedJavaScriptLogicIdentical": true,
+    "courseJavaScript": {
+      "file": "main-JCTXNYRK.js",
+      "styleProperties": 20,
+      "logicSha256": "df7e8f82ff5fb8e08b548c4a73ef4401346c777949ee43def9b9c4852e91dc1c"
+    },
+    "finalJavaScript": {
+      "file": "main-BTZ4LVEL.js",
+      "styleProperties": 20,
+      "logicSha256": "df7e8f82ff5fb8e08b548c4a73ef4401346c777949ee43def9b9c4852e91dc1c"
+    },
+    "componentStyleChangeOnly": true,
+    "bridgeClassComparison": "See bridge-class-identity.json"
+  },
+  "bridgeIdentity": {
+    "comparedAt": "2026-12-08T23:53:40.8563557Z",
+    "entries": 57,
+    "allClassAndResourceBytesIdentical": true,
+    "courseArtifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+    "finalArtifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa"
+  },
+  "courseArtifact": {
+    "sha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+    "archive": ".local/portable/20261208T225019Z-4856fa/MTGO-Next-0.16.0-alpha.1-win-x64-portable.zip"
+  },
+  "finalArtifactLeagueCheck": {
+    "source": ".local/m40-player-qa/2026-12-09T00-01-41-195Z/report.json",
+    "matches": [
+      {
+        "key": "6D13936B5F011B89FDE1941CAD5EA0B52F4470B0D5A53650AD56767A14A45948",
+        "gameIds": [
+          "70ee6386-a3da-46dd-981a-94d5663c0d1e",
+          "dbb0c8e2-13c5-4ca9-b4eb-ca55f3d86cd5"
+        ],
+        "firstWins": 2,
+        "secondWins": 0
+      }
+    ],
+    "decisions": 518,
+    "migration": {
+      "sourceArtifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sourceNativeMatches": 9,
+      "sourceCourses": 6,
+      "sourceTrophies": 1,
+      "exactOriginalCourses": true,
+      "exactOriginalNativeMatches": true,
+      "exactOriginalTrophies": true,
+      "profilePrivacyPreserved": true,
+      "noNativeGameRestored": true
+    },
+    "headerGeometry": {
+      "season": {
+        "top": 408,
+        "bottom": 552,
+        "height": 144
+      },
+      "course": {
+        "top": 572,
+        "bottom": 979.5,
+        "height": 407.5
+      },
+      "heading": {
+        "top": 128,
+        "bottom": 264,
+        "height": 136
+      }
+    }
+  },
+  "milestone": "M4.0",
+  "validatedAt": "2026-12-09T00:46:29.249Z",
+  "artifact": {
+    "version": "0.16.0-alpha.1",
+    "sha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+    "bytes": 660558529,
+    "runtimeFiles": 1311,
+    "archive": ".local/portable/20261208T234532Z-4420e6/MTGO-Next-0.16.0-alpha.1-win-x64-portable.zip",
+    "extractedDirectory": ".local/M40 D/5212fa9a3b5c/MTGO Next-win32-x64"
+  },
+  "checks": {
+    "dotnet": 215,
+    "frontend": 165,
+    "nativePrograms": 17,
+    "initialBundleKilobytes": 657.5,
+    "unchangedWarningBudgetKilobytes": 500
+  },
+  "leagues": {
+    "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+    "started": "2026-12-08T23:25:23.497Z",
+    "finished": "2026-12-09T00:00:19.946Z",
+    "sourceReport": ".local/m40-player-qa/2026-12-08T23-25-23-496Z/report.json",
+    "persistentAccounts": 7,
+    "playingAccounts": 6,
+    "format": "Modern",
+    "winsNeeded": 2,
+    "matchesPerCourse": 5,
+    "nativeMatches": 9,
+    "nativeGames": 20,
+    "visibleControlDecisions": 7127,
+    "hiddenProjectionChecks": 11065,
+    "fixtures": [
+      "Docs/Examples/M33/Aggro-Modern.txt",
+      "Docs/Examples/M40/SlowGoblins-Modern.txt"
+    ],
+    "fixtureScope": "One aggressive deck and five separately imported land-heavy legal test decks; native outcomes, not competitive deck balance or every-card certification.",
+    "completedCourses": [
+      {
+        "id": "8a9f21e9-cbc9-4a80-b60b-f8ef3e026d55",
+        "account": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "wins": 5,
+        "losses": 0,
+        "results": [
+          "C8CB35C838D34C73F42A6BCA3681800915C987B5D49E67AD7E83122D0F39F60D",
+          "CEB1AF5A2857B8CE4CD018F42484F44ED7A584D37B185ABCF964101A4499B6B0",
+          "EC50050560E87B2591D0E14AF51F4D26B6C37844637B7A4D0BE23578969227F8",
+          "A96829701C9A7A4CECC15463699A56A9B3DF018932FCE36D286F979FD268A8E6",
+          "318CDFFEE4D09ABAC91E290914498B0A00AA72AE88E3F81A18C87B8DE78F8C1B"
+        ]
+      },
+      {
+        "id": "6277216d-ca36-445f-aa65-637baa9bc6d5",
+        "account": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "wins": 1,
+        "losses": 4,
+        "results": [
+          "C8CB35C838D34C73F42A6BCA3681800915C987B5D49E67AD7E83122D0F39F60D",
+          "28918C10684BB8CABE447138662BD801ED43F558E8CD67620CF4B435437EC652",
+          "E0F656AA4A84F9B30DB0764A066BD423CFF73C77A2DC63683A2902DBFD95AB27",
+          "AB0DEA667781B6698A7750354D148390FDCD32093E84340895B86D907072F72D",
+          "E68C687A87A5D94B93BC478549F560772AA929B3953193CAE7D2A17CEB2A0FC2"
+        ]
+      }
+    ],
+    "nativeResults": [
+      {
+        "key": "C8CB35C838D34C73F42A6BCA3681800915C987B5D49E67AD7E83122D0F39F60D",
+        "tableId": "e1f5a18e-3d8f-4c27-af44-ba9151db6a73",
+        "generation": "run-f667b5e1edd948bfb84916b181841575",
+        "first": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "second": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "firstWins": 2,
+        "secondWins": 0,
+        "winner": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "gameIds": [
+          "3d4eb92f-e72d-4e0c-81d1-941c02198b41",
+          "55f48823-bbf1-4c92-8309-9d0ceac2928e"
+        ],
+        "games": [
+          {
+            "gameId": "3d4eb92f-e72d-4e0c-81d1-941c02198b41",
+            "result": "Player Account Human 1 is the winner"
+          },
+          {
+            "gameId": "55f48823-bbf1-4c92-8309-9d0ceac2928e",
+            "result": "Player Account Human 1 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "CEB1AF5A2857B8CE4CD018F42484F44ED7A584D37B185ABCF964101A4499B6B0",
+        "tableId": "2653e24a-494c-47d3-876b-fb539d33bb38",
+        "generation": "run-f667b5e1edd948bfb84916b181841575",
+        "first": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "second": "231021f9-ca72-4d8d-873f-a4e8488c01e2",
+        "firstWins": 2,
+        "secondWins": 0,
+        "winner": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "gameIds": [
+          "b08c959a-6a9f-4151-b282-7192d750fa9e",
+          "dbd4e749-c348-4e6c-9453-6ab4e25c9192"
+        ],
+        "games": [
+          {
+            "gameId": "b08c959a-6a9f-4151-b282-7192d750fa9e",
+            "result": "Player Account Human 1 is the winner"
+          },
+          {
+            "gameId": "dbd4e749-c348-4e6c-9453-6ab4e25c9192",
+            "result": "Player Account Human 1 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "EC50050560E87B2591D0E14AF51F4D26B6C37844637B7A4D0BE23578969227F8",
+        "tableId": "c1ca6f74-d1df-409b-b4d1-3081b87aa0ee",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "second": "0005be22-9066-408a-b901-05a3e3119037",
+        "firstWins": 2,
+        "secondWins": 0,
+        "winner": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "gameIds": [
+          "740b7de5-2256-414e-8248-dfdd6c14e7ce",
+          "d30e3715-2d35-4932-baf8-eed3b815598d"
+        ],
+        "games": [
+          {
+            "gameId": "740b7de5-2256-414e-8248-dfdd6c14e7ce",
+            "result": "Player Account Human 1 is the winner"
+          },
+          {
+            "gameId": "d30e3715-2d35-4932-baf8-eed3b815598d",
+            "result": "Player Account Human 1 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "A96829701C9A7A4CECC15463699A56A9B3DF018932FCE36D286F979FD268A8E6",
+        "tableId": "0a1a2e87-772b-4918-87ea-6fa4410219d4",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "second": "9cefcc75-5630-4ae4-b8d7-ad432e9e79de",
+        "firstWins": 2,
+        "secondWins": 0,
+        "winner": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "gameIds": [
+          "13a8419f-507b-4f77-b52c-466812126193",
+          "1037f607-ad7e-449b-8015-6320920ca973"
+        ],
+        "games": [
+          {
+            "gameId": "13a8419f-507b-4f77-b52c-466812126193",
+            "result": "Player Account Human 1 is the winner"
+          },
+          {
+            "gameId": "1037f607-ad7e-449b-8015-6320920ca973",
+            "result": "Player Account Human 1 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "318CDFFEE4D09ABAC91E290914498B0A00AA72AE88E3F81A18C87B8DE78F8C1B",
+        "tableId": "7cf25896-92f9-4534-b45a-c4478d043d02",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "second": "bddd7052-576e-4dac-8f58-b992df9c9616",
+        "firstWins": 2,
+        "secondWins": 0,
+        "winner": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "gameIds": [
+          "5bb5cb69-0410-4dcd-a2a7-ee03a795e23e",
+          "e530b5c3-685f-424b-ab8b-debd39deff5c"
+        ],
+        "games": [
+          {
+            "gameId": "5bb5cb69-0410-4dcd-a2a7-ee03a795e23e",
+            "result": "Player Account Human 1 is the winner"
+          },
+          {
+            "gameId": "e530b5c3-685f-424b-ab8b-debd39deff5c",
+            "result": "Player Account Human 1 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "28918C10684BB8CABE447138662BD801ED43F558E8CD67620CF4B435437EC652",
+        "tableId": "6a46a74a-84dc-47ec-b25f-6c6319b5feb7",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "second": "231021f9-ca72-4d8d-873f-a4e8488c01e2",
+        "firstWins": 2,
+        "secondWins": 0,
+        "winner": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "gameIds": [
+          "308bd4d2-d8c3-4314-9555-58484498df54",
+          "7b765b97-0eee-4a2e-8d57-6e42af535d30"
+        ],
+        "games": [
+          {
+            "gameId": "308bd4d2-d8c3-4314-9555-58484498df54",
+            "result": "Player Account Human 2 is the winner"
+          },
+          {
+            "gameId": "7b765b97-0eee-4a2e-8d57-6e42af535d30",
+            "result": "Player Account Human 2 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "E0F656AA4A84F9B30DB0764A066BD423CFF73C77A2DC63683A2902DBFD95AB27",
+        "tableId": "d3696558-c4eb-4922-ab10-7702c3cc3f78",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "second": "0005be22-9066-408a-b901-05a3e3119037",
+        "firstWins": 1,
+        "secondWins": 2,
+        "winner": "0005be22-9066-408a-b901-05a3e3119037",
+        "gameIds": [
+          "eedfff7c-d7a7-482b-bc8a-fb72a27053c4",
+          "e1128fe6-6816-4dc2-996d-192c547805a7",
+          "41e92d6f-e366-40e3-b9e8-89e093b527f1"
+        ],
+        "games": [
+          {
+            "gameId": "eedfff7c-d7a7-482b-bc8a-fb72a27053c4",
+            "result": "Player Account Human 4 is the winner"
+          },
+          {
+            "gameId": "e1128fe6-6816-4dc2-996d-192c547805a7",
+            "result": "Player Account Human 2 is the winner"
+          },
+          {
+            "gameId": "41e92d6f-e366-40e3-b9e8-89e093b527f1",
+            "result": "Player Account Human 4 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "AB0DEA667781B6698A7750354D148390FDCD32093E84340895B86D907072F72D",
+        "tableId": "9916616f-d7b2-4e85-84e7-841b8eb4cc23",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "second": "9cefcc75-5630-4ae4-b8d7-ad432e9e79de",
+        "firstWins": 0,
+        "secondWins": 2,
+        "winner": "9cefcc75-5630-4ae4-b8d7-ad432e9e79de",
+        "gameIds": [
+          "f85cf2a2-53dc-4943-af99-5187cde50c2d",
+          "12a995d3-fd62-4742-97fe-2e670a4dc1e3"
+        ],
+        "games": [
+          {
+            "gameId": "f85cf2a2-53dc-4943-af99-5187cde50c2d",
+            "result": "Player Account Human 5 is the winner"
+          },
+          {
+            "gameId": "12a995d3-fd62-4742-97fe-2e670a4dc1e3",
+            "result": "Player Account Human 5 is the winner"
+          }
+        ]
+      },
+      {
+        "key": "E68C687A87A5D94B93BC478549F560772AA929B3953193CAE7D2A17CEB2A0FC2",
+        "tableId": "2550d7cd-a4a3-4aa4-b407-29131516dd63",
+        "generation": "run-a34427f491ca472a8be1f5b4184e030c",
+        "first": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+        "second": "bddd7052-576e-4dac-8f58-b992df9c9616",
+        "firstWins": 1,
+        "secondWins": 2,
+        "winner": "bddd7052-576e-4dac-8f58-b992df9c9616",
+        "gameIds": [
+          "395aba51-ad62-4f0a-b5b6-eb46e23b89f6",
+          "f9727993-6b87-4d02-90c5-f2b9dd1e9ee8",
+          "092a3029-e595-4a84-b857-82145c2608ee"
+        ],
+        "games": [
+          {
+            "gameId": "395aba51-ad62-4f0a-b5b6-eb46e23b89f6",
+            "result": "Player Account Human 2 is the winner"
+          },
+          {
+            "gameId": "f9727993-6b87-4d02-90c5-f2b9dd1e9ee8",
+            "result": "Player Account Human 6 is the winner"
+          },
+          {
+            "gameId": "092a3029-e595-4a84-b857-82145c2608ee",
+            "result": "Player Account Human 6 is the winner"
+          }
+        ]
+      }
+    ],
+    "decisionCategories": {
+      "target": 158,
+      "question": 45,
+      "priority": 6151,
+      "mana": 378,
+      "attackers": 338,
+      "sideboard": 22,
+      "triggerOrder": 8,
+      "amount": 9,
+      "blockers": 17,
+      "ability": 1
+    },
+    "frontendErrors": [],
+    "noAcceptedClientResults": true,
+    "noConcessionsOrForcedOutcomesForCourses": true,
+    "uncertainGameActionsReplayed": 0,
+    "locallyIgnoredInputs": []
+  },
+  "trophies": {
+    "awards": [
+      {
+        "id": "048f4c1c-c521-42bb-b0fa-341b4fef6c34",
+        "accountId": "218f731e-e709-4ab8-99e9-f136820870b8",
+        "courseId": "8a9f21e9-cbc9-4a80-b60b-f8ef3e026d55",
+        "awardedAt": "2026-12-08T23:42:19.754509+00:00",
+        "resultKeys": [
+          "C8CB35C838D34C73F42A6BCA3681800915C987B5D49E67AD7E83122D0F39F60D",
+          "CEB1AF5A2857B8CE4CD018F42484F44ED7A584D37B185ABCF964101A4499B6B0",
+          "EC50050560E87B2591D0E14AF51F4D26B6C37844637B7A4D0BE23578969227F8",
+          "A96829701C9A7A4CECC15463699A56A9B3DF018932FCE36D286F979FD268A8E6",
+          "318CDFFEE4D09ABAC91E290914498B0A00AA72AE88E3F81A18C87B8DE78F8C1B"
+        ]
+      }
+    ],
+    "duplicateAwards": 0,
+    "persistedBeforeCorrection": true,
+    "correction": {
+      "retainedNativeResult": true,
+      "voidMatchId": "ccbee79d-43e8-4f4d-91cb-a3ba35c1ee41",
+      "trophyRevoked": true,
+      "audit": [
+        {
+          "sequence": 91,
+          "at": "2026-12-09T00:00:19.6606897+00:00",
+          "actor": "218f731e-e709-4ab8-99e9-f136820870b8",
+          "operation": "trophy-revoked",
+          "reason": "AI acceptance: void a completed native result to verify audited trophy revocation",
+          "subject": "048f4c1c-c521-42bb-b0fa-341b4fef6c34"
+        },
+        {
+          "sequence": 92,
+          "at": "2026-12-09T00:00:19.6607363+00:00",
+          "actor": "218f731e-e709-4ab8-99e9-f136820870b8",
+          "operation": "void-match",
+          "reason": "AI acceptance: void a completed native result to verify audited trophy revocation",
+          "subject": "ccbee79d-43e8-4f4d-91cb-a3ba35c1ee41"
+        }
+      ]
+    }
+  },
+  "standingsBeforeCorrection": [
+    {
+      "accountId": "218f731e-e709-4ab8-99e9-f136820870b8",
+      "name": "Account Human 1",
+      "rank": 1,
+      "trophies": 1,
+      "completedCourses": 1,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "accountId": "0005be22-9066-408a-b901-05a3e3119037",
+      "name": "Account Human 4",
+      "rank": 2,
+      "trophies": 0,
+      "completedCourses": 0,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0
+    },
+    {
+      "accountId": "9cefcc75-5630-4ae4-b8d7-ad432e9e79de",
+      "name": "Account Human 5",
+      "rank": 3,
+      "trophies": 0,
+      "completedCourses": 0,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0
+    },
+    {
+      "accountId": "bddd7052-576e-4dac-8f58-b992df9c9616",
+      "name": "Account Human 6",
+      "rank": 4,
+      "trophies": 0,
+      "completedCourses": 0,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0
+    },
+    {
+      "accountId": "4c7cacd6-73bc-4dcb-9cf6-465ea76e4cd3",
+      "name": "Account Human 2",
+      "rank": 5,
+      "trophies": 0,
+      "completedCourses": 1,
+      "wins": 1,
+      "losses": 4,
+      "draws": 0
+    },
+    {
+      "accountId": "231021f9-ca72-4d8d-873f-a4e8488c01e2",
+      "name": "Account Human 3",
+      "rank": 6,
+      "trophies": 0,
+      "completedCourses": 0,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0
+    }
+  ],
+  "persistence": {
+    "normalServerRestart": true,
+    "allAccountsStable": true,
+    "lockedDecksExact": true,
+    "completedResultsExact": true,
+    "coursesResumedWithoutRestoredGames": true,
+    "trophiesSurvivedRestart": true
+  },
+  "clientRestart": {
+    "ordinaryDesktopProcessRestart": true,
+    "samePersistentAccount": true,
+    "rememberedCredentialRestored": true,
+    "lockedCourseExact": true,
+    "completedMatchAndFourRemainingSlotsExact": true,
+    "noGameRestorationClaim": true
+  },
+  "packagedChecks": [
+    "Actual league UI rejected a native-invalid 40-card Modern submission with an explanation and no course",
+    "Packaged outsider reads/profile and non-organizer controls denied; stale revision and browser winner claim rejected; other course deck identities and lists private",
+    "Exact ready/start receipt duplicate returned without creating another table; altered duplicate denied",
+    "Profile privacy hides course/history/trophies from shared members while required league standings remain; own profile remains visible",
+    "Nine genuine best-of-three native matches filled two five-match courses; one match counts once for each participating course, no extra course receives it"
+  ],
+  "regressions": [
+    {
+      "name": "tournaments",
+      "passed": true,
+      "started": "2026-12-09T00:36:49.904Z",
+      "finished": "2026-12-09T00:44:29.886Z",
+      "source": ".local/m39-player-qa/2026-12-09T00-36-49-903Z/report.json",
+      "decisions": 1170,
+      "nativeGames": 5,
+      "picks": null,
+      "checks": 4
+    },
+    {
+      "name": "offline",
+      "passed": true,
+      "started": "2026-12-09T00:19:42.622Z",
+      "finished": "2026-12-09T00:21:10.370Z",
+      "source": ".local/m33-gameplay-qa/2026-12-09T00-19-42-621Z/report.json",
+      "decisions": 507,
+      "nativeGames": 3,
+      "picks": null,
+      "checks": null
+    },
+    {
+      "name": "commander-local",
+      "passed": true,
+      "started": "2026-12-09T00:23:00.083Z",
+      "finished": "2026-12-09T00:24:04.159Z",
+      "source": ".local/commander-qa/2026-12-09T00-23-00-083Z/report.json",
+      "decisions": 186,
+      "nativeGames": 0,
+      "picks": null,
+      "checks": null
+    },
+    {
+      "name": "guest-opening",
+      "passed": true,
+      "started": "2026-12-09T00:24:07.389Z",
+      "finished": "2026-12-09T00:25:19.510Z",
+      "source": ".local/m362-player-qa/2026-12-09T00-24-07-386Z/report.json",
+      "decisions": 75,
+      "nativeGames": null,
+      "picks": null,
+      "checks": 5
+    },
+    {
+      "name": "sealed",
+      "passed": true,
+      "started": "2026-12-09T00:25:22.287Z",
+      "finished": "2026-12-09T00:26:14.536Z",
+      "source": ".local/sealed-qa/2026-12-09T00-25-22-286Z/report.json",
+      "decisions": 11,
+      "nativeGames": null,
+      "picks": null,
+      "checks": 3
+    },
+    {
+      "name": "draft",
+      "passed": true,
+      "started": "2026-12-09T00:26:18.760Z",
+      "finished": "2026-12-09T00:30:07.932Z",
+      "source": ".local/draft-qa/2026-12-09T00-26-18-759Z/report.json",
+      "decisions": 4,
+      "nativeGames": null,
+      "picks": 45,
+      "checks": 6
+    },
+    {
+      "name": "cube",
+      "passed": true,
+      "started": "2026-12-09T00:30:12.161Z",
+      "finished": "2026-12-09T00:34:02.308Z",
+      "source": ".local/draft-qa/2026-12-09T00-30-12-160Z/report.json",
+      "decisions": 4,
+      "nativeGames": null,
+      "picks": 45,
+      "checks": 6
+    },
+    {
+      "name": "media",
+      "passed": true,
+      "started": "2026-12-09T00:34:06.535Z",
+      "finished": "2026-12-09T00:35:21.906Z",
+      "source": ".local/m33/media-2026-12-09T00-34-06-534Z/report.json",
+      "decisions": null,
+      "nativeGames": null,
+      "picks": null,
+      "checks": 8
+    },
+    {
+      "name": "upgrade",
+      "passed": true,
+      "started": "2026-12-09T00:35:26.132Z",
+      "finished": "2026-12-09T00:35:57.529Z",
+      "source": ".local/delivery-preserve/2026-12-07T07-23-56-941Z/upgrade-result.json",
+      "decisions": null,
+      "nativeGames": null,
+      "picks": null,
+      "checks": 4
+    },
+    {
+      "name": "ordinary",
+      "passed": true,
+      "started": "2026-12-09T00:35:57.579Z",
+      "finished": "2026-12-09T00:36:27.637Z",
+      "source": ".local/m40-ordinary.json",
+      "decisions": null,
+      "nativeGames": null,
+      "picks": null,
+      "checks": 3
+    }
+  ],
+  "preservation": {
+    "verifiedAt": "2026-12-09T00:45:20.733Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "shutdown": {
+    "verifiedAt": "2026-12-09T00:45:21.6536235Z",
+    "ownedApplicationProcesses": 0,
+    "applicationListeners": 0,
+    "noFinalForcedCleanup": true,
+    "earlierStoppedSetupCleanup": "c2c-cleanup.json records three exactly owned test main processes, before any league course or assignment",
+    "noUnrelatedProcessTerminated": true
+  },
+  "captures": [
+    {
+      "file": "M40/completed-course-and-trophy.png",
+      "purpose": "completed-course-and-trophy",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "65fcc49726d85b4a06ddb75a5d43e042624ade8ce54e678fabb1710ee61e158b",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/player-trophy-profile.png",
+      "purpose": "player-trophy-profile",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "a7cb712f86cfcdb73636a257257e959711a9400268a62e05a256748bc770dd59",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/trophy-after-server-restart.png",
+      "purpose": "trophy-after-server-restart",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "dce4a844c174df7e517808dd1cd6c5326f346ab6d0eacdec6e1a48bbc6b054ec",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/audited-trophy-correction.png",
+      "purpose": "audited-trophy-correction",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "6dcbac9388add08634d88528bb3334f0ecffbeaa302de97655d59931b2161821",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/final-league-header-and-migrated-history.png",
+      "purpose": "final-league-header-and-migrated-history",
+      "artifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+      "sha256": "821820ab9bf8bee91fba53293437746dc291f20aaedba845c5c65064929f623a",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/final-candidate-native-league-match.png",
+      "purpose": "final-candidate-native-league-match",
+      "artifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+      "sha256": "971e551cd73f8fcbe5be327b73d00381b0150fb78940a5d81696b598256fc6b9",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/final-client-restart-course.png",
+      "purpose": "final-client-restart-course",
+      "artifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+      "sha256": "b30959d934ed0ebe9efeda0f35b57d6277dd1ebdcebe4b448fdfddf707423168",
+      "invitationFieldRedacted": true
+    }
+  ],
+  "limitations": [
+    "Modern private leagues only; one season per created league definition. Additional formats and continuing multi-season league identity require further work.",
+    "Five distinct opponents for an undefeated trophy; explicit small-population rematches complete records but disqualify that course.",
+    "Draw/ambiguous early-quit contracts require review; disconnects never automatically lose.",
+    "Corrections void results; completed courses become corrected history and dependent trophies are revoked. No arbitrary winner entry.",
+    "Basic signals and host-controlled enrollment are not Sybil-proof or a reliable cheating verdict.",
+    "Profile privacy hides optional profile detail, not required private-league results/awards. Recent profile/history views are bounded.",
+    "No league spectator admission; existing tournament public-only watcher remains separate.",
+    "Waiting lobby membership can conservatively block queue admission. Queue/ready consent expires and is not silently restored.",
+    "No human usability, two-Windows-machine, public deployment or every-card certification. Artwork/redistribution and earlier native callback tiers remain as documented."
+  ],
+  "failedAttempts": [
+    "Two external harness attempts toggled an already-open import disclosure closed; no courses or native league matches were created.",
+    "An account setup was stopped before the native per-game history correction; zero native assignments, with exactly owned forced cleanup after inspector exits did not finish.",
+    "Earlier C3 attempts completed one and three real matches before receipt timeouts; their partial native evidence is not counted as full courses here.",
+    "The first Commander shuffle ended without the unchanged command-zone cast witness; a fresh shuffle passed.",
+    "Two watcher startup/feature waits were preserved; the harness now continues fresh legal UI play while waiting for a valid native public frame.",
+    "The harness subsequently traces locally ignored inputs and resynchronizes only after proving zero command POSTs; a submitted action with uncertain receipt still stops without replay."
+  ],
+  "ownerManualTesting": false,
+  "multiHourEndurance": false,
+  "pushOrPublication": false
+}

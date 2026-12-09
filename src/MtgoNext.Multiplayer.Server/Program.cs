@@ -36,6 +36,7 @@ builder.Services.Configure<PasswordHasherOptions>(o=>o.IterationCount=210000);
 builder.Services.AddAuthentication().AddBearerToken(AccountSessions.Scheme,o=>o.BearerTokenExpiration=TimeSpan.FromHours(8));
 using var peers=new NativePeers(state,assets);var lobby=new LobbyService(state,peers);var persistentLobbies=new PersistentLobbies(state,peers);
 builder.Services.AddSingleton(new CompetitionService(state,new NativeCompetitionEngine(state,peers,assets)));builder.Services.AddHostedService<CompetitionWorker>();
+builder.Services.AddSingleton(new LeagueService(state,new NativeCompetitionEngine(state,peers,assets)));builder.Services.AddHostedService<LeagueWorker>();
 builder.Services.AddSingleton(new CompetitionSpectators(state,peers,assets));builder.Services.AddHostedService<SpectatorWorker>();
 var app=builder.Build();var sessions=app.Services.GetRequiredService<AccountSessions>();
 var playerLimits=new System.Collections.Concurrent.ConcurrentDictionary<Guid,TokenBucketRateLimiter>();
@@ -73,6 +74,7 @@ app.MapPost("/v1/tables/control",(MultiplayerControl request,HttpContext c)=>sta
 PrivateAccountEndpoints.Map(app,state,sessions);
 persistentLobbies.Map(app);
 app.Services.GetRequiredService<CompetitionService>().Map(app);
+app.Services.GetRequiredService<LeagueService>().Map(app);
 app.Services.GetRequiredService<CompetitionSpectators>().Map(app);
 EngineEndpoints.Map(app,state,peers);
 await app.RunAsync();

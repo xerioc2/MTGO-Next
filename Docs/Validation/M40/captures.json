@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+    "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa"
+  ],
+  "captures": [
+    {
+      "file": "M40/completed-course-and-trophy.png",
+      "purpose": "completed-course-and-trophy",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "65fcc49726d85b4a06ddb75a5d43e042624ade8ce54e678fabb1710ee61e158b",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/player-trophy-profile.png",
+      "purpose": "player-trophy-profile",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "a7cb712f86cfcdb73636a257257e959711a9400268a62e05a256748bc770dd59",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/trophy-after-server-restart.png",
+      "purpose": "trophy-after-server-restart",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "dce4a844c174df7e517808dd1cd6c5326f346ab6d0eacdec6e1a48bbc6b054ec",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/audited-trophy-correction.png",
+      "purpose": "audited-trophy-correction",
+      "artifactSha256": "0ef55c6628001139326893cc5b60189726592736c11f95ab9bf20e4fa8aa648c",
+      "sha256": "6dcbac9388add08634d88528bb3334f0ecffbeaa302de97655d59931b2161821",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/final-league-header-and-migrated-history.png",
+      "purpose": "final-league-header-and-migrated-history",
+      "artifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+      "sha256": "821820ab9bf8bee91fba53293437746dc291f20aaedba845c5c65064929f623a",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/final-candidate-native-league-match.png",
+      "purpose": "final-candidate-native-league-match",
+      "artifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+      "sha256": "971e551cd73f8fcbe5be327b73d00381b0150fb78940a5d81696b598256fc6b9",
+      "invitationFieldRedacted": true
+    },
+    {
+      "file": "M40/final-client-restart-course.png",
+      "purpose": "final-client-restart-course",
+      "artifactSha256": "5212fa9a3b5ca4261bb6391bf90a96295062b2958a92433de78cf01f3cb2ccaa",
+      "sha256": "b30959d934ed0ebe9efeda0f35b57d6277dd1ebdcebe4b448fdfddf707423168",
+      "invitationFieldRedacted": true
+    }
+  ]
+}
