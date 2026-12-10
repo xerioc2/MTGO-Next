@@ -1,0 +1,1242 @@
+{
+  "recorded": "2026-12-10T05:00:58.102Z",
+  "version": "0.19.1-alpha.1",
+  "finalArtifact": {
+    "archive": ".local/portable/20261210T045112Z-0b9022/MTGO-Next-0.19.1-alpha.1-win-x64-portable.zip",
+    "sha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+    "bytes": 660697145,
+    "runtimeFiles": 1311
+  },
+  "units": {
+    "dotnet": 286,
+    "frontend": 212
+  },
+  "native": [
+    {
+      "started": "2026-12-10T04:36:31.905Z",
+      "finished": "2026-12-10T04:39:53.210Z",
+      "archiveSha256": "f7524d7de5ffeca39bdca581e4a8e2954b8db6a3b125d3b9427e7184db59878e",
+      "passed": false,
+      "error": "No fresh native player decision",
+      "diagnosis": "QA selected a nonmatching mana pool action; owned pilot explicitly stopped, color strategy corrected",
+      "actions": 558,
+      "cardClicks": 43,
+      "witness": {
+        "landMana": {
+          "id": "41cb78f1-e706-4814-aa17-3aac2877029d",
+          "name": "Plains",
+          "sequence": 191,
+          "turn": 1,
+          "nativeTapped": true,
+          "matrix": "matrix(0, 1, -1, 0, 0, 0)",
+          "width": 149.59375,
+          "height": 92.390625,
+          "label": "Inspect Plains, tapped"
+        }
+      },
+      "transport": "External QA HTTP forwarding to the real owned .NET API; authoritative native DTO polling instead of SSE. Production desktop origin/URL restrictions remain intact.",
+      "scenario": "Native tapping QA; test-only classpath deck/custom-hand overlay, no seeded battlefield or outcomes",
+      "ownedProcessCleanup": [
+        {
+          "name": "backend",
+          "explicitStop": true
+        },
+        {
+          "name": "bridge",
+          "explicitStop": false
+        },
+        {
+          "name": "engine",
+          "explicitStop": true
+        }
+      ],
+      "captures": []
+    },
+    {
+      "started": "2026-12-10T04:44:00.316Z",
+      "finished": "2026-12-10T04:45:00.571Z",
+      "archiveSha256": "ee03002d0d5ac28f8754019456325935109590e172c41769b428538534f9e8d6",
+      "passed": true,
+      "diagnosis": null,
+      "actions": 119,
+      "cardClicks": 48,
+      "witness": {
+        "landMana": {
+          "id": "b096f7d1-4eb4-42df-8269-9f764250b1fb",
+          "name": "Plains",
+          "sequence": 304,
+          "turn": 2,
+          "nativeTapped": true,
+          "matrix": "matrix(0, 1, -1, 0, 0, 0)",
+          "width": 149.59375,
+          "height": 92.390625,
+          "label": "Inspect Plains",
+          "description": "Tapped permanent"
+        },
+        "normalAttack": {
+          "id": "bc0fd68f-b871-4918-bc04-9d16f8f03a55",
+          "name": "Raging Goblin",
+          "sequence": 402,
+          "turn": 2,
+          "nativeTapped": true,
+          "matrix": "matrix(0, 1, -1, 0, 0, 0)",
+          "width": 180.390625,
+          "height": 114.390625,
+          "label": "Inspect Raging Goblin",
+          "description": "Tapped permanent"
+        },
+        "untapStep": {
+          "id": "b096f7d1-4eb4-42df-8269-9f764250b1fb",
+          "name": "Plains",
+          "sequence": 544,
+          "turn": 4,
+          "nativeTapped": false,
+          "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+          "width": 92.390625,
+          "height": 149.59375,
+          "label": "Inspect Plains",
+          "description": "Untapped permanent"
+        },
+        "creatureUntap": {
+          "id": "bc0fd68f-b871-4918-bc04-9d16f8f03a55",
+          "name": "Raging Goblin",
+          "sequence": 544,
+          "turn": 4,
+          "nativeTapped": false,
+          "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+          "width": 114.390625,
+          "height": 180.390625,
+          "label": "Inspect Raging Goblin",
+          "description": "Untapped permanent"
+        },
+        "vigilanceAttack": {
+          "id": "f659aa3a-14ed-44fa-a973-19d6d368ba3e",
+          "name": "Serra Angel",
+          "sequence": 567,
+          "turn": 4,
+          "nativeTapped": false,
+          "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+          "width": 114.390625,
+          "height": 180.390625,
+          "label": "Inspect Serra Angel",
+          "description": "Untapped permanent"
+        },
+        "activatedTapCost": {
+          "id": "a29de664-fe60-473d-be81-2d2478c73da1",
+          "name": "Icy Manipulator",
+          "sequence": 585,
+          "turn": 4,
+          "nativeTapped": true,
+          "matrix": "matrix(0, 1, -1, 0, 0, 0)",
+          "width": 180.390625,
+          "height": 114.390625,
+          "label": "Inspect Icy Manipulator",
+          "description": "Tapped permanent"
+        },
+        "forcedTap": {
+          "id": "f659aa3a-14ed-44fa-a973-19d6d368ba3e",
+          "name": "Serra Angel",
+          "sequence": 591,
+          "turn": 4,
+          "nativeTapped": true,
+          "matrix": "matrix(0, 1, -1, 0, 0, 0)",
+          "width": 180.390625,
+          "height": 114.390625,
+          "label": "Inspect Serra Angel",
+          "description": "Tapped permanent"
+        }
+      },
+      "transport": "External QA HTTP forwarding to the real owned .NET API; authoritative native DTO polling instead of SSE. Production desktop origin/URL restrictions remain intact.",
+      "scenario": "Native tapping QA; test-only classpath deck/custom-hand overlay, no seeded battlefield or outcomes",
+      "ownedProcessCleanup": [
+        {
+          "name": "backend",
+          "explicitStop": true
+        },
+        {
+          "name": "bridge",
+          "explicitStop": false
+        },
+        {
+          "name": "engine",
+          "explicitStop": true
+        }
+      ],
+      "captures": [
+        {
+          "file": "native-native-1796877840316-landMana.png",
+          "sha256": "7c20d17bd7513ba151db2fe6b832dbde4ddcc7990b0178f294bb714d1344984a"
+        },
+        {
+          "file": "native-native-1796877840316-normalAttack.png",
+          "sha256": "c6434910c47d70c4ed8b35bfd32063a14c5b84bc406074163ccc8b061844ea75"
+        },
+        {
+          "file": "native-native-1796877840316-untapStep.png",
+          "sha256": "472e0678f19d934a0524acce413d6aec51c15cad6b2e4dc8d49270c3731ddd18"
+        },
+        {
+          "file": "native-native-1796877840316-creatureUntap.png",
+          "sha256": "23b89852dfeceab2be4c79450b065cfb4308cec953410aa6a56405296c1c848a"
+        },
+        {
+          "file": "native-native-1796877840316-vigilanceAttack.png",
+          "sha256": "241bc66128b00c8f59044558b3efe7caa74671c081d501e9bf0260809ac87d62"
+        },
+        {
+          "file": "native-native-1796877840316-activatedTapCost.png",
+          "sha256": "6f23c01641c5503542c80e806b4129ba8d4347db19a7972c0544be5ea872066a"
+        },
+        {
+          "file": "native-native-1796877840316-forcedTap.png",
+          "sha256": "4b2e45e87ec7cf0584c24a11cad4844a5aafa0bf4575500df263a6c807d20f52"
+        }
+      ]
+    }
+  ],
+  "visual": [
+    {
+      "started": "2026-12-10T04:33:13.726Z",
+      "finished": "2026-12-10T04:33:16.691Z",
+      "archiveSha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+      "before": true,
+      "passed": true,
+      "synthetic": true,
+      "upright": {
+        "x": 607.703125,
+        "y": 846.8125,
+        "width": 118.796875,
+        "height": 47.171875,
+        "slot": {
+          "x": 607.703125,
+          "y": 846.8125,
+          "width": 118.796875,
+          "height": 47.171875
+        },
+        "transform": "none",
+        "transition": "0.16s, 0.1s",
+        "visual": "none"
+      },
+      "checks": [],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "visual-visual-1796877193726-before-horizontal-land.png",
+          "sha256": "a49b8714e7664df3a1b5e89c2ad9ebb6db374a27f7efb18dee460e0f9e8b11da"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-10T04:35:23.898Z",
+      "finished": "2026-12-10T04:35:30.419Z",
+      "archiveSha256": "f7524d7de5ffeca39bdca581e4a8e2954b8db6a3b125d3b9427e7184db59878e",
+      "before": false,
+      "passed": true,
+      "synthetic": true,
+      "upright": {
+        "x": 586.203125,
+        "y": 855.28125,
+        "width": 92.390625,
+        "height": 149.59375,
+        "slot": {
+          "x": 543.3125,
+          "y": 840.984375,
+          "width": 178.1875,
+          "height": 202.1875
+        },
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "intermediate": {
+        "x": 351.8922424316406,
+        "y": 543.2026977539062,
+        "width": 203.01242065429688,
+        "height": 211.9539794921875,
+        "slot": {
+          "x": 345.609375,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0.771594, 0.636116, -0.636116, 0.771594, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "tapped": {
+        "x": 363.203125,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 345.609375,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "slotBefore": {
+        "x": 345.609375,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "reduced": {
+        "x": 363.203125,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 345.609375,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0s",
+        "visual": "block"
+      },
+      "checks": [
+        "Rotated exact-ID mouse and keyboard inspection; native counter badges and independently upright attachments",
+        "Four-seat 66-permanent layout, grouped/overlapping lands, independent scrolling and exact pointer hits"
+      ],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "visual-visual-1796877323897-portrait-permanents.png",
+          "sha256": "551ede02a1ed0bb31d40c361034f41ddf80d490b9216ae3ee44902f8b85e7192"
+        },
+        {
+          "file": "visual-visual-1796877323897-clockwise-full-card-attachments.png",
+          "sha256": "8836204452ebdd977071acb051c9ce69a838a9fa8b503daf02c3e33f05669c5b"
+        },
+        {
+          "file": "visual-visual-1796877323897-reduced-motion-tapped.png",
+          "sha256": "6b63c55ea2cc9ed1b23f9d0c8d205d6698cb1c70159065d40f29900f6d1affaa"
+        },
+        {
+          "file": "visual-visual-1796877323897-commander-overlapping-lands.png",
+          "sha256": "bd8eae7616907930a70cc7c9c5ffb23e9c2b91d5ac20b7cb0559e8621e9559c8"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-10T04:43:45.481Z",
+      "finished": "2026-12-10T04:43:52.082Z",
+      "archiveSha256": "ee03002d0d5ac28f8754019456325935109590e172c41769b428538534f9e8d6",
+      "before": false,
+      "passed": true,
+      "synthetic": true,
+      "upright": {
+        "x": 945.734375,
+        "y": 555.6875,
+        "width": 92.390625,
+        "height": 149.59375,
+        "slot": {
+          "x": 902.84375,
+          "y": 541.390625,
+          "width": 178.1875,
+          "height": 202.1875
+        },
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "intermediate": {
+        "x": 88.05767059326172,
+        "y": 563.3696899414062,
+        "width": 209.4627685546875,
+        "height": 171.6199951171875,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0.359694, 0.93307, -0.93307, 0.359694, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "tapped": {
+        "x": 102.59375,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "slotBefore": {
+        "x": 85,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "reduced": {
+        "x": 102.59375,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0s",
+        "visual": "block"
+      },
+      "checks": [
+        "Rotated exact-ID mouse and keyboard inspection; native counter badges and independently upright attachments",
+        "Four-seat 66-permanent layout, grouped/overlapping lands, independent scrolling and exact pointer hits"
+      ],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "visual-visual-1796877825480-portrait-permanents.png",
+          "sha256": "744f30e20f3e08f0a727a7ac3dd418557f00ec8168f259eb196365295ffb03a0"
+        },
+        {
+          "file": "visual-visual-1796877825480-clockwise-full-card-attachments.png",
+          "sha256": "0ff04a9bd34baab89c9c36f0a32e574deb6ff09255a552968de86e1d67b0924f"
+        },
+        {
+          "file": "visual-visual-1796877825480-reduced-motion-tapped.png",
+          "sha256": "68297f9acea04a8a19c96fe9619f326516376b0de13cbe8e77d4039e0ac9c0f4"
+        },
+        {
+          "file": "visual-visual-1796877825480-commander-overlapping-lands.png",
+          "sha256": "7894d54130f518bdb1b678b6e9ed55b3c3b1e1513e83bc27de7c58cdf4a66c27"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-10T04:54:11.987Z",
+      "finished": "2026-12-10T04:54:17.981Z",
+      "archiveSha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+      "before": false,
+      "passed": true,
+      "synthetic": true,
+      "upright": {
+        "x": 945.734375,
+        "y": 555.6875,
+        "width": 92.390625,
+        "height": 149.59375,
+        "slot": {
+          "x": 902.84375,
+          "y": 541.390625,
+          "width": 178.1875,
+          "height": 202.1875
+        },
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "intermediate": {
+        "x": 88.83058166503906,
+        "y": 565.583740234375,
+        "width": 207.91697692871094,
+        "height": 167.19189453125,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0.327726, 0.944773, -0.944773, 0.327726, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "tapped": {
+        "x": 102.59375,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "slotBefore": {
+        "x": 85,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "reduced": {
+        "x": 102.59375,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0s",
+        "visual": "block"
+      },
+      "checks": [
+        "Rotated exact-ID mouse and keyboard inspection; native counter badges and independently upright attachments",
+        "Four-seat 66-permanent layout, grouped/overlapping lands, independent scrolling and exact pointer hits"
+      ],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "visual-visual-1796878451986-portrait-permanents.png",
+          "sha256": "4072e0c6c31f4ac1e368d7d10b661bca9a797403371b4de68b9b3875133cf466"
+        },
+        {
+          "file": "visual-visual-1796878451986-clockwise-full-card-attachments.png",
+          "sha256": "5a4e48feafa83c822c56d6ce60813983ac6a908f97dba391d5232ad0213c4fd7"
+        },
+        {
+          "file": "visual-visual-1796878451986-reduced-motion-tapped.png",
+          "sha256": "68297f9acea04a8a19c96fe9619f326516376b0de13cbe8e77d4039e0ac9c0f4"
+        },
+        {
+          "file": "visual-visual-1796878451986-commander-overlapping-lands.png",
+          "sha256": "7894d54130f518bdb1b678b6e9ed55b3c3b1e1513e83bc27de7c58cdf4a66c27"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-10T05:00:26.151Z",
+      "finished": "2026-12-10T05:00:31.461Z",
+      "archiveSha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+      "before": false,
+      "passed": true,
+      "synthetic": true,
+      "upright": {
+        "x": 945.734375,
+        "y": 555.6875,
+        "width": 92.390625,
+        "height": 149.59375,
+        "slot": {
+          "x": 902.84375,
+          "y": 541.390625,
+          "width": 178.1875,
+          "height": 202.1875
+        },
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "intermediate": {
+        "x": 90.89431762695312,
+        "y": 543.3680419921875,
+        "width": 203.78948974609375,
+        "height": 211.623291015625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0.763959, 0.645265, -0.645265, 0.763959, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "tapped": {
+        "x": 102.59375,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0.18s, 0.15s, 0.1s",
+        "visual": "block"
+      },
+      "slotBefore": {
+        "x": 85,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "reduced": {
+        "x": 102.59375,
+        "y": 591.984375,
+        "width": 180.390625,
+        "height": 114.390625,
+        "slot": {
+          "x": 85,
+          "y": 541.390625,
+          "width": 215.59375,
+          "height": 239.59375
+        },
+        "transform": "matrix(0, 1, -1, 0, 0, 0)",
+        "transition": "0s",
+        "visual": "block"
+      },
+      "checks": [
+        "Rotated exact-ID mouse and keyboard inspection; native counter badges and independently upright attachments",
+        "Four-seat 66-permanent layout, grouped/overlapping lands, independent scrolling and exact pointer hits"
+      ],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "visual-visual-1796878826150-portrait-permanents.png",
+          "sha256": "744f30e20f3e08f0a727a7ac3dd418557f00ec8168f259eb196365295ffb03a0"
+        },
+        {
+          "file": "visual-visual-1796878826150-clockwise-full-card-attachments.png",
+          "sha256": "0ff04a9bd34baab89c9c36f0a32e574deb6ff09255a552968de86e1d67b0924f"
+        },
+        {
+          "file": "visual-visual-1796878826150-reduced-motion-tapped.png",
+          "sha256": "68297f9acea04a8a19c96fe9619f326516376b0de13cbe8e77d4039e0ac9c0f4"
+        },
+        {
+          "file": "visual-visual-1796878826150-commander-overlapping-lands.png",
+          "sha256": "079cf765ed996941a75610a62f08e0a2583fde8b568709c0c055794ee811b350"
+        }
+      ]
+    }
+  ],
+  "capture": [
+    {
+      "started": "2026-12-10T04:44:12.840Z",
+      "finished": "2026-12-10T04:44:16.949Z",
+      "archiveSha256": "ee03002d0d5ac28f8754019456325935109590e172c41769b428538534f9e8d6",
+      "passed": false,
+      "error": "First battlefield row must show entire card frames and stats",
+      "synthetic": true,
+      "preview": false,
+      "checks": [],
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "failure",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0,
+      "captures": []
+    },
+    {
+      "started": "2026-12-10T04:50:11.815Z",
+      "finished": "2026-12-10T04:50:17.236Z",
+      "archiveSha256": "fe37c062549e5821e289e179b65fb2fea64ed611c08f675ebd16a56085477791",
+      "passed": true,
+      "synthetic": true,
+      "preview": false,
+      "checks": [
+        "All eight first-row permanent frames and thirteen hand cards retained at 1684×993 without document overflow",
+        "Clean capture hides idle tools; hover/keyboard restore controls and toggle scoreboard",
+        "Mouse inspection remains available for permitted synthetic hand cards"
+      ],
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reduced-motion-inspection",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "capture-visual-1796878211815-before.png",
+          "sha256": "0ed19cc72b21765a841cd4f40d95cf9df8653470093e3efa165b3d817b5663cd"
+        },
+        {
+          "file": "capture-visual-1796878211815-after.png",
+          "sha256": "0ed19cc72b21765a841cd4f40d95cf9df8653470093e3efa165b3d817b5663cd"
+        },
+        {
+          "file": "capture-visual-1796878211815-reduced-motion-inspection.png",
+          "sha256": "d2161b6abaa21313e1fc24bec4b8ec05aa06c1799edacf4cc497c7fcbf4f480f"
+        }
+      ]
+    },
+    {
+      "started": "2026-12-10T04:54:22.618Z",
+      "finished": "2026-12-10T04:54:26.843Z",
+      "archiveSha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+      "passed": true,
+      "synthetic": true,
+      "preview": false,
+      "checks": [
+        "All eight first-row permanent frames and thirteen hand cards retained at 1684×993 without document overflow",
+        "Clean capture hides idle tools; hover/keyboard restore controls and toggle scoreboard",
+        "Mouse inspection remains available for permitted synthetic hand cards"
+      ],
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reduced-motion-inspection",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 155.796875,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0,
+      "captures": [
+        {
+          "file": "capture-visual-1796878462617-before.png",
+          "sha256": "0ed19cc72b21765a841cd4f40d95cf9df8653470093e3efa165b3d817b5663cd"
+        },
+        {
+          "file": "capture-visual-1796878462617-after.png",
+          "sha256": "0ed19cc72b21765a841cd4f40d95cf9df8653470093e3efa165b3d817b5663cd"
+        },
+        {
+          "file": "capture-visual-1796878462617-reduced-motion-inspection.png",
+          "sha256": "d2161b6abaa21313e1fc24bec4b8ec05aa06c1799edacf4cc497c7fcbf4f480f"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "at": "2026-12-10T04:54:52.501Z",
+    "comparison": "Native-tested tapping B to final D",
+    "contentEquivalentRuntimeFiles": 1308,
+    "byteIdenticalFiles": 1307,
+    "bridgeJarContainerTimesDiffer": true,
+    "identicalBridgeJarFiles": 65,
+    "areas": [
+      "backend",
+      "gateway",
+      "supervisor",
+      "bridge",
+      "engine",
+      "java",
+      "notices"
+    ],
+    "frontendChanged": true,
+    "nativeOutcomesNotReplayedOrRelabelled": true
+  },
+  "preservation": {
+    "verifiedAt": "2026-12-10T04:56:03.666Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "normalLaunch": {
+    "started": "2026-12-10T04:54:40.657Z",
+    "finished": "2026-12-10T04:55:09.295Z",
+    "archiveSha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+    "passed": true,
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ]
+  },
+  "cleanup": {
+    "reservedApplicationListeners": 0,
+    "ownedApplicationProcesses": 0,
+    "at": "2026-12-10T05:00:58.0133609Z"
+  },
+  "scope": {
+    "fullMatches": 0,
+    "tournaments": 0,
+    "leagueCourses": 0,
+    "enduranceRuns": 0,
+    "normalPlayerAutomation": false,
+    "productionRulesChanges": false,
+    "remoteArtworkEnabled": false
+  }
+}

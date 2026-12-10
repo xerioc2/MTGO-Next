@@ -8,3 +8,24 @@
 :host .game-card .card-title{flex-direction:column;gap:2px;min-height:29px}:host .game-card .card-title b{font-size:calc(11px * var(--card-scale,1));width:100%;overflow-wrap:normal}:host .game-card .mana-cost{align-self:flex-end;order:-1;max-width:100%;font-size:8px;min-height:8px}:host.compact-card .card-title{min-height:17px;flex-direction:row}:host.compact-card .mana-cost{order:0;max-width:40%}:host.compact-card .card-title b{width:auto}
 
 .game-card.relationship-highlight{outline:2px solid #83d5cc;outline-offset:2px;box-shadow:0 0 12px #83d5cc55}
+
+/* Native pose only. A permanent reserves its full rotational diagonal, including mid-animation corners. */
+:host{--face-width:calc(104px * var(--card-scale,1));--face-height:calc(164px * var(--card-scale,1));--tap-envelope:calc(196px * var(--card-scale,1));width:var(--face-width);position:relative;display:flex;flex-direction:column;align-items:center;min-height:calc(var(--face-height) + 24px);pointer-events:none}
+:host.compact-card{--face-width:calc(84px * var(--card-scale,1));--face-height:calc(136px * var(--card-scale,1));--tap-envelope:calc(162px * var(--card-scale,1))}
+:host.permanent-card{width:var(--tap-envelope);min-width:var(--tap-envelope);min-height:calc(var(--tap-envelope) + 24px)}
+.card-slot{display:grid;place-items:center;width:var(--face-width);height:var(--face-height);flex:none;position:relative;pointer-events:none}
+:host.permanent-card .card-slot{width:var(--tap-envelope);height:var(--tap-envelope)}
+:host .game-card,:host.compact-card .game-card{box-sizing:border-box;width:var(--face-width);height:var(--face-height);min-height:0;padding:4px;gap:3px;pointer-events:auto;transform:rotate(0deg);transform-origin:center;transition:transform 180ms ease-out,box-shadow 150ms,border-color 100ms}
+:host .game-card:hover,:host .game-card:focus-within{transform:rotate(0deg)}
+:host.permanent-card .game-card.tapped,:host.permanent-card .game-card.tapped:hover,:host.permanent-card .game-card.tapped:focus-within{transform:rotate(90deg)}
+:host .game-card.tapped .original-illustration{transform:none}
+:host .inspect-trigger,:host.compact-card .inspect-trigger{height:100%;min-height:0;flex:1}
+:host .card-visual,:host.compact-card .card-visual{display:block;aspect-ratio:auto;flex:1 1 auto;min-height:24px;width:100%;box-sizing:border-box}
+:host.compact-card .card-type{display:block}
+.card-tags{display:flex;flex-wrap:wrap;gap:2px;align-content:start;flex:none;max-height:35%;overflow:auto;width:100%}
+:host.compact-card .tap-badge{position:static}
+:host .card-select{position:relative;flex:none;align-self:center;width:var(--face-width);min-height:22px;max-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 2px;font:600 9px Segoe UI,sans-serif;background:#cee6a8;color:#15221a;border:0;border-radius:3px;cursor:pointer;pointer-events:auto}
+:host:focus-within,:host:hover{z-index:5}
+:host .inspect-trigger:focus-visible,:host .card-select:focus-visible{outline:2px solid #e1f6b8;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){:host .game-card,:host.compact-card .game-card{transition:none!important;animation:none!important}}
+.tap-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}

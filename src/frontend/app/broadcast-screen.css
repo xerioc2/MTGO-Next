@@ -9,3 +9,6 @@
 .broadcast-hand{grid-column:2;grid-row:2/4;min-height:0;display:flex;flex-direction:column;border-top:0;border-left:1px solid #77948444;padding:0 0 0 12px;margin:0;overflow:hidden}
 .broadcast-hand-cards{flex:1;min-height:0;max-height:none;align-items:start}
 .broadcast-hand-cards mtgo-game-card{width:80px;--card-scale:.8}
+
+.broadcast-permanents mtgo-game-card.permanent-card{width:var(--tap-envelope);min-width:var(--tap-envelope)}
+.broadcast-seat{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}

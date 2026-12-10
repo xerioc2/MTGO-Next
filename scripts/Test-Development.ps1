@@ -1,6 +1,6 @@
 param(
  [Parameter(Mandatory=$true)][ValidateSet('Fast','Integration','Desktop','RealEngine','FullEvent','Release')][string]$Group,
- [string]$Case='', [string]$PackageFile='.local/m43-package.json'
+ [string]$Case='', [string]$PackageFile='.local/tapping-package.json'
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -12,6 +12,7 @@ $catalog=@{
   Frontend=@{tool='npm.cmd';cwd='src/frontend';args=@('test')}
   StackUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/stack-history.spec.ts','--include','app/priority-controls.spec.ts')}
   BroadcastUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/broadcast-screen.spec.ts','--include','app/broadcast-route.spec.ts','--include','app/competitions.spec.ts')}
+  CardTapping=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/card-tapping.spec.ts','--include','app/card-interactions.spec.ts','--include','app/battlefield-presentation.spec.ts')}
  }
  Integration=@{
   Adapter=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~XMageTransportTests','--verbosity','quiet')}
@@ -24,6 +25,7 @@ $catalog=@{
   StackVisual=@{tool='node';args=@('spikes/xmage/m411-visual-qa.mjs','--phase=after',$packageFlag)}
   BroadcastVisual=@{tool='node';args=@('spikes/xmage/m42-broadcast-visual-qa.mjs',$packageFlag)}
   TournamentOrganizer=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--organizer-probe',$packageFlag)}
+  CardTapping=@{tool='node';args=@('spikes/xmage/card-tapping-visual.mjs',$packageFlag)}
   NormalLaunch=@{tool='node';args=@('spikes/xmage/desktop-normal-launch.mjs',$packageFlag)}
  }
  RealEngine=@{
@@ -35,6 +37,7 @@ $catalog=@{
   BroadcastRoleRotation=@{tool='node';args=@('spikes/xmage/m42-tournaments-qa.mjs','--role-rotation-probe',$packageFlag)}
   SideboardTransition=@{tool='node';args=@('spikes/xmage/m42-tournaments-qa.mjs','--transition-probe',$packageFlag)}
   ModernOpening=@{tool='node';args=@('spikes/xmage/m362-player.mjs','--ux-opening',$packageFlag)}
+  CardTapping=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs',$packageFlag)}
   TournamentEightOpening=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--eight-probe',$packageFlag)}
   TournamentBroadcast=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--broadcast-four-probe',$packageFlag)}
  }

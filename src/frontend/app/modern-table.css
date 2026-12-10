@@ -63,7 +63,7 @@
 .shell.table-focus .attachment-row{margin-top:20px;background:#88baa415;border-radius:7px;border-color:#9ccfba;max-width:100%}
 .shell.table-focus .attached-card{max-width:120px}
 .shell.table-focus .group-count{position:absolute;right:3px;top:-5px;z-index:4;font:600 10px Segoe UI,sans-serif;color:#ecedcb;background:#274136;border:1px solid #aabf78;padding:2px 5px;border-radius:12px;pointer-events:none}
-.shell.table-focus[data-lands=overlap] .land-lane .permanent-cluster+.permanent-cluster{margin-left:-33px}
+.shell.table-focus[data-lands=overlap] .land-lane .permanent-cluster+.permanent-cluster{margin-left:calc(-28px * var(--card-scale,1))}
 .shell.table-focus .hand-area{background:linear-gradient(0deg,#06191be6,#0b262a66);border:0;border-radius:18px 18px 0 0;overflow:clip}
 .shell.table-focus .hand-heading{justify-content:center;padding:6px 12px 0}
 .shell.table-focus .hand-heading>small{font-size:9px;color:#cedcb7}
@@ -139,9 +139,10 @@
 
 /* Ordinary boards keep the land row in view; card magnification does not move
    the live pointer targets. A uniform hand frame retains its Select control. */
-.shell.table-focus .own-battlefield .permanent-lanes:has(.land-lane){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;overflow:hidden}
-.shell.table-focus .own-battlefield .permanent-lane{min-height:0;overflow:auto;min-width:0}
-.shell.table-focus .own-battlefield .permanent-lane.land-lane{grid-column:1/-1;grid-row:2;max-height:83px!important;overflow:auto}
+.shell.table-focus .own-battlefield .permanent-lanes:has(.land-lane){display:flex;flex-wrap:wrap;align-content:start;overflow:auto}
+.shell.table-focus .own-battlefield .permanent-lane{min-height:0;overflow:visible;min-width:0;flex:1 1 40%}
+.shell.table-focus .own-battlefield .permanent-lane.land-lane{max-height:none!important;overflow:visible;flex:1 1 32%;order:2}
+.shell.table-focus .permanent-lane .card-row{flex:none}
 .shell.table-focus .battlefield:not(.own-battlefield){--card-scale:calc(var(--board-scale,1) * .82)}
 .shell.table-focus .battlefield:not(.own-battlefield) .permanent-lane.land-lane{flex:0 1 32%;order:3;min-width:86px}
 .shell.table-focus .battlefield .card-visual{aspect-ratio:1.15}

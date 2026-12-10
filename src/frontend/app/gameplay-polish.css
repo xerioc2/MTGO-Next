@@ -19,8 +19,8 @@
 .shell.table-focus .hand .game-card{border-radius:9px;box-shadow:0 7px 14px #0009!important}.shell.table-focus .hand .card-title b{font-size:14px!important;color:#fff1dc;letter-spacing:.01em}
 .shell.table-focus .hand .card-select{border-top:1px solid #e2edbd88;background:linear-gradient(#e0e8b4,#b2c88b);font-weight:650}
 .shell.table-focus .attachment-row{display:flex;flex-wrap:nowrap;gap:7px;margin-top:11px;padding:8px 6px;border:1px solid #aad0bc4a;border-left:3px solid #aacdb9;background:linear-gradient(90deg,#82bea41f,#0b262630);overflow:auto;max-width:320px;border-radius:9px}
-.shell.table-focus .attachment-row .attached-card{width:106px;flex:0 0 106px;max-width:106px;--card-scale:.9}
-.shell.table-focus .attachment-row .attached-card>small{font-size:8px;color:#b7d6c9}.shell.table-focus .attachment-row .game-card{width:96px}
+.shell.table-focus .attachment-row .attached-card{width:auto;flex:0 0 auto;max-width:none;--card-scale:.9}
+.shell.table-focus .attachment-row .attached-card>small{font-size:8px;color:#b7d6c9}
 .shell.table-focus .zone-dock .zone-marker{border-color:#a5beae44;background:linear-gradient(150deg,#25464bb5,#091e29e0)!important;box-shadow:0 2px #07151b,1px 3px #bac4a92b!important}
 .shell.table-focus .zone-dock .zone-marker b{color:#e6e9bd;min-width:12px;font-variant-numeric:tabular-nums}
 .shell.table-focus .zone-open{outline:1px solid #d3dfac}.shell.table-focus .zone-viewer{box-shadow:0 16px 55px #0009,0 0 0 1px #d0e3bb33;backdrop-filter:blur(10px)}

@@ -17,3 +17,8 @@ button{font:inherit;cursor:pointer;color:#e3eddd;background:#203639;border:1px s
 :host .zone-dock .zone-marker{width:auto!important;min-width:0!important;flex-direction:row!important;padding:4px 5px!important;gap:4px!important;font-size:9px!important}:host .zone-dock .zone-marker>span{font-size:9px!important;letter-spacing:0!important;margin:0!important;line-height:1.2}:host .zone-dock .zone-marker>span:first-child{font-size:13px!important}:host .zone-dock .zone-marker b{font-size:10px!important;letter-spacing:0!important}
 
 .multiplayer-table .battlefield:not(.own-battlefield) .zone-marker>span:first-child{display:none!important}.multiplayer-table .battlefield:not(.own-battlefield) .zone-marker{gap:3px!important;padding:4px!important}
+
+/* Every attached permanent keeps its own native pose and complete rotation envelope. */
+.attached-card{max-width:none;min-width:0}.attachment-row{flex:none;max-width:100%;padding:4px 6px;margin-top:0;align-self:start}.player-attachments{max-height:none;max-width:100%;overflow:auto;flex-shrink:1}
+.zone-card-scroll:has(mtgo-game-card.permanent-card){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.permanent-cluster{pointer-events:none}.attachment-row{pointer-events:auto}

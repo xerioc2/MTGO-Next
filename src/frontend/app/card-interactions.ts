@@ -15,7 +15,8 @@ export function freshDrag(state:Snapshot,drag:OfferDrag|null):boolean {
 export function presentationGroups(cards:Card[]):Card[][] {
  const groups=new Map<string,Card[]>();
  for(const card of cards){
-  const appearance=card.visible&&(card.printingId||card.token)?JSON.stringify([card.controller,card.owner,card.printingId,card.token,card.name,card.types,card.colors,card.power,card.toughness,card.counters,card.damage,card.tapped,card.attachedTo]):'instance:'+card.id;
+  // Pose changes must not reorder an existing group while its full card rotates.
+  const appearance=card.visible&&(card.printingId||card.token)?JSON.stringify([card.controller,card.owner,card.printingId,card.token,card.name,card.types,card.colors,card.power,card.toughness,card.counters,card.damage,card.attachedTo]):'instance:'+card.id;
   groups.set(appearance,[...(groups.get(appearance)??[]),card]);
  }
  return [...groups.values()];

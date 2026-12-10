@@ -1,4 +1,9 @@
-MTGO Next 0.19.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.19.1-alpha.1 - Windows x64 portable local alpha
+
+CARD TAPPING
+Battlefield cards remain portrait and rotate fully clockwise when XMage reports
+them tapped. Reduced motion disables rotation animation. Inspect or Select the
+exact card as before; rules, vigilance and tap costs remain engine controlled.
 
 PRIVATE TOURNAMENTS AND BROADCASTS
 Sign in to a private server account and open Tournaments. An organizer can
