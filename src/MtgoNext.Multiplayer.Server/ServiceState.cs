@@ -16,6 +16,7 @@ public sealed class ServiceDatabase
     public List<LobbyReceipt> LobbyReceipts {get;set;}=[];
     public List<CompetitionRecord> Competitions {get;set;}=[];
     public List<CompetitionReceipt> CompetitionReceipts {get;set;}=[];
+    public List<BroadcastReceipt> BroadcastReceipts {get;set;}=[];
     public NativeBinding? Observer {get;set;}
     public List<LeagueRecord> Leagues {get;set;}=[];
     public List<LeagueReceipt> LeagueReceipts {get;set;}=[];
@@ -60,6 +61,7 @@ public sealed class ServiceState
         PrivateMultiplayerFiles.Secure(DirectoryPath);PrivateMultiplayerFiles.Secure(PersistentPath);PrivateMultiplayerFiles.NoLinks(FilePath);
         Database=File.Exists(FilePath)?JsonSerializer.Deserialize<ServiceDatabase>(File.ReadAllText(FilePath),Json)??throw new InvalidDataException("Invalid private service registry"):new();
         var generation=Path.GetFileName(DirectoryPath);
+        for(var i=0;i<Database.BroadcastReceipts.Count;i++)if(Database.BroadcastReceipts[i].State=="pending")Database.BroadcastReceipts[i]=Database.BroadcastReceipts[i] with{State="unknown"};
         // A process restart never resubmits a pending external operation or silently requeues a player.
         foreach(var league in Database.Leagues){
             // Additive M4.0 migration: the existing season selector and every native/result ID stay intact.

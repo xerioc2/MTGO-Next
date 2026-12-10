@@ -82,6 +82,28 @@ public sealed class CompetitionTests
         Assert.Null(NativeCompetitionEngine.Normalize(binding,a,b,2,first,second,"native-a","native-b").Result);
         Assert.Null(NativeCompetitionEngine.Normalize(binding,a,b,1,first,second,"native-b","native-b").Result);
     }
+    [Fact] public void BestOfThreeRequiresBothNativePeersAndTheCompleteSameGameLineage(){
+        var a=Guid.NewGuid();var b=Guid.NewGuid();var binding=new CompetitionNativeBinding(Guid.NewGuid(),"first-session","native-table","generation","second-session");
+        var first=Match("first-session") with{GameNumber=3,GameIds=["one","two","three"],Scores=[new("native-a","A",2),new("native-b","B",1)]};var second=first with{SessionId="second-session"};
+        var complete=NativeCompetitionEngine.Normalize(binding,a,b,2,first,second,"native-a","native-b");Assert.Equal("complete",complete.Status);Assert.Equal(3,complete.Result!.GameIds.Length);Assert.Equal(2,complete.Result.FirstWins);Assert.Equal(1,complete.Result.SecondWins);
+        Assert.Null(NativeCompetitionEngine.Normalize(binding,a,b,2,first,second with{GameIds=["one","three"]},"native-a","native-b").Result);
+        Assert.Null(NativeCompetitionEngine.Normalize(binding,a,b,2,first with{Status="sideboarding"},second,"native-a","native-b").Result);
+        var draw=first with{Scores=[new("native-a","A",1),new("native-b","B",1)]};Assert.Equal("review",NativeCompetitionEngine.Normalize(binding,a,b,2,draw,draw with{SessionId="second-session"},"native-a","native-b").Status);
+    }
+    [Fact] public async Task BestOfThreeLiveScoresCannotAdvanceTheEliminationBracket(){
+        using var f=new Fixture();await f.Prepared("elimination");f.Event.WinsNeeded=2;
+        foreach(var name in new[]{"Third","Fourth"}){var player=f.Add(name);await f.Service.Join(player,new(Guid.NewGuid(),1,f.Event.Invite),default);await f.Submit(player);await f.Command(player,"check-in");}
+        await f.Command(f.Owner,"start");var semis=f.Event.Pairings.ToArray();f.Engine.Progress[semis[0].Binding!.TableId]=new("playing",null,null,1,1,3,"playing");await f.Service.Refresh(default);Assert.Empty(f.Event.Results);Assert.Equal("playing",f.Event.Status);Assert.False((await f.Command(f.Owner,"next-round")).Accepted);
+        foreach(var pair in semis){var binding=pair.Binding!;f.Engine.Progress[binding.TableId]=new("complete",new(Guid.NewGuid().ToString(),binding.TableId,binding.NativeTableId,binding.Generation,binding.SessionId,[Guid.NewGuid().ToString(),Guid.NewGuid().ToString(),Guid.NewGuid().ToString()],pair.First,pair.Second!.Value,2,1,pair.First,"Unit fake 2-1 result"));}
+        await f.Service.Refresh(default);Assert.Equal("between-rounds",f.Event.Status);Assert.Equal(2,f.Event.Results.Count);await f.Command(f.Owner,"next-round");var final=f.Event.Pairings.Single(p=>p.Round==2);Assert.Equal(semis[0].First,final.First);Assert.Equal(semis[1].First,final.Second);Assert.Null(final.Winner);Assert.Equal(3,f.Engine.Starts);
+    }
+    [Fact] public async Task BestOfThreeSwissStandingsUseOneAcceptedMatchAndItsNativeGameScore(){
+        using var f=new Fixture();await f.Prepared();f.Event.WinsNeeded=2;await f.Command(f.Owner,"start");var pair=f.Event.Pairings.Single();var binding=pair.Binding!;
+        f.Engine.Progress[binding.TableId]=new("complete",new(Guid.NewGuid().ToString(),binding.TableId,binding.NativeTableId,binding.Generation,binding.SessionId,["unit-game-one","unit-game-two","unit-game-three"],pair.First,pair.Second!.Value,2,1,pair.First,"Unit fake structured best-of-three result"));
+        await f.Service.Refresh(default);await f.Service.Refresh(default);
+        Assert.Single(f.Event.Results);Assert.Equal("between-rounds",f.Event.Status);var rows=CompetitionService.Standings(f.Event);var winner=rows.Single(r=>r.AccountId==pair.First);var loser=rows.Single(r=>r.AccountId==pair.Second);
+        Assert.Equal(3,winner.Points);Assert.Equal(1,winner.Wins);Assert.Equal(2,winner.GameWins);Assert.Equal(1,winner.GameLosses);Assert.Equal(0,loser.Points);Assert.Equal(1,loser.Losses);Assert.Equal(1,loser.GameWins);Assert.Equal(2,loser.GameLosses);
+    }
     [Fact] public void PublicFramesRejectPlayerContextPrivateZonesAndHiddenMetadataAndDelayNeverReleasesEarly(){
         var game=Guid.NewGuid();var snapshot=JsonSerializer.Deserialize<GameSnapshot>(JsonSerializer.Serialize(new{gameId=game.ToString(),sequence=1,scenario="public",turn=1,phase="MAIN",activePlayer="a",connection="connected",players=Array.Empty<object>(),cards=Array.Empty<object>(),zones=Array.Empty<object>(),stack=Array.Empty<object>(),actions=Array.Empty<object>(),log=Array.Empty<object>()}),ServiceState.Json)!;var frame=new NativePublicFrame(snapshot,[]);
         Assert.True(CompetitionSpectators.Safe(frame,game));var secret=new Card("hidden","Secret name","a","a","hand",true,false);Assert.False(CompetitionSpectators.Safe(frame with{Snapshot=snapshot with{Cards=[secret]}},game));Assert.False(CompetitionSpectators.Safe(frame with{Snapshot=snapshot with{Cards=[secret with{Zone="battlefield",Visible=false}]}},game));

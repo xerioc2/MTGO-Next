@@ -1,0 +1,15 @@
+# M4.2 competitive community tournaments
+
+This increment retains private Modern events for 2–4 persistent accounts, Swiss/native pairings or the published community elimination bracket, and best-of-one or best-of-three native matches. It reuses the existing XMage player/sideboard/result boundary. Selection in the event form does not establish played-format certification; executed evidence belongs in [M4.2 validation](M42Validation.md).
+
+Best of three requests two native wins. London mulligans, game transitions, sideboarding, concessions, clocks and card decisions remain XMage operations exposed through the ordinary manual player UI. Each entrant submits a saved deck ID and revision before check-in; the event retains that private locked list. Native sideboarding may change the match's main/side allocation without changing the event list or saved library revision. The organizer cannot mulligan, sideboard, concede or pass for a participant.
+
+The dashboard now exposes agreed live native game scores, game number and native match stage. Both native peers' identities and scores must agree before showing a live score. A live score never completes the pairing or advances a bracket. Completion still requires the same native table, both session identities, engine generation, ordered game lineage and unique structured score winner at the configured threshold. Accepted result keys are deduplicated across tournament and league results. Browser controls contain no winner/score submission operation.
+
+Round advancement remains blocked by every unfinished, uncertain or reviewed pairing. Elimination advances only accepted native winners; Swiss standings use the existing explicit community points/tiebreak policy. Optional automatic progression retains its configured break. A reasoned organizer correction can void and replace a match only in the latest unfinished round, keeping the original result/audit. It never enters a replacement winner.
+
+An explicit native concession is distinct from an administrative termination or disconnect. Drawn/ambiguous **match** scores remain review: the pinned player-action inventory has no verified agreed-match-draw control, and tied win counts cannot safely certify a completed drawn match. No intentional-draw button, official MTR tiebreak claim or inferred result is added. Native drawn games and complete drawn matches are separate coverage questions; report what was actually observed.
+
+Organizers can designate a current feature match, inspect authorized viewer roles, see per-player broadcast consent status and revoke viewers. These are event/viewing operations, not game commands. The [broadcast boundary](M42Broadcast.md) provides a dedicated read-only capture window with game-specific player consent; organizer status alone grants no private cards.
+
+Existing account/lobby, league/trophy, deck/inventory, recovery, serialized callback, mock, Commander/Limited and M4.1.1 stack/priority/history contracts remain. Broader fields/formats, complete drawn-match normalization, downstream historical bracket correction and public hosting remain separate features.

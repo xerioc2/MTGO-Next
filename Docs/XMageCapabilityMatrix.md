@@ -1,5 +1,21 @@
 # XMage native capability matrix
 
+## M4.2 competitive tournaments and broadcast mode
+
+Version **0.18.0-alpha.1** preserves the existing native rules and manual player controls. [Exact-artifact validation](M42Validation.md), [tournament contracts](M42Tournaments.md), [broadcast workflow](M42Broadcast.md) and [security](M42SecurityValidation.md) separate implemented behavior from executed evidence. Historical rows below retain their original artifact scope.
+
+| Capability | Implementation / evidence boundary | Remaining limit |
+|---|---|---|
+| Private tournament match lengths | Existing native best of one retained; best of three uses two wins and native game lineage, manual London mulligans and sideboards | Modern, 2–4 accounts; representative decks, not every card |
+| Game transitions / reconnect | Both native sideboard surfaces, current decision/revision and no uncertain replay; focused portable reload evidence recorded | A living engine is required; engine loss does not restore game memory |
+| Match score / bracket / Swiss | Agreed live scores are display only; accepted two-peer native result advances the shared event coordinator | Community standings policy, not official MTR tiebreaks; full drawn/ambiguous matches remain review |
+| Broadcaster role | Separate event grant; independent native watcher per broadcaster session/current game | Two simultaneous private watchers; private tournament use only |
+| Hand consent | Explicit affected-player UI command plus actual native hand permission; exact visible instance/printing DTOs | No organizer-implied access, other-player consent, guessed identities or player-feed fallback |
+| Revoke / expiry / switch | Current role/account/game checks, private buffer destruction, one-second display lease and fresh game consent | Cannot erase recordings; private authority/history is not restored after restart |
+| Dedicated capture window | Backend-enforced event/epoch-scoped read-only cookie; shared stack/history/inspection, portrait hands, scoreboard toggle and clean scene | No gameplay/consent/admin routes, OBS plugin, external transparent overlay or public URL |
+| Server delay | Monotonic bounded buffers for hands, public frames/events/scores and capture match/feature metadata; actual timing in validation | Ordinary dashboard remains live; no certified stream-sniping prevention |
+| Existing stack and decisions | M4.1.1 visual grouping, exact native ordering, safe manual priority and searchable authorized history retained | Trigger-specific automatic yields, richer causal attribution and durable owned history remain backlog |
+
 ## M4.1.1 visual stack, pending triggers and history
 
 Version **0.17.1-alpha.1** adds shared player/public stack and history presentation and an owned native ordering lane. It does not promote any format to every-card support. [Validation](StackValidation.md) separates native rules, synthetic presentation and ordinary portable transport evidence; historical full-course/match tiers below retain their original archive identities.

@@ -1,5 +1,7 @@
 # M3.9 tournament security boundary
 
+M4.2 preserves these account, deck, native-result and public-watcher boundaries. It adds independent game-scoped private watcher consent and a backend-enforced read-only capture capability; see [M4.2 security](M42SecurityValidation.md). Historical M3.9 test evidence is not relabeled as new private-hand certification.
+
 The existing private TLS service remains local-only by default, with the prior explicit private-IPv4 LAN opt-in. Native remoting, H2, human bridges, Java helper and watcher remain on loopback. No new public endpoint, firewall change, router configuration or internet-scale deployment is part of this work.
 
 ## Authorization

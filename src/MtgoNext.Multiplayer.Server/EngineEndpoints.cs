@@ -32,7 +32,7 @@ public static class EngineEndpoints
         });
         app.MapPost("/v1/engine/choices",async(DecisionBrowse command,HttpContext c)=>{return await(await Peer(c)).Adapter.BrowseDecisionAsync(command,c.RequestAborted);});
         app.MapPost("/v1/engine/requests",async(EngineRequestReply command,HttpContext c)=>{return await(await Peer(c)).Adapter.ReplyToRequestAsync(command,c.RequestAborted);});
-        app.MapPost("/v1/engine/privacy",async(HandPrivacyCommand command,HttpContext c)=>{return await(await Peer(c)).Adapter.RevokeHandPermissionsAsync(command,c.RequestAborted);});
+        app.MapPost("/v1/engine/privacy",async(HandPrivacyCommand command,HttpContext c)=>{var result=await(await Peer(c)).Adapter.RevokeHandPermissionsAsync(command,c.RequestAborted);if(result.Accepted&&command.AllowRequests is null)await app.Services.GetRequiredService<CompetitionBroadcasts>().RevokePlayer(Player(c).Id,command.GameId,c.RequestAborted);return result;});
         app.MapPost("/v1/engine/priority",async(PriorityControl command,HttpContext c)=>{return await(await Peer(c)).Adapter.ControlPriorityAsync(command,c.RequestAborted);});
         app.MapPost("/v1/engine/triggers",async(TriggerOrderControl command,HttpContext c)=>{return await(await Peer(c)).Adapter.ControlTriggerOrderAsync(command,c.RequestAborted);});
         app.MapGet("/v1/engine/events",async(HttpContext c)=>{

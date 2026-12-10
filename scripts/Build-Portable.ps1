@@ -33,7 +33,7 @@ try{
  foreach($dir in @('lib','plugins','config')){Copy-Item -LiteralPath (Join-Path $server $dir) -Destination (Join-Path $engine $dir) -Recurse}
  foreach($file in @('LICENSE.txt','log4j.properties')){if(Test-Path -LiteralPath (Join-Path $server $file)){Copy-Item -LiteralPath (Join-Path $server $file) -Destination (Join-Path $engine $file)}}
  $classes=Join-Path $stage 'bridge-classes';New-Item -ItemType Directory -Force $classes|Out-Null
- $sources=@('ManualPreferences','PriorityPreferences','TriggerOrdering','StackProjection','NativeHistory','ChoiceWindow','UserRequests','DecisionTrace','TraceSnapshot','NativeRuntimeTrace','DecisionSelections','RecoveryVault','ConstructedFormats','MatchLane','LimitedLane','DraftLane','RulesFixtures','AmountAnswer','SerializationProbe','BoundedJavaSerializationManager','NativeDecisionRegistry','NativeCapabilities','HeadlessBridge','VisibleCardProjection','CompetitionTool','ObserverProjection','ObserverBridge','DecisionProtocol','BridgeAccess','CallbackOrder','RemotingPolicy','LocalServer')|ForEach-Object {Join-Path $workspace ('spikes/xmage/bridge/'+$_+'.java')}
+ $sources=@('ManualPreferences','PriorityPreferences','TriggerOrdering','StackProjection','NativeHistory','ChoiceWindow','UserRequests','DecisionTrace','TraceSnapshot','NativeRuntimeTrace','DecisionSelections','RecoveryVault','ConstructedFormats','MatchLane','LimitedLane','DraftLane','RulesFixtures','AmountAnswer','SerializationProbe','BoundedJavaSerializationManager','NativeDecisionRegistry','NativeCapabilities','HeadlessBridge','VisibleCardProjection','CompetitionTool','ObserverProjection','BroadcastProjection','ObserverBridge','DecisionProtocol','BridgeAccess','CallbackOrder','RemotingPolicy','LocalServer')|ForEach-Object {Join-Path $workspace ('spikes/xmage/bridge/'+$_+'.java')}
  $sources+=Join-Path $workspace 'spikes/xmage/native/NativeCallbackTrace.java'
  & javac -encoding UTF-8 -classpath (Join-Path $server 'lib/*') -d $classes $sources
  if($LASTEXITCODE -ne 0){throw 'Production Java bridge compilation failed'}
@@ -44,7 +44,7 @@ try{
  & jar --create --file (Join-Path $runtime 'bridge/mtgonext-bridge.jar') -C $classes .
  if($LASTEXITCODE -ne 0){throw 'Production Java bridge jar failed'}
  foreach($file in @('main.cjs','preload.cjs','startup.html','server-main.cjs','server-preload.cjs','server.html','server-renderer.js','lan-host.cjs','Configure-LanFirewall.ps1')){Copy-Item -LiteralPath ('src/desktop/'+$file) -Destination (Join-Path $app $file)}
- [IO.File]::WriteAllText((Join-Path $app 'package.json'),'{"name":"mtgo-next","productName":"MTGO Next","version":"0.17.1-alpha.1","main":"main.cjs","private":true}',(New-Object Text.UTF8Encoding($false)))
+ [IO.File]::WriteAllText((Join-Path $app 'package.json'),'{"name":"mtgo-next","productName":"MTGO Next","version":"0.18.0-alpha.1","main":"main.cjs","private":true}',(New-Object Text.UTF8Encoding($false)))
  New-Item -ItemType Directory -Force (Join-Path $runtime 'notices')|Out-Null
  Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $runtime 'notices/MTGO-Next-LICENSE.txt')
  Copy-Item -LiteralPath 'spikes/xmage/THIRD-PARTY-NOTICES.md' -Destination (Join-Path $runtime 'notices/XMage-NOTICES.md')
@@ -54,7 +54,7 @@ try{
  & node scripts/Package-Desktop.mjs $stage
  if($LASTEXITCODE -ne 0){throw 'Desktop packaging failed'}
  $package=Get-Content -LiteralPath (Join-Path $stage 'package-result.json') -Raw|ConvertFrom-Json
- $zip=Join-Path $stage 'MTGO-Next-0.17.1-alpha.1-win-x64-portable.zip'
+ $zip=Join-Path $stage 'MTGO-Next-0.18.0-alpha.1-win-x64-portable.zip'
  Compress-Archive -LiteralPath $package.directory -DestinationPath $zip -CompressionLevel Optimal
  $result=@{at=[DateTime]::UtcNow.ToString('O');stage=$stage;directory=$package.directory;archive=$zip;sha256=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $zip).Length;playerMode=$true;runtimeFiles=$package.runtimeFiles;publicRedistributionReview='Pending; local alpha build only; no upload or publication authorized'}
  [IO.File]::WriteAllText((Join-Path $workspace '.local/portable-current.json'),($result|ConvertTo-Json -Depth 3),(New-Object Text.UTF8Encoding($false)))

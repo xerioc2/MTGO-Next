@@ -45,6 +45,19 @@ app.Use(async (context, next) =>
     var origin=context.Request.Headers.Origin.Count==0?null:context.Request.Headers.Origin.ToString();
     if(!(multiplayerClient?LocalAccess.AllowedDesktop(context.Request.Host.Value,origin,context.Request.Headers["Sec-Fetch-Site"],desktopOrigin,context.Connection.LocalPort):LocalAccess.Allowed(context.Request.Host.Value,origin,context.Request.Headers["Sec-Fetch-Site"]))||context.Request.QueryString.HasValue){context.Response.StatusCode=403;return;}
     var automation=access.Automation(context.Request.Headers.Authorization);
+    var remoteClient=context.RequestServices.GetRequiredService<MtgoNext.Host.Multiplayer.MultiplayerClient>();
+    if(context.Request.Path=="/api/auth/broadcast"){
+        if(!automation||context.Request.Method!="POST"||!context.Request.HasJsonContentType()){context.Response.StatusCode=403;return;}
+        var requested=await context.Request.ReadFromJsonAsync<BroadcastWindowGrant>(context.RequestAborted)??throw new ArgumentException();
+        try{await remoteClient.Get<BroadcastView>($"v1/competitions/{requested.CompetitionId}/broadcast/view",context.RequestAborted);}catch(Exception ex)when(ex is HttpRequestException or ArgumentException or InvalidOperationException){context.Response.StatusCode=403;return;}
+        await context.Response.WriteAsJsonAsync(new{cookie=access.IssueBroadcast(requested.CompetitionId,remoteClient.AccessEpoch)});return;
+    }
+    if(context.Request.Path=="/api/auth/broadcast/close"){
+        if(!automation||context.Request.Method!="POST"||!context.Request.HasJsonContentType()){context.Response.StatusCode=403;return;}
+        var requested=await context.Request.ReadFromJsonAsync<BroadcastWindowClose>(context.RequestAborted)??throw new ArgumentException();
+        if(access.RevokeBroadcast(requested.Cookie,remoteClient.AccessEpoch) is {} eventId)try{var view=await remoteClient.Get<BroadcastView>($"v1/competitions/{eventId}/broadcast/view",context.RequestAborted);if(view.SessionId is {} sid)await remoteClient.Post<BroadcastResponse>($"v1/competitions/{eventId}/broadcast/control",new BroadcastCommand(Guid.NewGuid(),1,eventId,Guid.Empty,"close",sid),context.RequestAborted);}catch(Exception ex)when(ex is HttpRequestException or ArgumentException or InvalidOperationException){}
+        context.Response.StatusCode=204;return;
+    }
     if(context.Request.Path=="/api/auth/pair"){
         if(context.Request.Method!="POST"||!context.Request.HasJsonContentType()||origin is null){context.Response.StatusCode=403;return;}
         var cookie=access.Pair(context.Request.Headers["X-MTGO-Pairing"],context.Request.Cookies[LocalAccess.CookieName]);
@@ -58,7 +71,7 @@ app.Use(async (context, next) =>
         await context.Response.WriteAsJsonAsync(new {pairingCode=access.IssueGrant()});return;
     }
     var session=context.Request.Cookies[LocalAccess.CookieName];
-    if(!automation&&!access.Browser(session)){context.Response.StatusCode=401;await context.Response.WriteAsJsonAsync(new {code=string.IsNullOrEmpty(session)?"pairing_required":"authentication_expired",error="Local session requires pairing. Run scripts/Open-Client.ps1."});return;}
+    if(!automation&&!access.Browser(session)&&!access.Broadcast(session,context.Request.Method,context.Request.Path.Value??"",remoteClient.AccessEpoch)){context.Response.StatusCode=401;await context.Response.WriteAsJsonAsync(new {code=string.IsNullOrEmpty(session)?"pairing_required":"authentication_expired",error="Local session requires pairing. Run scripts/Open-Client.ps1."});return;}
     if(!automation&&context.Request.Method!="GET"&&origin is null){context.Response.StatusCode=403;return;}
     if(context.Request.Path=="/api/auth/logout"){
         if(context.Request.Method!="POST"||!context.Request.HasJsonContentType()){context.Response.StatusCode=405;return;}

@@ -1,5 +1,11 @@
 # Development roadmap
 
+## M4.2 competitive tournaments and broadcast mode
+
+The **0.18.0-alpha.1** increment extends private Modern events with agreed native live scores, explicit feature matches and a dedicated read-only capture window. Each affected player must explicitly authorize an independent native watcher for the current game; game/feature changes, revocation and expiry retire private scope. Bounded server delay covers permitted hands, public game events and capture match metadata. [Tournament contracts](M42Tournaments.md), [broadcast workflow](M42Broadcast.md), [security](M42SecurityValidation.md) and [executed validation](M42Validation.md) distinguish implementation from exact-artifact acceptance. Best of one, existing account/league/deck identities and manual Player Mode remain.
+
+Next competitive priorities are verified drawn-match contracts and an explicit draw/review workflow, broader tournament formats/fields and clearer bracket/history paging. Broadcast follow-ups are game-transition re-consent usability, larger public battlefields/attachment presentation and a separately designed wider viewer service. Trigger-specific yields, durable owned game-history archives and remaining generalized decision gaps stay in the gameplay backlog. Do not substitute client result claims, player-feed fallbacks, guessed hand identities or automatic decisions. Two-Windows/private-firewall validation, public hosting, clean-install certification and release endurance retain their separate gates.
+
 ## M4.1.1 stack and decision usability
 
 The **0.17.1-alpha.1** increment adds card-based stack inspection, adjacent equivalent trigger piles with every native ID retained, explicit native pending-trigger ordering and game-only matching policies, managed safe phase/yield preferences and searchable authorized history. [Stack design](StackUX.md), [ordering semantics](TriggerOrdering.md), [yield limits](YieldPreferences.md), [history](GameLogUX.md) and [focused validation](StackValidation.md) define the exact player-facing scope. The Angular DOM table, manual choices, local artwork restrictions, private hosting and existing saved data remain.

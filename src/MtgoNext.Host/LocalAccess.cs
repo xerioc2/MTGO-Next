@@ -16,6 +16,7 @@ public sealed class LocalAccess(TimeProvider? time = null) : IDisposable
     private readonly string appId = Guid.NewGuid().ToString();
     private readonly object gate = new();
     private readonly Dictionary<string, DateTimeOffset> sessions = [];
+    private readonly Dictionary<string,(Guid Event,Guid Epoch,DateTimeOffset Expiry)> broadcasts=[];
     private string? grant;
     private DateTimeOffset grantExpiry;
     private string? publishedPath;
@@ -39,6 +40,9 @@ public sealed class LocalAccess(TimeProvider? time = null) : IDisposable
     }
     public bool Browser(string? cookie){lock(gate)return cookie is {Length:43} && sessions.TryGetValue(cookie,out var expiry)&&expiry>clock.GetUtcNow();}
     public void Revoke(string? cookie){lock(gate){if(cookie is not null)sessions.Remove(cookie);}}
+    public string IssueBroadcast(Guid eventId,Guid epoch){lock(gate){foreach(var key in broadcasts.Where(r=>r.Value.Expiry<=clock.GetUtcNow()).Select(r=>r.Key).ToArray())broadcasts.Remove(key);if(eventId==Guid.Empty||epoch==Guid.Empty||broadcasts.Count>=4)throw new InvalidOperationException("Close/restart the desktop before opening more broadcast windows.");var token=NewToken();broadcasts[token]=(eventId,epoch,clock.GetUtcNow().AddHours(1));return token;}}
+    public Guid? RevokeBroadcast(string cookie,Guid epoch){lock(gate){if(!broadcasts.Remove(cookie,out var scope)||scope.Epoch!=epoch)return null;return scope.Event;}}
+    public bool Broadcast(string? cookie,string method,string path,Guid epoch){lock(gate){if(cookie is not{Length:43}||!broadcasts.TryGetValue(cookie,out var scope)||scope.Expiry<=clock.GetUtcNow()||scope.Epoch!=epoch)return false;var root=$"/api/competitions/{scope.Event}/broadcast/";if(!path.StartsWith(root,StringComparison.Ordinal))return false;var tail=path[root.Length..];return method=="POST"&&tail=="control"||method=="GET"&&(tail=="view"||tail.StartsWith("view/",StringComparison.Ordinal)&&Guid.TryParseExact(tail[5..],"D",out _));}}
     public static bool Allowed(string? host,string? origin,string? fetchSite) =>
         (host=="127.0.0.1:5274"||host=="localhost:4200") &&
         (origin is null||origin=="http://localhost:4200"||origin=="http://127.0.0.1:5274") && fetchSite!="cross-site";
@@ -66,7 +70,7 @@ public sealed class LocalAccess(TimeProvider? time = null) : IDisposable
     }
     public void Dispose()
     {
-        lock(gate){sessions.Clear();grant=null;}
+        lock(gate){sessions.Clear();broadcasts.Clear();grant=null;}
         if(publishedPath is not null)try{using var json=JsonDocument.Parse(File.ReadAllText(publishedPath));if(json.RootElement.GetProperty("appSessionId").GetString()==appId)File.Delete(publishedPath);}catch(IOException){}catch(UnauthorizedAccessException){}
     }
 }

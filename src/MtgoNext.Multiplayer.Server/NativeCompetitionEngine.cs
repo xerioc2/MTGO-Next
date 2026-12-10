@@ -81,7 +81,12 @@ public sealed class NativeCompetitionEngine(ServiceState state,NativePeers peers
         try{ap=await peers.GetAsync(a,ct);zp=await peers.GetAsync(z,ct);}catch(Exception ex)when(ex is ArgumentException or InvalidOperationException){return new("review",null,"An owned native player process is unavailable. No game was recreated and no winner was awarded.");}
         var am=await ap.Adapter.ReadMatchAsync(ct);var zm=await zp.Adapter.ReadMatchAsync(ct);
         if(am.TableId!=b.NativeTableId||zm.TableId!=b.NativeTableId)return new("review",null,"Native table identity changed; no result was accepted.");
-        if(am.Status!="finished"||zm.Status!="finished")return am.Status is "failed" or "terminated" or "unknown"||zm.Status is "failed" or "terminated" or "unknown"?new("review",null,"A native result is missing or ambiguous. An audited replacement is required."):new("playing",null);
+        if(am.Status!="finished"||zm.Status!="finished"){
+            if(am.Status is "failed" or "terminated" or "unknown"||zm.Status is "failed" or "terminated" or "unknown")return new("review",null,"A native result is missing or ambiguous. An audited replacement is required.");
+            var leftView=await ap.Adapter.ReadAsync(ct);var rightView=await zp.Adapter.ReadAsync(ct);var left=am.Scores.SingleOrDefault(s=>s.PlayerId==leftView.Engine?.PlayerId);var right=am.Scores.SingleOrDefault(s=>s.PlayerId==rightView.Engine?.PlayerId);
+            var agree=am.SessionId==b.SessionId&&zm.SessionId==b.SecondSessionId&&am.GameIds.SequenceEqual(zm.GameIds)&&left is not null&&right is not null&&am.Scores.Length==2&&zm.Scores.Length==2&&am.Scores.All(s=>zm.Scores.Any(t=>t.PlayerId==s.PlayerId&&t.Wins==s.Wins));
+            return new("playing",null,null,agree?left!.Wins:null,agree?right!.Wins:null,am.GameNumber,am.Status);
+        }
         var av=await ap.Adapter.ReadAsync(ct);var zv=await zp.Adapter.ReadAsync(ct);
         return Normalize(b,first,second,winsNeeded,am,zm,av.Engine?.PlayerId,zv.Engine?.PlayerId);
     }

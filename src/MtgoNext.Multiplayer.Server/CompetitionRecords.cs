@@ -10,6 +10,7 @@ public sealed class CompetitionRecord {
  public List<CompetitionResultRecord> Results {get;set;}=[];public List<CompetitionAuditRecord> Audit {get;set;}=[];public HashSet<Guid> Spectators {get;set;}=[];public HashSet<Guid> Broadcasters {get;set;}=[];
  public Guid? Winner {get;set;}public string? Notice {get;set;}
  public int BroadcastDelaySeconds {get;set;}
+ public Guid? FeaturedPairingId {get;set;}
 }
 public sealed class CompetitionEntryRecord {
  public Guid AccountId {get;set;}public string Name {get;set;}="";public int Seed {get;set;}public bool CheckedIn {get;set;}public bool Dropped {get;set;}public MultiplayerDeck? Deck {get;set;}public string? DeckError {get;set;}
@@ -17,6 +18,7 @@ public sealed class CompetitionEntryRecord {
 public sealed class CompetitionPairRecord {
  public Guid Id {get;set;}=Guid.NewGuid();public int Round {get;set;}public int Slot {get;set;}public Guid First {get;set;}public Guid? Second {get;set;}public bool Bye {get;set;}public string Status {get;set;}="pending";public Guid? Winner {get;set;}
  public CompetitionNativeBinding? Binding {get;set;}public string? ResultKey {get;set;}public string? Error {get;set;}
+ public int? LiveFirstWins {get;set;}public int? LiveSecondWins {get;set;}public int GameNumber {get;set;}public string? NativeStage {get;set;}
 }
 public sealed record CompetitionResultRecord(CompetitionNativeResult Native,bool Voided=false);
 public sealed record CompetitionAuditRecord(long Sequence,DateTimeOffset At,Guid Actor,string Operation,string Reason,Guid? Subject);

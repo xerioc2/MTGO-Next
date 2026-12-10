@@ -20,6 +20,11 @@ public static class CompetitionClientEndpoints
         app.MapGet("/api/competitions",(MultiplayerClient r,CancellationToken ct)=>r.Get<CompetitionDirectory>("v1/competitions",ct));
         app.MapGet("/api/competitions/{id:guid}",(Guid id,MultiplayerClient r,CancellationToken ct)=>r.Get<CompetitionView>($"v1/competitions/{id}",ct));
         app.MapGet("/api/competitions/{id:guid}/watch/{pair:guid}",(Guid id,Guid pair,MultiplayerClient r,CancellationToken ct)=>r.Get<CompetitionSpectatorView>($"v1/competitions/{id}/watch/{pair}",ct));
+        app.MapGet("/api/competitions/{id:guid}/broadcast/status",(Guid id,MultiplayerClient r,CancellationToken ct)=>r.Get<BroadcastStatus>($"v1/competitions/{id}/broadcast/status",ct));
+        app.MapGet("/api/competitions/{id:guid}/broadcast/view",(Guid id,MultiplayerClient r,CancellationToken ct)=>r.Get<BroadcastView>($"v1/competitions/{id}/broadcast/view",ct));
+        app.MapGet("/api/competitions/{id:guid}/broadcast/view/{pair:guid}",(Guid id,Guid pair,MultiplayerClient r,CancellationToken ct)=>r.Get<BroadcastView>($"v1/competitions/{id}/broadcast/view/{pair}",ct));
+        app.MapPost("/api/competitions/{id:guid}/broadcast/control",(Guid id,BroadcastCommand body,MultiplayerClient r,CancellationToken ct)=>{if(body.CompetitionId!=id)throw new ArgumentException();return r.Post<BroadcastResponse>($"v1/competitions/{id}/broadcast/control",body,ct);});
+        app.MapPost("/api/competitions/{id:guid}/broadcast/consent",(Guid id,BroadcastConsentCommand body,MultiplayerClient r,CancellationToken ct)=>{if(body.CompetitionId!=id)throw new ArgumentException();return r.Post<BroadcastResponse>($"v1/competitions/{id}/broadcast/consent",body,ct);});
         app.MapPost("/api/competitions/create",(CompetitionCreate body,MultiplayerClient r,CancellationToken ct)=>r.Post<CompetitionResponse>("v1/competitions/create",body,ct));
         app.MapPost("/api/competitions/join",(CompetitionJoin body,MultiplayerClient r,CancellationToken ct)=>r.Post<CompetitionResponse>("v1/competitions/join",body,ct));
         app.MapPost("/api/competitions/control",(CompetitionCommand body,MultiplayerClient r,CancellationToken ct)=>r.Post<CompetitionResponse>("v1/competitions/control",body,ct));

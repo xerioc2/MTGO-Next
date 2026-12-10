@@ -1,5 +1,7 @@
 # M3.9 private tournament architecture
 
+M4.2 extends this coordinator with agreed live best-of-three scores, feature designation and independent consent-aware broadcaster sessions. See [current tournament contracts](M42Tournaments.md), [broadcast architecture](M42Broadcast.md) and [executed validation](M42Validation.md). The original M3.9 evidence below retains its original artifact and public-only scope.
+
 This milestone adds a bounded application coordinator to the M3.7 private-account service. Angular DOM, the local .NET backend, independent native human seats and the pinned XMage rules engine remain in place. It does not implement Magic rules, replace the native match pipeline, run a human strategy in Player Mode or create a public tournament service.
 
 The initial product scope is Modern, 2–4 persistent accounts, best-of-one or best-of-three, Swiss or single elimination. Availability and completed-event evidence are recorded separately in [validation](M39TournamentValidation.md). Other constructed formats and multiplayer/Limited tournaments remain unavailable here; the existing offline Limited workflows are separate.

@@ -19,10 +19,11 @@ public final class ObserverBridge implements MageClient {
     final int port=Integer.parseInt(System.getenv("MTGONEXT_BRIDGE_HTTP_PORT"));
     final BridgeAccess authentication=new BridgeAccess(System.getenv("MTGONEXT_BRIDGE_TOKEN"),port,false);
     volatile boolean live;HttpServer server;long callbacks,rejected;String lastMethod="none",lastFailure="none";
-    static final class Row{final CallbackOrder order=new CallbackOrder();final NativeHistory history=new NativeHistory(true);GameView view;boolean updated;long sequence;List<String> log=new ArrayList<>();}
+    final boolean privateMode="1".equals(System.getenv("MTGONEXT_PRIVATE_OBSERVER"));final String nativeName=username();
+    static final class Row{final CallbackOrder order=new CallbackOrder();final NativeHistory history=new NativeHistory(true);final Set<UUID> allowed=new HashSet<>();GameView view;boolean updated;long sequence;List<String> log=new ArrayList<>();}
     static String username(){return "w"+UUID.randomUUID().toString().replace("-","").substring(0,13);}
     public MageVersion getVersion(){return new MageVersion(MageClient.class);}
-    public void connected(String message){live=true;}public synchronized void disconnected(boolean ask,boolean keep){live=false;for(var row:games.values())row.sequence++;}
+    public void connected(String message){live=true;}public synchronized void disconnected(boolean ask,boolean keep){live=false;for(var row:games.values()){row.sequence++;if(privateMode){row.view=null;row.allowed.clear();}}}
     public void showMessage(String message){}public void showError(String message){}public void onNewConnection(){}
     public synchronized void onCallback(ClientCallback callback){
         callbacks++;lastMethod=callback.getMethod().name();Row row=games.get(callback.getObjectId());if(row==null||!row.order.event(callback.getMessageId()))return;
@@ -42,15 +43,25 @@ public final class ObserverBridge implements MageClient {
         if(e.getRequestURI().getRawQuery()!=null){reply(e,400,Map.of());return;}
         String path=e.getRequestURI().getPath(),method=e.getRequestMethod();
         try{
-            if(path.equals("/health")&&method.equals("GET")){synchronized(this){reply(e,200,Map.of("connected",live,"games",games.size(),"views",games.values().stream().filter(r->r.view!=null).count(),"callbacks",callbacks,"rejected",rejected,"lastMethod",lastMethod,"lastFailure",lastFailure));}return;}
+            if(path.equals("/health")&&method.equals("GET")){synchronized(this){reply(e,200,Map.of("connected",live,"games",games.size(),"views",games.values().stream().filter(r->r.view!=null).count(),"callbacks",callbacks,"rejected",rejected,"lastMethod",lastMethod,"lastFailure",lastFailure,"userName",privateMode?nativeName:""));}return;}
             // The pinned server seeds a late watcher with its cached pregame GAME_INIT view.
             // Wait for a subsequent native update; never label that initial cache as a current battlefield.
-            if(path.startsWith("/view/")&&method.equals("GET")){UUID id=UUID.fromString(path.substring(6));Object frame;synchronized(this){Row row=games.get(id);frame=row==null||row.view==null||!row.updated?null:ObserverProjection.frameWithHistory(id,row.sequence,row.view,row.log,live,row.history);}reply(e,frame==null?404:200,frame);return;}
-            if(!path.equals("/watch")||!method.equals("POST")){reply(e,404,Map.of());return;}
+            if(path.startsWith("/view/")&&method.equals("GET")){UUID id=UUID.fromString(path.substring(6));Object frame;synchronized(this){Row row=games.get(id);frame=row==null||row.view==null||!row.updated||!live?null:ObserverProjection.frameWithHistory(id,row.sequence,row.view,row.log,live,row.history);if(frame!=null&&privateMode)frame=VisibleCardProjection.map("public",frame,"hands",BroadcastProjection.hands(row.view,row.allowed));}reply(e,frame==null?404:200,frame);return;}
+            if(!method.equals("POST")||!Set.of("/watch","/hand-request","/hand-scope","/shutdown").contains(path)||!privateMode&&!path.equals("/watch")){reply(e,404,Map.of());return;}
             if(!"application/json".equalsIgnoreCase(String.valueOf(e.getRequestHeaders().getFirst("Content-Type")).split(";")[0].trim())){reply(e,415,Map.of());return;}
             byte[] bytes=e.getRequestBody().readNBytes(2049);if(bytes.length>2048){reply(e,413,Map.of());return;}
-            var body=JsonParser.parseString(new String(bytes,StandardCharsets.UTF_8)).getAsJsonObject();if(!body.keySet().equals(Set.of("gameIds")))throw new IllegalArgumentException();
-            Set<UUID> requested=new LinkedHashSet<>();for(var id:body.getAsJsonArray("gameIds"))requested.add(UUID.fromString(id.getAsString()));if(requested.size()>4)throw new IllegalArgumentException();
+            var body=JsonParser.parseString(new String(bytes,StandardCharsets.UTF_8)).getAsJsonObject();
+            if(path.equals("/shutdown")){if(!body.keySet().isEmpty())throw new IllegalArgumentException();reply(e,200,Map.of("accepted",true));new Thread(()->System.exit(0)).start();return;}
+            if(path.equals("/hand-request")||path.equals("/hand-scope")){
+                if(!body.keySet().equals(path.equals("/hand-request")?Set.of("gameId","playerId"):Set.of("gameId","playerIds")))throw new IllegalArgumentException();
+                UUID game=UUID.fromString(body.get("gameId").getAsString());
+                synchronized(this){Row row=games.get(game);if(!live||row==null||row.view==null||!row.updated)throw new IllegalArgumentException();
+                    if(path.equals("/hand-request")){UUID player=UUID.fromString(body.get("playerId").getAsString());if(row.view.getPlayers().stream().noneMatch(p->p.getPlayerId().equals(player)&&p.isHuman()))throw new IllegalArgumentException();reply(e,200,Map.of("accepted",session.sendPlayerAction(mage.constants.PlayerAction.REQUEST_PERMISSION_TO_SEE_HAND_CARDS,game,player)));}
+                    else{var requested=new HashSet<UUID>();for(var id:body.getAsJsonArray("playerIds"))requested.add(UUID.fromString(id.getAsString()));if(requested.size()>2||requested.stream().anyMatch(id->row.view.getPlayers().stream().noneMatch(p->p.getPlayerId().equals(id))))throw new IllegalArgumentException();row.allowed.clear();row.allowed.addAll(requested);reply(e,200,Map.of("accepted",true));}
+                }return;
+            }
+            if(!body.keySet().equals(Set.of("gameIds")))throw new IllegalArgumentException();
+            Set<UUID> requested=new LinkedHashSet<>();for(var id:body.getAsJsonArray("gameIds"))requested.add(UUID.fromString(id.getAsString()));if(requested.size()>(privateMode?1:4))throw new IllegalArgumentException();
             List<UUID> removed,added;synchronized(this){removed=games.keySet().stream().filter(id->!requested.contains(id)).toList();added=requested.stream().filter(id->!games.containsKey(id)).toList();for(UUID id:removed)games.remove(id);for(UUID id:added)games.put(id,new Row());}
             for(UUID id:removed)session.stopWatching(id);
             boolean ok=true;for(UUID id:added)if(!session.watchGame(id)){synchronized(this){games.remove(id);}ok=false;}
@@ -59,9 +70,13 @@ public final class ObserverBridge implements MageClient {
     }
     void start()throws Exception{
         org.apache.log4j.Logger.getLogger(SessionImpl.class).setLevel(org.apache.log4j.Level.OFF);
-        var connection=new Connection("&numberOfCallRetries=1&timeout=5000");connection.setHost("127.0.0.1");connection.setPort(17181);connection.setProxyType(Connection.ProxyType.NONE);connection.setUsername(username());connection.setPassword("");
+        // Public printing catalog initialization can exceed a normal view-read budget.
+        // Finish it inside the bounded startup handshake, before any private scope exists.
+        if(privateMode){var set=mage.cards.Sets.findSet("M10");if(set==null||set.getSetCardInfo().isEmpty())throw new IOException("Native public catalog unavailable");LimitedLane.row(set.getCode(),set.getSetCardInfo().get(0).getCardNumber(),1,false);}
+        var connection=new Connection("&numberOfCallRetries=1&timeout=5000");connection.setHost("127.0.0.1");connection.setPort(17181);connection.setProxyType(Connection.ProxyType.NONE);connection.setUsername(nativeName);connection.setPassword("");
         if(!session.connectStart(connection)||!session.isConnected()||!session.isServerReady())throw new IOException("Native watcher unavailable");RemotingPolicy.singleAttempt(session);live=true;
         heartbeat.scheduleWithFixedDelay(()->{if(live)session.ping();},5,10,TimeUnit.SECONDS);
+        if(privateMode){var parent=ProcessHandle.current().parent().orElseThrow();heartbeat.scheduleWithFixedDelay(()->{if(!parent.isAlive())System.exit(0);},1,1,TimeUnit.SECONDS);}
         server=HttpServer.create(new InetSocketAddress("127.0.0.1",port),8);server.createContext("/",this::handle);server.setExecutor(http);server.start();
     }
     void close(){live=false;if(server!=null)server.stop(0);heartbeat.shutdownNow();http.shutdownNow();try{session.connectStop(false,false);}catch(Exception ignored){}}

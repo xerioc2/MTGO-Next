@@ -1,4 +1,21 @@
-MTGO Next 0.17.1-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.18.0-alpha.1 - Windows x64 portable local alpha
+
+PRIVATE TOURNAMENTS AND BROADCASTS
+Sign in to a private server account and open Tournaments. An organizer can
+create a Modern event for 2-4 accounts, choose best of one or three, and share
+its private invitation. Each player submits their own saved deck and checks in.
+Use Play assigned match for native games, manual mulligans and sideboarding.
+Verified XMage results update the bracket/standings; ambiguous draws need review.
+The organizer can authorize an existing account as a public spectator or
+broadcaster. Broadcasters choose Open broadcast window and a feature match.
+Each player separately confirms Consent for this game in their tournament desk.
+Organizer/broadcaster status alone grants no hands. New games or feature switches
+require fresh consent; choose Prepare current game after normal play begins.
+Players can revoke private viewing; organizers can revoke the viewer role.
+The capture window cannot play, pass priority, consent or administer the event.
+Use Clean capture, the scoreboard toggle and card inspection for presentation.
+Its snapshots/hands are server delayed, but the ordinary event desk stays live;
+this is not certified stream-sniping prevention. Remote artwork stays disabled.
 
 PRIVATE LEAGUES
 Sign in to your private server account, then open Leagues. An organizer can
@@ -60,7 +77,8 @@ All Magic choices remain manual. Closing a player window only disconnects it;
 native clocks continue. Reopen the same profile to reconnect to its living service.
 Use a New Player Code explicitly removes only that profile's connection, preserving
 its library. A new code cannot reclaim the previous seat. Stopping the server loses
-its games. Remote human Limited events and spectators are not implemented.
+its games. Remote human Limited events and guest-table spectator workflows are
+not implemented; private tournament viewing uses the account workflow above.
 The validation report distinguishes same-OS installations, isolated guest transport
 checks, and genuine two-Windows-machine gameplay; LAN capability alone is not proof
 of all those environments. Public deployment has not been certified.

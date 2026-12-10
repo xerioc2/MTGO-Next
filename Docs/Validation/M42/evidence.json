@@ -1,0 +1,2509 @@
+{
+  "recorded": "2026-12-10T01:14:22.970Z",
+  "baseline": "d42c601",
+  "version": "0.18.0-alpha.1",
+  "artifact": {
+    "archive": ".local/portable/20261210T010959Z-guide-04bca7/MTGO-Next-0.18.0-alpha.1-win-x64-portable.zip",
+    "sha256": "bee52eb0733fbc8f35e649a0bfa76d7acae8f7f2da5e30af5f4e09571ad3c320",
+    "bytes": 660689679,
+    "runtimeFiles": 1311,
+    "localOnly": true,
+    "published": false
+  },
+  "units": {
+    "at": "2026-12-09T23:57:04.238Z",
+    "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+    "version": "0.18.0-alpha.1",
+    "dotnet": {
+      "command": "dotnet test --no-restore --verbosity quiet --logger trx;LogFileName=m42-final.trx --results-directory .local/m42/test-results",
+      "passed": 262,
+      "failed": 0,
+      "certificateAccessRequired": true,
+      "updatedAt": "2026-12-10T00:48:22.344Z",
+      "initialSandbox": {
+        "passed": 252,
+        "failed": 4,
+        "reason": "Windows PFX import unavailable in sandbox; focused diagnosis then unchanged certificate tests passed with authorized cryptography access"
+      }
+    },
+    "frontend": {
+      "command": "npm.cmd test -- --watch=false",
+      "files": 19,
+      "passed": 193,
+      "failed": 0,
+      "finalFocused": {
+        "command": "npm.cmd test -- --include app/broadcast-screen.spec.ts --include app/competitions.spec.ts",
+        "passed": 12,
+        "files": 2,
+        "reason": "Final change is scoped capture CSS"
+      }
+    },
+    "native": {
+      "withServer": false,
+      "programs": [
+        "ProjectionChecks",
+        "ProtocolChecks",
+        "NativeDecisionChecks",
+        "GeneralChoiceChecks",
+        "PriorityPreferenceChecks",
+        "StackInteractionChecks",
+        "BroadcastChecks",
+        "ChoiceTransportChecks",
+        "AmountChecks",
+        "SerializationChecks",
+        "FramePolicyChecks",
+        "MatchChecks",
+        "RecoveryChecks",
+        "SelectionChecks",
+        "TraceChecks",
+        "CommanderChecks",
+        "LimitedChecks",
+        "DraftChecks",
+        "ObserverChecks",
+        "CompetitionValidationChecks"
+      ],
+      "verifiedAt": "2026-12-09T23:25:22.5450501Z",
+      "passed": true
+    },
+    "nativeFollowup": {
+      "withServer": false,
+      "programs": [
+        "BroadcastChecks",
+        "ObserverChecks"
+      ],
+      "verifiedAt": "2026-12-10T00:30:58.8616009Z",
+      "passed": true
+    },
+    "applicableTo": "Final G source; F .NET/native components byte-identical; source units plus final focused CSS/component checks",
+    "sourceRecordedAt": "2026-12-10T00:36:41.077Z",
+    "sourceHashes": {
+      "src/MtgoNext.Multiplayer.Server/NativeBroadcasts.cs": "e4d691ddb18ff8d08bcd055af13cc7155b8a9e2d86e106e273c3ebd52e7c9f47",
+      "src/MtgoNext.Multiplayer.Server/CompetitionBroadcasts.cs": "22827e5d2fd31a85eb2c219a018628165501ec65142517a0b6b3b0cfbfdf41b9",
+      "spikes/xmage/bridge/ObserverBridge.java": "abbf0514eff3f66c98d8c6cfe91b416b8983935bf003c73ddbfdef1030b2c41b",
+      "src/frontend/app/broadcast-screen.ts": "a5d3a7fc633738a770cf1a59f001e48c85532a6ad3d2c7a1434bbbe64d9cef1e",
+      "tests/MtgoNext.Tests/BroadcastTests.cs": "b1db1a3144a07ae71cc6d4287c591acd4d760d148eaf863838d7b0d9c61d58f7",
+      "src/MtgoNext.Multiplayer.Server/CompetitionService.cs": "9aafc83c6b250efb539b3bf12fbd73fd8970085d9ba03642aacd830c7d3067e8",
+      "src/MtgoNext.Multiplayer.Server/Program.cs": "907e1430d6d7b1ac2345fb7bd624d605729cbbb92dd2d0946da70e389a656419",
+      "src/frontend/app/broadcast-screen.css": "57b96044c475f455c6a8021a2bd41bfc90bbcde22231c7ddd1d23a4afb574ad6"
+    },
+    "nativeSuiteScope": "20-program suite on D source; Observer/Broadcast programs repeated after private-watcher startup edit"
+  },
+  "preservation": {
+    "verifiedAt": "2026-12-10T01:04:47.294Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "runtimeComparison": {
+    "fromArchive": "0ba9d3223c4033ff3a31815ab9e4033c7eedc2b345c97f1bbcce682ae80a493a",
+    "toArchive": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+    "files": 1312,
+    "changed": [
+      "manifest.json",
+      "bridge\\mtgonext-bridge.jar",
+      "frontend\\index.html",
+      "frontend\\main-RDBQK2IH.js"
+    ]
+  },
+  "bridgeClassComparison": {
+    "changed": [],
+    "entries": 65,
+    "compared": "C to D",
+    "equalEntryCounts": true,
+    "jarContainerHashDiffers": true
+  },
+  "roleRevocationComparison": {
+    "fromArchive": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+    "toArchive": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+    "files": 1312,
+    "changed": [
+      "manifest.json",
+      "bridge\\mtgonext-bridge.jar",
+      "gateway\\MtgoNext.Multiplayer.Server.dll",
+      "gateway\\MtgoNext.Multiplayer.Server.pdb"
+    ],
+    "frontendByteIdentical": true,
+    "scope": "F adds synchronous organizer role retirement; E native broadcast/visual evidence remains separate"
+  },
+  "finalBridgeComparison": {
+    "changed": [
+      "ObserverBridge.class"
+    ],
+    "entries": 65,
+    "compared": "D to E",
+    "equalEntryCounts": true
+  },
+  "finalComponentComparison": {
+    "fromArchive": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+    "toArchive": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+    "files": 1312,
+    "changed": [
+      "manifest.json",
+      "bridge\\mtgonext-bridge.jar",
+      "gateway\\MtgoNext.Multiplayer.Server.dll",
+      "gateway\\MtgoNext.Multiplayer.Server.pdb"
+    ],
+    "frontendByteIdentical": true,
+    "scope": "D complete tournament; E isolated private-watcher warm-up/fail-closed changes. Shared gateway rebuilt; no E complete-event claim."
+  },
+  "coldCatalogProbe": {
+    "runtime": "D",
+    "exactTestDeckPrintings": 10,
+    "firstPrintingColdMs": 4668,
+    "publicSetsColdMs": 4781,
+    "firstPublicCardAfterSetsMs": 88,
+    "firstHandPrintingAfterPublicWarmMs": 6,
+    "actualDFailureCause": "Unproven; native session closed after consent with generic pre-diagnostic reason",
+    "verifiedHazard": "Public catalog initialization almost consumes the normal five-second view-read budget",
+    "correction": "Prewarm public metadata within existing bounded startup; no private data or game decision read"
+  },
+  "documentationRepackage": {
+    "fromArchive": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+    "toArchive": "bee52eb0733fbc8f35e649a0bfa76d7acae8f7f2da5e30af5f4e09571ad3c320",
+    "files": 1388,
+    "changed": [
+      "READ ME.txt"
+    ],
+    "allCodeRuntimeAssetsByteIdentical": true,
+    "reason": "Bundled guide adds private tournaments/consent workflow and corrects the obsolete spectator-unavailable statement"
+  },
+  "archiveVerification": {
+    "passed": true,
+    "files": 1388,
+    "verifiedAt": "2026-12-10T01:12:45.0944739Z",
+    "archiveSha256": "bee52eb0733fbc8f35e649a0bfa76d7acae8f7f2da5e30af5f4e09571ad3c320",
+    "everyArchivedFileVerified": true
+  },
+  "cleanup": {
+    "listeners": [],
+    "applicationListeners": 0,
+    "processes": [],
+    "ownedApplicationProcesses": 0,
+    "verifiedAt": "2026-12-10T01:05:56.3501433Z",
+    "finalForcedCleanup": false
+  },
+  "visualAttempts": [
+    {
+      "run": "visual-1796863955092",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "started": "2026-12-10T00:52:35.093Z",
+      "finished": "2026-12-10T00:53:07.790Z",
+      "preview": true,
+      "fixture": true,
+      "passed": false,
+      "error": "locator.waitFor: Timeout 30000ms exceeded.",
+      "geometry": [],
+      "gameplayPosts": 0
+    },
+    {
+      "run": "visual-1796864000490",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "started": "2026-12-10T00:53:20.491Z",
+      "finished": "2026-12-10T00:53:23.875Z",
+      "preview": true,
+      "fixture": true,
+      "passed": false,
+      "error": "First battlefield row must show entire card frames and stats",
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 84.734375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 84.734375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "failure",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 84.734375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 84.734375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0
+    },
+    {
+      "run": "visual-1796864110318",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "started": "2026-12-10T00:55:10.319Z",
+      "finished": "2026-12-10T00:55:14.316Z",
+      "preview": true,
+      "fixture": true,
+      "passed": false,
+      "error": "First battlefield row must show entire card frames and stats",
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 40,
+              "permanentsHeight": 122.125,
+              "handHeight": 155,
+              "cards": [
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 156.78125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 156.78125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 40,
+              "permanentsHeight": 122.125,
+              "handHeight": 155,
+              "cards": [
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.765625,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.765625,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "failure",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 40,
+              "permanentsHeight": 122.125,
+              "handHeight": 155,
+              "cards": [
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 156.78125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 156.78125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 40,
+              "permanentsHeight": 122.125,
+              "handHeight": 155,
+              "cards": [
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.578125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.765625,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 148.765625,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0
+    },
+    {
+      "run": "visual-1796864202356",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "started": "2026-12-10T00:56:42.357Z",
+      "finished": "2026-12-10T00:56:46.314Z",
+      "preview": true,
+      "fixture": true,
+      "passed": false,
+      "error": "First battlefield row must show entire card frames and stats",
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 106.234375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 106.234375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "failure",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 106.234375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 106.234375,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0
+    },
+    {
+      "run": "visual-1796864251919",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "started": "2026-12-10T00:57:31.919Z",
+      "finished": "2026-12-10T00:57:36.011Z",
+      "preview": true,
+      "fixture": true,
+      "passed": true,
+      "error": null,
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 80,
+          "seats": [
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": false
+                }
+              ]
+            },
+            {
+              "headerHeight": 80,
+              "permanentsHeight": 57.125,
+              "handHeight": 180,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reduced-motion-inspection",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0
+    },
+    {
+      "run": "visual-1796864521039",
+      "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+      "started": "2026-12-10T01:02:01.039Z",
+      "finished": "2026-12-10T01:02:06.371Z",
+      "preview": false,
+      "fixture": true,
+      "passed": true,
+      "error": null,
+      "geometry": [
+        {
+          "name": "before",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reduced-motion-inspection",
+          "width": 1684,
+          "height": 975,
+          "overflow": false,
+          "toolbarHeight": 48.1875,
+          "seats": [
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 177.953125,
+                  "fullyVisible": true
+                }
+              ]
+            },
+            {
+              "headerHeight": 52.390625,
+              "permanentsHeight": 309.828125,
+              "handHeight": 323.421875,
+              "cards": [
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 165.9375,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                },
+                {
+                  "height": 166.125,
+                  "fullyVisible": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gameplayPosts": 0
+    }
+  ],
+  "visual": {
+    "started": "2026-12-10T01:02:01.039Z",
+    "finished": "2026-12-10T01:02:06.371Z",
+    "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+    "passed": true,
+    "fixture": true,
+    "geometry": [
+      {
+        "name": "before",
+        "width": 1684,
+        "height": 975,
+        "overflow": false,
+        "toolbarHeight": 48.1875,
+        "seats": [
+          {
+            "headerHeight": 52.390625,
+            "permanentsHeight": 309.828125,
+            "handHeight": 323.421875,
+            "cards": [
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 177.953125,
+                "fullyVisible": true
+              },
+              {
+                "height": 177.953125,
+                "fullyVisible": true
+              }
+            ]
+          },
+          {
+            "headerHeight": 52.390625,
+            "permanentsHeight": 309.828125,
+            "handHeight": 323.421875,
+            "cards": [
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 166.125,
+                "fullyVisible": true
+              },
+              {
+                "height": 166.125,
+                "fullyVisible": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "after",
+        "width": 1684,
+        "height": 975,
+        "overflow": false,
+        "toolbarHeight": 48.1875,
+        "seats": [
+          {
+            "headerHeight": 52.390625,
+            "permanentsHeight": 309.828125,
+            "handHeight": 323.421875,
+            "cards": [
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 177.953125,
+                "fullyVisible": true
+              },
+              {
+                "height": 177.953125,
+                "fullyVisible": true
+              }
+            ]
+          },
+          {
+            "headerHeight": 52.390625,
+            "permanentsHeight": 309.828125,
+            "handHeight": 323.421875,
+            "cards": [
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 166.125,
+                "fullyVisible": true
+              },
+              {
+                "height": 166.125,
+                "fullyVisible": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "reduced-motion-inspection",
+        "width": 1684,
+        "height": 975,
+        "overflow": false,
+        "toolbarHeight": 48.1875,
+        "seats": [
+          {
+            "headerHeight": 52.390625,
+            "permanentsHeight": 309.828125,
+            "handHeight": 323.421875,
+            "cards": [
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 177.953125,
+                "fullyVisible": true
+              },
+              {
+                "height": 177.953125,
+                "fullyVisible": true
+              }
+            ]
+          },
+          {
+            "headerHeight": 52.390625,
+            "permanentsHeight": 309.828125,
+            "handHeight": 323.421875,
+            "cards": [
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 165.9375,
+                "fullyVisible": true
+              },
+              {
+                "height": 166.125,
+                "fullyVisible": true
+              },
+              {
+                "height": 166.125,
+                "fullyVisible": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "All eight first-row permanent frames and thirteen hand cards retained at 1684×993 without document overflow",
+      "Clean capture hides idle tools; hover/keyboard restore controls and toggle scoreboard",
+      "Mouse inspection remains available for permitted synthetic hand cards"
+    ],
+    "gameplayPosts": 0
+  },
+  "normalLaunch": {
+    "started": "2026-12-10T01:02:36.659Z",
+    "finished": "2026-12-10T01:03:08.466Z",
+    "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+    "passed": true,
+    "qaFlags": false,
+    "debuggingFlags": false,
+    "developerToolsInPath": false,
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ]
+  },
+  "visualComponentComparison": {
+    "fromArchive": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+    "toArchive": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+    "files": 1312,
+    "changed": [
+      "manifest.json",
+      "bridge\\mtgonext-bridge.jar",
+      "frontend\\index.html",
+      "frontend\\main-EHTXY7WS.js"
+    ],
+    "allDotnetAndNativeDependenciesByteIdentical": true,
+    "scope": "G capture-only CSS; F native role-rotation evidence remains separate"
+  },
+  "visualBridgeComparison": {
+    "changed": [],
+    "entries": 65,
+    "compared": "F to G",
+    "equalEntryCounts": true
+  },
+  "passes": {
+    "transition": {
+      "started": "2026-12-09T23:56:34.211Z",
+      "finished": "2026-12-09T23:57:36.492Z",
+      "code": 0,
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "passed": true,
+      "completeEvent": false,
+      "commands": 4,
+      "categories": [
+        "target",
+        "question",
+        "sideboard"
+      ],
+      "sideboards": [
+        {
+          "player": 0,
+          "decisionId": "0ea367e8-426a-4668-b000-ac272bcb4798",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 1,
+          "decisionId": "39ac168b-89af-43f9-a26a-2f089b322bd5",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        }
+      ],
+      "transitionWitness": {
+        "explicitGameOneConcession": true,
+        "samePendingSideboardAfterReload": true,
+        "noGameplayOrSideboardReplay": true,
+        "bothManualSideboards": true,
+        "gameTwoIds": [
+          "73b62fdc-d6fb-4511-9a77-3b985bfb7203",
+          "865ff4ab-06e3-47a7-a41d-481eba573e2e"
+        ],
+        "incompleteMatch": true
+      },
+      "final": null,
+      "checks": [
+        "Actual packaged reload retained the same native sideboard decision without response replay; both manual submissions started game two, no complete-match award"
+      ],
+      "lockedDeckRecordsUnchanged": true,
+      "savedDeckRevisionsUnchanged": true,
+      "gameplayReplays": 0,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        },
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": []
+    },
+    "tournament": {
+      "started": "2026-12-10T00:07:46.923Z",
+      "finished": "2026-12-10T00:23:07.999Z",
+      "code": 0,
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "passed": true,
+      "completeEvent": true,
+      "commands": 2032,
+      "categories": [
+        "target",
+        "question",
+        "priority",
+        "amount",
+        "mana",
+        "attackers",
+        "ability",
+        "sideboard",
+        "triggerOrder",
+        "blockers"
+      ],
+      "sideboards": [
+        {
+          "player": 0,
+          "decisionId": "3f5d80fa-e4ae-48ce-bde1-651ac4b75793",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 3,
+          "decisionId": "ba03041d-7a28-48e5-9a01-02774c4b50ba",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 0,
+          "decisionId": "da6a9671-6488-482e-93a6-8b5db5582fd7",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 2
+        },
+        {
+          "player": 3,
+          "decisionId": "123337ef-a78b-4def-8655-38cdf46f2577",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 2
+        },
+        {
+          "player": 1,
+          "decisionId": "551d766c-7729-423c-9a1b-f2399f80dbd2",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 2,
+          "decisionId": "03e11bdd-c2a3-4319-96b5-885deb2b45ff",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 1,
+          "decisionId": "869ea249-a0db-4957-bc74-d2e4a8f70bb7",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 2
+        },
+        {
+          "player": 2,
+          "decisionId": "e0446e1f-baa8-4101-81ce-5e65f2b601ab",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 2
+        },
+        {
+          "player": 0,
+          "decisionId": "4a8c9bc6-69cc-4f38-bf01-58305ba7fe2f",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 2,
+          "decisionId": "2325a977-1962-4534-ae72-6a2586e7cb74",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 1
+        },
+        {
+          "player": 0,
+          "decisionId": "87164a00-30d7-4103-b3af-690f44f0ab35",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 2
+        },
+        {
+          "player": 2,
+          "decisionId": "e8dbaed9-023a-4905-91e1-ddb193517d10",
+          "ui": "current-game-decision",
+          "changed": true,
+          "gameNumber": 2
+        }
+      ],
+      "mulligan": {
+        "player": 0,
+        "gameId": "cab3a32b-5a28-4e50-97cd-66888d6be791",
+        "nativePrompt": "GAME_ASK: Mulligan down to 6 cards?"
+      },
+      "gameTwoConcession": {
+        "player": 3,
+        "gameId": "0cd2f8b2-4dd2-4654-a920-2e22fd9e0dac",
+        "explicitPlayerUI": true,
+        "purpose": "First-game winner explicitly concedes game two to validate native 1-1 / game-three transition"
+      },
+      "results": [
+        {
+          "key": "D59E58ABCB764D92ADAB7B0420044BA17A66987540D6400433E844322D040298",
+          "tableId": "cb9cc60b-e145-4ceb-bda4-f308b15eb5b3",
+          "nativeTableId": "dfa9319e-5132-4205-94c1-97e222711feb",
+          "generation": "run-82f85dd519aa448d9512076e664794d7",
+          "sessionId": "76044177-f42f-4102-86b6-cddf0783c766",
+          "gameIds": [
+            "cab3a32b-5a28-4e50-97cd-66888d6be791",
+            "0cd2f8b2-4dd2-4654-a920-2e22fd9e0dac",
+            "d6710ca7-021f-43b0-b763-dd0566498256"
+          ],
+          "first": "a84b34f0-35b4-40b0-a13b-75dccfd71f16",
+          "second": "053356d6-a5e5-4255-a85e-386c34e78862",
+          "firstWins": 2,
+          "secondWins": 1,
+          "winner": "a84b34f0-35b4-40b0-a13b-75dccfd71f16"
+        },
+        {
+          "key": "3DB4FD7AC1653854CD34F3D1A1B70C10D750EFA81FE02EE0C601A69503AEAEB9",
+          "tableId": "56badcfb-a78d-4b0f-9e4b-8af724ac9632",
+          "nativeTableId": "0f7455b6-f6a8-4516-b466-9a58e3c5fb2d",
+          "generation": "run-82f85dd519aa448d9512076e664794d7",
+          "sessionId": "048f06fe-a1c4-47de-a0e7-cf54ebc9163d",
+          "gameIds": [
+            "45305061-1c44-46ce-a1e6-49b30c9b20bc",
+            "3e5c4998-a625-49bb-ac7f-954bc024ff28",
+            "2f351bbf-f24f-4515-8695-4f335cdec557"
+          ],
+          "first": "2a0cd4cf-4eb9-4232-b42c-0c37d1ccc035",
+          "second": "c5b88fde-a686-45f8-823f-0c1325caeb36",
+          "firstWins": 1,
+          "secondWins": 2,
+          "winner": "c5b88fde-a686-45f8-823f-0c1325caeb36"
+        },
+        {
+          "key": "A18D7CD3EC3A7E7A9A5CE5290D688592181070EA5637E7BC79082D5A5D75611F",
+          "tableId": "21b8cd93-7520-4891-b851-8e9c6aab9527",
+          "nativeTableId": "01107192-1278-4cf1-909a-ad287c63a2de",
+          "generation": "run-82f85dd519aa448d9512076e664794d7",
+          "sessionId": "76044177-f42f-4102-86b6-cddf0783c766",
+          "gameIds": [
+            "e135837d-8095-4cce-a458-188208ec874c",
+            "7ef781b5-3d69-41ad-8f2f-188492ec01de",
+            "8a883ee9-dffe-4fe7-9eff-56a4dc3d9b7e"
+          ],
+          "first": "a84b34f0-35b4-40b0-a13b-75dccfd71f16",
+          "second": "c5b88fde-a686-45f8-823f-0c1325caeb36",
+          "firstWins": 1,
+          "secondWins": 2,
+          "winner": "c5b88fde-a686-45f8-823f-0c1325caeb36"
+        }
+      ],
+      "final": {
+        "status": "complete",
+        "currentRound": 2,
+        "winner": "c5b88fde-a686-45f8-823f-0c1325caeb36",
+        "pairings": [
+          {
+            "id": "689300ce-5432-4213-b76d-73511c8bc165",
+            "round": 1,
+            "status": "complete",
+            "firstWins": 2,
+            "secondWins": 1,
+            "winner": "a84b34f0-35b4-40b0-a13b-75dccfd71f16"
+          },
+          {
+            "id": "03ae404f-f99f-4fd4-ad27-4db453f44b09",
+            "round": 1,
+            "status": "complete",
+            "firstWins": 1,
+            "secondWins": 2,
+            "winner": "c5b88fde-a686-45f8-823f-0c1325caeb36"
+          },
+          {
+            "id": "954e9e0f-ccca-48ea-acdb-6d412d656908",
+            "round": 2,
+            "status": "complete",
+            "firstWins": 1,
+            "secondWins": 2,
+            "winner": "c5b88fde-a686-45f8-823f-0c1325caeb36"
+          }
+        ],
+        "standings": [
+          {
+            "accountId": "c5b88fde-a686-45f8-823f-0c1325caeb36",
+            "name": "Account Human 3",
+            "rank": 1,
+            "points": 6,
+            "wins": 2,
+            "losses": 0,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 3,
+            "gameWins": 4,
+            "gameLosses": 2,
+            "dropped": false
+          },
+          {
+            "accountId": "a84b34f0-35b4-40b0-a13b-75dccfd71f16",
+            "name": "Account Human 1",
+            "rank": 2,
+            "points": 3,
+            "wins": 1,
+            "losses": 1,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 6,
+            "gameWins": 3,
+            "gameLosses": 3,
+            "dropped": false
+          },
+          {
+            "accountId": "2a0cd4cf-4eb9-4232-b42c-0c37d1ccc035",
+            "name": "Account Human 2",
+            "rank": 3,
+            "points": 0,
+            "wins": 0,
+            "losses": 1,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 6,
+            "gameWins": 1,
+            "gameLosses": 2,
+            "dropped": false
+          },
+          {
+            "accountId": "053356d6-a5e5-4255-a85e-386c34e78862",
+            "name": "Account Human 4",
+            "rank": 4,
+            "points": 0,
+            "wins": 0,
+            "losses": 1,
+            "draws": 0,
+            "byes": 0,
+            "opponentPoints": 3,
+            "gameWins": 1,
+            "gameLosses": 2,
+            "dropped": false
+          }
+        ]
+      },
+      "checks": [
+        "Organizer advanced using verified native semifinal winners"
+      ],
+      "lockedDeckRecordsUnchanged": true,
+      "savedDeckRevisionsUnchanged": true,
+      "gameplayReplays": 0,
+      "readBackoffs": [],
+      "ignoredInputs": []
+    },
+    "broadcast-four": {
+      "started": "2026-12-10T00:38:55.733Z",
+      "finished": "2026-12-10T00:41:17.508Z",
+      "code": 0,
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "passed": true,
+      "completeEvent": false,
+      "commands": 20,
+      "categories": [
+        "target",
+        "question",
+        "priority",
+        "mana",
+        "attackers"
+      ],
+      "sideboards": [],
+      "broadcast": {
+        "nativeSession": "604d5f83-b961-4f18-a5c2-f496238a11bb",
+        "gameId": "6a7e0d9f-de26-4662-80be-35d7e092758a",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5103,
+        "handCounts": [
+          {
+            "playerId": "1767b120-edd5-48ac-8d25-83ad7f2a99e4",
+            "cards": 5
+          },
+          {
+            "playerId": "13535253-e0dc-4aac-b150-255890b8965c",
+            "cards": 6
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "layout": {
+          "width": 1684,
+          "height": 993,
+          "cards": [
+            {
+              "width": 91.1875,
+              "height": 177.765625
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            }
+          ],
+          "bodyOverflow": false
+        },
+        "keyboardInputToDOMMs": 43,
+        "keyboardScoreboardToggle": true,
+        "nativeStackRendered": true,
+        "stackCardsRendered": 1,
+        "revocationClearedHandsAndInspection": true,
+        "featureSwitchClearedConsent": true,
+        "roleRevoked": true
+      },
+      "mulligan": {
+        "player": 0,
+        "gameId": "6a7e0d9f-de26-4662-80be-35d7e092758a",
+        "nativePrompt": "GAME_ASK: Mulligan down to 6 cards?"
+      },
+      "final": null,
+      "checks": [
+        "Explicit broadcaster consent left player 0 native rules decision unanswered",
+        "Explicit broadcaster consent left player 3 native rules decision unanswered",
+        "Actual isolated capture cookie denied native gameplay, organizer controls and player consent at the local backend",
+        "Real native per-player consent, actual five-second server delay, read-only capture, hand/inspection purge and viewer-role revocation passed"
+      ],
+      "lockedDeckRecordsUnchanged": true,
+      "savedDeckRevisionsUnchanged": true,
+      "gameplayReplays": 0,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/state",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": []
+    },
+    "role-rotation": {
+      "started": "2026-12-10T00:48:10.992Z",
+      "finished": "2026-12-10T00:49:55.507Z",
+      "code": 0,
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "passed": true,
+      "completeEvent": false,
+      "commands": 20,
+      "categories": [
+        "target",
+        "question",
+        "priority",
+        "mana",
+        "attackers"
+      ],
+      "sideboards": [],
+      "broadcast": {
+        "nativeSession": "55844bc9-a704-4c1d-818f-2856db2bcea8",
+        "gameId": "61fb333a-8cb3-47e2-b984-a69300108b5a",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5142,
+        "handCounts": [
+          {
+            "playerId": "f91ab8ba-88fd-4073-a9e9-44322f354f70",
+            "cards": 5
+          },
+          {
+            "playerId": "b8e80291-d714-4df5-b87c-1b6aa6337df8",
+            "cards": 6
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "layout": {
+          "width": 1684,
+          "height": 993,
+          "cards": [
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            }
+          ],
+          "bodyOverflow": false
+        },
+        "keyboardInputToDOMMs": 45,
+        "keyboardScoreboardToggle": true,
+        "nativeStackRendered": true,
+        "stackCardsRendered": 1,
+        "roleRevoked": true,
+        "roleRegrantNoInheritedConsent": true,
+        "revocationClearedHandsAndInspection": true
+      },
+      "mulligan": {
+        "player": 0,
+        "gameId": "61fb333a-8cb3-47e2-b984-a69300108b5a",
+        "nativePrompt": "GAME_ASK: Mulligan down to 6 cards?"
+      },
+      "final": null,
+      "checks": [
+        "Explicit broadcaster consent left player 0 native rules decision unanswered",
+        "Explicit broadcaster consent left player 1 native rules decision unanswered",
+        "Actual isolated capture cookie denied native gameplay, organizer controls and player consent at the local backend",
+        "Actual organizer revocation destroyed the owned watcher before acknowledgment; role regrant inherited no session, hands or inspection"
+      ],
+      "lockedDeckRecordsUnchanged": true,
+      "savedDeckRevisionsUnchanged": true,
+      "gameplayReplays": 0,
+      "readBackoffs": [],
+      "ignoredInputs": []
+    }
+  },
+  "attempts": [
+    {
+      "run": "desktop-1796858193966",
+      "archiveSha256": "c034c6f84b3d56493f40896b19a19062fa5dd7384a71a139c90eadc29427a139",
+      "started": "2026-12-09T23:16:33.966Z",
+      "finished": "2026-12-09T23:18:08.041Z",
+      "probe": true,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": true,
+      "completeEvent": false,
+      "commands": 5,
+      "sideboards": 0,
+      "error": null,
+      "broadcastPassedAt": null,
+      "broadcast": {
+        "nativeSession": "3e93feda-e430-41a1-994f-84d6723092a5",
+        "gameId": "0504399f-5aae-46ac-99bd-91d156e80a53",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5052,
+        "handCounts": [
+          {
+            "playerId": "ae54265d-fc68-44ee-9f98-8f831405f7b3",
+            "cards": 7
+          },
+          {
+            "playerId": "b18147cf-c380-4c3a-970f-223f691036b8",
+            "cards": 6
+          }
+        ],
+        "revocationClearedHandsAndInspection": true,
+        "roleRevoked": true
+      },
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796858593956",
+      "archiveSha256": "7eb661a1c7d32a51bc4aca6e95ed76313ab92ef741e1032c862103d2ddec4167",
+      "started": "2026-12-09T23:23:13.956Z",
+      "finished": "2026-12-09T23:25:12.558Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 35,
+      "sideboards": 0,
+      "error": "Expected values to be strictly equal:",
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796859414086",
+      "archiveSha256": "0ba9d3223c4033ff3a31815ab9e4033c7eedc2b345c97f1bbcce682ae80a493a",
+      "started": "2026-12-09T23:36:54.086Z",
+      "finished": "2026-12-09T23:38:32.867Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 0,
+      "sideboards": 0,
+      "error": "The tournament changed. Refresh before another operation.",
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796859569066",
+      "archiveSha256": "0ba9d3223c4033ff3a31815ab9e4033c7eedc2b345c97f1bbcce682ae80a493a",
+      "started": "2026-12-09T23:39:29.066Z",
+      "finished": "2026-12-09T23:42:00.531Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 112,
+      "sideboards": 0,
+      "error": "GET /xmage/state",
+      "broadcastPassedAt": null,
+      "broadcast": {
+        "nativeSession": "6cd5e83b-5b9f-4fd3-b9ce-4d9663c56532",
+        "gameId": "0df0eb06-c772-4623-8f0b-803325d38d80",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5069,
+        "handCounts": [
+          {
+            "playerId": "fd8fd9db-cc09-48a9-93bc-7594bfb7de43",
+            "cards": 6
+          },
+          {
+            "playerId": "5903c307-99b9-4c5f-a8a3-cd7f0364a469",
+            "cards": 5
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "revocationClearedHandsAndInspection": true,
+        "featureSwitchClearedConsent": true,
+        "roleRevoked": true
+      },
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796859839007",
+      "archiveSha256": "0ba9d3223c4033ff3a31815ab9e4033c7eedc2b345c97f1bbcce682ae80a493a",
+      "started": "2026-12-09T23:43:59.008Z",
+      "finished": "2026-12-09T23:45:45.633Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 28,
+      "sideboards": 0,
+      "error": "GET /competitions/a30339dd-620a-4cb7-af6c-2e567e9084b4/broadcast/status",
+      "broadcastPassedAt": null,
+      "broadcast": {
+        "nativeSession": "59b095ba-231f-4a4e-940f-e5db2bbeb4f9",
+        "gameId": "82918540-ca5a-473e-804c-aabd476b0e11",
+        "delay": 5,
+        "noConsentHands": 0
+      },
+      "transitionWitness": null,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/match"
+        },
+        {
+          "player": 0,
+          "route": "/xmage/match"
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796860345181",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-09T23:52:25.182Z",
+      "finished": "2026-12-09T23:54:00.747Z",
+      "probe": false,
+      "transition": true,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 0,
+      "sideboards": 0,
+      "error": "locator.check: Timeout 30000ms exceeded.",
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/state",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796860474227",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-09T23:54:34.228Z",
+      "finished": "2026-12-09T23:55:52.769Z",
+      "probe": false,
+      "transition": true,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 2,
+      "sideboards": 0,
+      "error": "locator.waitFor: Timeout 15000ms exceeded.",
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        },
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796860594431",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-09T23:56:34.431Z",
+      "finished": "2026-12-09T23:57:36.478Z",
+      "probe": false,
+      "transition": true,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": true,
+      "completeEvent": false,
+      "commands": 4,
+      "sideboards": 2,
+      "error": null,
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": {
+        "explicitGameOneConcession": true,
+        "samePendingSideboardAfterReload": true,
+        "noGameplayOrSideboardReplay": true,
+        "bothManualSideboards": true,
+        "gameTwoIds": [
+          "73b62fdc-d6fb-4511-9a77-3b985bfb7203",
+          "865ff4ab-06e3-47a7-a41d-481eba573e2e"
+        ],
+        "incompleteMatch": true
+      },
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        },
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796860680186",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-09T23:58:00.187Z",
+      "finished": "2026-12-10T00:02:02.186Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": true,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 307,
+      "sideboards": 0,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796861009802",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-10T00:03:29.802Z",
+      "finished": "2026-12-10T00:07:00.875Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": true,
+      "broadcastFour": false,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 272,
+      "sideboards": 4,
+      "error": "locator.click: Timeout 15000ms exceeded.",
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796861267129",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-10T00:07:47.129Z",
+      "finished": "2026-12-10T00:23:07.868Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": true,
+      "broadcastFour": false,
+      "passed": true,
+      "completeEvent": true,
+      "commands": 2032,
+      "sideboards": 12,
+      "error": null,
+      "broadcastPassedAt": null,
+      "broadcast": null,
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796862220313",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "started": "2026-12-10T00:23:40.314Z",
+      "finished": "2026-12-10T00:26:29.753Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": true,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 14,
+      "sideboards": 0,
+      "error": "Single consenting hand was not projected",
+      "broadcastPassedAt": null,
+      "broadcast": {
+        "nativeSession": "9b1b5646-870c-4ff7-a273-48dfd8d31121",
+        "gameId": "675b54ec-14f4-4c9b-a449-f074cd4c9310",
+        "delay": 5,
+        "noConsentHands": 0
+      },
+      "transitionWitness": null,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/match",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796862956203",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "started": "2026-12-10T00:35:56.204Z",
+      "finished": "2026-12-10T00:38:07.127Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": true,
+      "passed": false,
+      "completeEvent": false,
+      "commands": 15,
+      "sideboards": 0,
+      "error": "Expected values to be strictly equal:",
+      "broadcastPassedAt": null,
+      "broadcast": {
+        "nativeSession": "3ae51e5a-a2b5-491e-9fea-45110c530fb5",
+        "gameId": "b19d3584-a822-49ff-a366-df17078c30c7",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5151,
+        "handCounts": [
+          {
+            "playerId": "4f728a2a-6420-44a7-baf2-386e7c11e3f1",
+            "cards": 4
+          },
+          {
+            "playerId": "1dbbd9e6-743a-4f52-8bcd-2890100548ec",
+            "cards": 7
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "layout": {
+          "width": 1684,
+          "height": 993,
+          "cards": [
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            }
+          ],
+          "bodyOverflow": false
+        },
+        "keyboardInputToDOMMs": 8
+      },
+      "transitionWitness": null,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/competitions/0c6d24e8-8e0b-4fa8-a5fb-739fcfefd86c/broadcast/status",
+          "status": 503
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796863135950",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "started": "2026-12-10T00:38:55.950Z",
+      "finished": "2026-12-10T00:41:17.489Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": true,
+      "passed": true,
+      "completeEvent": false,
+      "commands": 20,
+      "sideboards": 0,
+      "error": null,
+      "broadcastPassedAt": "2026-12-10T00:41:14.332Z",
+      "broadcast": {
+        "nativeSession": "604d5f83-b961-4f18-a5c2-f496238a11bb",
+        "gameId": "6a7e0d9f-de26-4662-80be-35d7e092758a",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5103,
+        "handCounts": [
+          {
+            "playerId": "1767b120-edd5-48ac-8d25-83ad7f2a99e4",
+            "cards": 5
+          },
+          {
+            "playerId": "13535253-e0dc-4aac-b150-255890b8965c",
+            "cards": 6
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "layout": {
+          "width": 1684,
+          "height": 993,
+          "cards": [
+            {
+              "width": 91.1875,
+              "height": 177.765625
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            }
+          ],
+          "bodyOverflow": false
+        },
+        "keyboardInputToDOMMs": 43,
+        "keyboardScoreboardToggle": true,
+        "nativeStackRendered": true,
+        "stackCardsRendered": 1,
+        "revocationClearedHandsAndInspection": true,
+        "featureSwitchClearedConsent": true,
+        "roleRevoked": true
+      },
+      "transitionWitness": null,
+      "readBackoffs": [
+        {
+          "player": 0,
+          "route": "/xmage/state",
+          "status": 429
+        }
+      ],
+      "ignoredInputs": [],
+      "errors": []
+    },
+    {
+      "run": "desktop-1796863691195",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "started": "2026-12-10T00:48:11.195Z",
+      "finished": "2026-12-10T00:49:55.487Z",
+      "probe": false,
+      "transition": false,
+      "tournamentOnly": false,
+      "broadcastFour": false,
+      "passed": true,
+      "completeEvent": false,
+      "commands": 20,
+      "sideboards": 0,
+      "error": null,
+      "broadcastPassedAt": "2026-12-10T00:49:52.385Z",
+      "broadcast": {
+        "nativeSession": "55844bc9-a704-4c1d-818f-2856db2bcea8",
+        "gameId": "61fb333a-8cb3-47e2-b984-a69300108b5a",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5142,
+        "handCounts": [
+          {
+            "playerId": "f91ab8ba-88fd-4073-a9e9-44322f354f70",
+            "cards": 5
+          },
+          {
+            "playerId": "b8e80291-d714-4df5-b87c-1b6aa6337df8",
+            "cards": 6
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "layout": {
+          "width": 1684,
+          "height": 993,
+          "cards": [
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            },
+            {
+              "width": 91.1875,
+              "height": 165.9375
+            }
+          ],
+          "bodyOverflow": false
+        },
+        "keyboardInputToDOMMs": 45,
+        "keyboardScoreboardToggle": true,
+        "nativeStackRendered": true,
+        "stackCardsRendered": 1,
+        "roleRevoked": true,
+        "roleRegrantNoInheritedConsent": true,
+        "revocationClearedHandsAndInspection": true
+      },
+      "transitionWitness": null,
+      "readBackoffs": [],
+      "ignoredInputs": [],
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "purpose": "transition",
+      "file": "transition-manual-native-sideboard.png",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "sha256": "aa198fcaae561ba2fd159825b8835ca2d32ab981f8a7b7ceb46c08cf0296e64a"
+    },
+    {
+      "purpose": "transition",
+      "file": "transition-game-two-after-sideboard-reload.png",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "sha256": "1ca3ba8f72f05312adaa5b0a3ac7136abcab8163152e7f8350a78d644539c8d9"
+    },
+    {
+      "purpose": "tournament",
+      "file": "tournament-manual-native-sideboard.png",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "sha256": "3647d607524f676643633302835ef53265bf0636a9c9011ade9113162beda3fb"
+    },
+    {
+      "purpose": "tournament",
+      "file": "tournament-completed-best-of-three-bracket.png",
+      "archiveSha256": "a04b9f31ddfa3236853922aa4e7303f495e6e56d13edb6c5911c6278a2dc3672",
+      "sha256": "5e1fac2bdf9e9d91676cb09a5213b1df5331a9d22cb698356a95dcf419f37d05"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-organizer-live-round-and-viewers.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "0179cb7d2fbf2d38bd81f5996cbdb2f644e9298d6e2f14a6d46dfe630951c02a"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-broadcast-public-without-consent.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "340f89f3842ac8932f32ca8e35c90263bdb0cac81a4b34d449083af1b7103197"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-broadcast-one-consented-hand.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "0f9b62fc209f9a57a77db578827620ef292c211e75377604b6e928574731c012"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-broadcast-consented-reduced-motion.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "5f1c670fae2cba7c53587970ccab4b25091c77cca7179ffb72ea37b08d643494"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-broadcast-consented-hands-clean.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "9d368fc0e99c6d9cfd33a87a4085c463638895dba786aec3649e1923346db440"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-broadcast-after-hand-revocation.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "07b81263c5acb09fe996549b8e1a115dbd5289ce13d76ac24d5b7f46e51fdbd1"
+    },
+    {
+      "purpose": "broadcast-four",
+      "file": "broadcast-four-broadcast-other-feature-private.png",
+      "archiveSha256": "a3a9f376d583ede9fe208f88ac60e100aa221d1a4c0c0eef202ee25a8136e681",
+      "sha256": "967f340e316bf183c26963b2c95f141d20da355e3ab44952400ef1a82977957a"
+    },
+    {
+      "purpose": "role-rotation",
+      "file": "role-rotation-organizer-live-round-and-viewers.png",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "sha256": "797db2705a8cfd7aa374cf99f774d06e64ae730829807dddd8fff785fe47c9ef"
+    },
+    {
+      "purpose": "role-rotation",
+      "file": "role-rotation-broadcast-public-without-consent.png",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "sha256": "b8439c397dcea28be6be2307fd5cf92d9ea1bf019043b454c20909c59ec69eb7"
+    },
+    {
+      "purpose": "role-rotation",
+      "file": "role-rotation-broadcast-one-consented-hand.png",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "sha256": "4fc69ec33611311313c0bf812860c85a92961ba9657c135eca77f5fdcaaf2d13"
+    },
+    {
+      "purpose": "role-rotation",
+      "file": "role-rotation-broadcast-consented-reduced-motion.png",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "sha256": "99dc7637e4b952c645f991243b493073970613d04e930b2dbfb7d097cdf5aad1"
+    },
+    {
+      "purpose": "role-rotation",
+      "file": "role-rotation-broadcast-consented-hands-clean.png",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "sha256": "62f549762946d40560f2f2eaa6623476176efa7ca189421b4c407c1c84f581b6"
+    },
+    {
+      "purpose": "role-rotation",
+      "file": "role-rotation-broadcast-role-rotation-cleared.png",
+      "archiveSha256": "7294d55420109ac7a47e33c7a66c77e510744a68b62130b3fa8167099c1e9c78",
+      "sha256": "64b3c4a0c945a787d90bd27312a4bf51d1337494d143dd05be61ac2aa2b50f2d"
+    },
+    {
+      "purpose": "Earlier C broadcast phase inside an incomplete composite; presentation comparison only",
+      "file": "broadcast-before-compact.png",
+      "archiveSha256": "0ba9d3223c4033ff3a31815ab9e4033c7eedc2b345c97f1bbcce682ae80a493a",
+      "sha256": "a033b88d3bcfcdc0ed676effe7d1bcf2d2ed3f27a327dd0849e78a5bcd910070"
+    },
+    {
+      "purpose": "Synthetic final capture layout, no native game or privacy certification",
+      "file": "visual-before.png",
+      "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+      "sha256": "e56d0fca6d021431c80a9bcbb8aff027321d5d93f30663b9bad04cdd5e1627bb"
+    },
+    {
+      "purpose": "Synthetic final capture layout, no native game or privacy certification",
+      "file": "visual-after.png",
+      "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+      "sha256": "e56d0fca6d021431c80a9bcbb8aff027321d5d93f30663b9bad04cdd5e1627bb"
+    },
+    {
+      "purpose": "Synthetic final capture layout, no native game or privacy certification",
+      "file": "visual-reduced-motion-inspection.png",
+      "archiveSha256": "854d6868e7025e33b25d1349016620a3ed38f418f2d6d4f593b8c108d6f995ce",
+      "sha256": "900a696ca8c508a0cb749a7659bae0ed5c2d746578a3b9e4c5c28a3a59340f87"
+    }
+  ],
+  "scope": "AI-operated packaged player UI, owned private accounts, real local XMage; no human usability, official MTGO, public hosting or endurance certification",
+  "deferred": [
+    "Unchanged full league courses",
+    "Unrelated complete Commander/Limited/Draft/Cube events",
+    "Every-card and broader tournament format/field coverage",
+    "Agreed/complete drawn native matches",
+    "Two-Windows/private-firewall and public deployment",
+    "Multi-hour endurance and clean-install beta certification"
+  ],
+  "sourceFormattingVerification": {
+    "reason": "Normalize one stylesheet trailing blank line found by staged whitespace check",
+    "sourceCssSha256": "e40188d357de351e8e9604be37aea27be8ad31288b043b3394c45479a826dfa0",
+    "rebuiltFrontendFiles": 3,
+    "changed": [],
+    "byteIdenticalToTestedG": true
+  }
+}

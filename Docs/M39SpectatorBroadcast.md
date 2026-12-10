@@ -1,5 +1,7 @@
 # M3.9 spectator and broadcast foundation
 
+M4.2 retains this public-only projector and adds a separate, per-account private watcher with explicit native and application player consent. Its dedicated capture window and bounded server delay are described in [current broadcast mode](M42Broadcast.md), [security](M42SecurityValidation.md) and [validation](M42Validation.md). The unavailability statements below describe the M3.9 artifact, not the later implementation.
+
 ## Scope
 
 Private-event organizers can authorize an existing private-server username as a spectator or public broadcaster. Entrants and organizers can also view public feature matches within their event. Viewing roles do not join a native player seat and do not grant game-command rights. The tournament page offers feature-match selection and a clean **OBS presentation** with player names, life, public game scores/clocks, turn/phase/priority, battlefield, stack, public zones and a watcher-only game log. Card inspection remains read-only. This is a local desktop capture surface, not an OBS plugin, hosted stream, public spectator URL or multi-scene production suite.

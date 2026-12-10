@@ -37,7 +37,7 @@ public record GameDecision(string Id, string Category, string Status, long Revis
  string? NativeMethod=null,string? Detail=null,DecisionChoicePage? ChoicePage=null);
 public record DecisionChoicePage(int Total,int Offset,int PageSize,string Query);
 public record DecisionBrowse(int ProtocolVersion,string SessionId,string GameId,string PlayerId,string DecisionId,long ExpectedSequence,string Query,int Offset);
-public record EngineRequest(string Id,long Revision,string Kind,string Title,string Message,string Status,ImmutableArray<Choice> Choices);
+public record EngineRequest(string Id,long Revision,string Kind,string Title,string Message,string Status,ImmutableArray<Choice> Choices,string? RelatedUserName=null,string? HandGrantChoiceId=null);
 public record EngineRequestReply(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,string RequestId,long ExpectedSequence,string ChoiceId);
 public record HandPrivacyCommand(Guid Id,int ProtocolVersion,string SessionId,string GameId,string PlayerId,long ExpectedSequence,bool? AllowRequests=null);
 // Optional engine preferences, separate from callback-supplied rules decisions.
