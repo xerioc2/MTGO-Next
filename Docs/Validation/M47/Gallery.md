@@ -1,6 +1,6 @@
 # M4.7 Screenshot gallery
 
-48 uncropped browser screenshots. Each thumbnail links to its full-resolution PNG. Compare the scene labels and viewport sizes before comparing layouts.
+60 uncropped browser screenshots. Each thumbnail links to its full-resolution PNG. Compare the scene labels and viewport sizes before comparing layouts.
 
 [HTML gallery](Gallery.html) · [Assessment](../../M47VisualPlayerExperienceAudit.md) · [Evidence JSON](evidence.json)
 
@@ -11,6 +11,13 @@
 
 ## Commander
 
+- [2 seat combat](Screenshots/Commander/2-seat-combat.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [2 seat commander cast](Screenshots/Commander/2-seat-commander-cast.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [2 seat developed](Screenshots/Commander/2-seat-developed.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [2 seat opening](Screenshots/Commander/2-seat-opening.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [2 seat priority](Screenshots/Commander/2-seat-priority.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [2 seat result](Screenshots/Commander/2-seat-result.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [2 seat target](Screenshots/Commander/2-seat-target.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
 - [4 seat combat](Screenshots/Commander/4-seat-combat.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
 - [4 seat commander cast](Screenshots/Commander/4-seat-commander-cast.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
 - [4 seat developed](Screenshots/Commander/4-seat-developed.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
@@ -53,7 +60,12 @@
 
 ## Limited
 
+- [Draft booster](Screenshots/Limited/draft-booster.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [Draft pick](Screenshots/Limited/draft-pick.png) · 1920 × 1080 · Native XMage. Review the whole viewport for readability, control placement and hierarchy.
+- [Draft registration](Screenshots/Limited/draft-registration.png) · 1920 × 1080 · Application UI. Review the whole viewport for readability, control placement and hierarchy.
 - [Event setup](Screenshots/Limited/event-setup.png) · 1920 × 1080 · Application UI. Review the whole viewport for readability, control placement and hierarchy.
+- [Sealed registration](Screenshots/Limited/sealed-registration.png) · 1920 × 1080 · Application UI. Review the whole viewport for readability, control placement and hierarchy.
+- [Sealed runtime error](Screenshots/Limited/sealed-runtime-error.png) · 1920 × 1080 · Application UI. Review the whole viewport for readability, control placement and hierarchy.
 
 ## Navigation
 
@@ -83,5 +95,6 @@
 
 These stills show discrete states. They do not measure motion or frame timing.
 
+- Booster and selected pick · [Frame 1](Screenshots/Limited/draft-booster.png) · [Frame 2](Screenshots/Limited/draft-pick.png)
 - Priority at three viewport sizes · [Frame 1](Screenshots/Responsive/priority-1366.png) · [Frame 2](Screenshots/Constructed/early-priority.png) · [Frame 3](Screenshots/Responsive/priority-2560.png)
 - Reload after restoring network connectivity · [Frame 1](Screenshots/Constructed/reconnect-before.png) · [Frame 2](Screenshots/Constructed/reconnect-after.png)

@@ -35,6 +35,31 @@
     "library": {
       "accepted": 0
     },
+    "sealed": {
+      "limited": {
+        "status": "starting",
+        "poolEntries": 0,
+        "error": "Native event confirmation is uncertain. Synchronize or restore the owned session; do not resubmit automatically."
+      },
+      "accepted": 0,
+      "error": "locator.waitFor: Timeout 45000ms exceeded."
+    },
+    "draft": {
+      "completedPicks": 45,
+      "accepted": 0,
+      "error": "locator.waitFor: Timeout 45000ms exceeded."
+    },
+    "2": {
+      "commander": {
+        "seats": 2,
+        "result": "XMage computer 1 [0-1], next_p_353a80 [1-0]",
+        "turns": 11,
+        "maxBattlefield": 43,
+        "eliminations": 0,
+        "postEliminationOpenViews": 0
+      },
+      "accepted": 216
+    },
     "4": {
       "commander": {
         "seats": 4,
@@ -45,6 +70,19 @@
         "postEliminationOpenViews": 22
       },
       "accepted": 583
+    }
+  },
+  "draftNative": {
+    "draft": {
+      "status": "complete",
+      "manualPicksObserved": 45,
+      "engineSelectionsObserved": 0,
+      "error": null
+    },
+    "limited": {
+      "status": "waitingForConstruction",
+      "poolEntries": 0,
+      "error": null
     }
   },
   "privateServer": {
@@ -92,6 +130,111 @@
       "observation": "The catalog renders the installed printing metadata and geometric placeholder artwork.",
       "section": "Collection",
       "sha256": "2607e714f8e2e22c143e6a968f4c8006b532f2255012c4fb0af3543dd2595525"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-combat.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:27.878Z",
+      "turn": 9,
+      "sequence": 755,
+      "category": "Native XMage",
+      "title": "2 seat combat",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "69a523a2b22dcad9974b95144d92257c753d824ca3fb19adf3e7d0ff405f3848"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-commander-cast.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:04.988Z",
+      "turn": 5,
+      "sequence": 320,
+      "category": "Native XMage",
+      "title": "2 seat commander cast",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "f27d9e8e08b4dd4e29530b5c07db0e029e4c0a3404415f6db6e7da53fcbc6d9f"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-developed.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:11.928Z",
+      "turn": 7,
+      "sequence": 458,
+      "category": "Native XMage",
+      "title": "2 seat developed",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "9a91482fdab457c1ce43a1b8cc79183fe0309520095c42ec2279fe0b531edeb8"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-opening.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:04:49.303Z",
+      "turn": 1,
+      "sequence": 13,
+      "category": "Native XMage",
+      "title": "2 seat opening",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "c9a952529bec8c25002b78d8f267c18962fcb6032d7b20a1c735671475f10ff1"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-priority.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:04:56.637Z",
+      "turn": 3,
+      "sequence": 154,
+      "category": "Native XMage",
+      "title": "2 seat priority",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "02f2e93a4fe2a8f977e23abaaf916f23085284d00a7acc71e00a1bd4307d51b1"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-result.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:48.346Z",
+      "turn": 11,
+      "sequence": 1184,
+      "category": "Native XMage",
+      "title": "2 seat result",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "6a0b46be1c40416efd6f6e41c41ea1f8d66b20ac06dda8b61db6d0435e025f5f"
+    },
+    {
+      "path": "Screenshots/Commander/2-seat-target.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:25.769Z",
+      "turn": 9,
+      "sequence": 734,
+      "category": "Native XMage",
+      "title": "2 seat target",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Commander",
+      "sha256": "d61b72bf3b44dd4278c5a54a8d73f5d2aa690c7d31eb90cfb0bb7b2c1a1ceac2"
     },
     {
       "path": "Screenshots/Commander/4-seat-combat.png",
@@ -532,6 +675,45 @@
       "sha256": "c0b894bbe89d80b4967d89502d0635f8e3dca9832530dcdf7e7b4a5132ff0807"
     },
     {
+      "path": "Screenshots/Limited/draft-booster.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:53.942Z",
+      "category": "Native XMage",
+      "title": "Draft booster",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Limited",
+      "sha256": "e43c1a85a0feb91350b1fde48274f0e04c06dc605ca802247e46da5f4d94a61f"
+    },
+    {
+      "path": "Screenshots/Limited/draft-pick.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:54.468Z",
+      "category": "Native XMage",
+      "title": "Draft pick",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Limited",
+      "sha256": "66c8c4656fe0b7dee541a6f11a3bc86f5e966bc2d2a1a70885d616d552066382"
+    },
+    {
+      "path": "Screenshots/Limited/draft-registration.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:05:51.860Z",
+      "category": "Application UI",
+      "title": "Draft registration",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Limited",
+      "sha256": "afaed46cb44456da07f7a7f13dcd45c9b27495f2cfc6f5cb93c89ef108ba7925"
+    },
+    {
       "path": "Screenshots/Limited/event-setup.png",
       "viewport": {
         "width": 1920,
@@ -543,6 +725,32 @@
       "observation": "Review the whole viewport for readability, control placement and hierarchy.",
       "section": "Limited",
       "sha256": "044b6c52e4c84144670cf61cbc938556c2faa98ba2948626623236aa4090045b"
+    },
+    {
+      "path": "Screenshots/Limited/sealed-registration.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:08:10.481Z",
+      "category": "Application UI",
+      "title": "Sealed registration",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Limited",
+      "sha256": "bf482f307efef849b2d891b7737eb31e4aee2c62923275e6ae13577479623ba0"
+    },
+    {
+      "path": "Screenshots/Limited/sealed-runtime-error.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-10T22:08:55.740Z",
+      "category": "Application UI",
+      "title": "Sealed runtime error",
+      "observation": "Review the whole viewport for readability, control placement and hierarchy.",
+      "section": "Limited",
+      "sha256": "175f8a3889babbe930bfa837957c9305deaee9cd49c9f95471a633ecb4e4e6e0"
     },
     {
       "path": "Screenshots/Navigation/account-access.png",

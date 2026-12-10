@@ -2,7 +2,7 @@
 
 ## M4.7 visual audit rerun — December 10, 2026
 
-A fresh Cloud audit from published revision `07e910d` completed a native Modern best-of-three and captured the same priority decision at 1920 × 1080, 1366 × 768 and 2560 × 1440. The audit rated the captured experience **4.7/10**. The report records observed Linux runtime limits and identifies the M4.8 decisions that need owner review. [Assessment](M47VisualPlayerExperienceAudit.md) · [Gallery](Validation/M47/Gallery.html)
+A fresh Cloud audit from published revision `07e910d` completed a native Modern best-of-three and captured the same priority decision at 1920 × 1080, 1366 × 768 and 2560 × 1440. The rerun also completed a two-seat Commander game and captured a 58-permanent peak in a four-seat Commander sample. The audit rated the captured experience **4.7/10**. The report records observed Linux runtime limits and identifies the M4.8 decisions that need owner review. [Assessment](M47VisualPlayerExperienceAudit.md) · [Gallery](Validation/M47/Gallery.html)
 
 ## Whole-card tapping correction - December 9, 2026
 
