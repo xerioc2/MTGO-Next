@@ -1,6 +1,6 @@
 param(
  [Parameter(Mandatory=$true)][ValidateSet('Fast','Integration','Desktop','RealEngine','FullEvent','Release')][string]$Group,
- [string]$Case='', [string]$PackageFile='.local/m42-package.json'
+ [string]$Case='', [string]$PackageFile='.local/m43-package.json'
 )
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -11,17 +11,19 @@ $catalog=@{
   Dotnet=@{tool='dotnet';args=@('test','--no-restore','--verbosity','quiet')}
   Frontend=@{tool='npm.cmd';cwd='src/frontend';args=@('test')}
   StackUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/stack-history.spec.ts','--include','app/priority-controls.spec.ts')}
-  BroadcastUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/broadcast-screen.spec.ts','--include','app/competitions.spec.ts')}
+  BroadcastUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/broadcast-screen.spec.ts','--include','app/broadcast-route.spec.ts','--include','app/competitions.spec.ts')}
  }
  Integration=@{
   Adapter=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~XMageTransportTests','--verbosity','quiet')}
   NativeStack=@{script='scripts/Test-XMageBridge.ps1';checks=@('StackInteractionChecks','ProjectionChecks','ProtocolChecks','PriorityPreferenceChecks','ObserverChecks')}
   Broadcast=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~BroadcastTests|FullyQualifiedName~CompetitionTests','--verbosity','quiet')}
   NativeBroadcast=@{script='scripts/Test-XMageBridge.ps1';checks=@('BroadcastChecks','ObserverChecks','GeneralChoiceChecks')}
+  TournamentFormats=@{script='scripts/Test-XMageBridge.ps1';checks=@('CompetitionValidationChecks','SwissPairingChecks')}
  }
  Desktop=@{
   StackVisual=@{tool='node';args=@('spikes/xmage/m411-visual-qa.mjs','--phase=after',$packageFlag)}
   BroadcastVisual=@{tool='node';args=@('spikes/xmage/m42-broadcast-visual-qa.mjs',$packageFlag)}
+  TournamentOrganizer=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--organizer-probe',$packageFlag)}
   NormalLaunch=@{tool='node';args=@('spikes/xmage/desktop-normal-launch.mjs',$packageFlag)}
  }
  RealEngine=@{
@@ -33,11 +35,14 @@ $catalog=@{
   BroadcastRoleRotation=@{tool='node';args=@('spikes/xmage/m42-tournaments-qa.mjs','--role-rotation-probe',$packageFlag)}
   SideboardTransition=@{tool='node';args=@('spikes/xmage/m42-tournaments-qa.mjs','--transition-probe',$packageFlag)}
   ModernOpening=@{tool='node';args=@('spikes/xmage/m362-player.mjs','--ux-opening',$packageFlag)}
+  TournamentEightOpening=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--eight-probe',$packageFlag)}
+  TournamentBroadcast=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--broadcast-four-probe',$packageFlag)}
  }
  FullEvent=@{
   ModernMatch=@{tool='node';args=@('spikes/xmage/m33-player.mjs','Aggro',$packageFlag)}
   Tournaments=@{tool='node';args=@('spikes/xmage/m39-tournaments-qa.mjs','--four',$packageFlag)}
   CompetitiveTournament=@{tool='node';args=@('spikes/xmage/m42-tournaments-qa.mjs','--tournament-only',$packageFlag)}
+  TournamentPauperMatch=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--format-match',$packageFlag)}
   LeagueCourses=@{tool='node';args=@('spikes/xmage/m41-leagues-qa.mjs',$packageFlag)}
  }
  Release=@{

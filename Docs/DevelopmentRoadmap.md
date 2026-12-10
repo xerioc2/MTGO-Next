@@ -1,5 +1,14 @@
 # Development roadmap
 
+## M4.3 multi-format community competitions
+
+The **0.19.0-alpha.1** increment generalizes the existing tournament coordinator to Standard/Pioneer/Modern/Legacy/Vintage/Pauper and **2–8 private entrants**. Native validators, accounts, locked decks, Swiss pairings, match creation and two-peer results are reused. A bounded seeded bracket helper replaces four-seat special cases and is calculation-tested through 64 entries; hosting remains capped at eight. Eliminated players no longer have to stay signed in for later elimination rounds. No-shows, drops and corrections never enter a winner.
+
+The organizer interface adds format-aware saved decks, registration/check-in/active/review counts, direct section navigation, live scores and pairing-selected isolated broadcasting. [M4.3 formats](M43TournamentFormats.md), [organizer UX](M43CommunityTournamentUX.md), [brackets](M43BracketValidation.md) and [broadcast validation](M43BroadcastValidation.md) retain exact artifact scopes. One additional-format Pauper best-of-three completes naturally; eight-player acceptance stops after concurrent openings. Deterministic scheduling and synthetic screenshots do not claim native event completion. No unrelated full-event or endurance gate was added.
+
+Next priorities: a verified native draw/adjudication policy; clearer dropped-advancer resolution without fabricated wins; additional representative format/deck/event evidence; organizer filtering and bracket presentation for larger fields before enabling 16/32/64 hosting. Replays/custom overlays, broader private broadcaster/delay certification, two-Windows/private-LAN and public deployment remain separate gates. Retain precise manual gameplay, saved data and the existing stack/history backlog.
+
+
 ## M4.2 competitive tournaments and broadcast mode
 
 The **0.18.0-alpha.1** increment extends private Modern events with agreed native live scores, explicit feature matches and a dedicated read-only capture window. Each affected player must explicitly authorize an independent native watcher for the current game; game/feature changes, revocation and expiry retire private scope. Bounded server delay covers permitted hands, public game events and capture match metadata. [Tournament contracts](M42Tournaments.md), [broadcast workflow](M42Broadcast.md), [security](M42SecurityValidation.md) and [executed validation](M42Validation.md) distinguish implementation from exact-artifact acceptance. Best of one, existing account/league/deck identities and manual Player Mode remain.

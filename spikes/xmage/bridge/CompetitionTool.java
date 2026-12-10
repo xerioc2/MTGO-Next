@@ -19,14 +19,7 @@ public final class CompetitionTool {
     String error=validator.getErrorsListInfo().replaceAll("<[^>]*>","");return Map.of("valid",valid,"error",valid?"":error.substring(0,Math.min(2000,error.length())));
    }catch(IllegalArgumentException invalid){String error=invalid.getMessage();return Map.of("valid",false,"error",error==null?"XMage rejected this card or printing.":error.substring(0,Math.min(2000,error.length())));}
  }
- public static void main(String[] args)throws Exception{
-  var input=JsonParser.parseString(new java.io.BufferedReader(new java.io.InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)).readLine()).getAsJsonObject();
-  Object result;
-  if(input.get("operation").getAsString().equals("validate")){
-   result=validate(input.get("format").getAsString(),input.getAsJsonArray("entries"));
-  }else if(input.get("operation").getAsString().equals("legality")){
-   result=legality();
-  }else if(input.get("operation").getAsString().equals("swiss")){
+ static Map<String,Object> swiss(JsonObject input)throws Exception{
    var players=new LinkedHashMap<String,TournamentPlayer>();var identifiers=new IdentityHashMap<TournamentPlayer,String>();
    for(var row:input.getAsJsonArray("players")){var p=row.getAsJsonObject();String id=UUID.fromString(p.get("id").getAsString()).toString();
     var human=(mage.players.Player)Class.forName("mage.player.human.HumanPlayer").getConstructor(String.class,RangeOfInfluence.class,int.class).newInstance(id,RangeOfInfluence.ALL,0);
@@ -38,7 +31,17 @@ public final class CompetitionTool {
     for(var bye:row.getAsJsonObject().getAsJsonArray("byes")){var p=players.get(bye.getAsString());if(p!=null)r.getPlayerByes().add(p);}rounds.add(r);
    }
    var paired=new SwissPairingMinimalWeightMatching(new ArrayList<>(players.values()),rounds,input.get("lastRound").getAsBoolean()).getRoundPairings();
-   result=Map.of("pairs",paired.getPairings().stream().map(p->List.of(identifiers.get(p.getPlayer1()),identifiers.get(p.getPlayer2()))).toList(),"byes",paired.getPlayerByes().stream().map(identifiers::get).toList(),"implementation","XMage SwissPairingMinimalWeightMatching");
+   return Map.of("pairs",paired.getPairings().stream().map(p->List.of(identifiers.get(p.getPlayer1()),identifiers.get(p.getPlayer2()))).toList(),"byes",paired.getPlayerByes().stream().map(identifiers::get).toList(),"implementation","XMage SwissPairingMinimalWeightMatching");
+ }
+ public static void main(String[] args)throws Exception{
+  var input=JsonParser.parseString(new java.io.BufferedReader(new java.io.InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8)).readLine()).getAsJsonObject();
+  Object result;
+  if(input.get("operation").getAsString().equals("validate")){
+   result=validate(input.get("format").getAsString(),input.getAsJsonArray("entries"));
+  }else if(input.get("operation").getAsString().equals("legality")){
+   result=legality();
+  }else if(input.get("operation").getAsString().equals("swiss")){
+   result=swiss(input);
   }else throw new IllegalArgumentException("Unknown helper operation");
   System.out.println("MTGONEXT_COMPETITION "+JSON.toJson(result));
  }

@@ -8,7 +8,7 @@ namespace MtgoNext.Multiplayer.Server;
 /// <summary>Private league policy and atomic metadata. XMage alone runs games and determines results.</summary>
 public sealed class LeagueService(ServiceState state,ICompetitionEngine engine)
 {
-    public static readonly string[] AvailableFormats=ConstructedFormats.Names.Where(f=>f!="Commander").ToArray();
+    public static readonly string[] AvailableFormats=ConstructedFormats.HeadsUp;
     private static readonly string[] ProfileFormats=["Standard","Pioneer","Modern","Legacy","Vintage","Pauper","Commander"];
     private static bool Member(LeagueRecord e,Guid id)=>e.Organizer==id||e.Members.Any(m=>m.AccountId==id);
     private static void Account(PlayerLease p){if(p.AccountId!=p.Id)throw new UnauthorizedAccessException();}

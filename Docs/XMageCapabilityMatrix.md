@@ -1,5 +1,21 @@
 # XMage native capability matrix
 
+## M4.3 multi-format community competitions
+
+Version **0.19.0-alpha.1** enables one private tournament coordinator for **Standard, Pioneer, Modern, Legacy, Vintage and Pauper**, with **2–8 entrants**. [Formats](M43TournamentFormats.md), [organizer workflow](M43CommunityTournamentUX.md), [bracket evidence](M43BracketValidation.md), [broadcast validation](M43BroadcastValidation.md) and [exact-artifact evidence](Validation/M43/evidence.json) distinguish configurations from played games. Historical evidence below retains its original scope.
+
+| Capability | Evidence / availability | Remaining limit |
+|---|---|---|
+| Six constructed event configurations | Actual portable creation and native validation of an imported deck in each format; helper legal/invalid/unknown-card cases | Installed dataset/calendar, not current official legality or every-card certification |
+| Eight-account events | Eight actual check-ins and four concurrent native match openings; all owned hand projections filtered | No complete eight-player event claimed; eight human-session hosting cap unchanged |
+| Elimination | Reusable 2–64-entry calculation tests, native-result-gated 4→2→1 application fixture | Hosted fields above eight disabled; application seeding policy, not official MTR |
+| Swiss | Pinned native eight-entry / three-round helper, odd byes and dropped-player history; application progression fixtures | 1–3 configured rounds; deterministic fixtures are not played tournaments |
+| Additional-format BO3 | **Pauper 2–0, two natural games, two manual sideboards and 588 actual UI decisions** on candidate C | Two-account representative event; other new formats have no complete tournament claim |
+| Organizer UX | Format/capacity/deck selection, check-in/active/review overview, section navigation, seeds/no-shows, scores and audited exceptions | Draws/ambiguous results remain review; no entered winners or automatic walkovers |
+| Broadcast selection | Final E: direct dashboard open/switch, native 0→1→2 consented hands, 11 cards, 5,058 ms delay, stack, read-only denials and hand/role revocation | One private broadcaster demonstrated; other delay values and native regrant have separate scopes |
+| Existing workflows | Full unit suite; actual six-format league directory and native Commander/Limited contract smokes | Unrelated full leagues/Commander/Limited events deliberately not replayed |
+
+
 ## M4.2 competitive tournaments and broadcast mode
 
 Version **0.18.0-alpha.1** preserves the existing native rules and manual player controls. [Exact-artifact validation](M42Validation.md), [tournament contracts](M42Tournaments.md), [broadcast workflow](M42Broadcast.md) and [security](M42SecurityValidation.md) separate implemented behavior from executed evidence. Historical rows below retain their original artifact scope.

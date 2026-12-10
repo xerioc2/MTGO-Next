@@ -12,7 +12,7 @@ if($LASTEXITCODE -ne 0){throw 'Bridge check compilation failed.'}
 & (Join-Path $PSScriptRoot 'Prepare-XMageLimited.ps1') -Classes $classes -SpikeRoot $SpikeRoot
 & (Join-Path $PSScriptRoot 'Prepare-XMageChoices.ps1') -Classes $classes -SpikeRoot $SpikeRoot
 & (Join-Path $PSScriptRoot 'Prepare-XMageStack.ps1') -Classes $classes -SpikeRoot $SpikeRoot
-$available=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','PriorityPreferenceChecks','StackInteractionChecks','BroadcastChecks','ChoiceTransportChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks','ObserverChecks','CompetitionValidationChecks')
+$available=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','PriorityPreferenceChecks','StackInteractionChecks','BroadcastChecks','ChoiceTransportChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks','ObserverChecks','CompetitionValidationChecks','SwissPairingChecks')
 if($WithServer){$available+=@('RemotingChecks','RestoreChecks','CrashRestoreChecks')}
 $selectedChecks=if($Checks.Count){$Checks}else{$available}
 foreach($name in $selectedChecks){if($name -notin $available){throw ('Unknown or unavailable native check: '+$name)}}

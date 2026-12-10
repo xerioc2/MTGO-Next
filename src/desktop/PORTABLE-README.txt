@@ -1,13 +1,21 @@
-MTGO Next 0.18.0-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.19.0-alpha.1 - Windows x64 portable local alpha
 
 PRIVATE TOURNAMENTS AND BROADCASTS
 Sign in to a private server account and open Tournaments. An organizer can
-create a Modern event for 2-4 accounts, choose best of one or three, and share
+create Standard, Pioneer, Modern, Legacy, Vintage or Pauper events for 2-8
+accounts, choose Swiss or seeded elimination and best of one or three, and share
 its private invitation. Each player submits their own saved deck and checks in.
 Use Play assigned match for native games, manual mulligans and sideboarding.
 Verified XMage results update the bracket/standings; ambiguous draws need review.
 The organizer can authorize an existing account as a public spectator or
-broadcaster. Broadcasters choose Open broadcast window and a feature match.
+broadcaster. Broadcasters use Broadcast this match directly in the bracket,
+or Open broadcast window and select a current match. The overview tracks
+registration, check-in, active matches, completed results and required reviews.
+Only checked-in, native-valid decks can start. Remove pre-round no-shows to
+free a place; drops never fabricate wins. Audited exceptions remain separate.
+Eight-player registration and simultaneous opening matches are targeted checks;
+16/32/64-player hosting is not enabled. Format selection is not certification
+of every card or of a complete event in that format.
 Each player separately confirms Consent for this game in their tournament desk.
 Organizer/broadcaster status alone grants no hands. New games or feature switches
 require fresh consent; choose Prepare current game after normal play begins.

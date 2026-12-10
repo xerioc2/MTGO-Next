@@ -1,5 +1,7 @@
 # Change-scoped development and validation
 
+M4.3 adds independently selected `Integration/TournamentFormats` (six native validators and real eight-player Swiss helper), `RealEngine/TournamentEightOpening` (six format submissions, eight check-ins and four bounded native openings), `RealEngine/TournamentBroadcast`, `Desktop/TournamentOrganizer` (one signed-in desktop, synthetic layout only) and `FullEvent/TournamentPauperMatch` (one additional-format best-of-three). These cases use `.local/m43-package.json` by default. A complete eight-player event and unrelated full league/Commander/Limited runs are deliberately excluded. `m43-organizer-visual.mjs` routes deterministic presentation fixtures either independently or after native match evidence is recorded, blocks competition POSTs and labels synthetic evidence separately. Bind every report to its invocation time and archive hash; an old current-report pointer never establishes success for a failed invocation.
+
 The owner's December 8 testing directive applies immediately. Select the smallest tests that meaningfully verify the changed behavior and its affected boundaries. Retain existing suites; broad release certification is an explicit, separate activity. AI performs programming, package/screenshot/interaction validation and debugging without owner technical work.
 
 | Change | Required evidence | Expand only when |

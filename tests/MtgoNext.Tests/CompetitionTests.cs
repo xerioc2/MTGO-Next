@@ -10,6 +10,44 @@ namespace MtgoNext.Tests;
 
 public sealed class CompetitionTests
 {
+    [Theory][InlineData("Commander",8)][InlineData("Draft",8)][InlineData("Modern",9)][InlineData("Pauper",16)][InlineData("Pioneer",32)][InlineData("Legacy",64)]
+    public async Task UnavailableFormatsAndFutureHostingSizesRemainDisabled(string format,int maximum){using var f=new Fixture();await Assert.ThrowsAsync<ArgumentException>(()=>f.Service.Create(f.Owner,new(Guid.NewGuid(),1,"Unavailable","",format,"elimination",maximum,3,2,false),default));Assert.Empty(f.State.Database.Competitions);Assert.Equal(0,f.Engine.Starts);}
+    [Theory][InlineData("Standard")][InlineData("Pioneer")][InlineData("Modern")][InlineData("Legacy")][InlineData("Vintage")][InlineData("Pauper")]
+    public async Task ConstructedConfigurationsShareNativeValidationAndStartPipeline(string format){
+        using var f=new Fixture();await f.Create("elimination",3,format,8,2);await f.Join();await f.Submit(f.Owner);await f.Submit(f.Second);await f.Command(f.Owner,"check-in");await f.Command(f.Second,"check-in");await f.Command(f.Owner,"start");
+        Assert.Equal(format,f.Engine.LastFormat);Assert.Equal(2,f.Engine.LastWinsNeeded);Assert.Equal(8,f.Service.Directory(f.Owner).MaximumPlayers);Assert.Equal(ConstructedFormats.HeadsUp,f.Service.Directory(f.Owner).Formats);Assert.Single(f.Event.Pairings);
+    }
+    [Theory][InlineData(2)][InlineData(3)][InlineData(5)][InlineData(7)][InlineData(8)][InlineData(16)][InlineData(32)][InlineData(64)]
+    public void SeededBracketsPartitionEntrantsAndAdvanceWithoutLocalGameOutcomes(int count){
+        var ids=Enumerable.Range(1,count).Select(_=>Guid.NewGuid()).ToArray();var pairs=CompetitionBracket.Seed(ids);var rounds=CompetitionBracket.Rounds(count);
+        Assert.Equal((1<<rounds)/2,pairs.Length);Assert.Equal((1<<rounds)-count,pairs.Count(p=>p.Second is null));Assert.Equal(count,pairs.SelectMany(p=>p.Second is { } b?new[]{p.First,b}:new[]{p.First}).Distinct().Count());
+        if(count==8)Assert.Equal(new[]{ids[0],ids[7],ids[3],ids[4],ids[1],ids[6],ids[2],ids[5]},pairs.SelectMany(p=>new[]{p.First,p.Second!.Value}));
+        // Deterministic scheduling fixture only. These selections are not claimed native results.
+        while(pairs.Length>1)pairs=CompetitionBracket.Advance(pairs.Select(p=>p.First).ToArray(),pairs.Length);Assert.Single(pairs);
+    }
+    [Fact] public void MissingDuplicatedOrOversizedAdvancementFailsClosed(){
+        var id=Guid.NewGuid();Assert.Throws<ArgumentException>(()=>CompetitionBracket.Seed(new[]{id,id}));Assert.Throws<ArgumentOutOfRangeException>(()=>CompetitionBracket.Rounds(65));Assert.Throws<InvalidDataException>(()=>CompetitionBracket.Advance(new[]{id,id},2));Assert.Throws<InvalidDataException>(()=>CompetitionBracket.Advance(new[]{id},2));
+    }
+    [Theory][InlineData("swiss")][InlineData("elimination")]
+    public async Task EightEntrantsRegisterLockCheckInAndProgressThroughDeterministicEngineFixtures(string structure){
+        using var f=new Fixture();await f.Create(structure,3,"Pauper",8,2);await f.Join();for(var i=2;i<8;i++)Assert.True((await f.Service.Join(f.Add("Entrant"+i),new(Guid.NewGuid(),1,f.Event.Invite),default)).Accepted);
+        Assert.False((await f.Service.Join(f.Add("Ninth"),new(Guid.NewGuid(),1,f.Event.Invite),default)).Accepted);
+        foreach(var e in f.Event.Entries.ToArray()){var p=f.State.Database.Players.Single(p=>p.Id==e.AccountId);await f.Submit(p);await f.Command(p,"check-in");}
+        await f.Command(f.Owner,"start");Assert.Equal(4,f.Engine.Starts);Assert.All(f.Event.Pairings,p=>Assert.Equal("playing",p.Status));
+        for(var round=1;round<=3;round++){
+            var current=f.Event.Pairings.Where(p=>p.Round==round&&!p.Bye).ToArray();foreach(var pair in current)f.Engine.Complete(pair,pair.First,pair.Second!.Value,2);await f.Service.Refresh(default);
+            if(round<3){Assert.Equal("between-rounds",f.Event.Status);if(structure=="elimination")foreach(var loser in current.Select(p=>p.Second!.Value))f.State.Database.Players.Single(p=>p.Id==loser).ExpiresUtc=DateTimeOffset.MinValue;await f.Command(f.Owner,"next-round");}
+        }
+        Assert.Equal("complete",f.Event.Status);Assert.NotNull(f.Event.Winner);Assert.Equal(structure=="swiss"?12:7,f.Event.Results.Count);Assert.Equal(f.Event.Results.Count,f.Event.Results.Select(r=>r.Native.Key).Distinct().Count());Assert.Equal(structure=="swiss"?3:0,f.Engine.PairCalls);
+        if(structure=="swiss"){Assert.Equal(new[]{0,1,2},f.Engine.PairHistoryCounts);Assert.All(f.Engine.PairSizes,n=>Assert.Equal(8,n));}
+        Assert.False((await f.Command(f.Owner,"remove",f.Owner.Id,"late history edit")).Accepted);
+    }
+    [Fact] public async Task NoShowRemovalFreesRegistrationButAdvancingDropNeverAwardsAReplacement(){
+        using var f=new Fixture();await f.Create("elimination",2,"Modern",2);await f.Join();Assert.True((await f.Command(f.Owner,"remove",f.Second.Id,"Confirmed pre-round no-show")).Accepted);Assert.True((await f.Service.Join(f.Outside,new(Guid.NewGuid(),1,f.Event.Invite),default)).Accepted);
+        var third=f.Add("Third");f.Event.MaximumPlayers=3;await f.Service.Join(third,new(Guid.NewGuid(),1,f.Event.Invite),default);
+        foreach(var entry in f.Event.Entries){var p=f.State.Database.Players.Single(x=>x.Id==entry.AccountId);await f.Submit(p);await f.Command(p,"check-in");}await f.Command(f.Owner,"start");var bye=f.Event.Pairings.Single(p=>p.Bye);var match=f.Event.Pairings.Single(p=>!p.Bye);f.Engine.Complete(match,match.First,match.Second!.Value);await f.Service.Refresh(default);
+        await f.Command(f.State.Database.Players.Single(x=>x.Id==bye.First),"drop");await Assert.ThrowsAsync<InvalidOperationException>(()=>f.Command(f.Owner,"next-round"));Assert.Null(f.Event.Winner);Assert.Single(f.Event.Results);Assert.DoesNotContain(f.Event.Pairings,p=>p.Round==2);
+    }
     [Fact] public void ActiveWatchersTakePrecedenceOverCompletedEventHistoryWithinTheBound(){
         var database=new ServiceDatabase{Generation="current"};var e=new CompetitionRecord{CurrentRound=1};database.Competitions.Add(e);
         for(var i=0;i<7;i++)e.Pairings.Add(new(){Round=1,Status=i<5?"complete":"playing",Binding=new(Guid.NewGuid(),"s","table","current","other")});
@@ -114,7 +152,7 @@ public sealed class CompetitionTests
         public string Root {get;}=Path.Combine(Path.GetTempPath(),"mtgonext-m39-"+Guid.NewGuid().ToString("N"));public string Run=>Path.Combine(Root,"run-one");public string Store=>Path.Combine(Root,"accounts");public ServiceState State{get;}public FakeEngine Engine{get;}=new();public CompetitionService Service{get;}public PlayerLease Owner{get;}public PlayerLease Second{get;}public PlayerLease Outside{get;}public CompetitionRecord Event=>State.Database.Competitions.Single();
         public Fixture(){State=new(Run,Store);Owner=Add("Owner");Second=Add("Second");Outside=Add("Outside");Service=new(State,Engine);}
         public PlayerLease Add(string name){var id=Guid.NewGuid();State.Database.Accounts.Add(new(){Id=id,UserName=name,NormalizedUserName=name.ToUpperInvariant(),DisplayName=name});var p=new PlayerLease{Id=id,AccountId=id,DisplayName=name,ExpiresUtc=DateTimeOffset.UtcNow.AddHours(1)};State.Database.Players.Add(p);return p;}
-        public async Task<CompetitionView> Create(string structure="swiss",int rounds=2){var r=await Service.Create(Owner,new(Guid.NewGuid(),1,"Weekly","","Modern",structure,4,rounds,1,false),default);await Command(Owner,"register");return Service.Get(Owner,r.Event!.Id);}
+        public async Task<CompetitionView> Create(string structure="swiss",int rounds=2,string format="Modern",int maximum=4,int wins=1){var r=await Service.Create(Owner,new(Guid.NewGuid(),1,"Weekly","",format,structure,maximum,rounds,wins,false),default);await Command(Owner,"register");return Service.Get(Owner,r.Event!.Id);}
         public Task<CompetitionResponse> Join()=>Service.Join(Second,new(Guid.NewGuid(),1,Event.Invite),default);
         public Task<CompetitionResponse> Submit(PlayerLease p)=>Service.Deck(p,new(Guid.NewGuid(),1,Event.Id,Event.Revision,new(Guid.NewGuid(),1,[new("Island","M10","234",60,false)])),default);
         public Task<CompetitionResponse> Command(PlayerLease p,string op,Guid? subject=null,string reason="",bool confirmed=false)=>Service.Control(p,new(Guid.NewGuid(),1,Event.Id,Event.Revision,op,subject,reason,confirmed),default);
@@ -122,12 +160,12 @@ public sealed class CompetitionTests
         public void Dispose(){var root=Path.GetFullPath(Root);if(!root.StartsWith(Path.GetFullPath(Path.GetTempPath()),StringComparison.OrdinalIgnoreCase)||!Path.GetFileName(root).StartsWith("mtgonext-m39-"))throw new IOException();Directory.Delete(root,true);}
     }
     private sealed class FakeEngine:ICompetitionEngine{
-        public bool Valid=true,FailStart,ReadError;public int Starts,PairCalls;public Dictionary<Guid,CompetitionNativeProgress> Progress=[];
-        public Task<NativeDeckValidation> ValidateAsync(MultiplayerDeck d,string f,CancellationToken ct)=>Task.FromResult(new NativeDeckValidation(Valid,Valid?"":"native rejection"));
-        public Task<NativeSwissResult> PairSwissAsync(NativeSwissRequest r,CancellationToken ct){PairCalls++;return Task.FromResult(new NativeSwissResult([r.Players.Take(2).Select(x=>x.Id).ToArray()],[],"unit fake"));}
-        public Task<CompetitionNativeBinding> StartAsync(CompetitionNativeStart r,CancellationToken ct){Starts++;if(FailStart)throw new IOException();return Task.FromResult(new CompetitionNativeBinding(r.PairingId,"session","native-table","generation","second"));}
+        public bool Valid=true,FailStart,ReadError;public int Starts,PairCalls,LastWinsNeeded;public string? LastFormat;public List<int> PairSizes=[],PairHistoryCounts=[];public Dictionary<Guid,CompetitionNativeProgress> Progress=[];
+        public Task<NativeDeckValidation> ValidateAsync(MultiplayerDeck d,string f,CancellationToken ct){LastFormat=f;return Task.FromResult(new NativeDeckValidation(Valid,Valid?"":"native rejection"));}
+        public Task<NativeSwissResult> PairSwissAsync(NativeSwissRequest r,CancellationToken ct){PairCalls++;PairSizes.Add(r.Players.Length);PairHistoryCounts.Add(r.History.Length);return Task.FromResult(new NativeSwissResult(r.Players.Chunk(2).Where(c=>c.Length==2).Select(c=>c.Select(x=>x.Id).ToArray()).ToArray(),r.Players.Length%2==1?[r.Players.Last().Id]:[],"unit scheduling fixture; not native pairing evidence"));}
+        public Task<CompetitionNativeBinding> StartAsync(CompetitionNativeStart r,CancellationToken ct){Starts++;LastFormat=r.Format;LastWinsNeeded=r.WinsNeeded;if(FailStart)throw new IOException();return Task.FromResult(new CompetitionNativeBinding(r.PairingId,"session","native-table","generation","second"));}
         public Task<CompetitionNativeProgress> ReadAsync(CompetitionNativeBinding b,Guid a,Guid z,int wins,CancellationToken ct)=>Task.FromResult(ReadError?new("review",null,"native unavailable"):Progress.GetValueOrDefault(b.TableId)??new CompetitionNativeProgress("playing",null));
         public Task CloseAsync(CompetitionNativeBinding b,CancellationToken ct)=>Task.CompletedTask;
-        public void Complete(CompetitionPairRecord pair,Guid a,Guid b){var binding=pair.Binding!;Progress[binding.TableId]=new("complete",new(Guid.NewGuid().ToString(),binding.TableId,binding.NativeTableId,binding.Generation,binding.SessionId,[Guid.NewGuid().ToString()],a,b,1,0,a,"unit fake outcome"));}
+        public void Complete(CompetitionPairRecord pair,Guid a,Guid b,int wins=1){var binding=pair.Binding!;Progress[binding.TableId]=new("complete",new(Guid.NewGuid().ToString(),binding.TableId,binding.NativeTableId,binding.Generation,binding.SessionId,[Guid.NewGuid().ToString()],a,b,wins,0,a,"unit fake outcome"));}
     }
 }

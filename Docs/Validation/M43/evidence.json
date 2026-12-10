@@ -1,0 +1,655 @@
+{
+  "recorded": "2026-12-10T02:18:46.622Z",
+  "version": "0.19.0-alpha.1",
+  "finalArtifact": {
+    "sha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+    "bytes": 660696229,
+    "archive": ".local/portable/20261210T020015Z-b2f3a0/MTGO-Next-0.19.0-alpha.1-win-x64-portable.zip",
+    "runtimeFiles": 1311
+  },
+  "native": {
+    "programs": [
+      "CompetitionValidationChecks",
+      "SwissPairingChecks",
+      "BroadcastChecks",
+      "ObserverChecks",
+      "CommanderChecks",
+      "LimitedChecks"
+    ],
+    "passed": true,
+    "scope": "Focused native validators/pairing/projection and Commander/Limited contract smokes; synthetic standings are not game outcomes"
+  },
+  "units": {
+    "dotnet": 286,
+    "frontend": 206,
+    "passed": true
+  },
+  "componentComparisons": [
+    {
+      "at": "2026-12-10T01:51:43.889Z",
+      "comparison": "B to C",
+      "contentEquivalentRuntimeFiles": 1308,
+      "byteIdenticalFiles": 1307,
+      "bridgeJarContainerTimesDiffer": true,
+      "identicalBridgeJarFiles": 65,
+      "areas": [
+        "backend",
+        "gateway",
+        "supervisor",
+        "bridge",
+        "engine",
+        "java",
+        "notices"
+      ],
+      "frontendChanged": true,
+      "nativeOutcomesNotReplayedOrRelabelled": true
+    },
+    {
+      "at": "2026-12-10T02:03:21.575Z",
+      "comparison": "C to E",
+      "contentEquivalentRuntimeFiles": 1308,
+      "byteIdenticalFiles": 1307,
+      "bridgeJarContainerTimesDiffer": true,
+      "identicalBridgeJarFiles": 65,
+      "areas": [
+        "backend",
+        "gateway",
+        "supervisor",
+        "bridge",
+        "engine",
+        "java",
+        "notices"
+      ],
+      "frontendChanged": true,
+      "nativeOutcomesNotReplayedOrRelabelled": true
+    }
+  ],
+  "normalLaunch": {
+    "started": "2026-12-10T02:14:37.960Z",
+    "finished": "2026-12-10T02:15:09.690Z",
+    "archiveSha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+    "passed": true,
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ]
+  },
+  "preservation": {
+    "verifiedAt": "2026-12-10T02:16:07.150Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "cleanup": {
+    "reservedApplicationListeners": 0,
+    "ownedApplicationProcesses": 0,
+    "at": "2026-12-10T02:16:07.9891140Z"
+  },
+  "attempts": [
+    {
+      "kind": "eight",
+      "started": "2026-12-10T01:37:18.765Z",
+      "finished": "2026-12-10T01:40:50.219Z",
+      "archiveSha256": "6ac845ccd5741e95e65885fcff022da4eb020af19d83a38a67eaeb771039eb4d",
+      "version": "0.19.0-alpha.1",
+      "passed": false,
+      "error": "Expected values to be strictly equal:",
+      "diagnosis": "QA counted pending-round placeholders as matches",
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 4,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "formats": [
+        {
+          "format": "Standard",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Pioneer",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Modern",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Legacy",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Vintage",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Pauper",
+          "nativeValidated": true,
+          "deckRevision": 1
+        }
+      ],
+      "checks": [
+        "Existing league directory: all six formats, no course or game created"
+      ],
+      "captures": []
+    },
+    {
+      "kind": "eight",
+      "started": "2026-12-10T01:41:32.356Z",
+      "finished": "2026-12-10T01:45:32.029Z",
+      "archiveSha256": "602cef4868d92425eb6b2362ed9d95ea50948520c735e757e0f7248fdd90b87f",
+      "version": "0.19.0-alpha.1",
+      "passed": true,
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 5,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "formats": [
+        {
+          "format": "Standard",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Pioneer",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Modern",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Legacy",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Vintage",
+          "nativeValidated": true,
+          "deckRevision": 1
+        },
+        {
+          "format": "Pauper",
+          "nativeValidated": true,
+          "deckRevision": 1
+        }
+      ],
+      "eight": {
+        "registered": 8,
+        "checkedIn": 8,
+        "nativeConcurrentMatches": 4,
+        "nativeHumanSessions": 8,
+        "allOwnedHandsFiltered": true,
+        "results": 0,
+        "completeEvent": false
+      },
+      "checks": [
+        "Existing league directory: all six formats, no course or game created",
+        "Eight actual packaged accounts checked in and opened four independent native best-of-three matches; bounded openings only, no event outcomes fabricated"
+      ],
+      "captures": [
+        {
+          "file": "eight-1796866892355-format-selector-native-validated.png",
+          "sha256": "e0719e32154edb76d587ae40817dedce38b1969f49abf0f5fa9d4927686cc7f4"
+        },
+        {
+          "file": "eight-1796866892355-league-directory-smoke.png",
+          "sha256": "bca17843651f38d4fbc3217bb5a89db829b0da4331ef7b3d0d0211ed01ff4616"
+        },
+        {
+          "file": "eight-1796866892355-eight-player-organizer-overview.png",
+          "sha256": "ca39114b5d3fc93089a7e20722e50100d700405aa12ec9b0ed4096ca711e1e1b"
+        },
+        {
+          "file": "eight-1796866892355-eight-player-live-bracket.png",
+          "sha256": "f91b7cda67c98c1d7e9b1a8e1d4849413d785132133e98fe3337e2a4cc0c8aea"
+        },
+        {
+          "file": "eight-1796866892355-eight-player-check-ins.png",
+          "sha256": "4dc5cdb92bf17d9ec25dae8c5ece794575507d627e05eb1917397b492260e1c8"
+        }
+      ]
+    },
+    {
+      "kind": "pauper-match",
+      "started": "2026-12-10T01:45:52.800Z",
+      "finished": "2026-12-10T01:51:23.075Z",
+      "archiveSha256": "4ede4966916a86be5e905c5fe8bce1b29a8d27c4f868d5fa94ddbda864847e25",
+      "version": "0.19.0-alpha.1",
+      "passed": true,
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 588,
+      "sideboards": [
+        {
+          "player": 0,
+          "gameNumber": 1,
+          "ui": "current-game-decision",
+          "changed": true,
+          "mainBefore": 60,
+          "sideBefore": 15
+        },
+        {
+          "player": 1,
+          "gameNumber": 1,
+          "ui": "current-game-decision",
+          "changed": false,
+          "mainBefore": 60,
+          "sideBefore": 15
+        }
+      ],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": true,
+      "organizerVisual": {
+        "synthetic": true,
+        "nativeResults": false,
+        "formats": 6,
+        "entries": 8,
+        "pairings": 4,
+        "futureColumns": 2,
+        "summaries": [
+          {
+            "height": 140,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 140,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 140,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 140,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 140,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 140,
+            "spanDisplay": "block"
+          }
+        ],
+        "cards": [
+          {
+            "width": 391.328125,
+            "height": 167
+          },
+          {
+            "width": 391.328125,
+            "height": 188
+          },
+          {
+            "width": 391.328125,
+            "height": 188
+          },
+          {
+            "width": 391.328125,
+            "height": 191
+          }
+        ],
+        "keyboardNavigation": true,
+        "mouseNavigation": true,
+        "reducedMotion": true,
+        "competitionPosts": 0
+      },
+      "checks": [],
+      "nativeResults": [
+        {
+          "key": "C14F9888E1C55986396B53629A7C1DC18EFE9BECD7FF5CB5E16C9DB410B25554",
+          "nativeTableId": "4f1d6b83-144d-425e-aaa3-2ff4432f30cd",
+          "generation": "run-873da76239114723b0a45e64a21c2300",
+          "gameIds": [
+            "d45c9890-1674-49d8-bb0f-f7e50d505f66",
+            "b3d3f82a-9d13-4b22-9149-0fbfbba4f310"
+          ],
+          "firstWins": 2,
+          "secondWins": 0,
+          "winner": "51351c19-8b0f-43a1-a14a-908e7f4dd9f3"
+        }
+      ],
+      "captures": [
+        {
+          "file": "pauper-match-1796867152799-manual-native-sideboard.png",
+          "sha256": "598aed7032b55a1339debd3c0678e1eca50aeb1127149b5c1c63545c2d4964f4"
+        },
+        {
+          "file": "pauper-match-1796867152799-completed-best-of-three-bracket.png",
+          "sha256": "f9433dcf25e20ec53e4c7950c1fe8557ba67e73958b32224f6336e65e60d71fb"
+        },
+        {
+          "file": "pauper-match-1796867152799-synthetic-eight-organizer-overview.png",
+          "sha256": "ee50c3200a6310e3e059567ebb09f68cf9fef0266ede5a2296f3a40f052cbe98"
+        },
+        {
+          "file": "pauper-match-1796867152799-synthetic-eight-bracket-review.png",
+          "sha256": "e1fbffb231e7368d18131ccdbd52a4ef8146491f0f190b9360643043a0dac1f3"
+        },
+        {
+          "file": "pauper-match-1796867152799-synthetic-eight-entry-list.png",
+          "sha256": "04c1577d1d1da4f1a2aac895ce0bf4aea88ebf39339125e211115a05221d8273"
+        }
+      ]
+    },
+    {
+      "kind": "broadcast-four",
+      "started": "2026-12-10T01:52:05.892Z",
+      "finished": "2026-12-10T01:55:17.796Z",
+      "archiveSha256": "4ede4966916a86be5e905c5fe8bce1b29a8d27c4f868d5fa94ddbda864847e25",
+      "version": "0.19.0-alpha.1",
+      "passed": false,
+      "error": "Dashboard pairing did not prepare an owned native watcher",
+      "diagnosis": "Pairing suffix selected the wrong bootstrap root; corrected in E",
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 0,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "checks": [],
+      "captures": []
+    },
+    {
+      "kind": "broadcast-four",
+      "started": "2026-12-10T01:56:45.934Z",
+      "finished": "2026-12-10T01:59:32.490Z",
+      "archiveSha256": "dd48f54b1ac873d9d3928e15149b1a174f1a3937025f61f45aa599d8aec68937",
+      "version": "0.19.0-alpha.1",
+      "passed": false,
+      "error": "Dashboard pairing did not create an owned native watcher",
+      "diagnosis": "Pairing suffix selected the wrong bootstrap root; corrected in E",
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 0,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 1,
+      "completeEvent": false,
+      "checks": [],
+      "captures": []
+    },
+    {
+      "kind": "broadcast-four",
+      "started": "2026-12-10T02:02:44.366Z",
+      "finished": "2026-12-10T02:04:38.555Z",
+      "archiveSha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+      "version": "0.19.0-alpha.1",
+      "passed": false,
+      "error": "Expected values to be strictly equal:",
+      "diagnosis": "Read-only dashboard GET returned 503; bounded GET backoff added",
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 13,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "broadcast": {
+        "nativeSession": "73ee9101-9330-42e8-96ff-13dc905a63ca",
+        "gameId": "c45c3c54-d308-4af8-9051-50b751bbc529",
+        "delay": 5,
+        "noConsentHands": 0
+      },
+      "selection": {
+        "dashboardPairing": "aa41b3af-7a92-48ce-95ea-83e11599122c",
+        "prepared": true
+      },
+      "checks": [],
+      "captures": []
+    },
+    {
+      "kind": "broadcast-four",
+      "started": "2026-12-10T02:05:50.307Z",
+      "finished": "2026-12-10T02:08:04.940Z",
+      "archiveSha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+      "version": "0.19.0-alpha.1",
+      "passed": false,
+      "error": "locator.click: Timeout 15000ms exceeded.",
+      "diagnosis": "Fast-loop control readiness transition; paced QA and no-submission guard added",
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 27,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 2,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "selection": {
+        "dashboardPairing": "2bee7237-77b4-45cc-88e6-7ea7d50d92ad",
+        "prepared": true
+      },
+      "checks": [],
+      "captures": []
+    },
+    {
+      "kind": "broadcast-four",
+      "started": "2026-12-10T02:10:13.484Z",
+      "finished": "2026-12-10T02:12:38.591Z",
+      "archiveSha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+      "version": "0.19.0-alpha.1",
+      "passed": true,
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 19,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "broadcast": {
+        "nativeSession": "72538d14-ff4c-40dc-80d5-30b855dba530",
+        "gameId": "b195171f-b2d3-49d2-9e8c-165c0f922380",
+        "delay": 5,
+        "noConsentHands": 0,
+        "oneConsentHands": 1,
+        "bothConsentHands": 2,
+        "measuredDelayMs": 5058,
+        "handCounts": [
+          {
+            "playerId": "3cc10808-527c-4962-a44b-500892d733d8",
+            "cards": 4
+          },
+          {
+            "playerId": "176f83f9-504a-4ae3-bb68-ec0bbe33a427",
+            "cards": 7
+          }
+        ],
+        "actualHandCardsRendered": 11,
+        "layout": {
+          "width": 1684,
+          "height": 993,
+          "cards": [
+            {
+              "width": 76.796875,
+              "height": 148.578125
+            },
+            {
+              "width": 76.796875,
+              "height": 148.578125
+            },
+            {
+              "width": 76.796875,
+              "height": 148.578125
+            }
+          ],
+          "bodyOverflow": false
+        },
+        "keyboardInputToDOMMs": 43,
+        "keyboardScoreboardToggle": true,
+        "nativeStackRendered": true,
+        "stackCardsRendered": 1,
+        "revocationClearedHandsAndInspection": true,
+        "featureSwitchClearedConsent": true,
+        "dashboardSwitchedExistingWindow": true,
+        "roleRevoked": true
+      },
+      "selection": {
+        "dashboardPairing": "b088ec4a-63f0-44bf-86e2-2f5fd379d71c",
+        "prepared": true
+      },
+      "checks": [
+        "Explicit broadcaster consent left player 0 native rules decision unanswered",
+        "Explicit broadcaster consent left player 3 native rules decision unanswered",
+        "Actual isolated capture cookie denied native gameplay, organizer controls and player consent at the local backend",
+        "Real native per-player consent, actual five-second server delay, read-only capture, hand/inspection purge and viewer-role revocation passed"
+      ],
+      "captures": [
+        {
+          "file": "broadcast-four-1796868613483-organizer-live-round-and-viewers.png",
+          "sha256": "0cdc5e88ffc26cdbb1f0089f67c14725180325190d6744db6fe8e08c211625f5"
+        },
+        {
+          "file": "broadcast-four-1796868613483-broadcast-public-without-consent.png",
+          "sha256": "16bdaa09b4f8b6aa53190b855a7a0557810377d06b84eea6c97d7639e32aa296"
+        },
+        {
+          "file": "broadcast-four-1796868613483-broadcast-one-consented-hand.png",
+          "sha256": "8f5f14c4b8ffd5e941e695ee1c3451161e5d736eb46f51da6839d6af24713a51"
+        },
+        {
+          "file": "broadcast-four-1796868613483-broadcast-consented-reduced-motion.png",
+          "sha256": "7864423a3048cde174c8f34189ad339fccf6cb041f2987e85e372b5d20e506ce"
+        },
+        {
+          "file": "broadcast-four-1796868613483-broadcast-consented-hands-clean.png",
+          "sha256": "0130fc00c94f06dbbe364de6f57c08713646820931f802f997c57e7e81a3a7f4"
+        },
+        {
+          "file": "broadcast-four-1796868613483-broadcast-after-hand-revocation.png",
+          "sha256": "9ce0b66db9d79293ef543adc0e8fdbb9251dfc89e9e524e00b12f8c023986971"
+        },
+        {
+          "file": "broadcast-four-1796868613483-broadcast-other-feature-private.png",
+          "sha256": "179a635b9cebf81d4680d5abdcf1765972b6b534ae0756f8498ca4e7c745ceba"
+        }
+      ]
+    },
+    {
+      "kind": "organizer-visual",
+      "started": "2026-12-10T02:13:41.144Z",
+      "finished": "2026-12-10T02:14:17.251Z",
+      "archiveSha256": "4d3c3c2722b719b25699a63efce5d78fb78550fea68521465fb21d275d6fc6c5",
+      "version": "0.19.0-alpha.1",
+      "passed": true,
+      "unsubmittedReadinessResyncs": 0,
+      "ignoredInputs": 0,
+      "commands": 0,
+      "sideboards": [],
+      "gameplayReplays": 0,
+      "readBackoffs": 0,
+      "staleRejections": 0,
+      "completeEvent": false,
+      "organizerVisual": {
+        "synthetic": true,
+        "nativeResults": false,
+        "formats": 6,
+        "entries": 8,
+        "pairings": 4,
+        "futureColumns": 2,
+        "summaries": [
+          {
+            "height": 86,
+            "spanWidth": 198,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 86,
+            "spanWidth": 198,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 86,
+            "spanWidth": 198,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 86,
+            "spanWidth": 198,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 86,
+            "spanWidth": 198,
+            "spanDisplay": "block"
+          },
+          {
+            "height": 86,
+            "spanWidth": 198,
+            "spanDisplay": "block"
+          }
+        ],
+        "cards": [
+          {
+            "width": 391.328125,
+            "height": 167
+          },
+          {
+            "width": 391.328125,
+            "height": 188
+          },
+          {
+            "width": 391.328125,
+            "height": 188
+          },
+          {
+            "width": 391.328125,
+            "height": 191
+          }
+        ],
+        "keyboardNavigation": true,
+        "mouseNavigation": true,
+        "reducedMotion": true,
+        "competitionPosts": 0
+      },
+      "checks": [],
+      "captures": [
+        {
+          "file": "organizer-visual-1796868821144-synthetic-eight-organizer-overview.png",
+          "sha256": "537c96d2a9c3c995be7c312b7e7585ca69d6b00e834d616728ed4172f3841c26"
+        },
+        {
+          "file": "organizer-visual-1796868821144-synthetic-eight-bracket-review.png",
+          "sha256": "c9e81241e219bf8c4c2e18deaddc5bf65aa19acd3c12703c917b59650c1abf7d"
+        },
+        {
+          "file": "organizer-visual-1796868821144-synthetic-eight-entry-list.png",
+          "sha256": "04c1577d1d1da4f1a2aac895ce0bf4aea88ebf39339125e211115a05221d8273"
+        }
+      ]
+    }
+  ],
+  "deferrals": [
+    "No complete eight-player event",
+    "No hosted 16/32/64 fields",
+    "No unrelated full leagues, Commander or Limited events",
+    "No endurance run",
+    "No every-card, current official legality, human usability, public internet or clean-Windows-machine certification",
+    "No push or publication"
+  ]
+}
