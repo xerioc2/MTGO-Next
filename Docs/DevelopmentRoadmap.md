@@ -1,5 +1,9 @@
 # Development roadmap
 
+## M4.7 audit and M4.8 review
+
+Review the [M4.7 Linux visual audit](M47VisualPlayerExperienceAudit.md) before selecting M4.8 design changes. The proposed first pass focuses on priority and turn ownership, stack and targeting clarity, multiplayer layout, responsive card size and mana interactions. Endurance, active-match gateway crash handling, hosted CI and Windows portable/LAN validation remain open. M5.0 stays pending.
+
 ## M4.3 multi-format community competitions
 
 The **0.19.0-alpha.1** increment generalizes the existing tournament coordinator to Standard/Pioneer/Modern/Legacy/Vintage/Pauper and **2–8 private entrants**. Native validators, accounts, locked decks, Swiss pairings, match creation and two-peer results are reused. A bounded seeded bracket helper replaces four-seat special cases and is calculation-tested through 64 entries; hosting remains capped at eight. Eliminated players no longer have to stay signed in for later elimination rounds. No-shows, drops and corrections never enter a winner.

@@ -1,5 +1,9 @@
 # Progress and validation
 
+## M4.7 visual audit rerun — December 10, 2026
+
+A fresh Cloud audit from published revision `07e910d` completed a native Modern best-of-three and captured the same priority decision at 1920 × 1080, 1366 × 768 and 2560 × 1440. The audit rated the captured experience **4.7/10**. The report records observed Linux runtime limits and identifies the M4.8 decisions that need owner review. [Assessment](M47VisualPlayerExperienceAudit.md) · [Gallery](Validation/M47/Gallery.html)
+
 ## Whole-card tapping correction - December 9, 2026
 
 Delivered **0.19.1-alpha.1**. Battlefield cards now keep portrait faces and rotate their **entire frame 90° clockwise** from XMage's `tapped` flag, returning upright on native untap with a **180 ms** transform. No Angular tapping rule, predicted vigilance/cost behavior or local tap toggle was introduced. Reduced motion and motion-off apply the final pose immediately. Fixed diagonal footprints, stable appearance grouping, full-height land lanes, independent Equipment/Aura poses, counter badges, exact-ID inspection/selection and a referenced accessible state description preserve interaction precision. Inspection names remain compatible with existing controls. The capture pane is widened to retain its original full-frame visibility test; no existing assertion was weakened.
