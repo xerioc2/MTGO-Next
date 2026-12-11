@@ -1,10 +1,14 @@
 # XMage native capability matrix
 
+## M5.0 current player-facing scope index
+
+The owner approved **0.21.0-alpha.1 / 7698d03 (M4.9)** as the development baseline. The [M5.0 audit](M50PlayerFacingFeatureAudit.md), [115-feature matrix](Validation/M50/FeatureMatrix.md), [native inventory crosswalk](Validation/M50/NativeCoverage.json) and [proposed roadmap](M50ImplementationRoadmap.md) reconcile current implementation with validation. Sections below are chronological, with their original artifact limits; an old statement that accounts, spectators, multiplayer or Limited are unavailable is not a current global product restriction. Six constructed workflows, two/four-seat Commander, selected local AI Limited, private accounts/lobbies, leagues, tournaments and scoped watchers exist. Human Limited, general replay/undo, other native variants, secure Linux delivery, two-Windows LAN and current peer-crash coverage retain their separate gaps. No M5.0 runtime change or M5.1 implementation is included.
+
 ## M4.9 presentation and cache scope
 
 **0.21.0-alpha.1** keeps existing format, event, account and decision availability tiers. [Natural-tabletop validation](M49NaturalTabletopAndVisualIdentity.md) records current-type placement, controller-relative lands, exact card/attachment/counter identity, manual offers, original materials, local media and reversible known-file cache refresh. Mixed-permanent external native QA is separate from ordinary Player Mode/SSE, deterministic stress and prior complete-match evidence. A legal deck or an automated representative card witness does not certify every card, format or ordinary opening. Remote artwork remains disabled. Native actions and hidden visibility still come exclusively from XMage; mana-producer placement is not inferred from card prose.
 
-## M4.8 current Windows presentation scope
+## M4.8 historical Windows presentation scope
 
 **0.20.0-alpha.1** adds physical per-player piles, explicit native graveyard tops, a stable two/four-seat table and contextual controls. [Exact-artifact presentation and native evidence](M48PlayerExperienceRedesign.md) separate ordinary Player Mode/SSE from external custom-hand/polling witnesses. Native Raise Dead targeting/return, Elixir shuffle and exile casting are verified by offered IDs and actual resulting state. These are representative card interactions, not new every-card/format/event certification. The full matrix below retains prior availability tiers. Structured temporary-exile duration/permission categories, unobserved callbacks, human Limited/network/public hosting and missing Cloud portability work remain separate gaps.
 
@@ -293,6 +297,8 @@ M2.9 implements explicit commander/background/companion roles, native command-ob
 
 ## Constructed evidence tiers
 
+**Historical M2.8 scope below.** Later Commander, accounts, local Limited and private competition evidence appears above and in the M5.0 current-scope index. Preserve the six original match results without interpreting their then-unavailable features as current global absences.
+
 Historical M2.8 evidence: its final 0.4.0 ZIP completed six separate native matches: **13 games / 1,946 explicit decisions / 1952 lifecycle+gameplay POSTs in 203.880 seconds**. External QA operated the actual packaged player controls. These are representative matches, not every-card or human usability acceptance. All rows remain partial. Legality follows the pinned runtime, without live rotation/ban-list updates.
 
 | Format | Listed by XMage | Native deck validation | Match created | Player Mode exercised | Complete match | Decisions | Known limits |
@@ -367,7 +373,7 @@ Each unavailable row requires its own setup/deck-role workflow and player-facing
 
 ## Every native game type
 
-The production battlefield remains Angular DOM and currently assumes two seats. Multi-seat layouts, turn ownership, teams/range/attack options and authorized perspectives need explicit implementation before those game types are offered.
+The production battlefield remains Angular DOM with approved two/four-seat layouts and scoped local/independent-human Commander evidence. The table enumerates installed native game types; it does not enable other seat counts, teams, range or variants automatically. Those require explicit setup, authorized perspective and player-flow validation. See the M5.0 index rather than the original two-seat assumption.
 
 | Game type | Players | Teams / players per team | Client availability |
 | --- | --- | --- | --- |
@@ -391,7 +397,7 @@ The production battlefield remains Angular DOM and currently assumes two seats. 
 
 ## Every native tournament type
 
-All are unavailable in the client. Limited requires pack/pick/pool projection, server-authorized choices, construction and transition to real games; constructed tournaments require registration, pairings and rounds. No synthetic picks/results or local Magic rules are proposed.
+This is the installed native tournament-plugin inventory. The partial local Sealed/Draft/Cube rows below have real pack/pick/pool, construction and complete-event evidence at their stated artifacts. Private community constructed tournaments use an application coordinator around native matches and pinned Swiss calls; they are distinct from enabling every native constructed-tournament plugin. Registration/pairings/results must retain those separate boundaries. No synthetic picks/results or local Magic rules are authorized.
 
 | Tournament | Players | Draft | Limited | Client availability |
 | --- | --- | --- | --- | --- |
@@ -423,4 +429,4 @@ Native cube names are preserved as public metadata in the JSON inventory; listin
 
 Retain GameSnapshot / EngineDecision / GameAction / GameCommand, and IEngineCapabilityProvider. The adapter converts native callback payloads into bounded offered choices, object IDs, amounts, selection state and safe inspection candidates. The UI renders these generic controls and submits the exact offered values; it does not calculate legality. NativeDecisionRegistry is shared by the inventory and dispatcher, with an exhaustive enum/type regression.
 
-Next, normalize pile and X-mana payloads and replace remaining English-prompt category assumptions with verified native options where available. For each new schema, add shape/hidden-information/revision tests and an actual desktop flow using an ordinary supported deck. Then expose constructed-format selection and validate each validator independently, before enabling commander/multiplayer and limited/tournament workflows. Keep unsupported rows visible until each full user flow passes.
+The original M2.x next-step order is superseded: pile choices, six constructed paths, Commander, local Limited and private competitions now exist with bounded evidence. Remaining English-prompt assumptions, uncommon payload variants, actual X-mana emission, human Limited and other native format workflows remain explicit gaps. Follow the M5.0 roadmap only after owner review. New schemas still require shape/visibility/revision checks and actual ordinary-deck UI evidence; do not rebuild existing foundations or promote unavailable native rows from enum presence alone.

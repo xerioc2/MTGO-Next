@@ -1,6 +1,10 @@
 # Development roadmap
 
-## M4.9 — natural tabletop and visual identity
+## M5.0 — audit delivered; owner review before M5.1
+
+**M4.9 is approved as the development baseline**, retaining **0.21.0-alpha.1 / 7698d03** and its layout, physical zones, customization and native authority. [The comprehensive audit](M50PlayerFacingFeatureAudit.md) compares documented MTGO/XMage/Arena and historical HEX workflows with current source/evidence. [The 115-feature matrix](Validation/M50/FeatureMatrix.md) distinguishes bounded complete, partial, missing and unverified capabilities; it is not a completion percentage. [The proposed implementation roadmap](M50ImplementationRoadmap.md) prioritizes supported-deck/manual-decision gaps, recognition/density/accessibility, dependable private play, secure Linux, human Limited and scoped competition/release work. Artwork authorization and outstanding reliability/cross-machine requirements stay explicit. R1 is a proposed small M5.1 slice, not an authorized start. **No new broad redesign, portable version or M5.1 implementation is included; stop for review.**
+
+## M4.9 — approved natural-tabletop development baseline
 
 The owner approved M4.8 as the foundation. **0.21.0-alpha.1** adds Natural + Grouped controller-relative placement, occupied current-type clusters, adaptive Commander density/focus, direct native-offer card controls, original offline materials and authorized local-artwork batch management. A narrow reversible refresh handles four known obsolete native configuration files while unknown integrity violations still fail closed. [Implementation and scoped validation](M49NaturalTabletopAndVisualIdentity.md) · [M4.9 visual review](Validation/M49/Gallery.html). The [M4.8 gallery](Validation/M48/Gallery.html) remains the preserved baseline. Priorities after owner review are recognition/readability on complex boards, high-DPI/keyboard/accessibility refinement and separately authorized artwork. Existing cross-platform and networking gates remain open. **Stop for owner assessment; do not begin M5.0 automatically.**
 

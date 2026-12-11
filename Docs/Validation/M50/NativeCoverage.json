@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-11",
+  "baseline": "7698d03673d8929edd261fa6da8cf1fb514dbcc6",
+  "installedEngine": {
+    "distribution": "XMage 1.4.63-V2",
+    "reportedBuild": "2026-11-17 17:59",
+    "upstreamArchiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "sourceRevisionIsVerifiedBinaryGitSha": false
+  },
+  "source": "Docs/Validation/XMage-Capabilities-M33-2026-12-06.json",
+  "normalQueryMethods": [
+    "GAME_ASK",
+    "GAME_SELECT",
+    "GAME_TARGET",
+    "GAME_PLAY_MANA",
+    "GAME_PLAY_XMANA",
+    "GAME_CHOOSE_PILE",
+    "GAME_CHOOSE_ABILITY",
+    "GAME_CHOOSE_CHOICE",
+    "GAME_GET_AMOUNT",
+    "GAME_GET_MULTI_AMOUNT"
+  ],
+  "counts": {
+    "callbacks": 43,
+    "validators": 52,
+    "gameTypes": 17,
+    "tournamentTypes": 21,
+    "cubesListed": 23
+  },
+  "callbacks": [
+    {
+      "method": "CHATMESSAGE",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Native notices/game feedback are not a completed player-to-player chat product."
+    },
+    {
+      "method": "SHOW_USERMESSAGE",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "SERVER_MESSAGE",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "JOINED_TABLE",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "START_TOURNAMENT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "TOURNAMENT_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "TOURNAMENT_UPDATE",
+      "nativeType": "UPDATE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "TOURNAMENT_OVER",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "START_DRAFT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "SIDEBOARD",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Native match sideboarding exists on its dedicated lifecycle lane, distinct from core rules queries."
+    },
+    {
+      "method": "CONSTRUCT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "DRAFT_OVER",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "DRAFT_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "DRAFT_PICK",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "DRAFT_UPDATE",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "SHOW_TOURNAMENT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "WATCHGAME",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Legacy inventory entry is not the whole independent ObserverBridge/competition watcher workflow."
+    },
+    {
+      "method": "VIEW_LIMITED_DECK",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "VIEW_SIDEBOARD",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "USER_REQUEST_DIALOG",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Separate hand/rollback-vote consent lane; rollback initiation/completion remains missing."
+    },
+    {
+      "method": "GAME_REDRAW_GUI",
+      "nativeType": "CLIENT_SIDE_EVENT",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "START_GAME",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "GAME_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "GAME_UPDATE_AND_INFORM",
+      "nativeType": "UPDATE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "GAME_INFORM_PERSONAL",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "GAME_ERROR",
+      "nativeType": "MESSAGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "A handled fail-closed terminal/error condition; unavailable does not mean errors are ignored."
+    },
+    {
+      "method": "GAME_UPDATE",
+      "nativeType": "UPDATE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "GAME_TARGET",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_CHOOSE_ABILITY",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_CHOOSE_PILE",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_CHOOSE_CHOICE",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_ASK",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_SELECT",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_PLAY_MANA",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_PLAY_XMANA",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "Response path implemented; real installed ordinary-deck emission unverified. GET_AMOUNT is different."
+    },
+    {
+      "method": "GAME_GET_AMOUNT",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_GET_MULTI_AMOUNT",
+      "nativeType": "DIALOG",
+      "historicalAvailability": "partial",
+      "normalQuery": true,
+      "auditNote": "General response schema implemented; variant/card/player-facing coverage remains partial."
+    },
+    {
+      "method": "GAME_OVER",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "END_GAME_INFO",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "partial",
+      "normalQuery": false,
+      "auditNote": "Read with the current workflow matrix; informational/lifecycle callbacks are not automatically player decisions."
+    },
+    {
+      "method": "REPLAY_GAME",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "No player replay lane."
+    },
+    {
+      "method": "REPLAY_INIT",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "No player replay lane."
+    },
+    {
+      "method": "REPLAY_UPDATE",
+      "nativeType": "UPDATE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "No player replay lane."
+    },
+    {
+      "method": "REPLAY_DONE",
+      "nativeType": "TABLE_CHANGE",
+      "historicalAvailability": "unavailable",
+      "normalQuery": false,
+      "auditNote": "No player replay lane."
+    }
+  ],
+  "caveats": [
+    "This inventory is inherited from the pinned installed runtime; it does not describe latest upstream XMage.",
+    "Advertised validators/game types/events/cubes do not imply client setup or complete events.",
+    "Historical callback availability is retained as historical metadata, not overwritten to imply fresh runtime certification.",
+    "Remote native observers, local Limited lanes and application community competitions are distinct scopes."
+  ]
+}

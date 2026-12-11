@@ -4,7 +4,9 @@
 
 MTGO Next is an independent, community-inspired effort to build a modern, downloadable **Magic: The Gathering** client using existing open-source technology. The owner supplies prompts and direction; AI performs the software engineering.
 
-The current local Windows alpha is **0.21.0-alpha.1**, with Natural + Grouped controller-relative placement, adaptive multiplayer battlefields, physical player piles, original offline playmats and authorized local artwork management. [M4.9 implementation and validation](Docs/M49NaturalTabletopAndVisualIdentity.md) · [Windows screenshot gallery](Docs/Validation/M49/Gallery.html) · [Preserved M4.8 baseline](Docs/Validation/M48/Gallery.html). The portable is a local artifact; no public binary release has been uploaded. M5.0 waits for owner visual review.
+The current local Windows alpha is **0.21.0-alpha.1**, with Natural + Grouped controller-relative placement, adaptive multiplayer battlefields, physical player piles, original offline playmats and authorized local artwork management. [M4.9 implementation and validation](Docs/M49NaturalTabletopAndVisualIdentity.md) · [Windows screenshot gallery](Docs/Validation/M49/Gallery.html) · [Preserved M4.8 baseline](Docs/Validation/M48/Gallery.html). The portable is a local artifact; no public binary release has been uploaded. M4.9 is approved; further implementation waits for M5.0 audit review.
+
+**M4.9 / `7698d03` is now the approved development baseline.** [M5.0 audits player-facing completeness](Docs/M50PlayerFacingFeatureAudit.md) against MTGO, XMage, Arena and historical HEX, with a [115-feature matrix](Docs/Validation/M50/FeatureMatrix.md), [searchable audit browser](Docs/Validation/M50/Index.html) and [prioritized roadmap](Docs/M50ImplementationRoadmap.md). The application/version and prior evidence are preserved. M5.1 and further implementation wait for owner audit review.
 
 ## Why Does This Exist?
 

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-11",
+  "started": "2026-12-11T22:50:06.388Z",
+  "baseline": "7698d03673d8929edd261fa6da8cf1fb514dbcc6",
+  "productVersion": "0.21.0-alpha.1",
+  "auditOnly": true,
+  "newGameplayTestsExecuted": false,
+  "checks": [
+    "All 115 unique feature IDs, four statuses, 13 areas, evidence/source references, priorities and eight proposed batches are internally consistent; future implementation stays gated.",
+    "Pinned native counts/callback list match retained inventory and actual query registry; X-mana remains unverified and inspected source is not misrepresented as the binary Git SHA.",
+    "All changes are audit docs/tooling only: application, native bridge, gameplay QA/tests, desktop version/lock, layouts/assets and pre-M5.0 validation trees are unchanged from 7698d03.",
+    "Approved M4.9 package identity, all 108 screenshot and two video byte hashes, 33 comparison references and retained runtime integrity metadata are preserved; player data is untouched.",
+    "All local Markdown audit, roadmap, source, evidence and historical navigation links resolve; no third-party assets or credentials are introduced.",
+    "Actual Windows Edge renders 115 audit rows; all status/area filters, compound Linux/priority query, empty results, keyboard details/reset/focus and narrow scrolling pass with zero external requests/errors."
+  ],
+  "errors": [],
+  "externalBrowserRequests": [],
+  "featureCounts": {
+    "complete": 14,
+    "partial": 64,
+    "missing": 26,
+    "unverified": 11
+  },
+  "changedFiles": [
+    "AGENTS.md",
+    "Docs/Architecture.md",
+    "Docs/DevelopmentRoadmap.md",
+    "Docs/DevelopmentWorkflow.md",
+    "Docs/Progress.md",
+    "Docs/XMageCapabilityMatrix.md",
+    "README.md"
+  ],
+  "preservedBaseline": {
+    "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+    "screenshots": 108,
+    "comparisons": 33,
+    "clips": 2,
+    "versionUnchanged": true,
+    "applicationAndPriorValidationUnchanged": true,
+    "playerDataNotReadOrWritten": true,
+    "localPortableHashVerified": true
+  },
+  "localLinksChecked": 761,
+  "harnessNotes": [
+    "The first invocation found the self-link to this not-yet-created report. The verifier now permits only that generated report target before finally writing it; application/baseline checks had already passed. The failed invocation is retained in ignored local evidence, and no product or safety test was changed."
+  ],
+  "browser": {
+    "version": "160.0.4443.8",
+    "scope": "Offline documentation browser only; not a new application gameplay run."
+  },
+  "matrixSha256": "ef322e7791f820300c923dd2ff66237c2c8feb99d0b47aa5fc96334f85e0aea6",
+  "inventorySha256": "c4bab88c8f954f21defa2e92a71bbaab81dea5ae49195382f5f9a9fce69362d4",
+  "indexSha256": "e93c61a738bb59f9dd79decb093391598702af795e523227c61dd6474e6e4d91",
+  "deferred": [
+    "No new backend/frontend/native gameplay regressions: no application changes.",
+    "No complete matches/events/endurance, runtime rebuild, OS provisioning or M5.1 implementation.",
+    "Competitor runtime/accessibility/performance certification and artwork authorization are not inferred from documentation."
+  ],
+  "passed": true,
+  "finished": "2026-12-11T22:50:08.551Z"
+}
