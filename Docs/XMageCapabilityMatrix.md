@@ -1,5 +1,9 @@
 # XMage native capability matrix
 
+## M4.9 presentation and cache scope
+
+**0.21.0-alpha.1** keeps existing format, event, account and decision availability tiers. [Natural-tabletop validation](M49NaturalTabletopAndVisualIdentity.md) records current-type placement, controller-relative lands, exact card/attachment/counter identity, manual offers, original materials, local media and reversible known-file cache refresh. Mixed-permanent external native QA is separate from ordinary Player Mode/SSE, deterministic stress and prior complete-match evidence. A legal deck or an automated representative card witness does not certify every card, format or ordinary opening. Remote artwork remains disabled. Native actions and hidden visibility still come exclusively from XMage; mana-producer placement is not inferred from card prose.
+
 ## M4.8 current Windows presentation scope
 
 **0.20.0-alpha.1** adds physical per-player piles, explicit native graveyard tops, a stable two/four-seat table and contextual controls. [Exact-artifact presentation and native evidence](M48PlayerExperienceRedesign.md) separate ordinary Player Mode/SSE from external custom-hand/polling witnesses. Native Raise Dead targeting/return, Elixir shuffle and exile casting are verified by offered IDs and actual resulting state. These are representative card interactions, not new every-card/format/event certification. The full matrix below retains prior availability tiers. Structured temporary-exile duration/permission categories, unobserved callbacks, human Limited/network/public hosting and missing Cloud portability work remain separate gaps.

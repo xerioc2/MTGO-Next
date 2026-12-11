@@ -1,0 +1,3 @@
+import {VisualPreferences} from './visual-preferences';
+export const tableThemes=[{id:'classic',name:'Classic dark tabletop',material:'Walnut & felt'},{id:'forest',name:'Forest weave',material:'Fern & woven fibres'},{id:'arcane',name:'Arcane slate',material:'Engraved blue stone'},{id:'obsidian',name:'Obsidian',material:'Dark stone & leather'},{id:'competitive',name:'Minimal competitive',material:'Clean charcoal fabric'}] as const;
+export function tableImage(value:VisualPreferences,custom:string|null){return value.playmat==='custom'?custom:tableThemes.some(t=>t.id===value.playmat)?'playmats/'+value.playmat+'.png':null;}

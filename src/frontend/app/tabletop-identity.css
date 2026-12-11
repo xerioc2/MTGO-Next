@@ -1,0 +1,15 @@
+.shell.table-focus:is([data-playmat=classic],[data-playmat=forest],[data-playmat=arcane],[data-playmat=obsidian],[data-playmat=competitive]){--table-image:var(--playmat-image),linear-gradient(#101c1a,#101c1a)}
+.shell.table-focus .natural-table .battlefield.focused-seat{background:#0b1b19f5!important;border:1px solid #9aac8099!important;border-radius:12px!important;box-shadow:0 0 0 8px #081110a3!important}
+.shell.table-focus .natural-table .hand>mtgo-game-card.direct-card-controls .card-select{width:26px}
+.shell.table-focus .natural-table[data-layout=natural] .land-lane .permanent-cluster+.permanent-cluster{margin-left:0}
+.shell.table-focus .natural-table .battlefield:is([data-seat-position=left],[data-seat-position=right]) .land-lane .permanent-cluster+.permanent-cluster{margin-left:0}
+.shell.table-focus[data-lands=overlap] .natural-table:not([data-layout=natural]) .battlefield:is([data-seat-position=left],[data-seat-position=right]):not(.focused-seat) .land-lane .permanent-cluster+.permanent-cluster{margin-top:calc(-48px * var(--card-scale,1))}
+.shell.table-focus .natural-table .battlefield.focused-seat .land-lane .permanent-cluster+.permanent-cluster{margin-top:0}
+.shell.table-focus[data-playmat=competitive] .battlefield{background:transparent}
+.shell.table-focus[data-playmat=competitive] .player-strip.has-priority{background:#c0d69c0b}
+.shell.table-focus .natural-table .permanent-lane{max-height:none}
+.shell.table-focus .natural-table .group-count{pointer-events:none}
+.shell.table-focus[data-lands=overlap] .natural-table .land-lane .permanent-cluster+.permanent-cluster{margin-left:0}
+.shell.table-focus[data-lands=overlap] .natural-table:not([data-layout=natural]) .land-lane .permanent-cluster.overlap-peer{margin-left:calc(-44px * var(--card-scale,1))}
+.shell.table-focus[data-lands=overlap] .natural-table .battlefield:is([data-seat-position=left],[data-seat-position=right]):not(.focused-seat) .land-lane .permanent-cluster+.permanent-cluster{margin-top:0;margin-left:0}
+.shell.table-focus[data-lands=overlap] .natural-table:not([data-layout=natural]) .battlefield:is([data-seat-position=left],[data-seat-position=right]):not(.focused-seat) .land-lane .permanent-cluster.overlap-peer{margin-top:calc(-44px * var(--card-scale,1));margin-left:0}

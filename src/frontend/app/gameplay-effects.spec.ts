@@ -10,6 +10,8 @@ const snapshot=(patch:Partial<Snapshot>={}):Snapshot=>({gameId:'game',sequence:1
 const next=(before:Snapshot,patch:Partial<Snapshot>={})=>({...before,sequence:before.sequence+1,...patch});
 
 describe('authorized presentation facts',()=>{
+ it('reports only observed counters on the same authorized battlefield object, without inferring an ability or cause',()=>{const before=snapshot({cards:[card({zone:'battlefield',counters:{charge:1}})]}),after=next(before,{cards:[card({zone:'battlefield',counters:{charge:2}})]}),cues=gameplayEffects(before,after).filter(e=>e.kind==='counter');expect(cues).toHaveLength(1);expect(cues[0]).toMatchObject({object:'native',text:'Counters updated',to:{object:'native'}});expect(gameplayEffects(before,next(before,{cards:[card({zone:'battlefield',visible:false,counters:{charge:3}})]})).some(e=>e.kind==='counter')).toBe(false);expect(gameplayEffects(before,next(before,{cards:[card({id:'different',zone:'battlefield',counters:{charge:2}})]})).some(e=>e.kind==='counter')).toBe(false);});
+ it('does not animate a counter update from map iteration order alone',()=>{const before=snapshot({cards:[card({zone:'battlefield',counters:{charge:1,loyalty:2}})]});expect(gameplayEffects(before,next(before,{cards:[card({zone:'battlefield',counters:{loyalty:2,charge:1}})]})).some(e=>e.kind==='counter')).toBe(false);});
  it('moves only exact UUIDs or unambiguous explicit native aliases, never duplicate names',()=>{
   const a=snapshot({cards:[card({id:'old'})]});
   const unlinked=gameplayEffects(a,next(a,{cards:[card({id:'new',zone:'battlefield'})]}));

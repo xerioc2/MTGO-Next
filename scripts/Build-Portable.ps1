@@ -43,7 +43,7 @@ try{
  New-Item -ItemType Directory -Force (Join-Path $runtime 'bridge')|Out-Null
  & jar --create --file (Join-Path $runtime 'bridge/mtgonext-bridge.jar') -C $classes .
  if($LASTEXITCODE -ne 0){throw 'Production Java bridge jar failed'}
- foreach($file in @('main.cjs','preload.cjs','startup.html','server-main.cjs','server-preload.cjs','server.html','server-renderer.js','lan-host.cjs','Configure-LanFirewall.ps1')){Copy-Item -LiteralPath ('src/desktop/'+$file) -Destination (Join-Path $app $file)}
+ foreach($file in @('main.cjs','preload.cjs','cache-notice.cjs','startup.html','server-main.cjs','server-preload.cjs','server.html','server-renderer.js','lan-host.cjs','Configure-LanFirewall.ps1')){Copy-Item -LiteralPath ('src/desktop/'+$file) -Destination (Join-Path $app $file)}
  $desktopVersion=(Get-Content -LiteralPath 'src/desktop/package.json' -Raw|ConvertFrom-Json).version
  [IO.File]::WriteAllText((Join-Path $app 'package.json'),(@{name='mtgo-next';productName='MTGO Next';version=$desktopVersion;main='main.cjs';private=$true}|ConvertTo-Json),(New-Object Text.UTF8Encoding($false)))
  New-Item -ItemType Directory -Force (Join-Path $runtime 'notices')|Out-Null

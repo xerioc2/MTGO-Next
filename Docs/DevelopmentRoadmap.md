@@ -1,5 +1,9 @@
 # Development roadmap
 
+## M4.9 — natural tabletop and visual identity
+
+The owner approved M4.8 as the foundation. **0.21.0-alpha.1** adds Natural + Grouped controller-relative placement, occupied current-type clusters, adaptive Commander density/focus, direct native-offer card controls, original offline materials and authorized local-artwork batch management. A narrow reversible refresh handles four known obsolete native configuration files while unknown integrity violations still fail closed. [Implementation and scoped validation](M49NaturalTabletopAndVisualIdentity.md) · [M4.9 visual review](Validation/M49/Gallery.html). The [M4.8 gallery](Validation/M48/Gallery.html) remains the preserved baseline. Priorities after owner review are recognition/readability on complex boards, high-DPI/keyboard/accessibility refinement and separately authorized artwork. Existing cross-platform and networking gates remain open. **Stop for owner assessment; do not begin M5.0 automatically.**
+
 ## M4.8 delivered — owner visual review next
 
 The **0.20.0-alpha.1** [battlefield-first redesign](M48PlayerExperienceRedesign.md) and [76-capture gallery](Validation/M48/Gallery.html) replace the approved dashboard baseline with the full-window table, physical player piles, adaptive cards, U-shaped multiplayer and concise manual controls. Native zone interactions, two/four-seat samples, startup and saved data have scoped evidence; broader formats/events/LAN and secure cross-platform delivery keep their prior tiers. Review the actual new client before choosing another design milestone. Follow-ups are dense decisions, a safe cache-refresh workflow, high-DPI/accessibility and separately permitted artwork acquisition. **Do not start M5.0 automatically.**

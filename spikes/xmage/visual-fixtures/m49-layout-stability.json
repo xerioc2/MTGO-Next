@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "description": "Presentation regression derived from an authorized failed native pilot. IDs are replaced; this is not a game or legal-action fixture. The original adaptive loop alternated client widths 1650/1640, scales .56/.59 and an action control x 1272.86/1384.92.",
+  "mixedWitness": {
+    "cards": [
+      {
+        "id": "stability-0",
+        "name": "Mox Emerald",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:262"
+      },
+      {
+        "id": "stability-1",
+        "name": "Mox Jet",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:263"
+      },
+      {
+        "id": "stability-2",
+        "name": "Mox Pearl",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:264"
+      },
+      {
+        "id": "stability-3",
+        "name": "Mox Ruby",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:265"
+      },
+      {
+        "id": "stability-4",
+        "name": "Mox Sapphire",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:266"
+      },
+      {
+        "id": "stability-5",
+        "name": "Plains",
+        "types": [
+          "LAND"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:m10:230"
+      },
+      {
+        "id": "stability-6",
+        "name": "Sol Ring",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:270"
+      },
+      {
+        "id": "stability-7",
+        "name": "Mana Vault",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2ed:260"
+      },
+      {
+        "id": "stability-8",
+        "name": "Exploration",
+        "types": [
+          "ENCHANTMENT"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:2xm:167"
+      },
+      {
+        "id": "stability-9",
+        "name": "Forest",
+        "types": [
+          "LAND"
+        ],
+        "tapped": true,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:m10:246"
+      },
+      {
+        "id": "stability-10",
+        "name": "Arcbound Worker",
+        "types": [
+          "ARTIFACT",
+          "CREATURE"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {
+          "+1/+1": 1
+        },
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:ddf:40"
+      },
+      {
+        "id": "stability-11",
+        "name": "Ornithopter",
+        "types": [
+          "ARTIFACT",
+          "CREATURE"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:m10:216"
+      },
+      {
+        "id": "stability-12",
+        "name": "Raging Goblin",
+        "types": [
+          "CREATURE"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:m10:153"
+      },
+      {
+        "id": "stability-13",
+        "name": "Soldier Token",
+        "types": [
+          "CREATURE"
+        ],
+        "tapped": false,
+        "token": true,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": null
+      },
+      {
+        "id": "stability-14",
+        "name": "Soldier Token",
+        "types": [
+          "CREATURE"
+        ],
+        "tapped": false,
+        "token": true,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": null
+      },
+      {
+        "id": "stability-15",
+        "name": "Holy Strength",
+        "types": [
+          "ENCHANTMENT"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": "stability-10",
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:m10:15"
+      },
+      {
+        "id": "stability-16",
+        "name": "Bonesplitter",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:cmr:458"
+      },
+      {
+        "id": "stability-17",
+        "name": "Glorious Anthem",
+        "types": [
+          "ENCHANTMENT"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:10e:17"
+      },
+      {
+        "id": "stability-18",
+        "name": "Howling Mine",
+        "types": [
+          "ARTIFACT"
+        ],
+        "tapped": false,
+        "token": false,
+        "attachedTo": null,
+        "counters": {},
+        "loyalty": null,
+        "defense": null,
+        "printingId": "xmage:m10:212"
+      }
+    ]
+  }
+}

@@ -14,6 +14,9 @@ $catalog=@{
   BroadcastUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/broadcast-screen.spec.ts','--include','app/broadcast-route.spec.ts','--include','app/competitions.spec.ts')}
   CardTapping=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/card-tapping.spec.ts','--include','app/card-interactions.spec.ts','--include','app/battlefield-presentation.spec.ts')}
   PhysicalZones=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/physical-zones.spec.ts','--include','app/gameplay-effects.spec.ts')}
+  NaturalTabletop=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/battlefield-layout.spec.ts','--include','app/card-interactions.spec.ts','--include','app/visual-media.spec.ts','--include','app/gameplay-effects.spec.ts')}
+  CacheNotice=@{tool='node';args=@('scripts/Test-CacheNotice.cjs')}
+  NativeCacheMigration=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~NativeCacheMigrationTests','--verbosity','quiet')}
  }
  Integration=@{
   Adapter=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~XMageTransportTests','--verbosity','quiet')}
@@ -29,6 +32,10 @@ $catalog=@{
   CardTapping=@{tool='node';args=@('spikes/xmage/card-tapping-visual.mjs',$packageFlag)}
   NormalLaunch=@{tool='node';args=@('spikes/xmage/desktop-normal-launch.mjs',$packageFlag)}
   BattlefieldM48=@{tool='node';args=@('spikes/xmage/m48-visual.mjs',$packageFlag)}
+  BattlefieldM49=@{tool='node';args=@('spikes/xmage/m49-visual.mjs',$packageFlag)}
+  LayoutStabilityM49=@{tool='node';args=@('spikes/xmage/m49-visual.mjs','--stability-only','--native-layout-file=spikes/xmage/visual-fixtures/m49-layout-stability.json',$packageFlag)}
+  MediaM49=@{tool='node';args=@('spikes/xmage/m49-media.mjs',$packageFlag)}
+  CacheMigrationM49=@{tool='node';args=@('spikes/xmage/m49-cache.mjs',$packageFlag)}
  }
  RealEngine=@{
   TargetedTriggers=@{tool='node';args=@('spikes/xmage/m411-native-qa.mjs','--targets-only',$packageFlag)}
@@ -46,6 +53,10 @@ $catalog=@{
   CommanderFourM48=@{tool='node';args=@('spikes/xmage/m48-player.mjs','--commander',$packageFlag)}
   PhysicalZonesM48=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs','--review-zones',$packageFlag)}
   AttachmentsM48=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs','--review-attachments',$packageFlag)}
+  MixedTableM49=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs','--review-mixed',$packageFlag)}
+  SideboardM49=@{tool='node';args=@('spikes/xmage/m49-player.mjs','--sideboard-only',$packageFlag)}
+  CommanderTwoM49=@{tool='node';args=@('spikes/xmage/m49-player.mjs','--commander-two',$packageFlag)}
+  CommanderFourM49=@{tool='node';args=@('spikes/xmage/m49-player.mjs','--commander',$packageFlag)}
   TournamentBroadcast=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--broadcast-four-probe',$packageFlag)}
  }
  FullEvent=@{

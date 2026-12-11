@@ -6,6 +6,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
 using System.Xml.Linq;
+using MtgoNext.Desktop;
 
 internal static partial class Program
 {
@@ -123,6 +124,7 @@ internal static partial class Program
     private static async Task<string> PrepareEngine(){
         var root=Path.Combine(Data,"engine","1.4.63-V2");var source=Path.Combine(Assets,"engine","server");
         NoLinks(root);
+        NativeCacheMigration.RequireSafeInitialCopy(root);
         if(!File.Exists(Path.Combine(root,".ready"))){
             Directory.CreateDirectory(root);foreach(var file in Directory.EnumerateFiles(source,"*",SearchOption.AllDirectories)){
                 var target=Path.Combine(root,Path.GetRelativePath(source,file));NoLinks(target);Directory.CreateDirectory(Path.GetDirectoryName(target)!);await using var input=File.OpenRead(file);await using var output=File.Create(target);await input.CopyToAsync(output);
@@ -136,8 +138,11 @@ internal static partial class Program
             var sourceHash=await SHA256.HashDataAsync(original);var cachedHash=await SHA256.HashDataAsync(copy);
             if(!CryptographicOperations.FixedTimeEquals(sourceHash,cachedHash))throw new IOException("The cached engine runtime changed. Restore the pinned local runtime before launching.");
         }
-        foreach(var folder in new[]{"lib","plugins","config"})foreach(var file in Directory.EnumerateFiles(Path.Combine(root,folder),"*",SearchOption.AllDirectories)){
-            NoLinks(file);if(!expected.Contains(Path.GetRelativePath(root,file)))throw new IOException("An unexpected executable or configuration file is present in the local engine cache.");
+        var refreshed=await NativeCacheMigration.RefreshAsync(root,Path.Combine(Data,"engine-backups"),expected);
+        if(refreshed is not null){
+            var notice=Path.Combine(Data,"native-cache-refresh.json");NoLinks(notice);
+            await File.WriteAllTextAsync(notice,JsonSerializer.Serialize(new{version=1,at=refreshed.At,count=refreshed.Files.Count,backupDirectory=refreshed.BackupDirectory,files=refreshed.Files}));
+            Console.WriteLine(JsonSerializer.Serialize(new{type="cacheRefreshed",count=refreshed.Files.Count,message="Obsolete application-managed configuration was backed up. Decks, accounts, credentials and native databases were preserved."}));Console.Out.Flush();
         }
         return root;
     }

@@ -79,6 +79,7 @@ app.whenReady().then(async()=>{
   function newPlayer(id){const args=['--multiplayer','--player-profile='+id,...(qaRoot?['--qa-data-root='+path.join(path.dirname(qaRoot),'player-'+id)]:[])];const child=spawn(process.execPath,args,{detached:true,windowsHide:false,stdio:'ignore'});child.unref();}
   ipcMain.handle('desktop:multiplayer-window',event=>{if(event.sender!==window.webContents||event.senderFrame!==window.webContents.mainFrame||!event.senderFrame.url.startsWith(ORIGIN+'/'))throw Error('Invalid desktop sender');newPlayer(require('node:crypto').randomUUID());});
   const ownedSender=event=>{if(event.sender!==window.webContents||event.senderFrame!==window.webContents.mainFrame||!event.senderFrame.url.startsWith(ORIGIN+'/'))throw Error('Invalid desktop sender');};
+  ipcMain.handle('desktop:cache-refresh',event=>{ownedSender(event);return require('./cache-notice.cjs').readCacheNotice(data);});
   const broadcasts=new Map();
   ipcMain.handle('desktop:broadcast-window',async(event,eventId,pairId)=>{
    ownedSender(event);if(typeof eventId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(eventId))throw Error('Invalid event identity');

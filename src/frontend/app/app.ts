@@ -43,7 +43,7 @@ import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,fault
 import {pairingHelp} from './desktop';
 import {VisualStack} from './visual-stack';import {GameTimeline} from './game-timeline';import {TriggerOrderingControls,TriggerOrderRequest} from './trigger-ordering';
 import {ManaSymbols} from './mana-symbols';import {actionLabel,isMulligan} from './decision-presentation';
-import {Home} from './home';
+import {Home} from './home';import {tableImage} from './table-themes';
 class RetiredPlayerContext extends Error {}
 @Component({
   selector: "mtgo-app",
@@ -54,6 +54,7 @@ class RetiredPlayerContext extends Error {}
 })
 export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly visual=inject(VisualPreferencesStore);readonly media=inject(LocalMediaStore);readonly sound=inject(GameplaySound);readonly feedback=new BattlefieldFeedback();
+  playmatImage(){return tableImage(this.visual.value(),this.media.playmatUrl());}
   readonly tableNavigation=signal(false);readonly showCompletedTable=signal(false);readonly resultSetup=signal(false);
   readonly decisionExpanded=signal(false);
   phaseDisplay(){const phase=this.state()?.phase;return !phase||phase==='null'?'Pregame':phase.replaceAll('_',' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}

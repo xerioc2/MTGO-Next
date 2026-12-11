@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-12-11T06:33:05.646Z",
+  "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+  "runtimeFiles": 1311,
+  "everyManifestFileVerified": true,
+  "bridgeJarSha256": "f69b90eb22d43aa0b377f8740efc54f37afa26eb28e9be465868ddec90e61bb2",
+  "externalM49OverlayAbsent": true,
+  "nativeCheckProgramsAbsent": true,
+  "manifestHasNoExternalQaPaths": true,
+  "themes": [
+    {
+      "name": "classic",
+      "bytes": 2223475,
+      "sha256": "902348ae8a21e3e611c7e25dd7ab157b16b6471c92111f977e546afe63a3b754"
+    },
+    {
+      "name": "forest",
+      "bytes": 3682970,
+      "sha256": "b4411a1763ff27b8766ffd328900a52eeefd900f5e9bd417378414c22f1cc0a7"
+    },
+    {
+      "name": "arcane",
+      "bytes": 2365382,
+      "sha256": "5475539e1fc32f103db7f478b5929b6785f38a7396909f706694067e4a6e8fb1"
+    },
+    {
+      "name": "obsidian",
+      "bytes": 2393376,
+      "sha256": "466fc3768486fa7f2b4ad0fd0f670e79488f84733d2b798b8063020a9b5e3655"
+    },
+    {
+      "name": "competitive",
+      "bytes": 3363369,
+      "sha256": "c613bd33e34ba4fb8f8541f2edc6c87063c7e09928b886c1722c643734737643"
+    }
+  ],
+  "provenance": "Docs/Art/M49Playmats.json",
+  "checks": "All manifest files match. External mixed-deck/custom-hand overlays and migration test fixtures are absent; the original guarded RulesFixtures implementation remains. Five original raster materials match source bytes."
+}

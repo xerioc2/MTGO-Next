@@ -30,3 +30,23 @@
 @media(prefers-reduced-motion:reduce){:host .game-card,:host.compact-card .game-card{transition:none!important;animation:none!important}}
 .tap-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
 .original-illustration .type-emblem{position:absolute;inset:0;display:grid;place-items:center;font:clamp(24px,3vw,55px) Georgia,serif;color:currentColor;opacity:.7;text-shadow:0 3px 8px #0006}.original-illustration>svg{opacity:.35}.original-illustration{background:radial-gradient(ellipse at 50% 35%,#c9ddb41a,transparent 65%)}
+
+/* A stationary, explicit action badge belongs to the card footprint. The face
+   continues to inspect only; no hidden single/double-click gameplay binding. */
+:host.direct-card-controls.permanent-card{min-height:var(--tap-envelope)}
+:host.direct-card-controls .card-select{position:absolute;bottom:1px;left:0;width:26px;min-height:24px;height:24px;max-height:24px;border-radius:50%;background:#d4e5b8;color:#13241b;border:1px solid #e8efdbcc;font:700 15px system-ui;box-shadow:0 2px 8px #0007;z-index:8;align-self:flex-start}
+:host.direct-card-controls .card-select:disabled{opacity:.5;cursor:default}
+:host.direct-card-controls .card-select:hover{background:#eef5db;box-shadow:0 0 0 3px #d2e5a62b}
+:host.direct-card-controls:not(.permanent-card){min-height:calc(var(--face-height) + 25px)}
+.card-context-actions{position:absolute;left:0;bottom:22px;z-index:80;display:flex;flex-direction:column;min-width:165px;max-width:240px;padding:5px;background:#0c1c21f5;border:1px solid #aabf95;border-radius:7px;box-shadow:0 7px 20px #0009;pointer-events:auto}
+.card-context-actions button{border:0;border-radius:4px;background:transparent;color:#e0e7cf;text-align:left;padding:8px;font:11px/1.4 system-ui;cursor:pointer}
+.card-context-actions button:hover,.card-context-actions button:focus-visible{background:#b4cc9133;outline:1px solid #b9cea2}
+:host .mana-cost{--mana-size:max(6px,calc(12px * var(--card-scale,1)));--mana-font:max(7px,calc(8px * var(--card-scale,1)));--mana-pad:0px}
+:host .game-card .card-title b{font-size:max(8px,calc(11px * var(--card-scale,1)))}
+:host .game-card .card-type{font-size:max(6px,calc(7px * var(--card-scale,1)))!important}
+:host .game-card .card-title b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:host .game-card,:host .inspect-trigger{overflow:hidden}
+:host .game-card .card-title,:host.compact-card .card-title{min-height:0;max-height:42%;padding:1px;gap:1px;flex:none}
+:host .card-visual,:host.compact-card .card-visual{min-height:0;flex:1 1 0}
+:host .card-tags{min-height:0;max-height:35%;flex:none;gap:1px}
+:host.permanent-card .tap-badge .state-label{display:none}

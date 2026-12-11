@@ -1,0 +1,53 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "purpose": "Original offline playmat materials, not card artwork or generated gameplay screenshots",
+  "transparentBackground": false,
+  "inputImages": [],
+  "assets": [
+    {
+      "name": "classic",
+      "file": "src/frontend/public/playmats/classic.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2223475,
+      "sha256": "902348ae8a21e3e611c7e25dd7ab157b16b6471c92111f977e546afe63a3b754",
+      "prompt": "Use case: stylized-concept. Asset type: original offline tabletop background texture for MTGO Next, a digital card game. Generate a finished landscape 1920 by 1080 raster material, viewed perfectly flat from above, edge-to-edge. A dark walnut tabletop, close fine wood grain and a very faint worn charcoal felt center, rich brown-black, subtle horizontal seams, quiet and tactile. Subdued low contrast, naturally lit with no dramatic spotlight, visible believable material rather than a plain gradient. Gameplay cards will be placed over this image so the center must be uncluttered and every region dark enough for readable light UI. Absolutely no cards, people, avatars, UI, logos, letters, labels, watermark or borrowed game assets. Original independent visual design. One full material image, not a mockup, collage or sample sheet."
+    },
+    {
+      "name": "forest",
+      "file": "src/frontend/public/playmats/forest.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3682970,
+      "sha256": "b4411a1763ff27b8766ffd328900a52eeefd900f5e9bd417378414c22f1cc0a7",
+      "prompt": "Use case: stylized-concept. Asset type: original offline tabletop background texture for MTGO Next, a digital card game. Generate a finished landscape 1920 by 1080 raster material, viewed perfectly flat from above, edge-to-edge. A forest-green natural woven gaming mat on dark timber, subtle moss and fern imprints only near outer corners, restrained organic texture, quiet flat green center. Subdued low contrast, naturally lit with no dramatic spotlight, visible believable material rather than a plain gradient. Gameplay cards will be placed over this image so the center must be uncluttered and every region dark enough for readable light UI. Absolutely no cards, people, avatars, UI, logos, letters, labels, watermark or borrowed game assets. Original independent visual design. One full material image, not a mockup, collage or sample sheet."
+    },
+    {
+      "name": "arcane",
+      "file": "src/frontend/public/playmats/arcane.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2365382,
+      "sha256": "5475539e1fc32f103db7f478b5929b6785f38a7396909f706694067e4a6e8fb1",
+      "prompt": "Use case: stylized-concept. Asset type: original offline tabletop background texture for MTGO Next, a digital card game. Generate a finished landscape 1920 by 1080 raster material, viewed perfectly flat from above, edge-to-edge. An original dark blue-grey slate tabletop with fine stone grain, worn engraved concentric abstract geometric grooves around the outer edge, extremely subtle warm grey glints, quiet matte center. No real symbols or text. Subdued low contrast, naturally lit with no dramatic spotlight, visible believable material rather than a plain gradient. Gameplay cards will be placed over this image so the center must be uncluttered and every region dark enough for readable light UI. Absolutely no cards, people, avatars, UI, logos, letters, labels, watermark or borrowed game assets. Original independent visual design. One full material image, not a mockup, collage or sample sheet."
+    },
+    {
+      "name": "obsidian",
+      "file": "src/frontend/public/playmats/obsidian.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2393376,
+      "sha256": "466fc3768486fa7f2b4ad0fd0f670e79488f84733d2b798b8063020a9b5e3655",
+      "prompt": "Use case: stylized-concept. Asset type: original offline tabletop background texture for MTGO Next, a digital card game. Generate a finished landscape 1920 by 1080 raster material, viewed perfectly flat from above, edge-to-edge. An original charcoal obsidian and dark leather tabletop, faint burgundy-grey veins and worn stitching at the outer edge, subtle ash flecks, quiet matte black center, dark fantasy mood without figures. Subdued low contrast, naturally lit with no dramatic spotlight, visible believable material rather than a plain gradient. Gameplay cards will be placed over this image so the center must be uncluttered and every region dark enough for readable light UI. Absolutely no cards, people, avatars, UI, logos, letters, labels, watermark or borrowed game assets. Original independent visual design. One full material image, not a mockup, collage or sample sheet."
+    },
+    {
+      "name": "competitive",
+      "file": "src/frontend/public/playmats/competitive.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3363369,
+      "sha256": "c613bd33e34ba4fb8f8541f2edc6c87063c7e09928b886c1722c643734737643",
+      "prompt": "Use case: stylized-concept. Asset type: original offline tabletop background texture for MTGO Next, a digital card game. Generate a finished landscape 1920 by 1080 raster material, viewed perfectly flat from above, edge-to-edge. A clean charcoal woven microfibre tournament playmat, close fine fabric weave and understated soft stitched perimeter, almost uniform dark neutral blue-grey with extremely subtle natural wear, no decorations. Subdued low contrast, naturally lit with no dramatic spotlight, visible believable material rather than a plain gradient. Gameplay cards will be placed over this image so the center must be uncluttered and every region dark enough for readable light UI. Absolutely no cards, people, avatars, UI, logos, letters, labels, watermark or borrowed game assets. Original independent visual design. One full material image, not a mockup, collage or sample sheet."
+    }
+  ]
+}

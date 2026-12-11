@@ -1,0 +1,173 @@
+{
+  "recorded": "2026-12-11T06:47:08.962Z",
+  "artifactSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+  "backend": {
+    "command": "dotnet test --no-restore --logger trx; normal Windows key-container access",
+    "total": 298,
+    "passed": 298,
+    "failed": 0,
+    "skipped": 0,
+    "rawTrxSha256": "41399457605e0779be4f50dd23129b4aa0a398c960ec03c2654bee4cb23e04ca",
+    "includesNativeCacheTests": 10,
+    "initialRestrictedRun": "294 passed / 4 TLS certificate tests denied Windows key-container access in the restricted command environment. The same four tests passed with normal owned Windows access, then the entire unchanged suite passed 298/298. No TLS/security code or test was weakened."
+  },
+  "frontend": {
+    "command": "npm.cmd test",
+    "cwd": "src/frontend",
+    "passed": 235,
+    "files": 23,
+    "failed": 0,
+    "finalRunUtc": "2026-12-11T06:27:03Z",
+    "scope": "Full rerun after the final attachment-footprint estimator and land-overlap binding; 235 tests passed."
+  },
+  "build": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build-Portable.ps1",
+    "version": "0.21.0-alpha.1",
+    "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+    "bytes": 674078430,
+    "productionFrontendApproxKb": 827.29,
+    "budget": "Existing 500 kB warning emitted; existing 1 MB error threshold retained. Angular production build and all .NET portable publish steps succeeded."
+  },
+  "noticeTests": {
+    "command": "node scripts/Test-CacheNotice.cjs",
+    "passed": 4,
+    "failed": 0
+  },
+  "testGroups": {
+    "command": "scripts/Test-Development.ps1 -Group Desktop / RealEngine (list only)",
+    "passed": true,
+    "note": "Cases remain independently selectable. Process-only ExecutionPolicy Bypass is used for these owned scripts; no system policy is changed."
+  },
+  "attempts": [
+    {
+      "invocation": "media-1796971304705",
+      "started": "2026-12-11T06:41:44.705Z",
+      "finished": "2026-12-11T06:42:20.873Z",
+      "sourcePreviewOnly": false,
+      "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+      "error": "locator.getAttribute: Timeout 30000ms exceeded.",
+      "actions": null,
+      "captures": 1,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "native-mixed-1796967089160",
+      "started": "2026-12-11T05:31:29.161Z",
+      "finished": "2026-12-11T05:33:02.558Z",
+      "sourcePreviewOnly": true,
+      "archiveSha256": "source-preview-558763cfc44da5f2303b85d452e3f6fc726b3b09f952c12716dc53c3be5b63d4",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 29988.691ms exceeded.",
+      "actions": 78,
+      "captures": 1,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "native-mixed-1796970522157",
+      "started": "2026-12-11T06:28:42.157Z",
+      "finished": "2026-12-11T06:28:50.775Z",
+      "sourcePreviewOnly": false,
+      "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+      "error": "Command failed: C:\\Users\\xerio\\mtgo2.0\\.local\\M49 Portable\\4a1e4092b1ae\\MTGO Next-win32-x64\\resources\\runtime\\java\\bin\\java.exe --add-opens=java.base/java.io=ALL-UNNAMED -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Dh2.bindAddress=127.0.0.1 -Djdk.serialFilter=maxdepth=128;maxrefs=200000;maxarray=200000;maxbytes=16777216 -Dorg.apache.commons.collections.enableUnsafeSerialization=false -cp C:\\Users\\xerio\\mtgo2.0\\.local\\m49\\native-mixed-1796970522157\\fixture-classes;C:\\Users\\xerio\\mtgo2.0\\.local\\M49 Portable\\4a1e4092b1ae\\MTGO Next-win32-x64\\resources\\runtime\\bridge\\mtgonext-bridge.jar;C:\\Users\\xerio\\mtgo2.0\\.local\\m49\\native-mixed-1796970522157\\engine\\lib\\* M49DeckValidation",
+      "actions": 0,
+      "captures": 0,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "native-mixed-1796970567760",
+      "started": "2026-12-11T06:29:27.761Z",
+      "finished": "2026-12-11T06:30:32.434Z",
+      "sourcePreviewOnly": false,
+      "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+      "error": "locator.click: Timeout 30000ms exceeded.",
+      "actions": 10,
+      "captures": 1,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "native-mixed-1796970702558",
+      "started": "2026-12-11T06:31:42.558Z",
+      "finished": "2026-12-11T06:32:44.719Z",
+      "sourcePreviewOnly": false,
+      "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+      "error": "Unobserved mixed native decision triggerOrder GAME_TARGET: Pick triggered ability (goes to the stack first)",
+      "actions": 136,
+      "captures": 1,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "native-mixed-1796970804508",
+      "started": "2026-12-11T06:33:24.508Z",
+      "finished": "2026-12-11T06:34:42.062Z",
+      "sourcePreviewOnly": false,
+      "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+      "error": "Expected values to be strictly equal:",
+      "actions": 175,
+      "captures": 2,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "visual-1796966297129",
+      "started": "2026-12-11T05:18:17.130Z",
+      "finished": "2026-12-11T05:18:42.325Z",
+      "sourcePreviewOnly": true,
+      "archiveSha256": "source-preview-97e64b76323e67057d892ed3e854d76198af5549bd176120e185671d7f5a36b1",
+      "error": "AssertionError [ERR_ASSERTION]: Exact card hit {\"id\":\"p2-0\",\"hit\":\"p2-1\",\"clips\":[],\"w\":36.109375,\"h\":58.46875}",
+      "actions": null,
+      "captures": 12,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "visual-1796967671913",
+      "started": "2026-12-11T05:41:11.913Z",
+      "finished": "2026-12-11T05:41:30.704Z",
+      "sourcePreviewOnly": true,
+      "archiveSha256": "source-preview-558763cfc44da5f2303b85d452e3f6fc726b3b09f952c12716dc53c3be5b63d4",
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 2988.392ms exceeded.",
+      "actions": null,
+      "captures": 1,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "visual-1796968258444",
+      "started": "2026-12-11T05:50:58.445Z",
+      "finished": "2026-12-11T05:51:20.549Z",
+      "sourcePreviewOnly": true,
+      "archiveSha256": "source-preview-396937fbe6cf5c871a6dafa69fc55f211d131b869315394cc61bc186f9d71b22",
+      "error": "AssertionError [ERR_ASSERTION]: Exact card hit {\"id\":\"p2-0\",\"hit\":\"p2-1\",\"clips\":[],\"w\":33.59375,\"h\":54.390625}",
+      "actions": null,
+      "captures": 8,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "visual-1796968498545",
+      "started": "2026-12-11T05:54:58.546Z",
+      "finished": "2026-12-11T05:55:20.664Z",
+      "sourcePreviewOnly": true,
+      "archiveSha256": "source-preview-396937fbe6cf5c871a6dafa69fc55f211d131b869315394cc61bc186f9d71b22",
+      "error": "AssertionError [ERR_ASSERTION]: Exact card hit {\"id\":\"p2-0\",\"hit\":\"p2-1\",\"clips\":[],\"x\":513.578125,\"y\":123.859375,\"w\":33.59375,\"h\":54.390625,\"neighbors\":[{\"id\":\"p2-0\",\"x\":497.984375,\"w\":64.796875,\"articleX\":513.578125,\"articleY\":123.859375,\"articleW\":33.59375,\"articleH\":54.390625,\"margin\":\"0px\",\"scale\":\"0.4\",\"hostScale\":\"0.4\",\"envelope\":\"calc(162px * 0.4)\"},{\"id\":\"p2-1\",\"x\":547.1875,\"w\":64.796875,\"articleX\":552.3828125,\"articleY\":134.2578125,\"articleW\":54.390625,\"articleH\":33.59375,\"margin\":\"-17.6px\",\"scale\":\"0.4\",\"hostScale\":\"0.4\",\"envelope\":\"calc(162px * 0.4)\"},{\"id\":\"p2-2\",\"x\":613.984375,\"w\":64.796875,\"articleX\":629.578125,\"articleY\":123.859375,\"articleW\":33.59375,\"articleH\":54.390625,\"margin\":\"0px\",\"scale\":\"0.4\",\"hostScale\":\"0.4\",\"envelope\":\"calc(162px * 0.4)\"},{\"id\":\"p2-3\",\"x\":663.1875,\"w\":64.796875,\"articleX\":668.3828125,\"articleY\":134.2578125,\"articleW\":54.390625,\"articleH\":33.59375,\"margin\":\"-17.6px\",\"scale\":\"0.4\",\"hostScale\":\"0.4\",\"envelope\":\"calc(162px * 0.4)\"}]}",
+      "actions": null,
+      "captures": 8,
+      "acceptedAsSuccess": false
+    },
+    {
+      "invocation": "visual-1796968894879",
+      "started": "2026-12-11T06:01:34.879Z",
+      "finished": "2026-12-11T06:02:45.361Z",
+      "sourcePreviewOnly": true,
+      "archiveSha256": "source-preview-4ee5c640329ff31a5298d3af16df0c24976a4cf73e602c2224837969f8935f08",
+      "error": "page.waitForFunction: Timeout 18000ms exceeded.",
+      "actions": null,
+      "captures": 32,
+      "acceptedAsSuccess": false
+    }
+  ],
+  "diagnosis": {
+    "sourcePreview": "Generic land overlap and scale jitter were reproduced. Stable border measurement plus scrollbar budgeting stopped the fit loop; independent attachment-family width was added to the fit estimate. Overflowing rotated inner content intercepted neighbors; card content is now confined to its complete frame. All were fixed before the final ZIP.",
+    "qa": "A dropped fixture update during renderer reload was fixed by waiting for a live SSE fixture consumer. The native preflight needs its constructed plugin JAR; custom-hand context-menu proof uses a visible battlefield card rather than an obscured fanned-hand center. Trigger-order handling now submits an exact current native UUID. Final tap checks wait for the rendered native flag before timing the unchanged 180 ms rotation. Media QA now searches two actual cards rather than assuming multiple printing rows. No failed invocation is reused as successful evidence."
+  },
+  "deferred": [
+    "No complete tournaments, league courses, full Commander games or multi-hour endurance runs. Lifecycle and result policies are unchanged.",
+    "No new native rule implementation, public listeners, Linux reconstruction or remote artwork acquisition.",
+    "Full release certification and human usability evaluation remain separate."
+  ]
+}

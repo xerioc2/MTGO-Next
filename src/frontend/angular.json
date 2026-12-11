@@ -12,6 +12,7 @@
                                                                                     "browser":  "app/main.ts",
                                                                                     "index":  "app/index.html",
                                                                                     "tsConfig":  "tsconfig.json",
+                                                                                    "assets": [{ "glob": "**/*", "input": "public" }],
                                                                                     "styles":  [
                                                                                                    "app/styles.css"
                                                                                                ],

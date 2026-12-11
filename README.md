@@ -4,7 +4,7 @@
 
 MTGO Next is an independent, community-inspired effort to build a modern, downloadable **Magic: The Gathering** client using existing open-source technology. The owner supplies prompts and direction; AI performs the software engineering.
 
-The current local Windows alpha is **0.20.0-alpha.1**, with a full-window battlefield, physical player piles and native two/four-seat gameplay. [M4.8 design and validation](Docs/M48PlayerExperienceRedesign.md) · [76-capture Windows gallery](Docs/Validation/M48/Gallery.html). The portable is a local artifact; no public binary release has been uploaded. M5.0 waits for owner visual review.
+The current local Windows alpha is **0.21.0-alpha.1**, with Natural + Grouped controller-relative placement, adaptive multiplayer battlefields, physical player piles, original offline playmats and authorized local artwork management. [M4.9 implementation and validation](Docs/M49NaturalTabletopAndVisualIdentity.md) · [Windows screenshot gallery](Docs/Validation/M49/Gallery.html) · [Preserved M4.8 baseline](Docs/Validation/M48/Gallery.html). The portable is a local artifact; no public binary release has been uploaded. M5.0 waits for owner visual review.
 
 ## Why Does This Exist?
 

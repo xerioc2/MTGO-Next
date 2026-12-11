@@ -1,7 +1,7 @@
 import {Card,Snapshot} from './models';
 import {zoneNames} from './battlefield-presentation';
 
-export type EffectKind='arrive'|'depart'|'move'|'attach'|'detach'|'tap'|'untap'|'life'|'damage'|'stack'|'combat'|'phase'|'priority'|'shuffle'|'draw';
+export type EffectKind='arrive'|'depart'|'move'|'attach'|'detach'|'tap'|'untap'|'life'|'damage'|'counter'|'stack'|'combat'|'phase'|'priority'|'shuffle'|'draw';
 export interface EffectAnchor {object?:string;owner?:string;zone?:string;area?:'stack'|'decision'|'phase';}
 export interface GameplayEffect {kind:EffectKind;text:string;from?:EffectAnchor;to:EffectAnchor;object?:string;expected?:string;player?:string;value?:number;}
 const zones=new Set(['hand','battlefield','graveyard','exile','command','stack']);
@@ -40,6 +40,8 @@ export function gameplayEffects(previous:Snapshot|null,next:Snapshot):GameplayEf
   if(c.zone==='battlefield'&&a?.zone==='battlefield'){
    if(c.tapped!==a.tapped)add({kind:c.tapped?'tap':'untap',text:c.tapped?'Tapped':'Untapped',to:anchor(c),...state});
    const damage=(c.damage??0)-(a.damage??0);if(damage>0)add({kind:'damage',text:`+${damage} marked`,to:anchor(c),...state});
+   const counters=(card:Card)=>JSON.stringify(Object.entries(card.counters??{}).sort(([a],[b])=>a.localeCompare(b)));
+   if(counters(c)!==counters(a))add({kind:'counter',text:'Counters updated',to:anchor(c),...state});
   }
  }
  for(const c of previous.cards)if(c.visible&&zones.has(c.zone)&&!consumed.has(c.id)&&!current.has(c.id)&&['battlefield','command','stack'].includes(c.zone))add({kind:'depart',text:`Left ${zoneNames[c.zone].toLowerCase()}`,from:anchor(c),to:anchor(c)});

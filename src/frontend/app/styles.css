@@ -1,6 +1,7 @@
 @import './battlefield.css';
 @import './modern-table.css';
 @import './gameplay-polish.css';
+@import './tabletop-identity.css';
 :root {
   font-family:
     Inter,
