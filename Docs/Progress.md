@@ -1,5 +1,16 @@
 # Progress and validation
 
+## M4.8 — Battlefield-first Windows client — December 10, 2026
+
+Delivered local **0.20.0-alpha.1** with a dedicated full-window DOM table, measured adaptive cards, stable U-shaped Commander, contextual manual decisions, improved hand/stack/combat presentation, a game-oriented home/deck editor and dedicated sideboard/result surfaces. Every seat has physical **Exile | Library | Graveyard** piles and a separate command location. Graveyard tops use verified native ordering metadata; hidden libraries/face-down exile and offer-only interactions remain protected. Remote artwork stays disabled; actual original local-image import/attribution is verified.
+
+The [M4.8 report](M48PlayerExperienceRedesign.md) and [local gallery](Validation/M48/Gallery.html) contain **76 exact-artifact screenshots, 21 Windows baseline comparisons and a 9.2-second native UI clip**. Passed **288 backend / 220 frontend tests**, focused Projection/Observer programs, production/portable builds, three-resolution sparse/two/four-seat and 80-permanent geometry, every 49-card hand Select hit, retained full tapping assertions and the unchanged eight-frame/thirteen-hand public-capture test. Ordinary native Modern uses **114 UI submissions** with two disclosed concessions for sideboard/result review. Commander samples use **56 two-seat / 106 four-seat submissions** and terminate owned tables without winners. External native witnesses add **119 zone / 72 attachment submissions**; their custom decks/hands/polling are separate from Player Mode, and absent from the production runtime.
+
+Ordinary launch without QA/debug arguments or developer tools passed with loopback-only services and normal close cleanup. Four stale native cache config files initially triggered the unchanged guard; they were reversibly quarantined with hashes, then only startup was retested. Automatic cache migration remains unavailable. Saved data remains **3 decks / 58 inventory rows**, exact revisions/records and unchanged development database. Failed previews/pilots remain separately inventoried; no full league/tournament/endurance campaign or broader format/card certification is claimed.
+
+Portable: `C:\Users\xerio\mtgo2.0\.local\portable\20261211T033419Z-634cb4\MTGO-Next-0.20.0-alpha.1-win-x64-portable.zip` (**660,706,800 bytes**, SHA-256 `73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf`). Gallery: `C:\Users\xerio\mtgo2.0\Docs\Validation\M48\Gallery.html`. Full validation/limitations and repeatable commands are in the report. **Stop for owner visual assessment; do not begin M5.0.**
+
+
 ## Local Windows reconciliation and visual review — December 10, 2026
 
 Fetched GitHub safely from a clean local `af10451`; `main` and `origin/main` matched, with no merge/reset required. Local bundles preserve refs and old unpublished WIP objects. No M4.4–M4.6 Cloud implementation commits were recovered. Their known portability gaps, already-present Windows Limited guard and missing evidence are separated in the [recovery inventory](MissingCloudWork.md).

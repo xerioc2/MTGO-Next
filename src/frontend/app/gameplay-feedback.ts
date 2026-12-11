@@ -17,7 +17,7 @@ export class BattlefieldFeedback {
    if(a.cue.object&&(!c?.visible||cardPresentationKey(c)!==a.cue.expected)||a.cue.player&&player?.life!==a.cue.value)this.remove(node);
   }
   const events=snapshotEvents(previous,next);if(events.length)this.recent.update(old=>[...old,...events].slice(-24));
-  const cues=gameplayEffects(previous,next),activity=cues.filter(c=>c.kind==='life'||c.kind==='stack').map(c=>c.player?`${next.players.find(p=>p.id===c.player)?.name??'Player'} · ${c.text}`:c.text);
+  const cues=gameplayEffects(previous,next),activity=cues.filter(c=>c.kind==='life'||c.kind==='stack'||c.kind==='shuffle').map(c=>c.player?`${next.players.find(p=>p.id===c.player)?.name??'Player'} · ${c.text}`:c.text);
   const changed=next.zones.filter(z=>!z.id&&previous.zones.some(old=>old.owner===z.owner&&old.name===z.name&&old.count!==z.count)).map(z=>z.owner+'/'+z.name);
   if(events.length||activity.length||changed.length){this.activity.set(activity.slice(0,3));this.pulses.set([...new Set([...changed,...events.filter(e=>e.zone).map(e=>(e.owner??'')+'/'+e.zone)])]);clearTimeout(this.timer);this.timer=setTimeout(()=>{this.activity.set([]);this.pulses.set([]);},1800);}
   if(!this.enabled(p)||p.quality==='low'){this.cancelEffects();return cues;}
@@ -49,6 +49,7 @@ export class BattlefieldFeedback {
    while(this.active.size>=18)this.remove(this.active.keys().next().value!);
    const ghost=document.createElement('div');ghost.className='gameplay-effect card-motion-ghost fx-'+cue.kind;ghost.dataset.fxKind=cue.kind;ghost.setAttribute('aria-hidden','true');ghost.setAttribute('inert','');ghost.tabIndex=-1;
    const label=document.createElement('span');label.textContent=cue.text;ghost.append(label);
+   if(cue.kind==='shuffle'||cue.kind==='draw'){for(let i=0;i<3;i++){const back=document.createElement('i');back.className='library-motion-back';back.textContent='N';back.style.setProperty('--back-index',String(i));ghost.append(back);}}
    const flight=!!from&&['move','attach','detach','combat'].includes(cue.kind),width=flight?Math.min(110,Math.max(56,target.width)):Math.min(230,Math.max(80,target.width));
    const x=target.left+target.width/2,y=target.top+target.height/2;
    Object.assign(ghost.style,{position:'fixed',left:Math.max(5,Math.min(innerWidth-width-5,x-width/2))+'px',top:Math.max(5,Math.min(innerHeight-60,y-24))+'px',width:width+'px',pointerEvents:'none',zIndex:'85'});

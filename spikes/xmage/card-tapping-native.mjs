@@ -2,10 +2,13 @@
 // Uses the portable Java/.NET/Angular assets and a separate desktop profile. No production QA hooks enabled.
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import crypto from 'node:crypto';import net from 'node:net';import {spawn,execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
 import {_electron} from '../../.local/xmage-browser/node_modules/playwright/index.mjs';import {qaPackage} from './qa-package.mjs';import {revealNativeAction} from './native-ui.mjs';
+import {ZoneReview} from './m48-zone-scenario.mjs';
+const reviewZones=process.argv.includes('--review-zones'),zoneReview=reviewZones?new ZoneReview():null;
 const reviewAttachments=process.argv.includes('--review-attachments');
-const pkg=qaPackage('.local/tapping-package.json'),root=path.resolve((reviewAttachments?'.local/windows-review/native-':'.local/tapping/native-')+Date.now()),assets=path.join(path.dirname(pkg.executable),'resources/runtime'),engine=path.join(root,'engine'),data=path.join(root,'backend-data');fs.mkdirSync(root,{recursive:true});
+const pkg=qaPackage('.local/tapping-package.json'),root=path.resolve((reviewZones?'.local/m48/native-zones-':reviewAttachments?'.local/m48/native-attachments-':'.local/tapping/native-')+Date.now()),assets=path.join(path.dirname(pkg.executable),'resources/runtime'),engine=path.join(root,'engine'),data=path.join(root,'backend-data');fs.mkdirSync(root,{recursive:true});
 const targetsOnly=false,savedLast=false;
 const report={targetsOnly,savedLast,started:new Date().toISOString(),archiveSha256:pkg.sha256,root,scenario:'Native tapping QA; test-only classpath deck/custom-hand overlay, no seeded battlefield or outcomes',actions:0,triggerCommands:[],checks:[],screenshots:[],errors:[],maxStack:0};let app,page,proxy,bootstrap,shuttingDown=false;const children=[],fds=[];const credential={token:crypto.randomBytes(32).toString('base64url'),sessionId:crypto.randomUUID()};
+if(reviewZones)report.scenario='Native M4.8 graveyard target/return, exile cast and library shuffle, external deck/custom-hand only; no seeded zones or outcomes';
 if(reviewAttachments)report.scenario='Native visual-review witnesses: external deck/custom-hand overlay; real casting, attachments, counters and tapping; no seeded battlefield or outcomes';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,ms=40000){const end=Date.now()+ms;while(Date.now()<end){try{const v=await fn();if(v)return v;}catch{}await delay(100);}throw Error(label);}
@@ -31,29 +34,30 @@ async function connectOwnedQaTransport(){
    close(){this.closed=true;this.readyState=2;}addEventListener(){}removeEventListener(){}
   };
  });
- await page.reload();
+ await page.reload();await page.waitForFunction(()=>/XMage (ready|connected)/.test(document.body.textContent)||!!document.querySelector('.decision-controls'),{},{timeout:30000});if(await page.locator('.home-primary').isVisible())await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name:'Match',exact:true}).click();
 }
 try{
  for(const port of [4200,5274,5280,17181,17182])assert.equal(await listening(port),false,'Reserved test port already used: '+port);
  fs.cpSync(path.join(assets,'engine/server'),engine,{recursive:true});fs.mkdirSync(path.join(engine,'db'),{recursive:true});fs.copyFileSync(path.join(process.env.TEMP,'mtgonext-xmage-1.4.63v2/server/db/cards.h2.mv.db'),path.join(engine,'db/cards.h2.mv.db'));
  const privateRoot=path.join(data,'xmage-private');fs.mkdirSync(privateRoot,{recursive:true});execFileSync('icacls.exe',[privateRoot,'/inheritance:r','/grant:r',process.env.USERDOMAIN+'\\'+process.env.USERNAME+':(OI)(CI)F'],{stdio:'ignore',windowsHide:true});fs.writeFileSync(path.join(privateRoot,'credentials.json'),JSON.stringify(credential));
- const overlay=path.join(root,'fixture-classes');fs.mkdirSync(overlay,{recursive:true});execFileSync('javac.exe',['-encoding','UTF-8','-classpath',path.join(assets,'bridge/mtgonext-bridge.jar')+';'+path.join(engine,'lib/*'),'-d',overlay,path.resolve(reviewAttachments?'spikes/xmage/windows-review-fixture/RulesFixtures.java':'spikes/xmage/tapping-fixture/RulesFixtures.java')],{windowsHide:true});
+ const overlay=path.join(root,'fixture-classes');fs.mkdirSync(overlay,{recursive:true});execFileSync('javac.exe',['-encoding','UTF-8','-classpath',path.join(assets,'bridge/mtgonext-bridge.jar')+';'+path.join(engine,'lib/*'),'-d',overlay,path.resolve(reviewZones?'spikes/xmage/m48-zone-fixture/RulesFixtures.java':reviewAttachments?'spikes/xmage/windows-review-fixture/RulesFixtures.java':'spikes/xmage/tapping-fixture/RulesFixtures.java')],{windowsHide:true});
  const java=path.join(assets,'java/bin/java.exe'),jar=path.join(assets,'bridge/mtgonext-bridge.jar'),common=['--add-opens=java.base/java.io=ALL-UNNAMED','-Djava.awt.headless=true','-Dfile.encoding=UTF-8','-Dh2.bindAddress=127.0.0.1','-Djdk.serialFilter=maxdepth=128;maxrefs=200000;maxarray=200000;maxbytes=16777216','-Dorg.apache.commons.collections.enableUnsafeSerialization=false','-cp',overlay+';'+jar+';'+path.join(engine,'lib/*')];
  launch('engine',java,common.concat('LocalServer'),engine);await until(()=>listening(17181),'Native server did not start',120000);
  launch('bridge',java,common.concat('HeadlessBridge'),engine,{MTGONEXT_BRIDGE_TOKEN:credential.token,MTGONEXT_BRIDGE_SESSION:credential.sessionId,MTGONEXT_BRIDGE_SCENARIO:'m27-payment',MTGONEXT_PLAYER_MODE:'0'});await until(()=>listening(5280),'Native fixture bridge did not start',90000);
  launch('backend',path.join(assets,'backend/MtgoNext.Host.exe'),['--AppDataRoot',data],path.join(assets,'backend'));const accessFile=path.join(data,'app-private/access.json');await until(()=>fs.existsSync(accessFile),'Backend bootstrap missing',90000);bootstrap=JSON.parse(fs.readFileSync(accessFile,'utf8'));await current();
 
  const env={...process.env};for(const key of Object.keys(env))if(/^(PATH|JAVA_HOME|JDK_HOME|DOTNET_ROOT.*|NODE_OPTIONS|ELECTRON_RUN_AS_NODE|MTGONEXT_.*)$/i.test(key))delete env[key];env.Path=path.join(process.env.SystemRoot,'System32')+';'+process.env.SystemRoot;
- app=await _electron.launch({executablePath:pkg.executable,args:['--multiplayer','--qa-data-root='+path.join(root,'desktop')],env,timeout:180000});page=await app.firstWindow();await page.locator('nav').waitFor({timeout:120000});
+ app=await _electron.launch({executablePath:pkg.executable,args:['--multiplayer','--qa-data-root='+path.join(root,'desktop')],env,timeout:180000});page=await app.firstWindow();await page.getByRole('navigation',{name:'Main navigation',exact:true}).waitFor({timeout:120000});
 
  page.on('pageerror',e=>report.errors.push(e.message));await app.evaluate(({BrowserWindow})=>{const w=BrowserWindow.getAllWindows()[0];w.setSize(1720,1080);w.webContents.setBackgroundThrottling(false);w.show();w.focus();});await connectOwnedQaTransport();await page.locator('.decision-controls').waitFor({timeout:30000});
- if(reviewAttachments)await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setContentSize(1920,1080));
+ if(reviewAttachments||reviewZones)await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setContentSize(1920,1080));
  const witness={};report.witness=witness;const usedAttacks=new Set();let icyRequested=false;
  async function pose(c,s,label){await page.waitForFunction(([id,tapped])=>{const e=document.querySelector('article[data-object-id="'+id+'"]');return e?.classList.contains('tapped')===tapped;},[c.id,c.tapped],{timeout:12000});const element=page.locator('article[data-object-id="'+c.id+'"]');await element.scrollIntoViewIfNeeded();await page.waitForTimeout(220);const result=await element.evaluate(e=>({matrix:getComputedStyle(e).transform,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,label:e.querySelector('.inspect-trigger').getAttribute('aria-label'),description:document.getElementById(e.querySelector('.inspect-trigger').getAttribute('aria-describedby'))?.textContent}));assert.equal(result.matrix,c.tapped?'matrix(0, 1, -1, 0, 0, 0)':'matrix(1, 0, 0, 1, 0, 0)');assert.equal(result.description,(c.tapped?'Tapped':'Untapped')+' permanent');witness[label]={id:c.id,name:c.name,sequence:s.sequence,turn:s.turn,nativeTapped:c.tapped,...result};await screen(label);}
  const deadline=Date.now()+8*60000;
  while(Date.now()<deadline){
   const s=await current(),d=s.engine.decision,me=s.engine.playerId,own=s.cards.filter(c=>c.controller===me&&c.zone==='battlefield'),get=name=>own.find(c=>c.name===name),offered=c=>c&&s.actions.find(a=>a.id==='uuid:'+c.id),hand=s.cards.filter(c=>c.owner===me&&c.zone==='hand'),plains=get('Plains'),goblin=get('Raging Goblin'),angel=get('Serra Angel'),icy=get('Icy Manipulator');
   const attacks=id=>s.combat?.some(g=>g.attackers.includes(id));
+  if(reviewZones){if(await zoneReview.step({s,page,submit,screen,report}))break;await delay(200);continue;}
   if(reviewAttachments){
    const worker=get('Arcbound Worker'),equipment=get('Bonesplitter'),aura=get('Holy Strength');
    const attached=worker&&equipment?.attachedTo===worker.id&&aura?.attachedTo===worker.id&&Object.values(worker.counters??{}).some(v=>v>0);
@@ -116,8 +120,8 @@ try{
   assert.ok(action,'No current native offer for '+d.category+' '+s.scenario);report.lastDecision={category:d.category,prompt:s.scenario,phase:s.phase,turn:s.turn,action};await submit(s,action);await delay(180);
   fs.writeFileSync(path.join(root,'progress.json'),JSON.stringify({actions:report.actions,witness:Object.keys(witness),lastDecision:report.lastDecision}));
  }
- assert.ok(reviewAttachments?witness['native-tapped-attachments-counters']:witness.forcedTap,'Targeted native scenario did not finish within its bound');assert.deepEqual(report.errors,[]);report.passed=true;
-}catch(error){report.passed=false;report.error=String(error.message).split('\n')[0];process.exitCode=1;if(page)await screen('failure').catch(()=>{});}
+ assert.ok(reviewZones?report.zoneWitness?.complete:reviewAttachments?witness['native-tapped-attachments-counters']:witness.forcedTap,'Targeted native scenario did not finish within its bound');assert.deepEqual(report.errors,[]);report.passed=true;
+}catch(error){report.passed=false;report.error=String(error.message).split('\n')[0];report.failureDetail=String(error.message).slice(0,12000);process.exitCode=1;if(page)await screen('failure').catch(()=>{});}
 finally{
  shuttingDown=true;if(page)await page.unrouteAll({behavior:'wait'}).catch(()=>{});
  if(app)await app.evaluate(({app})=>app.exit(0)).catch(()=>{});if(proxy){proxy.closeAllConnections();await new Promise(r=>proxy.close(r));}

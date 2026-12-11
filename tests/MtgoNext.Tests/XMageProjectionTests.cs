@@ -10,6 +10,28 @@ public sealed class XMageProjectionTests
         [new("card-1", "Mountain", "me", "me", "hand", true)], [new("them", "hand", 7)], [], [], []);
 
     [Fact] public void PlayerVisibleHandIsAccepted() => XMageAdapter.ValidateProjection(State());
+    [Fact] public void ZoneTopMetadataCannotReferencePrivateMissingOrOtherPlayerCards()
+    {
+        var card=State().Cards[0] with{Zone="graveyard"};
+        var state=State() with{Cards=[card],Zones=[new("me","graveyard",1,TopCardId:card.Id,OrderKnown:true)]};
+        XMageAdapter.ValidateProjection(state);
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Zones=[state.Zones[0] with{Owner="them"}]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Zones=[state.Zones[0] with{Name="library"}]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Zones=[state.Zones[0] with{OrderKnown=false}]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Cards=[card with{Visible=false,Name=null}]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Zones=[state.Zones[0] with{TopCardId="missing"}]}));
+    }
+    [Fact] public void GraveyardReferencesUseFullViewWhileDecisionCandidatesRemainIndependent()
+    {
+        var grave=State().Cards[0] with{Zone="graveyard"};
+        var candidate=grave with{Id="offered",Owner="",Controller="",Zone="choice"};
+        var decision=new GameDecision("decision","target","open",1,1,1,false,[],[candidate.Id],Candidates:[],Groups:[]);
+        var state=State() with{Cards=[grave],Zones=[new("me","graveyard",1,TopCardId:grave.Id,OrderKnown:true)],Engine=new(1,"session","me",decision,null)};
+        XMageAdapter.ValidateProjection(state);
+        XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{Candidates=[candidate]}}});
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Cards=[]}));
+        Assert.Throws<InvalidDataException>(()=>XMageAdapter.ValidateProjection(state with{Engine=state.Engine with{Decision=decision with{Candidates=[candidate with{Owner="them"}]}}}));
+    }
     [Fact] public void StackSourcesMustBeExplicitlyVisibleAndHistoryMustRemainChronological()
     {
         var source=new Card("source",null,"","","source",false);var item=new StackObject("ability","Ability","me","TRIGGERED",[],source,[]);

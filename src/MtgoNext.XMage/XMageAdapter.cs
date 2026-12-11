@@ -130,6 +130,7 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
             c.NativeParentId is {} source&&!Guid.TryParse(source,out _)||c.Attachments is {} attachments&&(attachments.IsDefault||attachments.Length>2000||attachments.Any(id=>!Guid.TryParse(id,out _)))||
             c.ZoneId is {} zoneId&&(zoneId.Length>200||zoneId.Any(char.IsControl))))throw new InvalidDataException("Invalid authorized card relationships");
         if(state.Zones.Length>1000||state.Zones.Any(z=>z.Count<0||z.Id?.Length>200||z.Label?.Length>400||z.Id?.Any(char.IsControl)==true||z.Label?.Any(ch=>char.IsControl(ch)&&ch!='\n')==true))throw new InvalidDataException("Invalid native zone groups");
+        if(!ZonePresentation.IsValid(state))throw new InvalidDataException("Invalid authorized zone top-card metadata");
         if (state.Cards.Any(c => c.Zone == "library")) throw new InvalidDataException("Unfiltered library identities are forbidden; explicit native reveals use the revealed projection.");
         if (state.Engine is { } engine)
         {
@@ -157,12 +158,14 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
             if(engine.Decision?.Candidates is { } candidates){
                 if(candidates.IsDefault||candidates.Length>1000||candidates.Any(c=>c.Zone!="choice"||c.Owner!=""||c.Controller!=""||
                     (!engine.Decision.SelectableObjects.Contains(c.Id)&&!(engine.Decision.SelectedObjects?.Contains(c.Id)??false))))throw new InvalidDataException("Unprovided decision card projection");
-                ValidateProjection(state with{Cards=candidates,Actions=[],Engine=null});
+                // Zone references were validated against the complete authorized view above.
+                // Choice-only subprojections carry no battlefield/zone collection.
+                ValidateProjection(state with{Cards=candidates,Zones=[],Actions=[],Engine=null});
             }
             if(engine.Decision?.Groups is { } groups){
                 if(groups.IsDefault||groups.Length>2||(groups.Length>0&&engine.Decision.Category!="pile")||
                     groups.Select(g=>g.Id).Distinct().Count()!=groups.Length||groups.Any(g=>g.Id is not ("pile:1" or "pile:2")||g.Cards.IsDefault||g.Cards.Length>1000||g.Cards.Any(c=>c.Zone!="choice"||c.Owner!=""||c.Controller!="")))throw new InvalidDataException("Invalid native card groups");
-                foreach(var group in groups)ValidateProjection(state with{Cards=group.Cards,Actions=[],Engine=null});
+                foreach(var group in groups)ValidateProjection(state with{Cards=group.Cards,Zones=[],Actions=[],Engine=null});
             }
             if(engine.Decision is {Category:"pile",Status:"open"} pile&&(pile.Groups is not {Length:2}||!state.Actions.Select(a=>a.Id).Order().SequenceEqual(new[]{"pile:1","pile:2"})))throw new InvalidDataException("Incomplete pile decision");
             if (engine.Submission is { } submission && (submission.EngineAcceptance != "unconfirmed" || submission.Status is not ("queued" or "sent" or "failed" or "callbackObserved" or "unknown"))) throw new InvalidDataException("Invalid submission lifecycle.");

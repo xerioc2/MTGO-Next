@@ -42,16 +42,28 @@ import {GameplaySound} from './gameplay-sound';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 import {pairingHelp} from './desktop';
 import {VisualStack} from './visual-stack';import {GameTimeline} from './game-timeline';import {TriggerOrderingControls,TriggerOrderRequest} from './trigger-ordering';
+import {ManaSymbols} from './mana-symbols';import {actionLabel,isMulligan} from './decision-presentation';
+import {Home} from './home';
 class RetiredPlayerContext extends Error {}
 @Component({
   selector: "mtgo-app",
   standalone: true,
-  imports: [FormsModule,VisualStack,GameTimeline,TriggerOrderingControls,PriorityControls,CardPreview,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent,Tournaments,Leagues],
+  imports: [FormsModule,Home,ManaSymbols,VisualStack,GameTimeline,TriggerOrderingControls,PriorityControls,CardPreview,GameCard,DecisionGroups,DecisionOptions,NativeRequests,EngineLibrary,LimitedEventComponent,BattlefieldZones,CardInspection,VisualSettings,MultiplayerComponent,Tournaments,Leagues],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: "./shell.html",
 })
 export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly visual=inject(VisualPreferencesStore);readonly media=inject(LocalMediaStore);readonly sound=inject(GameplaySound);readonly feedback=new BattlefieldFeedback();
+  readonly tableNavigation=signal(false);readonly showCompletedTable=signal(false);readonly resultSetup=signal(false);
+  readonly decisionExpanded=signal(false);
+  phaseDisplay(){const phase=this.state()?.phase;return !phase||phase==='null'?'Pregame':phase.replaceAll('_',' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
+  contextualHeading(){const s=this.state();return s?.engine?.decision?.category==='priority'&&s.engine.decision.status==='open'?'Your priority':this.decisionPrompt();}
+  readonly matchFinished=computed(()=>this.match()?.status==='finished');
+  readonly mulliganPrompt=computed(()=>isMulligan(this.state()));readonly actionLabel=(action:Action)=>actionLabel(this.state(),action);
+  decisionExclusions(){return [...this.groupedActionIds(),...(this.mulliganPrompt()?['boolean:true']:[]),'sideboard'];}
+  async playLocal(){if(this.engine()!=='xmage')await this.selectEngine('xmage');this.navigate('Match');}
+  async practice(){await this.selectEngine('mock');this.navigate('Match');}
+  nextMatchSetup(){this.resultSetup.set(true);queueMicrotask(()=>document.querySelector<HTMLSelectElement>('[aria-label="Saved deck"]')?.focus());}
   readonly inGame=computed(()=>this.tab()==='Match'&&!!this.state()&&(this.engine()==='mock'||!['idle','failed','finished','terminated'].includes(this.match()?.status??'')));
   readonly offeredIds=computed(()=>this.state()?.engine?.decision?.status==='open'?this.state()!.engine!.decision!.selectableObjects:[]);
   readonly selectedIds=computed(()=>this.state()?.engine?.decision?.selectedObjects??[]);
@@ -86,7 +98,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly limitedStartMode=signal<'sealed'|'draft'|'cube'>('sealed');
   readonly limitedOpened=signal(false);
   readonly limitedStatus=signal('idle');
-  navigate(tab:string){if(this.multiplayerMode()&&tab==='Events'){this.notice.set('Human Limited events are not enabled in this private multiplayer slice. Existing Sealed, Draft and Cube workflows remain in Local Play.');return;}this.tab.set(tab);if(tab==='Events')this.limitedOpened.set(true);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
+  navigate(tab:string){if(this.multiplayerMode()&&tab==='Events'){this.notice.set('Human Limited events are not enabled in this private multiplayer slice. Existing Sealed, Draft and Cube workflows remain in Local Play.');return;}this.tableNavigation.set(false);this.tab.set(tab);if(tab==='Events')this.limitedOpened.set(true);if(this.engine()==='xmage'&&['Collection','Deckbuilder'].includes(tab))this.libraryOpened.set(true);}
   async enableLimited(){await this.selectEngine('xmage');this.navigate('Events');}
   async openLimitedGame(){this.navigate('Match');await this.refreshMatch();await this.synchronize();}
   async librarySaved(id:string){this.selectedDeck.set(id);await this.loadLibrary();}
@@ -290,7 +302,7 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
       this.initializing.set(false);
     }
     try{const network=await this.request<{clientMode:boolean;lobby:{connected:boolean}}>('/multiplayer');if(network.clientMode){this.multiplayerMode.set(true);this.events?.close();this.engine.set('xmage');this.state.set(null);this.tab.set('Multiplayer');await this.loadLibrary();if(network.lobby.connected)await this.selectEngine('xmage');return;}}catch(e){if(e instanceof RetiredPlayerContext)return;}
-    if(localStorage.getItem('mtgo-game-source')==='xmage'||window.mtgoDesktop?.playerMode) {this.tab.set('Match');await this.selectEngine('xmage');}
+    if(localStorage.getItem('mtgo-game-source')==='xmage'||window.mtgoDesktop?.playerMode) {this.tab.set('Match');await this.selectEngine('xmage');if(!this.match()||['idle','finished','terminated'].includes(this.match()!.status))this.tab.set('Overview');}
   }
   private enginePath(path: string) {
     return (this.engine() === "xmage" ? "/xmage" : "") + path;

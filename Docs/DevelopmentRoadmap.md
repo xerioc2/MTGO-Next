@@ -1,14 +1,19 @@
 # Development roadmap
 
-## Windows reconciliation review — awaiting owner assessment
+## M4.8 delivered — owner visual review next
 
-The [current Windows review](WindowsVisualReview.md) and [40-image local gallery](Validation/WindowsReview/Gallery.html) compare the unchanged 0.19.1-alpha.1 portable with the published M4.7 Cloud audit. The review confirms the main hierarchy/card-size/Commander concerns and separates loading-state, typography and Linux host limitations. [Missing Cloud implementation versus evidence](MissingCloudWork.md) is inventoried without recreating long events. Secure cross-platform delivery remains outstanding and does not block this review.
+The **0.20.0-alpha.1** [battlefield-first redesign](M48PlayerExperienceRedesign.md) and [76-capture gallery](Validation/M48/Gallery.html) replace the approved dashboard baseline with the full-window table, physical player piles, adaptive cards, U-shaped multiplayer and concise manual controls. Native zone interactions, two/four-seat samples, startup and saved data have scoped evidence; broader formats/events/LAN and secure cross-platform delivery keep their prior tiers. Review the actual new client before choosing another design milestone. Follow-ups are dense decisions, a safe cache-refresh workflow, high-DPI/accessibility and separately permitted artwork acquisition. **Do not start M5.0 automatically.**
 
-**Do not begin M4.8 automatically.** The proposed order is readable turn/priority context, responsive card/seat allocation, contextual native choices, stack/target relationships, sideboard/result surfaces, policy-compliant recognition and a clearer play/deck entry flow. Select the design scope after the project owner reviews the screenshots. Broader event/LAN/release certification remains separate.
 
-## M4.7 audit and M4.8 review
+## Approved Windows reconciliation baseline
 
-Review the [M4.7 Linux visual audit](M47VisualPlayerExperienceAudit.md) before selecting M4.8 design changes. The proposed first pass focuses on priority and turn ownership, stack and targeting clarity, multiplayer layout, responsive card size and mana interactions. Endurance, active-match gateway crash handling, hosted CI and Windows portable/LAN validation remain open. M5.0 stays pending.
+The [preserved Windows review](WindowsVisualReview.md) and [40-image local gallery](Validation/WindowsReview/Gallery.html) compare the unchanged 0.19.1-alpha.1 portable with the published M4.7 Cloud audit. The review confirms the main hierarchy/card-size/Commander concerns and separates loading-state, typography and Linux host limitations. [Missing Cloud implementation versus evidence](MissingCloudWork.md) is inventoried without recreating long events. Secure cross-platform delivery remains outstanding and did not block this review.
+
+**The owner approved this baseline and explicitly authorized M4.8.** The delivered scope above follows that order: readable turn/priority context, responsive card/seat allocation, contextual native choices, stack/target relationships, sideboard/result surfaces, policy-compliant recognition and a clearer play/deck entry flow. Broader event/LAN/release certification remains separate.
+
+## Historical M4.7 audit and redesign proposal
+
+The [M4.7 Linux visual audit](M47VisualPlayerExperienceAudit.md) informed M4.8's priority and turn ownership, stack and targeting clarity, multiplayer layout, responsive card size and mana interactions. Its separate endurance, active-match gateway crash handling, hosted CI and cross-machine LAN gaps remain open; the exact Windows portable validation added here does not close those gates. M5.0 stays pending.
 
 ## M4.3 multi-format community competitions
 

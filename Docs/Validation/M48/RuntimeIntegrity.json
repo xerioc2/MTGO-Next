@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-11T04:16:13.899Z",
+  "archiveSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+  "runtimeFiles": 1306,
+  "bridgeJarSha256": "5fbbc6ec8794bdc8dfb2f69434a03a2a7be21e641e111ae980e00b677d2ad9e3",
+  "externalM48OverlayAbsent": true,
+  "nativeCheckProgramsAbsent": true,
+  "manifestHasNoExternalQaPaths": true,
+  "ordinaryStartupVerifiedEveryManifestFile": true,
+  "checks": "New external M4.8 deck/custom-hand overlay and check programs are absent. Existing production RulesFixtures remains the original guarded implementation."
+}

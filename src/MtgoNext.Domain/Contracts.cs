@@ -9,7 +9,7 @@ public record Card(string Id, string? Name, string Owner, string Controller, str
  string? ManaCost = null, string? TypeLine = null, ImmutableArray<string>? Rules = null, ImmutableArray<string>? Types = null,
  string? PrintingId=null,ImmutableArray<string>? Colors=null,string? Loyalty=null,string? Defense=null,bool Token=false,
  string? NativeParentId=null,ImmutableArray<string>? Attachments=null,string? ZoneId=null);
-public record Zone(string Owner, string Name, int Count,string? Id=null,string? Label=null);
+public record Zone(string Owner, string Name, int Count,string? Id=null,string? Label=null,string? TopCardId=null,bool OrderKnown=false);
 public record Choice(string Id, string Label);
 public record AvailableAction(string Id, string Label, string Kind, ImmutableArray<Choice> Choices, int MinChoices = 0, int MaxChoices = 0);
 public record StackObject(string Id, string Label, string Controller, string Kind, ImmutableArray<string> Targets,

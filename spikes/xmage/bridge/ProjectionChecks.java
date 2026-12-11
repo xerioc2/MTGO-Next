@@ -5,6 +5,10 @@ import mage.view.CardView;
 
 /** Small boundary regression check, independent of server startup. */
 public final class ProjectionChecks {
+    private static final class Shown extends CardView {
+        Shown(){super(true);faceDown=false;overrideId(java.util.UUID.randomUUID());}
+        public boolean hideInfo(){return false;}
+    }
     private static final class Hidden extends CardView {
         Hidden(){super(true);faceDown=true;name="Must never cross the bridge";overrideId(java.util.UUID.randomUUID());}
         public java.util.List<String> getRules(){return java.util.List.of("Private rules");}
@@ -21,6 +25,11 @@ public final class ProjectionChecks {
         Method projection=HeadlessBridge.class.getDeclaredMethod("card",CardView.class,String.class,String.class,boolean.class);
         projection.setAccessible(true);
         CardView hidden=new Hidden();
+        var graveyard=new mage.view.CardsView();var first=new Shown();var last=new Shown();
+        graveyard.put(first.getId(),first);graveyard.put(last.getId(),last);
+        if(!last.getId().toString().equals(VisibleCardProjection.graveyard(graveyard,"viewer").get("topCardId")))throw new AssertionError("Native graveyard top order lost");
+        graveyard.put(hidden.getId(),hidden);
+        if(VisibleCardProjection.graveyard(graveyard,"viewer").get("topCardId")!=null)throw new AssertionError("A hidden top borrowed another card's identity");
         @SuppressWarnings("unchecked") Map<String,Object> result=(Map<String,Object>)projection.invoke(null,hidden,"opponent","battlefield",false);
         if(Boolean.TRUE.equals(result.get("visible"))||result.get("name")!=null)throw new AssertionError("Face-down projection revealed identity");
         if(result.get("power")!=null||result.get("toughness")!=null||!Integer.valueOf(0).equals(result.get("damage")))throw new AssertionError("Hidden characteristics exposed");

@@ -4,6 +4,13 @@ import java.util.*;
 
 /** The explicit visible-object whitelist shared by player and public watcher projections. */
 final class VisibleCardProjection {
+    // CardsView is an insertion-ordered map. Pinned PlayerView preserves Graveyard order;
+    // the installed Graveyard.getTopCard walks to its last entry (verified source + bytecode).
+    static Map<String,Object> graveyard(CardsView view,String owner){
+        CardView top=null;for(CardView c:view.values())top=c;
+        return map("owner",owner,"name","graveyard","count",view.size(),"orderKnown",true,
+            "topCardId",top!=null&&!top.isFaceDown()&&!top.hideInfo()?top.getId().toString():null);
+    }
     static Map<String,Object> card(CardView c,String owner,String zone,boolean tapped){
         // Only explicitly projected fields cross the JSON boundary. Face-down objects never expose identity.
         boolean visible=!c.isFaceDown()&&!c.hideInfo();

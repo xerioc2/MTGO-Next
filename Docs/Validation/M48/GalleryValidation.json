@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-11T04:20:43.154Z",
+  "archiveSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+  "evidenceSha256": "02ddc5b4dee83700f86856e6c4345785eb73399e605c61feeb6f850d963baabd",
+  "gallerySha256": "64ec46370607831d242e68c83f9da5be40159812267af1908fd5a5cd93773ee2",
+  "checks": [
+    "Every original PNG/video and baseline comparison hash and image dimension matches evidence",
+    "Native/fixture/startup evidence tiers, full rotation, no fixture game POSTs, saved-data preservation and normal launch assertions",
+    "All full-resolution screenshots and comparisons decode in an actual Windows browser",
+    "All filters/counts, full-resolution mouse preview, Enter/Escape and focus restoration",
+    "Narrow gallery has no horizontal overflow, external requests or script errors"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "browser": {
+    "version": "160.0.4443.8"
+  },
+  "passed": true,
+  "finished": "2026-12-11T04:20:44.454Z"
+}

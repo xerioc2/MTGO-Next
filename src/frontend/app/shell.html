@@ -1,9 +1,9 @@
-<div class="shell" [class.table-focus]="inGame()" [attr.data-playmat]="visual.value().playmat" [attr.data-mat-fit]="visual.value().fit" [attr.data-motion]="visual.value().motion" [attr.data-effects]="visual.value().quality" [attr.data-lands]="visual.value().landLayout" [attr.data-hand]="visual.value().handLayout" [attr.data-zones]="visual.value().zoneDisplay" [attr.data-panels]="visual.value().panelMode" [class.show-recent]="visual.value().recentEvents"
+<div class="shell" [class.table-focus]="inGame()" [class.table-navigation]="tableNavigation()" [attr.data-decision]="state()?.engine?.decision?.category" [attr.data-playmat]="visual.value().playmat" [attr.data-mat-fit]="visual.value().fit" [attr.data-motion]="visual.value().motion" [attr.data-effects]="visual.value().quality" [attr.data-lands]="visual.value().landLayout" [attr.data-hand]="visual.value().handLayout" [attr.data-zones]="visual.value().zoneDisplay" [attr.data-panels]="visual.value().panelMode" [class.show-recent]="visual.value().recentEvents"
  [style.--card-scale]="visual.value().boardSize/100" [style.--board-scale]="visual.value().boardSize/100" [style.--hand-scale]="visual.value().handSize/100" [style.--game-rail-width]="visual.value().railWidth+'px'" [style.--motion-ms]="160*visual.value().speed+'ms'" [style.--playmat-image]="media.playmatUrl()?'url('+media.playmatUrl()+')':'none'" [style.--mat-position]="visual.value().x+'% '+visual.value().y+'%'" [style.--mat-dim]="visual.value().dim/100" [style.--mat-blur]="visual.value().blur+'px'">
   <aside class="sidebar">
     <a class="brand" href="/" aria-label="MTGO Next home"
       ><span class="sigil">N</span
-      ><span>MTGO <b>NEXT</b><small>THE PRACTICE STUDIO</small></span></a
+      ><span>MTGO <b>NEXT</b><small>THE WHOLE GAME</small></span></a
     >
     <div class="workspace-label">WORKSPACE <span>01</span></div>
     <nav aria-label="Main navigation">
@@ -41,7 +41,7 @@
     <div role="alert" class="alert">
       {{error()}} <button (click)="synchronize()">Synchronize</button>
     </div>
-    } @if(notice()){
+    } @if(notice()&&!(matchFinished()&&notice().startsWith('Match request queued'))){
     <div role="status" class="notice">
       {{notice()}}
       <button aria-label="Dismiss notification" (click)="notice.set('')">
@@ -55,78 +55,7 @@
       @if(tab()==='Leagues'){<mtgo-leagues [clientMode]="multiplayerMode()" (multiplayer)="navigate('Multiplayer')" (deckbuilder)="navigate('Deckbuilder')" (play)="openMultiplayerGame()" />}
       @if(engine()==='xmage'&&libraryOpened()){<mtgo-engine-library [hidden]="tab()!=='Collection'&&tab()!=='Deckbuilder'" [mode]="tab()" (saved)="librarySaved($event)" />}
       @if(engine()==='xmage'&&limitedOpened()){<mtgo-limited-event [initialMode]="limitedStartMode()" [hidden]="tab()!=='Events'" (status)="limitedStatus.set($event)" (play)="openLimitedGame()" />}
-      @if(tab()==='Overview'){
-      <div class="eyebrow">YOUR NEXT CHAPTER</div>
-      <div class="page-title">
-        <div>
-          <h1>A clearer view of the game.</h1>
-          <p>
-            A modern workspace for your collection, your decks, and every
-            decision.
-          </p>
-        </div>
-        <span class="pill">DEMO ENVIRONMENT</span>
-      </div>
-      <article class="hero">
-        <div>
-          <div class="eyebrow">PRACTICE, WITH PRECISION</div>
-          <h2>Every choice.<br />In your hands.</h2>
-          <p>
-            Explore a deliberate match interface with explicit priority,<br />visible
-            stack interactions, and a deterministic replay.
-          </p>
-          <button class="primary" (click)="tab.set('Match')">
-            Open practice match <span>↗</span>
-          </button>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit"></div>
-          <div class="abstract-card back">◇</div>
-          <div class="abstract-card front">
-            <span>ELVISH VISIONARY</span>
-            <div>✧</div>
-            <small>PRACTICE CARD</small>
-          </div>
-        </div>
-      </article>
-      <div class="stats">
-        <article>
-          <small>YOUR COLLECTION</small
-          ><strong>{{cards().length}} <span>unique cards</span></strong>
-          <p>Real card names. Mock ownership.</p>
-        </article>
-        <article>
-          <small>WORKSHOP</small
-          ><strong>{{total()}} <span>cards in draft</span></strong>
-          <p>Build something of your own.</p>
-        </article>
-        <article>
-          <small>INTEGRATION MODE</small
-          ><strong>100% <span>local</span></strong>
-          <p>No account or MTGO installation.</p>
-        </article>
-      </div>
-      <div class="section-title">
-        <h2>Pick up where you left off</h2>
-        <span>YOUR WORKSPACE</span>
-      </div>
-      <div class="quick-grid">
-        <button (click)="tab.set('Deckbuilder')">
-          <span class="tile-icon">▤</span>
-          <h3>The deck workshop</h3>
-          <p>Browse, add, and refine your mock deck.</p>
-          <span>Open deckbuilder ↗</span></button
-        ><button (click)="tab.set('Match')">
-          <span class="tile-icon">◈</span>
-          <h3>A table for practice</h3>
-          <p>{{state()?.scenario ?? 'Waiting for local service'}}</p>
-          <span>Continue replay ↗</span>
-        </button>
-      </div>
-      <p class="disclosure">
-        RESEARCH BUILD · Scripted interactions demonstrate the UI. No Magic
-        rules engine or live MTGO integration is included.
-      </p>
+      @if(tab()==='Overview'){<mtgo-home [deckCount]="library().length" [ready]="matchAvailable()" (play)="playLocal()" (practice)="practice()" (limited)="enableLimited()" (navigate)="navigate($event)" />
       } @if((tab()==='Collection'||tab()==='Deckbuilder')&&engine()!=='xmage'){
       <div class="eyebrow">THE WORKSHOP</div>
       <div class="page-title">
@@ -279,7 +208,7 @@
         </aside>
       </div>
        } @if(tab()==='Match'){
-      <section class="match-experience" [class.playing]="inGame()">
+      <section class="match-experience" [class.playing]="inGame()" [class.finished]="matchFinished()" [class.result-setup]="resultSetup()">
       <details class="table-diagnostics" [open]="!inGame()"><summary>Table diagnostics</summary>
       <div class="page-title">
         <div>
@@ -359,28 +288,30 @@
       <p class="disclosure">
         Independent local XMage engine · only your player-visible state. Opponent behavior is identified in match setup. Unsupported decisions pause play. No official MTGO connection.
       </p>
-      } @if(state();as s){
+      }
+      @if(matchFinished()){<section class="match-result-screen" aria-label="Match result"><div class="eyebrow">MATCH COMPLETE</div><h2>{{match()?.result||state()?.scenario}}</h2><div class="match-result-score">@for(score of match()?.scores??[];track score.playerId){<span>{{score.name}} <strong>{{score.wins}}</strong></span>}</div><p>Authoritative match result. Your saved library deck is unchanged.</p><div class="result-actions">@if(!multiplayerMode()){<button class="primary" (click)="nextMatchSetup()">Choose next deck</button>}<button (click)="navigate(multiplayerMode()?'Multiplayer':'Overview')">{{multiplayerMode()?'Return to multiplayer':'Back to home'}}</button><button (click)="showCompletedTable.set(!showCompletedTable())">{{showCompletedTable()?'Hide final battlefield':'Review final battlefield'}}</button></div></section>}
+      @if(!matchFinished()||showCompletedTable()){@if(state();as s){
       <div class="live-hud">
        <div class="match-meta" [attr.data-session-id]="s.engine?.sessionId??''" [attr.data-game-id]="s.gameId" [attr.data-decision-id]="s.engine?.decision?.id??''">
-        <strong class="phase-badge">Turn {{s.turn}} · {{s.phase==='null'?'Pregame':s.phase}}</strong><span>Active: <b>{{playerName(s.activePlayer)}}</b></span><span class="priority-badge">Priority: <b>{{playerName(s.priorityPlayer)}}</b></span><span class="snapshot-number">Snapshot #{{s.sequence}}</span>
+        <strong class="phase-badge">Turn {{s.turn}} · {{phaseDisplay()}}</strong><span>Active: <b>{{playerName(s.activePlayer)}}</b></span><span class="priority-badge">Priority: <b>{{playerName(s.priorityPlayer)}}</b></span><span class="snapshot-number">Snapshot #{{s.sequence}}</span>
        </div>
        <ol class="phase-track" aria-label="Phase progress">@for(phase of tablePhases;track phase){<li [class.current-phase]="phaseIndex()===$index" [attr.aria-current]="phaseIndex()===$index?'step':null">{{phase}}</li>}</ol>
-       <div class="table-toolbar"><button class="sound-toggle" aria-label="Toggle gameplay sound" [attr.aria-pressed]="visual.value().sound" [title]="visual.value().sound?'Mute gameplay sounds':'Enable original gameplay sounds'" (click)="toggleSound($event)">{{visual.value().sound?'Sound on':'Muted'}}</button><button (click)="shortcutHelp.set(!shortcutHelp())" aria-label="Gameplay shortcuts" title="Keyboard shortcuts">?</button>@if(match()?.canRecover||recovering()){<button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">Recover session</button>}<button (click)="synchronize()" aria-label="Synchronize game state" title="Read current state">↻</button><button (click)="navigate('Settings')" aria-label="Table settings" title="Table appearance">⚙</button><button (click)="fullscreen()" aria-label="Toggle fullscreen" title="Full screen">⛶</button></div>
+       <div class="table-toolbar"><button aria-label="Open table navigation" [attr.aria-pressed]="tableNavigation()" (click)="tableNavigation.set(!tableNavigation())">☰</button><button class="sound-toggle" aria-label="Toggle gameplay sound" [attr.aria-pressed]="visual.value().sound" [title]="visual.value().sound?'Mute gameplay sounds':'Enable original gameplay sounds'" (click)="toggleSound($event)">{{visual.value().sound?'Sound on':'Muted'}}</button><button (click)="shortcutHelp.set(!shortcutHelp())" aria-label="Gameplay shortcuts" title="Keyboard shortcuts">?</button>@if(match()?.canRecover||recovering()){<button (click)="recoverSession()" [disabled]="matchBusy()||recovering()">Recover session</button>}<button (click)="synchronize()" aria-label="Synchronize game state" title="Read current state">↻</button><button (click)="navigate('Settings')" aria-label="Table settings" title="Table appearance">⚙</button><button (click)="fullscreen()" aria-label="Toggle fullscreen" title="Full screen">⛶</button></div>
       </div>
       <div class="match-layout battlefield-stage">
         <svg class="relation-overlay" aria-hidden="true" [attr.viewBox]="'0 0 '+relationSize().width+' '+relationSize().height" preserveAspectRatio="none">
           <defs><marker id="native-relation-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#b9ded3" stroke-width="1.5" /></marker></defs>
           @for(line of relations();track $index){<path [attr.d]="line.path" marker-end="url(#native-relation-arrow)" [attr.class]="line.kind" />}
         </svg>
-        <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" [related]="relatedCards()" [requested]="zoneRequest()" [links]="attachmentLines()" [pulses]="feedback.pulses()" [grouping]="visual.value().groupCards" (toggleLinks)="toggleAttachmentLines()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
+        <mtgo-battlefield-zones [state]="s" [sides]="boardPlayers()" [hand]="hand()" [pinned]="pinnedId()" [offered]="offeredIds()" [selected]="selectedIds()" [collapsed]="collapsedPlayers()" [disabled]="busy()||!connected()" [commander]="match()?.format==='Commander'" [related]="relatedCards()" [requested]="zoneRequest()" [links]="attachmentLines()" [pulses]="feedback.pulses()" [grouping]="visual.value().groupCards" [baseScale]="visual.value().boardSize/100" [handScale]="visual.value().handSize/100" (toggleLinks)="toggleAttachmentLines()" (preview)="hoverCard($event)" (pin)="pinCard($event)" (choose)="selectObject($event)" (collapse)="togglePlayer($event)" />
         @if(feedback.activity().length){<div class="table-activity" aria-live="polite">@for(message of feedback.activity();track $index){<span>{{message}}</span>}</div>}
         @if(hoverPreview();as card){<mtgo-card-preview class="hover-magnifier" [card]="card" />}
         @if(shortcutHelp()){<aside class="table-help" role="dialog" aria-label="Gameplay shortcuts"><button (click)="shortcutHelp.set(false)" aria-label="Close shortcut help">×</button><h2>At your command</h2><p>Space · Pass at an open priority prompt</p><p>H · Hold priority after your next offered play</p><p>G / E · Your graveyard / exile</p><p>Escape · Close inspection or zone viewer</p><p>? · This help · F11 · Desktop fullscreen</p><p>Shortcuts never run in text fields. Native card, mana, target and combat decisions remain explicit.</p></aside>}
         <aside class="match-controls">
           <div class="rail-interactions">
-          <section class="decision-controls" data-line-origin aria-label="Game decisions" [attr.aria-busy]="busy()" [attr.data-decision-id]="s.engine?.decision?.id" [attr.data-decision-status]="s.engine?.decision?.status">
+          <section class="decision-controls" [class.decision-expanded]="decisionExpanded()" data-line-origin aria-label="Game decisions" [attr.data-category]="s.engine?.decision?.category" [attr.aria-busy]="busy()" [attr.data-decision-id]="s.engine?.decision?.id" [attr.data-decision-status]="s.engine?.decision?.status"><button class="expand-decision" aria-label="Expand native decisions" [attr.aria-pressed]="decisionExpanded()" (click)="decisionExpanded.set(!decisionExpanded())">{{decisionExpanded()?'↙':'↗'}}</button>
             <small>{{engine()==='xmage'?'ENGINE DECISION':'FIXTURE ACTIONS'}}</small>
-            <h2 class="decision-heading" role="status">{{decisionPrompt()}}</h2>
+            <h2 class="decision-heading" role="status" [title]="decisionPrompt()">{{contextualHeading()}}</h2>@if(s.engine?.decision?.category==='mana'){<div class="payment-context"><mtgo-mana [cost]="decisionPrompt()" /><span>Choose a highlighted source or native mana option.</span></div>}
             @if(s.engine?.notice){<p class="engine-notice" role="status" aria-label="Engine message">{{s.engine?.notice}}</p>}
             @if(s.engine?.decision?.category==='triggerOrder'&&s.engine?.triggerOrdering){<mtgo-trigger-ordering [state]="s" [disabled]="busy()||!connected()" (submit)="orderTriggers($event)" (choose)="pickTrigger($event)" />}
             @if(s.engine?.decision?.groups?.length){<mtgo-decision-groups [groups]="s.engine?.decision?.groups??[]" [disabled]="busy()||!connected()" (choose)="chooseGroup($event)" (preview)="hoverCard($event)" (pin)="pinCard($event)" />}
@@ -402,23 +333,22 @@
               }
               @if(decision.amounts?.length){<p>Total permitted: {{decision.totalMin}}–{{decision.totalMax}}</p>}
               @if(decision.category==='sideboard'){
-                <div class="sideboard-editor" aria-label="Sideboard editor"><p>Temporary configuration for the next game. Saved deck is preserved.</p><p>Mainboard {{sideboardTotals().main}} · Sideboard {{sideboardTotals().side}}</p>
-                  @for(row of s.engine?.match?.sideboard??[];track row.id){<label>{{row.name}} · pool {{row.main+row.side}}
-                    <input type="number" [attr.aria-label]="'Mainboard '+row.name" min="0" [max]="row.main+row.side" step="1" [ngModel]="sideboardMain()[row.id]" (ngModelChange)="sideboardValue(row.id,$event)" [disabled]="busy()||decision.status!=='open'" />
-                    <small>Sideboard: {{row.main+row.side-(sideboardMain()[row.id]??row.main)}}</small></label>
-                  }
-                </div>
+                <div class="sideboard-editor" aria-label="Sideboard editor"><header class="sideboard-sheet-header"><span>Mainboard {{sideboardTotals().main}} · Sideboard {{sideboardTotals().side}}</span><div class="sideboard-match-score">@for(score of match()?.scores??[];track score.playerId){<span>{{score.name}} <b>{{score.wins}}</b></span>}</div></header><p>Adjust this game’s deck using your native submitted pool. Your saved deck stays unchanged. XMage validates the final configuration.</p><div class="sideboard-columns"><section><h3>Mainboard</h3><div class="sideboard-list">@for(row of s.engine?.match?.sideboard??[];track row.id){<label><span>{{row.name}} <small>pool {{row.main+row.side}}</small></span><input type="number" [attr.aria-label]="'Mainboard '+row.name" min="0" [max]="row.main+row.side" step="1" [ngModel]="sideboardMain()[row.id]" (ngModelChange)="sideboardValue(row.id,$event)" [disabled]="busy()||decision.status!=='open'" /><button [disabled]="busy()||!(sideboardMain()[row.id]??row.main)" [attr.aria-label]="'Move '+row.name+' to sideboard'" (click)="sideboardValue(row.id,(sideboardMain()[row.id]??row.main)-1)">→</button></label>}</div></section><section><h3>Sideboard</h3><div class="sideboard-list">@for(row of s.engine?.match?.sideboard??[];track row.id){@if(row.main+row.side-(sideboardMain()[row.id]??row.main)>0){<div class="sideboard-preview-row"><span>{{row.name}}</span><b>{{row.main+row.side-(sideboardMain()[row.id]??row.main)}}</b><button [attr.aria-label]="'Move '+row.name+' to mainboard'" [disabled]="busy()||decision.status!=='open'" (click)="sideboardValue(row.id,(sideboardMain()[row.id]??row.main)+1)">← Main</button></div>}}</div></section></div></div>
               }
             }
             @for(action of s.actions;track action.id){@if(action.id==='boolean:false'){
-              <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{action.label}}</button>
+              <button class="primary priority-control" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">{{actionLabel(action)}}</button>
             }}
-            <details class="priority-alternatives" [open]="s.engine?.decision?.category!=='priority'||visual.value().panelMode==='expanded'"><summary>All offered actions · {{s.actions.length}}</summary><mtgo-decision-options [state]="s" [actions]="s.actions" [excluded]="groupedActionIds()" [disabled]="busy()||!connected()" [values]="choices()" [amountReady]="amountReady()" [sideboardReady]="sideboardReady()" (dispatch)="dispatch($event)" (choose)="choose($event.id,$event.value)" (browse)="browseNative($event)" /></details>
+            @if(mulliganPrompt()){@for(action of s.actions;track action.id){@if(action.id==='boolean:true'){<button class="mulligan-action" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()" (click)="dispatch(action)">Mulligan</button>}}}
+            @for(action of s.actions;track action.id){@if(action.id==='sideboard'){<button class="primary" [attr.data-action-id]="action.id" [disabled]="busy()||!connected()||!sideboardReady()" (click)="dispatch(action)">Confirm sideboard</button>}}
+            <details class="priority-alternatives" [open]="(s.engine?.decision?.category!=='priority'&&!mulliganPrompt())||visual.value().panelMode==='expanded'"><summary>All offered actions · {{s.actions.length}}</summary><mtgo-decision-options [state]="s" [actions]="s.actions" [excluded]="decisionExclusions()" [disabled]="busy()||!connected()" [values]="choices()" [amountReady]="amountReady()" [sideboardReady]="sideboardReady()" (dispatch)="dispatch($event)" (choose)="choose($event.id,$event.value)" (browse)="browseNative($event)" /></details>
           </section>
+          <details class="table-tools"><summary>Stops &amp; privacy @if(s.engine?.requests?.length){· {{s.engine?.requests?.length}} requests}</summary>
           @if(prioritySupported()){<mtgo-priority-controls [state]="s" [busy]="busy()" [connected]="connected()" [active]="match()?.status==='playing'" [uncertain]="priorityUncertain()" (submit)="controlPriority($event)" />}
           <mtgo-native-requests [requests]="s.engine?.requests??[]" [busyId]="requestBusy()" [uncertain]="uncertainRequests()" [connected]="connected()" [privacyAvailable]="engine()==='xmage'&&match()?.status==='playing'" [privacyBusy]="privacyBusy()" (revoke)="revokeHandPermissions()" (allowRequests)="revokeHandPermissions($event)" (reply)="replyNativeRequest($event)" />
+          </details>
           @if(pinnedId()){@if(inspected();as card){<mtgo-card-inspection [card]="card" [pinned]="true" [ownerName]="card.owner?playerName(card.owner):''" [controllerName]="card.zone==='battlefield'||card.zone==='stack'?(card.controller?playerName(card.controller):''):'Not applicable in this zone'" [zoneLabel]="inspectZoneName(card)" [attachedTo]="card.attachedTo?objectName(card.attachedTo):''" [attachments]="attachmentNames(card.id)" (close)="closeInspection()" (pin)="pinCard($event)" />}}
-          <mtgo-visual-stack [state]="s" (preview)="hoverCard($event)" (inspect)="pinCard($event)" (highlight)="highlightNative($event)" />
+          <details class="table-stack" [open]="s.stack.length>0"><summary>Stack · {{s.stack.length||'clear'}}</summary><mtgo-visual-stack [state]="s" (preview)="hoverCard($event)" (inspect)="pinCard($event)" (highlight)="highlightNative($event)" /></details>
           @if(s.combat?.length){<section class="combat-panel" aria-label="Combat assignments"><h2>Combat</h2>
             @for(group of s.combat??[];track $index){<p>@for(id of group.attackers;track id){<strong>{{objectName(id)}} </strong>} → {{objectName(group.defender)}}</p>
               @for(id of group.blockers;track id){<p class="blocker-label">Blocked by {{objectName(id)}}</p>}
@@ -426,10 +356,10 @@
           </section>}
           <section class="recent-events" aria-label="Recent gameplay events"><details><summary>Recent events</summary><div class="recent-event-scroll">@for(event of feedback.recent().slice().reverse();track event.id){<button [attr.data-event-kind]="event.kind" (click)="selectRecent(event)">{{event.text}}</button>}@empty{<p>New visible changes will appear here.</p>}</div></details></section>
           </div>
-          <mtgo-game-timeline [state]="s" (highlight)="highlightNative($event)" />
+          <details class="table-history"><summary>Game history</summary><mtgo-game-timeline [state]="s" (highlight)="highlightNative($event)" /></details>
         </aside>
       </div>
-      } </section> } @if(tab()==='Settings'){
+      }} </section> } @if(tab()==='Settings'){
       <div class="settings-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Your table. Your pace.</h1></div><button (click)="navigate('Match')">Return to game</button><button (click)="changeTheme()">Menu theme: {{theme()}}</button></div>
       <mtgo-visual-settings [printingId]="inspected()?.printingId??''" />
       <section class="saved-yield-settings" aria-label="Saved priority preferences"><h2>Priority and trigger preferences</h2><p>Saved phase stops are a profile only. Starting a game never activates a yield. Trigger-specific automatic priority yields are unavailable in the pinned engine interface; targets, optional effects and costs remain manual.</p>

@@ -40,6 +40,13 @@ describe('authorized presentation facts',()=>{
   const cues=gameplayEffects(a,b);expect(cues.map(e=>[e.kind,e.text])).toEqual([['life','-3 life'],['tap','Tapped'],['damage','+2 marked']]);
   expect(JSON.stringify(cues)).not.toContain('combat damage');
  });
+ it('uses new native shuffle/draw prose for anonymous cues without guessing a library or card',()=>{
+  const a=snapshot({history:[]}),h={sequence:1,gameId:a.gameId,kind:'game',text:"Player's library is shuffled"};
+  const b=next(a,{history:[h]});expect(gameplayEffects(a,b)).toEqual([{kind:'shuffle',text:'Library shuffled',to:{area:'phase'}}]);
+  expect(gameplayEffects(b,next(b))).toEqual([]);expect(gameplayEffects(a,next(a,{zones:[{owner:'you',name:'library',count:40}]}))).toEqual([]);
+  expect(gameplayEffects(a,next(a,{history:[{...h,text:'Player draws a card'}]}))).toEqual([{kind:'draw',text:'Card draw',to:{area:'phase'}}]);
+  expect(gameplayEffects(a,next(a,{history:[{...h,gameId:'foreign'}]}))).toEqual([]);
+ });
  it('ignores stale, disconnected and new-session transitions and bounds a large update',()=>{
   const a=snapshot();expect(gameplayEffects(a,a)).toEqual([]);expect(gameplayEffects(a,next(a,{gameId:'different'}))).toEqual([]);
   expect(gameplayEffects(a,next(a,{connection:'disconnected'}))).toEqual([]);

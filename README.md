@@ -4,6 +4,8 @@
 
 MTGO Next is an independent, community-inspired effort to build a modern, downloadable **Magic: The Gathering** client using existing open-source technology. The owner supplies prompts and direction; AI performs the software engineering.
 
+The current local Windows alpha is **0.20.0-alpha.1**, with a full-window battlefield, physical player piles and native two/four-seat gameplay. [M4.8 design and validation](Docs/M48PlayerExperienceRedesign.md) · [76-capture Windows gallery](Docs/Validation/M48/Gallery.html). The portable is a local artifact; no public binary release has been uploaded. M5.0 waits for owner visual review.
+
 ## Why Does This Exist?
 
 The project began with a Twitch chat discussion sparked by [**The slow decline of Magic Online**](https://x.com/MoggedC/status/2128308442091958781), an article by **Mogged (Charis Kikidis)** published December 2, 2026.
@@ -56,9 +58,9 @@ XMage retains its [original license](https://github.com/magefree/mage/blob/maste
 
 ## Current Progress
 
-The latest local Windows x64 portable is **0.19.1-alpha.1**, with authoritative whole-card tapping, independent attachments and reduced-motion support. [Tapping validation](Docs/TappingValidation.md) records its exact artifact and native evidence. M4.3 retains six constructed tournament configurations and a product cap of eight entrants; [format and organizer evidence](Docs/M43TournamentFormats.md) separates enabled configurations, bounded openings and completed matches.
+The previous local Windows x64 portable was **0.19.1-alpha.1**, with authoritative whole-card tapping, independent attachments and reduced-motion support. [Tapping validation](Docs/TappingValidation.md) records its exact artifact and native evidence. M4.3 retains six constructed tournament configurations and a product cap of eight entrants; [format and organizer evidence](Docs/M43TournamentFormats.md) separates enabled configurations, bounded openings and completed matches.
 
-The [current Windows screenshot gallery](Docs/Validation/WindowsReview/Gallery.html) contains **40 fresh captures and 16 comparisons** with the published M4.7 Cloud audit. [The visual review](Docs/WindowsVisualReview.md) and [missing Cloud work inventory](Docs/MissingCloudWork.md) establish the current baseline. M4.8 design work awaits the project owner's assessment; the review did not change production UI or rebuild the portable.
+The [preserved baseline Windows screenshot gallery](Docs/Validation/WindowsReview/Gallery.html) contains **40 fresh captures and 16 comparisons** with the published M4.7 Cloud audit. [The visual review](Docs/WindowsVisualReview.md) and [missing Cloud work inventory](Docs/MissingCloudWork.md) establish the current baseline. That preserved review is the approved M4.8 baseline; the current redesign and portable are documented above.
 
 Private Modern best-of-three tournaments retain agreed live scores, feature matches and a dedicated read-only broadcast window. Each player must explicitly consent before an independent native watcher can show their hand; game/feature changes and revocation clear private scope. Server delay covers permitted hands, public game frames and capture match metadata. [M4.2 validation](Docs/M42Validation.md), [tournament contracts](Docs/M42Tournaments.md), [broadcast instructions](Docs/M42Broadcast.md) and [security](Docs/M42SecurityValidation.md) retain their exact tested scope and remaining limits.
 

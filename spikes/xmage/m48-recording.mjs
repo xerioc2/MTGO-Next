@@ -1,0 +1,10 @@
+// External capture of actual Chromium frames. Never generates or changes game state.
+import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';
+export async function recordTable(page,root){
+ const folder=path.join(root,'recording-frames');fs.mkdirSync(folder,{recursive:true});const frames=[],cdp=await page.context().newCDPSession(page);let stopped=false,timer;
+ cdp.on('Page.screencastFrame',async frame=>{try{if(!stopped&&frames.length<180){const file='frame-'+String(frames.length).padStart(4,'0')+'.jpg';fs.writeFileSync(path.join(folder,file),Buffer.from(frame.data,'base64'));frames.push({file,timestamp:frame.metadata.timestamp});}await cdp.send('Page.screencastFrameAck',{sessionId:frame.sessionId});}catch{}});
+ await cdp.send('Page.startScreencast',{format:'jpeg',quality:75,maxWidth:1280,maxHeight:720,everyNthFrame:2});
+ async function stop(){if(stopped)return;stopped=true;clearTimeout(timer);await cdp.send('Page.stopScreencast').catch(()=>{});await cdp.detach().catch(()=>{});}
+ timer=setTimeout(()=>void stop(),12000);
+ return {async finish(){await stop();if(frames.length<2)return {error:'Too few actual frames to encode',frames:frames.length};const concat=path.join(folder,'frames.txt');fs.writeFileSync(concat,frames.map((f,i)=>"file '"+f.file+"'\nduration "+Math.max(.016,Math.min(2,(frames[i+1]?.timestamp??f.timestamp+.1)-f.timestamp)).toFixed(5)).join('\n')+"\nfile '"+frames.at(-1).file+"'\n");const file=path.join(root,'native-table-motion.mp4');execFileSync('ffmpeg.exe',['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',concat,'-vf','fps=30','-c:v','libx264','-preset','fast','-crf','23','-pix_fmt','yuv420p','-movflags','+faststart',file],{windowsHide:true,timeout:30000,stdio:'pipe'});return {file,frames:frames.length,observedSeconds:frames.at(-1).timestamp-frames[0].timestamp,description:'Actual native UI screencast, scaled to at most 1280×720. Encoded at 30 fps for playback; not a frame-rate benchmark.'};}};
+}

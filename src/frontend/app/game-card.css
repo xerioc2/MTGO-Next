@@ -29,3 +29,4 @@
 :host .inspect-trigger:focus-visible,:host .card-select:focus-visible{outline:2px solid #e1f6b8;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){:host .game-card,:host.compact-card .game-card{transition:none!important;animation:none!important}}
 .tap-description{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.original-illustration .type-emblem{position:absolute;inset:0;display:grid;place-items:center;font:clamp(24px,3vw,55px) Georgia,serif;color:currentColor;opacity:.7;text-shadow:0 3px 8px #0006}.original-illustration>svg{opacity:.35}.original-illustration{background:radial-gradient(ellipse at 50% 35%,#c9ddb41a,transparent 65%)}

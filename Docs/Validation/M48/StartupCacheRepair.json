@@ -1,0 +1,44 @@
+{
+  "recorded": "2026-12-11T04:11:15.290Z",
+  "archiveSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+  "initialOrdinaryLaunch": "Blocked by the unchanged extra-file cache integrity guard",
+  "files": [
+    {
+      "relative": "config\\init.example.txt",
+      "bytes": 1715,
+      "sha256": "bce66cc1c5156ea1d726d39e9e0847b1b686e34a29d7521a43657daef7b03b2a",
+      "modified": "2026-12-05T04:49:38.033Z"
+    },
+    {
+      "relative": "config\\log4j.properties",
+      "bytes": 1676,
+      "sha256": "74cd3b8a023c9c1111113ef6808e95949bae5f021461beabd7ac388849808a75",
+      "modified": "2026-12-05T04:49:38.034Z"
+    },
+    {
+      "relative": "config\\readme.txt",
+      "bytes": 238,
+      "sha256": "b1353c68e52fb526855a4059125df82e6534eff26c7d011afbbecb0d02eda720",
+      "modified": "2026-12-05T04:49:38.035Z"
+    },
+    {
+      "relative": "config\\security.policy",
+      "bytes": 56,
+      "sha256": "a199491e46f2e98d5c8ef7cb535522fe3753a93c96363c353842d51597c755d3",
+      "modified": "2026-12-05T04:49:38.036Z"
+    }
+  ],
+  "backup": "C:/Users/xerio/mtgo2.0/.local/m48/cache-quarantine",
+  "repair": "Four exact stale config files moved to a hashed, reversible workspace backup; no saved data or executable guard changed.",
+  "automaticCacheMigrationImplemented": false,
+  "ordinaryRetest": {
+    "started": "2026-12-11T04:07:59.921Z",
+    "finished": "2026-12-11T04:08:28.999Z",
+    "passed": true,
+    "checks": [
+      "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+      "All five service ports are ready and bound exclusively to loopback",
+      "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+    ]
+  }
+}

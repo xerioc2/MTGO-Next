@@ -1,4 +1,25 @@
-MTGO Next 0.19.1-alpha.1 - Windows x64 portable local alpha
+MTGO Next 0.20.0-alpha.1 - Windows x64 portable local alpha
+
+YOUR TABLE
+The home screen opens Play Magic, Collection, Decks, Multiplayer, Leagues and
+Tournaments. Local games use the real XMage engine. Mock practice is separate.
+During play, navigation gives way to the table. Use the menu at the top to
+return to application pages. The hand contains explicit Select controls for
+native offers; hover or inspect for larger card information. Space passes only
+at an open priority decision, outside typing fields. All human choices remain
+manual. Expand the decision panel for complex choices and all offered actions.
+
+Each player has physical Exile | Library | Graveyard piles, with a separate
+Commander location where applicable. Open a pile to inspect authorized cards;
+this does not answer a decision. Select in the gallery responds only to a
+current native offer. Escape closes the gallery and restores pile focus.
+Library contents/order stay hidden. The graveyard top is supplied by the
+installed engine contract; an exile preview is a visible example, not an order.
+Stops & privacy, history, stack detail and settings remain expandable.
+Full-card rotation remains driven only by the native tapped flag.
+
+Artwork remains opt-in local import by exact printing and face. This package
+contains original card placeholders and mana medallions, no official artwork.
 
 CARD TAPPING
 Battlefield cards remain portrait and rotate fully clockwise when XMage reports

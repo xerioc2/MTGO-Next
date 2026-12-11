@@ -1,0 +1,100 @@
+# M4.8 — A table for playing Magic
+
+The approved baseline is published `9fce846` and the immutable [Windows review gallery](Validation/WindowsReview/Gallery.html). M4.8 retains Angular DOM, the .NET application and the isolated authoritative XMage bridge. It introduces a dedicated playing surface and physical zones rather than replacing the rules or transport architecture. The new local portable is **0.20.0-alpha.1**. The [new gallery](Validation/M48/Gallery.html) contains exact-artifact evidence and baseline comparisons.
+
+## Player-facing changes
+
+The native home opens Play Magic, Collection, Decks, Multiplayer, Leagues and Tournaments. Mock practice has its own explicit entry. Idle native startup opens Home without starting a game or answering a player decision. Active/recovering games retain their gameplay context.
+
+Matches take over the application viewport. Ordinary navigation moves into an explicit menu, while turn, phase, active player and priority remain at the top. Original teal cloth, restrained warm highlights and fewer nested borders give the table a consistent identity. The ordinary decision dock occupies reserved space beside the hand; it expands for unusual prompts. Every native offer, manual stop, hold-priority control, privacy request and game history remains accessible. Mulligans show explicit Keep hand and Mulligan labels on the same engine-provided boolean responses. Mana uses original letter/number medallions and the native cost/source offers.
+
+Sparse battlefields use larger portrait cards. ResizeObserver measures each seat's available area, and density progressively reduces scale. Lands can overlap/group by appearance while retaining every object ID and selection control. Fixed diagonal slots still contain the full 180 ms clockwise rotation and intermediate corners. Tapping changes neither layout nor action positions; only XMage's tapped flag determines the pose. Equipment/Auras keep separate poses and exact native attachment references. Crowded lanes scroll independently with safe overflow alignment.
+
+Four-player games use stable left, far, right and controlled-player regions derived from native seat order, with eliminated seats retaining their position. Side command areas sit beside their piles to preserve permanent space. Two-player Commander uses the heads-up table with independent command locations. Inspection and galleries expand without navigating away from the battlefield.
+
+The hand uses available width before introducing overlap and retains explicit Select controls, native-offer drag, inert enlargement and inspection. A contextual stack surface shows exact stack identities and resolution order. Existing source/target/combat links are retained; no inferred damage or resolution is introduced. Sideboarding has mainboard/sideboard columns, match score, native requirements and confirmation. Completed matches show the actual engine result and next actions without stale gameplay competing for attention.
+
+## Physical zones and information boundaries
+
+Every player has permanently available **Exile | Library | Graveyard** piles in that order, with Library in the middle. Empty exile remains a visible card outline. Each pile has a count, an accessible description and a command-free inspect action. The nonmodal gallery supports exact native offered objects, keyboard interaction, Escape/focus restoration and optional expansion. Selected groups retain engine zone IDs. The command zone is a distinct location showing authorized commander identity, exact native casting offers and supplied commander information; no tax/damage rules are calculated by Angular.
+
+Library piles always show original backs and counts. A separate explicit native reveal can be inspected; an authorized top reveal never authorizes library contents or ordering. Graveyard tops are additive DTO metadata, not a frontend guess: the pinned `PlayerView` preserves `CardsView` iteration order, and installed `Graveyard.getTopCard(Game)` walks to the final entry. Source and installed bytecode corroborate that contract. A hidden final entry yields no preview; the projector never falls back to an older visible card. The .NET adapter and delayed public projector reject missing, private, wrong-owner or non-graveyard top references. Choice-only validation does not reuse full-view zone references; the outer full-view validation remains strict.
+
+Sources: pinned [PlayerView](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/view/PlayerView.java), [CardsView](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Common/src/main/java/mage/view/CardsView.java), [Graveyard](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage/src/main/java/mage/game/Graveyard.java). The existing limitation on proving binary-to-Git provenance for the whole XMage dataset remains.
+
+Exile previews are labeled **Visible card**, not top card. Face-down identities/printing metadata stay redacted. Native exile groups can be browsed; legal interactions are highlighted only when their exact UUID is offered. The current DTO does not provide a general structured temporary-exile duration or cast-permission classification. The UI therefore preserves native group prose and offered actions instead of inventing duration/permission badges. Returning, targeting and casting use the same authoritative command boundary in every zone.
+
+Existing inert overlays animate only explicit native object/parent links between visible states. Unlinked arrivals/departures stay neutral. Pile count changes pulse as updates, without identifying a hidden draw or shuffle. New received native draw/shuffle prose can show anonymous original card-back cues near the phase indicator; the pinned log has no player UUID, so these cues do not point to a guessed player's pile or expose an order. They are presentation, never rules evidence or legal actions. Reduced motion and motion-off retain immediate state, readable counts and history without flights. See pinned [PlayerImpl drawCards/shuffleLibrary](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage/src/main/java/mage/players/PlayerImpl.java).
+
+## Artwork and a future acquisition workflow
+
+The build remains usable with original geometric/type/color placeholders and original mana medallions. No Arena, HEX, official Magic artwork, mana glyphs or source is copied. Existing exact-printing/face local raster import, bounded storage, attribution and deletion remain available. Remote Scryfall artwork remains disabled under the documented unresolved standalone-game-client policy; no download has been enabled.
+
+A separate future image-acquisition design should let the user explicitly select a source they are authorized to use, review its current policy, and initiate a bounded download or local archive import. It should disclose attribution, storage size, exact printing/face matches, failures and deletion, and never request hidden objects, upload local images or silently substitute a name match. XMage-style user initiation alone does not establish image rights. Implementing a remote source needs a distinct rights/policy decision and source-specific validation.
+
+The pinned XMage [DownloadPicturesService](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/org/mage/plugins/card/images/DownloadPicturesService.java#L70-L180) opens a control dialog, prepares missing-image data in a background task, tracks a selected source and selected sets, and maintains cancellation, error/progress and rate-limit state. Its available source list includes several Scryfall sizes, Wizards and experimental URL entry; this is implementation evidence, not permission to use those sources here. [CardDownloadData](https://github.com/magefree/mage/blob/3094d3759325641498c084f912e33b2149e65143/Mage.Client/src/main/java/org/mage/plugins/card/images/CardDownloadData.java#L20-L110) carries set, collector identity and side information. A future MTGO Next flow should adopt the explicit **choose source → choose public printings/sets → review permission/storage estimate → start → progress/cancel → reconcile exact faces → clear** interaction, while retaining our printing/face identity and hidden-object boundary. It must use the chosen source's reviewed request limits rather than copying another client's download concurrency. No XMage downloader source, image archive or remote provider was imported or enabled in M4.8. The [existing rights and local-cache policy](M32CardArtwork.md) remains in force.
+
+## Validation scope and review
+
+Validation uses full applicable frontend/.NET regressions, production builds, focused projection/native checks, deterministic actual-Electron layouts and short native player-UI scenarios on the extracted portable. Synthetic geometry does not establish card rules or format completeness. External custom-hand/deck overlays and polling transports remain explicit QA tiers, outside the portable manifest. Ordinary offline Player Mode uses its normal protected bootstrap and SSE. Deliberate concessions used to reach sideboarding/result screens are disclosed, not described as natural match completion. No full tournament, league, Commander event or endurance campaign is required for this presentation milestone.
+
+Exact results, selected/deferred checks, failed preview attempts, artifact paths/hashes and visual assessment are recorded below and in the gallery evidence. Existing saved decks/inventory and the development database are verified read-only. Cross-platform recovery work, broader format/callback certification and public hosting remain separate requirements. **Stop after M4.8 for owner visual review; M5.0 is not authorized.**
+
+## Final Windows artifact and executed results
+
+**0.20.0-alpha.1**, **660,706,800 bytes**, **1,306 runtime files**.
+
+- Portable: `C:\Users\xerio\mtgo2.0\.local\portable\20261211T033419Z-634cb4\MTGO-Next-0.20.0-alpha.1-win-x64-portable.zip`
+- Extracted executable: `C:\Users\xerio\mtgo2.0\.local\M48 Portable\73ba852b1806\MTGO Next-win32-x64\MTGO Next.exe`
+- Local gallery: `C:\Users\xerio\mtgo2.0\Docs\Validation\M48\Gallery.html`
+- SHA-256: `73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf`
+
+The gallery contains **76 full-resolution captures, 21 baseline comparison pairs and a 9.2-second actual gameplay clip**. Every selected invocation uses this exact ZIP hash. The clip is scaled to at most 1280×720 and encoded at 30 fps for playback; that is not a measured client frame rate. Images include original local-art import/attribution alongside the default placeholders. The server-free gallery has mouse/keyboard full-resolution preview, filters and original-file links. [Evidence](Validation/M48/evidence.json), [gallery checks](Validation/M48/GalleryValidation.json), [runtime audit](Validation/M48/RuntimeIntegrity.json), [failed development attempts](Validation/M48/DevelopmentAttempts.json) and [cache repair](Validation/M48/StartupCacheRepair.json) keep their scopes separate.
+
+| Check | Executed result and purpose |
+|---|---|
+| Complete backend regression | **288/288** via `dotnet test --no-restore --verbosity minimal`; additive zone metadata, candidate subprojection, ownership/privacy and existing subsystem regression |
+| Complete frontend regression | **220/220** via `npm.cmd test`; includes physical piles, exact commander offers, inspection-versus-response, disabled/stale controls, native mulligan labels and anonymous draw/shuffle cues |
+| Native projection programs | **ProjectionChecks / ObserverChecks passed**; public/private card projection and explicit ordered graveyard top contract |
+| Production and portable builds | Passed self-contained .NET/Java/Angular/Electron packaging. **786.30 kB** initial frontend; existing **500 kB warning / 1 MB error** budgets remain. Existing pinned GameView deprecation notice remains |
+| Deterministic actual desktop | Two/four-seat sparse frames and exact hits at **1366×768, 1920×1080, 2560×1440**; 80-permanent independently scrolled stress; all **49** hand Select centers with the last card focused; stationary live pile buttons; group/privacy/stale/keyboard checks; result next-deck/Home navigation |
+| Retained tapping test | Portrait/full-clockwise/untap/intermediate-envelope, fixed slots, exact mouse/keyboard inspection, independent attachments, reduced motion and 66-permanent grouped four-seat assertions passed |
+| Ordinary native Modern | **114 UI submissions** across real opening, priority, casting, mana, target, combat and stack interactions. Sideboard/result surfaces follow **2 explicit concessions**; no natural complete-match certification |
+| Two-player Commander | **56 UI submissions**, native hands/permanents/command locations and bounded turn-five sample; acknowledged owned-table closure without a winner |
+| Four-player Commander | **106 UI submissions**, native U-shaped four-seat table, responsive windows and developed turn-eight sample; acknowledged owned-table closure without a winner |
+| Native zones | **119 UI submissions** in external native Freeform/custom-hand QA: actual Bolt victim departure, an offered graveyard UUID selected and confirmed, **Raise Dead returns that exact UUID to hand**, Elixir shuffles, and a native-offered exiled card produces an authorized **battlefield object with the exact offered UUID**. Library identity/order remain hidden. No seeded battlefield, zone flags or result |
+| Native attachments/counters | **72 UI submissions** using an external deck/custom hand: Arcbound Worker counter, cast Holy Strength, equipped Bonesplitter and Icy Manipulator tapping; independent poses and exact native IDs |
+| Local artwork | Original generated PNG imported through actual Settings, exact printing/face resolved with attribution in collection/inspection; zero external requests and game submissions. No official artwork supplied |
+| Public capture regression | Original assertions retain **all eight full permanent frames / thirteen hand cards**, scoreboard keyboard controls, inspection and reduced motion. Synthetic read-only layout, no event or private-consent certification |
+| Ordinary executable launch | Exact extracted EXE started with **no QA/debug arguments and no developer tools on PATH**. All five listeners were loopback-only; normal WM_CLOSE stopped owned services without a forced exit |
+| Saved data | **3 saved decks / 58 inventory rows** retain exact raw records/revisions; development database hash unchanged. Verification is read-only |
+
+The focused native zone/attachment overlays are external-only. The [runtime audit](Validation/M48/RuntimeIntegrity.json) checks that their class marker, native check programs and QA paths are absent from the production JAR/manifest. Normal Player Mode contains no new automation. Ordinary scenarios use production bootstrap/SSE; external witnesses use their disclosed authorized native polling transport.
+
+### Startup cache finding
+
+The first ordinary owner-profile launch correctly refused four old files in its writable native `config` directory: `init.example.txt`, `log4j.properties`, `readme.txt` and `security.policy`. They were absent from the new bundle. The AI audited their paths/hashes and moved only those files into `C:\Users\xerio\mtgo2.0\.local\m48\cache-quarantine`, preserving a reversible backup. No library, inventory, account, native database or integrity check was changed. The isolated fresh profiles and subsequent ordinary owner-profile launch passed. **Automatic stale-cache migration/repair is not implemented**; the guard still fails closed on unexpected cache files. The original failed launch and successful retest remain distinct evidence. No entire gameplay queue was repeated to repair this startup-only issue.
+
+### Visual assessment against the approved baseline
+
+At the matched 1920×1080 priority captures, the battlefield component widens from **1546 to 1920 px**. The old **280×974 px** rail gives way to an approximately **322×177 px** routine dock beside the hand; complex decisions remain expandable. Native games differ, so this is a presentation-space comparison, not an identical-board performance test.
+
+| Aspect | Assessment | Remaining limit |
+|---|---|---|
+| Table hierarchy | The game occupies the window; navigation, diagnostics/history and competitive detail no longer dominate the default table | Advanced prompts can still require scrolling/expansion |
+| Card readability/spacing | Larger sparse cards, restrained color/type/cost recognition, stable rotational space and controlled overlap give a clearer reading order | Small 1366-pixel Commander details still benefit from inspection; artwork is optional |
+| Physical zones | Every seat visibly keeps Exile / Library / Graveyard in order and a separate command location, including empty exile | No general structured temporary-exile duration classification; visible examples do not assert exile ordering |
+| Commander | Left/far/right/own allocation uses the whole surface and preserves native seat identity | Crowded boards deliberately scroll; no complete four-player game is newly certified |
+| Decisions and precision | Keep/Mulligan, priority, mana and offered targets have visible local controls and an advanced escape hatch; native freshness/authority remain intact | Existing unsupported callback contracts and generic labels remain in the capability matrix |
+| Motion/accessibility | Full native tapping, inert linked movement, anonymous library cues, reduced motion, keyboard inspection and exact hit tests communicate current state | No full accessibility conformance, human usability or sustained FPS/memory certification |
+| Home/deckbuilding/results | Game-oriented entry, wider deck regions, dedicated sideboarding and actual result screens are clearer than the practice/dashboard baseline | Import/format/card coverage remains the installed engine's verified subset |
+
+This is a substantial improvement in table organization and interaction visibility. It remains an alpha with original placeholders and some dense native controls, not an Arena/HEX production-quality or human-usability certification. The owner's review of the actual portable/gallery determines the next design direction; no new numerical human experience score is claimed.
+
+### Failures, deferrals and next priorities
+
+The [development attempt inventory](Validation/M48/DevelopmentAttempts.json) retains failed previews and QA pilots. Actual defects found included inherited lane/root/opponent-scale constraints, unsafe overflow centering, the history-tab overlap, recursive top-reference validation and the final hand-button overlap. Tests were preserved or strengthened. QA-only failures included duplicate-card selection, unfinished native target-group confirmation, native phase text/cycling assumptions and fixture bootstrap wording. Early small-library pilots that reached native deck exhaustion are failed tests, not successful match evidence. Future visual witnesses should use uncomplicated native spells, inspect exact offered choices and stop promptly on intent/progress mismatches.
+
+Complete tournaments, league courses, naturally completed Commander games, other format/Limited campaigns and endurance certification were intentionally deferred: their lifecycle/rules were not changed here. The targeted read-only capture regression and full fast backend/frontend suites cover affected shared components without replaying those events. Missing Cloud portability work remains in [its existing inventory](MissingCloudWork.md); no Linux reconstruction or new networking/public-hosting claim was made.
+
+After owner visual review, prioritize clearer dense/large native decision presentation, safe user-facing native-cache refresh, higher-DPI/accessibility evaluation and a separately authorized artwork acquisition design. Existing callback/format gaps retain their previous honest tiers. **M5.0 remains on hold.**

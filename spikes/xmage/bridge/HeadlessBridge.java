@@ -590,7 +590,7 @@ public final class HeadlessBridge {
             players.add(map("id",id,"name",p.getName(),"life",p.getLife(),"clockSeconds",p.getPriorityTimeLeftSecs(),"counters",p.getCounters().stream().collect(java.util.stream.Collectors.toMap(CounterView::getName,CounterView::getCount,(a,b)->b)),"seat",v.getPlayers().indexOf(p)+1,"active",p.isActive(),"hasPriority",p.hasPriority(),"eliminated",p.hasLeft(),"human",p.isHuman(),"designations",p.getDesignationNames()));
             zones.add(map("owner",id,"name","hand","count",p.getHandCount()));
             zones.add(map("owner",id,"name","library","count",p.getLibraryCount()));
-            zones.add(map("owner",id,"name","graveyard","count",p.getGraveyard().size()));
+            zones.add(VisibleCardProjection.graveyard(p.getGraveyard(),id));
             zones.add(map("owner",id,"name","exile","count",p.getExile().size()));
             for(PermanentView c:p.getBattlefield().values()){
                 var projected=card(c,id,"battlefield",c.isTapped());String controller=playerByNativeName(v,c.getNameController());String explicitOwner=playerByNativeName(v,c.getNameOwner());projected.put("owner",explicitOwner.isEmpty()&&c.isControlledByOwner()?controller:explicitOwner);projected.put("controller",controller);cards.add(projected);

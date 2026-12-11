@@ -14,7 +14,7 @@ final class ObserverProjection {
             String id=p.getPlayerId().toString();
             players.add(map("id",id,"name",p.getName(),"life",p.getLife(),"clockSeconds",p.getPriorityTimeLeftSecs(),"counters",p.getCounters().stream().collect(toMap(CounterView::getName,CounterView::getCount,(a,b)->b)),"seat",v.getPlayers().indexOf(p)+1,"active",p.isActive(),"hasPriority",p.hasPriority(),"eliminated",p.hasLeft(),"human",p.isHuman(),"designations",p.getDesignationNames()));
             scores.add(map("playerId",id,"name",p.getName(),"wins",p.getWins()));
-            zones.add(map("owner",id,"name","hand","count",p.getHandCount()));zones.add(map("owner",id,"name","library","count",p.getLibraryCount()));zones.add(map("owner",id,"name","graveyard","count",p.getGraveyard().size()));
+            zones.add(map("owner",id,"name","hand","count",p.getHandCount()));zones.add(map("owner",id,"name","library","count",p.getLibraryCount()));zones.add(VisibleCardProjection.graveyard(p.getGraveyard(),id));zones.add(map("owner",id,"name","exile","count",p.getExile().size()));
             for(PermanentView c:p.getBattlefield().values()){var row=VisibleCardProjection.card(c,id,"battlefield",c.isTapped());String controller=identity(v,c.getNameController()),owner=identity(v,c.getNameOwner());row.put("owner",owner.isEmpty()&&c.isControlledByOwner()?controller:owner);row.put("controller",controller);cards.add(row);}
             for(SimpleCardView c:p.getGraveyard().values())if(c instanceof CardView full)cards.add(VisibleCardProjection.card(full,id,"graveyard",false));
             int command=0;for(CommandObjectView object:p.getCommandObjectList()){

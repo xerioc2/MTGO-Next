@@ -1,0 +1,193 @@
+{
+  "recorded": "2026-12-11T04:11:15.343Z",
+  "notes": [
+    "Early source previews exposed inherited lane caps, three-column root styling, fixed opponent scales and unsafe centered overflow. Full-frame assertions were retained and layout corrected.",
+    "New graveyard top references initially failed recursive choice-only projection validation. The complete authorized view now validates references once; isolated candidate projections omit unrelated zones. Full privacy/owner checks remain and 288 backend tests pass.",
+    "An early native input exposed a history-tab overlap. Its placement was corrected without a forced click.",
+    "Zone pilots exposed QA duplicate-victim/discard policy mistakes, selected-target handling, non-lifecycle bootstrap wording and a case-sensitive native phase assumption. Native cycling was real but did not satisfy the return objective. Some early small-library pilots ended in native deck exhaustion; those failures are not match or zone certifications.",
+    "The physical last-hand Select timeout was a real UI defect. Aligned exposed-area buttons and all 49 exact hit checks, with the final card focused, now cover that edge.",
+    "The successful zone scenario uses exact native target-group confirmation, Raise Dead to hand, Elixir shuffle and an offered Light Up the Stage exile action. Prior pilots are preserved locally, never relabeled."
+  ],
+  "failedInvocations": [
+    {
+      "root": ".local/m48/constructed-1796957100586",
+      "started": "2026-12-11T02:45:00.587Z",
+      "finished": "2026-12-11T02:47:31.557Z",
+      "artifactSha256": "source-preview-807a63aea2752fd1078509fa4f86b859f766a74e75ac46c244c9e0c3f7eab037",
+      "acceptedUiSubmissions": 11,
+      "error": "AssertionError [ERR_ASSERTION]: Read /xmage/state",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/constructed-1796957400975",
+      "started": "2026-12-11T02:50:00.975Z",
+      "finished": "2026-12-11T02:53:13.331Z",
+      "artifactSha256": "source-preview-807a63aea2752fd1078509fa4f86b859f766a74e75ac46c244c9e0c3f7eab037",
+      "acceptedUiSubmissions": 3,
+      "error": "locator.click: Timeout 12000ms exceeded.",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/constructed-1796957622779",
+      "started": "2026-12-11T02:53:42.779Z",
+      "finished": "2026-12-11T02:54:40.311Z",
+      "artifactSha256": "source-preview-877332d6a06953259cc03741c99f21571b53182a066955d94c896c3a3046b37c",
+      "acceptedUiSubmissions": 9,
+      "error": "AssertionError [ERR_ASSERTION]: Read /xmage/state",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796959365191",
+      "started": "2026-12-11T03:22:45.192Z",
+      "finished": "2026-12-11T03:24:54.399Z",
+      "artifactSha256": "fc071422a990794ae15f3345ff2b8ac23f469d74c2feb8549b6868ba4f3de11d",
+      "acceptedUiSubmissions": 150,
+      "error": "No fresh native player decision",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796959607035",
+      "started": "2026-12-11T03:26:47.036Z",
+      "finished": "2026-12-11T03:27:51.217Z",
+      "artifactSha256": "fc071422a990794ae15f3345ff2b8ac23f469d74c2feb8549b6868ba4f3de11d",
+      "acceptedUiSubmissions": 55,
+      "error": "locator.click: Timeout 8000ms exceeded.",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796959791468",
+      "started": "2026-12-11T03:29:51.468Z",
+      "finished": "2026-12-11T03:30:53.511Z",
+      "artifactSha256": "fc071422a990794ae15f3345ff2b8ac23f469d74c2feb8549b6868ba4f3de11d",
+      "acceptedUiSubmissions": 57,
+      "error": "locator.click: Timeout 8000ms exceeded.",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796960301449",
+      "started": "2026-12-11T03:38:21.450Z",
+      "finished": "2026-12-11T03:39:26.632Z",
+      "artifactSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+      "acceptedUiSubmissions": 0,
+      "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796960420546",
+      "started": "2026-12-11T03:40:20.547Z",
+      "finished": "2026-12-11T03:42:25.140Z",
+      "artifactSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+      "acceptedUiSubmissions": 121,
+      "error": "No fresh native player decision",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796960757788",
+      "started": "2026-12-11T03:45:57.789Z",
+      "finished": "2026-12-11T03:47:08.887Z",
+      "artifactSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+      "acceptedUiSubmissions": 156,
+      "error": "Bounded zone witness stops before turn nine; no full-game run",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796960944976",
+      "started": "2026-12-11T03:49:04.977Z",
+      "finished": "2026-12-11T03:49:39.530Z",
+      "artifactSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+      "acceptedUiSubmissions": 31,
+      "error": "Zone QA requires native Unearth casting, not its cycling cost",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796961134026",
+      "started": "2026-12-11T03:52:14.026Z",
+      "finished": "2026-12-11T03:53:12.746Z",
+      "artifactSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+      "acceptedUiSubmissions": 127,
+      "error": "Bounded zone witness stops before turn nine; no full-game run",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/native-zones-1796961248155",
+      "started": "2026-12-11T03:54:08.155Z",
+      "finished": "2026-12-11T03:55:30.175Z",
+      "artifactSha256": "73ba852b180619e432447155d313176944f90f095599b7a16e79620d3ab315cf",
+      "acceptedUiSubmissions": 99,
+      "error": "locator.click: Timeout 30000ms exceeded.",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957246944",
+      "started": "2026-12-11T02:47:26.944Z",
+      "finished": "2026-12-11T02:48:09.769Z",
+      "artifactSha256": "source-preview-807a63aea2752fd1078509fa4f86b859f766a74e75ac46c244c9e0c3f7eab037",
+      "acceptedUiSubmissions": 0,
+      "error": "page.waitForFunction: Timeout 18000ms exceeded.",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957349057",
+      "started": "2026-12-11T02:49:09.057Z",
+      "finished": "2026-12-11T02:49:17.133Z",
+      "artifactSha256": "source-preview-807a63aea2752fd1078509fa4f86b859f766a74e75ac46c244c9e0c3f7eab037",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p0-2\",\"hit\":\"p0-2\",\"clips\":[\"permanent-lane\"],\"w\":139.359375,\"h\":219.75}",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957495392",
+      "started": "2026-12-11T02:51:35.392Z",
+      "finished": "2026-12-11T02:51:45.263Z",
+      "artifactSha256": "source-preview-4b31b3c50d79bd5d1b8bf95b0db1771473bfd2b0de720feb2f056915d2ef7f7e",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p1-0\",\"clips\":[\"permanent-lanes\"],\"w\":60.46875,\"h\":97.90625}",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957610258",
+      "started": "2026-12-11T02:53:30.258Z",
+      "finished": "2026-12-11T02:53:40.517Z",
+      "artifactSha256": "source-preview-877332d6a06953259cc03741c99f21571b53182a066955d94c896c3a3046b37c",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p1-1\",\"hit\":\"p1-1\",\"clips\":[\"permanent-lanes\"],\"w\":60.46875,\"h\":97.90625}",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957763056",
+      "started": "2026-12-11T02:56:03.056Z",
+      "finished": "2026-12-11T02:56:12.769Z",
+      "artifactSha256": "source-preview-e2e2f795df03db7e42b17a2edb06b2c43faed8e3e0b1146d879665f9fa3bf92e",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p1-0\",\"hit\":\"p1-0\",\"clips\":[\"permanent-lanes\"],\"w\":60.46875,\"h\":97.90625}",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957843418",
+      "started": "2026-12-11T02:57:23.419Z",
+      "finished": "2026-12-11T02:57:33.132Z",
+      "artifactSha256": "source-preview-37da4c7c84a55df32878d5ca49d7db81bd8a749cf7cc986e55421c2edf53deea",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p1-0\",\"hit\":\"p1-0\",\"clips\":[\"permanent-lanes\"],\"w\":60.46875,\"h\":97.90625}",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957872228",
+      "started": "2026-12-11T02:57:52.228Z",
+      "finished": "2026-12-11T02:58:01.868Z",
+      "artifactSha256": "source-preview-37da4c7c84a55df32878d5ca49d7db81bd8a749cf7cc986e55421c2edf53deea",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p1-0\",\"hit\":\"p1-0\",\"clips\":[\"permanent-lanes\"],\"w\":60.46875,\"h\":97.90625}",
+      "status": "Failed; excluded from final passed evidence"
+    },
+    {
+      "root": ".local/m48/visual-1796957962178",
+      "started": "2026-12-11T02:59:22.179Z",
+      "finished": "2026-12-11T02:59:39.081Z",
+      "artifactSha256": "source-preview-f7feb25519899e4cfd9b9202eca284513e482f1097540d6386016e0867b32db4",
+      "acceptedUiSubmissions": 0,
+      "error": "AssertionError [ERR_ASSERTION]: Full card frame {\"id\":\"p2-10\",\"hit\":\"p2-10\",\"clips\":[\"permanent-lanes\"],\"w\":91.515625,\"h\":144.3125}",
+      "status": "Failed; excluded from final passed evidence"
+    }
+  ]
+}

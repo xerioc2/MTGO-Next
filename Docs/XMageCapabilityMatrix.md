@@ -1,8 +1,13 @@
 # XMage native capability matrix
 
-## Current Windows review scope
+## M4.8 current Windows presentation scope
 
-The **0.19.1-alpha.1** [Windows visual review](WindowsVisualReview.md) adds exact-artifact screenshots and short native witnesses, including real Aura/Equipment/counter/tap presentation. Format availability is unchanged. The new Modern result is explicitly concession-ended; the Commander sample stops at turn 8. Neither promotes full-match/event/card coverage. The [missing Cloud work inventory](MissingCloudWork.md) distinguishes absent portability implementation from missing reports and existing Windows features. M4.8 remains pending owner assessment.
+**0.20.0-alpha.1** adds physical per-player piles, explicit native graveyard tops, a stable two/four-seat table and contextual controls. [Exact-artifact presentation and native evidence](M48PlayerExperienceRedesign.md) separate ordinary Player Mode/SSE from external custom-hand/polling witnesses. Native Raise Dead targeting/return, Elixir shuffle and exile casting are verified by offered IDs and actual resulting state. These are representative card interactions, not new every-card/format/event certification. The full matrix below retains prior availability tiers. Structured temporary-exile duration/permission categories, unobserved callbacks, human Limited/network/public hosting and missing Cloud portability work remain separate gaps.
+
+
+## Historical Windows review baseline
+
+The **0.19.1-alpha.1** [Windows visual review](WindowsVisualReview.md) adds exact-artifact screenshots and short native witnesses, including real Aura/Equipment/counter/tap presentation. Format availability is unchanged. The new Modern result is explicitly concession-ended; the Commander sample stops at turn 8. Neither promotes full-match/event/card coverage. The [missing Cloud work inventory](MissingCloudWork.md) distinguishes absent portability implementation from missing reports and existing Windows features. That review is the approved M4.8 baseline; current presentation evidence is recorded separately.
 
 ## M4.3 multi-format community competitions
 

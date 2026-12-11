@@ -100,7 +100,7 @@ describe("application interaction contract", () => {
   it("renders shell and the loaded local collection", async () => {
     const f = await setup();
     expect(f.nativeElement.textContent).toContain(
-      "A clearer view of the game.",
+      "Make your next play.",
     );
     f.componentInstance.tab.set("Collection");
     f.detectChanges();
@@ -470,7 +470,7 @@ describe("application interaction contract", () => {
     vi.mocked(fetch).mockResolvedValueOnce({ok:true,json:async()=>({accepted:true,error:null})} as Response);const before=vi.mocked(fetch).mock.calls.length;await app.recoverSession();
     const calls=vi.mocked(fetch).mock.calls.slice(before);expect(calls.length).toBe(1);expect(calls[0][0]).toBe('/api/xmage/recover');expect(JSON.parse(calls[0][1]!.body as string).decisionId).toBe(f.engine!.decision!.id);expect(app.recovering()).toBe(true);expect(app.connected()).toBe(false);await app.recoverSession();expect(vi.mocked(fetch).mock.calls.length).toBe(before+1);
   });
-  it('opens the packaged player lobby without submitting any player decisions',async()=>{
+  it('opens the packaged native home without submitting any player decisions',async()=>{
     Object.defineProperty(window,'mtgoDesktop',{configurable:true,value:{playerMode:true,version:'alpha',repairSession:vi.fn()}});
     const idle={...alphaMatch(),status:'idle',gameNumber:0,gameIds:[]};
     vi.mocked(fetch).mockImplementation(async input=>{
@@ -480,7 +480,7 @@ describe("application interaction contract", () => {
     await TestBed.configureTestingModule({imports:[App]}).compileComponents();
     const f=TestBed.createComponent(App);f.detectChanges();await f.whenStable();
     await vi.waitFor(()=>expect(f.componentInstance.matchAvailable()).toBe(true));
-    expect(f.componentInstance.engine()).toBe('xmage');expect(f.componentInstance.tab()).toBe('Match');expect(f.componentInstance.state()).toBeNull();
+    expect(f.componentInstance.engine()).toBe('xmage');expect(f.componentInstance.tab()).toBe('Overview');expect(f.componentInstance.state()).toBeNull();
     expect(vi.mocked(fetch).mock.calls.every(call=>call[1]?.method!=='POST')).toBe(true);
   });
   it('repairs desktop pairing through its narrow shell interface without replaying gameplay',async()=>{

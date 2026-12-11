@@ -1,7 +1,7 @@
 import {Card,Snapshot} from './models';
 import {zoneNames} from './battlefield-presentation';
 
-export type EffectKind='arrive'|'depart'|'move'|'attach'|'detach'|'tap'|'untap'|'life'|'damage'|'stack'|'combat'|'phase'|'priority';
+export type EffectKind='arrive'|'depart'|'move'|'attach'|'detach'|'tap'|'untap'|'life'|'damage'|'stack'|'combat'|'phase'|'priority'|'shuffle'|'draw';
 export interface EffectAnchor {object?:string;owner?:string;zone?:string;area?:'stack'|'decision'|'phase';}
 export interface GameplayEffect {kind:EffectKind;text:string;from?:EffectAnchor;to:EffectAnchor;object?:string;expected?:string;player?:string;value?:number;}
 const zones=new Set(['hand','battlefield','graveyard','exile','command','stack']);
@@ -15,6 +15,12 @@ export function gameplayEffects(previous:Snapshot|null,next:Snapshot):GameplayEf
  const roots=(cards:Card[])=>{const map=new Map<string,Card[]>();for(const c of cards)if(c.visible){const key=c.nativeParentId??c.id;map.set(key,[...(map.get(key)??[]),c]);}return map;};
  const beforeRoots=roots(previous.cards),afterRoots=roots(next.cards),consumed=new Set<string>();
  const add=(e:GameplayEffect)=>{if(result.length<24)result.push(e);};
+ // Pinned PlayerImpl emits this prose only after a successful native shuffle.
+ // Its log name is not a player UUID: show an anonymous table cue, never link a
+ // guessed actor, library, card identity or order. Count deltas alone are not shuffles.
+ const lastHistory=previous.history?.at(-1)?.sequence??0;
+ if(next.history?.some(h=>h.sequence>lastHistory&&h.gameId===next.gameId&&h.kind==='game'&&h.text.includes("'s library is shuffled")))add({kind:'shuffle',text:'Library shuffled',to:{area:'phase'}});
+ if(next.history?.some(h=>h.sequence>lastHistory&&h.gameId===next.gameId&&h.kind==='game'&&/\bdraws (?:a|one|two|three|four|five|six|seven|eight|nine|ten|\d+) cards?\b/.test(h.text)))add({kind:'draw',text:'Card draw',to:{area:'phase'}});
  for(const p of next.players){const a=previous.players.find(x=>x.id===p.id);if(a&&a.life!==p.life)add({kind:'life',text:`${p.life-a.life>0?'+':''}${p.life-a.life} life`,to:{object:p.id},player:p.id,value:p.life});}
  for(const c of next.cards){
   if(!c.visible||!zones.has(c.zone))continue;

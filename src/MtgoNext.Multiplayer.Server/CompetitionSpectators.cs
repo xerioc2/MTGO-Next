@@ -50,7 +50,7 @@ public sealed class CompetitionSpectators(ServiceState state,NativePeers peers,s
             lock(buffers){foreach(var id in buffers.Keys.Where(id=>!matches.Any(m=>m.PairId==id)).ToArray())buffers.Remove(id);}
         }catch(HttpRequestException){client?.Dispose();client=null;connection="unavailable";retryAfter=DateTimeOffset.UtcNow.AddSeconds(5);throw;}finally{gate.Release();}
     }
-    public static bool Safe(NativePublicFrame frame,Guid game)=>frame.Snapshot.GameId==game.ToString()&&frame.Snapshot.Engine is null&&frame.Snapshot.Actions.IsEmpty&&frame.Snapshot.Cards.All(c=>c.Zone is "battlefield" or "graveyard" or "exile" or "command" or "stack" or "revealed")&&frame.Snapshot.Cards.All(c=>c.Visible||c.Name is null&&c.PrintingId is null&&(c.Rules is null||c.Rules.Value.IsDefaultOrEmpty)&&c.ManaCost is null);
+    public static bool Safe(NativePublicFrame frame,Guid game)=>ZonePresentation.IsValid(frame.Snapshot)&&frame.Snapshot.GameId==game.ToString()&&frame.Snapshot.Engine is null&&frame.Snapshot.Actions.IsEmpty&&frame.Snapshot.Cards.All(c=>c.Zone is "battlefield" or "graveyard" or "exile" or "command" or "stack" or "revealed")&&frame.Snapshot.Cards.All(c=>c.Visible||c.Name is null&&c.PrintingId is null&&(c.Rules is null||c.Rules.Value.IsDefaultOrEmpty)&&c.ManaCost is null);
     public CompetitionSpectatorView View(PlayerLease player,Guid eventId,Guid pairId){
         lock(state.Gate){
             var e=state.Database.Competitions.SingleOrDefault(e=>e.Id==eventId&&(e.Organizer==player.Id||e.Entries.Any(x=>x.AccountId==player.Id)||e.Spectators.Contains(player.Id)||e.Broadcasters.Contains(player.Id)))??throw new UnauthorizedAccessException();if(player.AccountId!=player.Id)throw new UnauthorizedAccessException();

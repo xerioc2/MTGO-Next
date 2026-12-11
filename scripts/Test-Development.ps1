@@ -13,6 +13,7 @@ $catalog=@{
   StackUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/stack-history.spec.ts','--include','app/priority-controls.spec.ts')}
   BroadcastUI=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/broadcast-screen.spec.ts','--include','app/broadcast-route.spec.ts','--include','app/competitions.spec.ts')}
   CardTapping=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/card-tapping.spec.ts','--include','app/card-interactions.spec.ts','--include','app/battlefield-presentation.spec.ts')}
+  PhysicalZones=@{tool='npm.cmd';cwd='src/frontend';args=@('test','--','--include','app/physical-zones.spec.ts','--include','app/gameplay-effects.spec.ts')}
  }
  Integration=@{
   Adapter=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~XMageTransportTests','--verbosity','quiet')}
@@ -27,6 +28,7 @@ $catalog=@{
   TournamentOrganizer=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--organizer-probe',$packageFlag)}
   CardTapping=@{tool='node';args=@('spikes/xmage/card-tapping-visual.mjs',$packageFlag)}
   NormalLaunch=@{tool='node';args=@('spikes/xmage/desktop-normal-launch.mjs',$packageFlag)}
+  BattlefieldM48=@{tool='node';args=@('spikes/xmage/m48-visual.mjs',$packageFlag)}
  }
  RealEngine=@{
   TargetedTriggers=@{tool='node';args=@('spikes/xmage/m411-native-qa.mjs','--targets-only',$packageFlag)}
@@ -39,6 +41,11 @@ $catalog=@{
   ModernOpening=@{tool='node';args=@('spikes/xmage/m362-player.mjs','--ux-opening',$packageFlag)}
   CardTapping=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs',$packageFlag)}
   TournamentEightOpening=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--eight-probe',$packageFlag)}
+  BattlefieldM48=@{tool='node';args=@('spikes/xmage/m48-player.mjs',$packageFlag)}
+  CommanderTwoM48=@{tool='node';args=@('spikes/xmage/m48-player.mjs','--commander-two',$packageFlag)}
+  CommanderFourM48=@{tool='node';args=@('spikes/xmage/m48-player.mjs','--commander',$packageFlag)}
+  PhysicalZonesM48=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs','--review-zones',$packageFlag)}
+  AttachmentsM48=@{tool='node';args=@('spikes/xmage/card-tapping-native.mjs','--review-attachments',$packageFlag)}
   TournamentBroadcast=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--broadcast-four-probe',$packageFlag)}
  }
  FullEvent=@{

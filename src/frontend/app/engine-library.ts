@@ -19,6 +19,7 @@ export class EngineLibrary implements OnInit,OnDestroy {
  title(region:string){return ({main:'Mainboard',sideboard:'Sideboard',commander:'Commander',background:'Background',companion:'Companion'} as Record<string,string>)[region];}
  readonly totals=computed(()=>({main:this.draft()?.entries.filter(e=>this.region(e)==='main').reduce((n,e)=>n+e.quantity,0)??0,side:this.draft()?.entries.filter(e=>this.region(e)==='sideboard').reduce((n,e)=>n+e.quantity,0)??0}));
  readonly leaders=computed(()=>this.draft()?.entries.filter(e=>['commander','background'].includes(this.region(e)))??[]);
+ readonly visibleRegions=computed(()=>this.regions.filter(role=>role==='main'||role==='sideboard'||this.draft()?.format==='Commander'&&['commander','background'].includes(role)||this.draft()?.entries.some(e=>this.region(e)===role)));
  identity(id:string){return this.rows().find(r=>r.cardId===id)?.colorIdentity?.join(' ')||'Colorless / metadata unavailable';}
  readonly allPrintings=signal(this.initial.allPrintings);
  readonly editorVisible=computed(()=>this.mode()==='Deckbuilder'||this.editingFromCollection());

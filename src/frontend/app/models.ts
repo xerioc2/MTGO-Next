@@ -48,7 +48,7 @@ export interface Snapshot {
   players: { id: string; name: string; life: number; clockSeconds: number;seat?:number;active?:boolean;hasPriority?:boolean;eliminated?:boolean;human?:boolean;designations?:string[] }[];
   seatOrder?:string[];
   cards: Card[];
-  zones: { owner: string; name: string; count: number;id?:string|null;label?:string|null }[];
+  zones: { owner: string; name: string; count: number;id?:string|null;label?:string|null;topCardId?:string|null;orderKnown?:boolean }[];
   stack: StackItem[];
   combat?: { attackers: string[]; blockers: string[]; defender: string; blocked: boolean }[] | null;
   actions: Action[];
