@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-11T01:45:06.214Z",
+  "archiveSha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+  "evidenceSha256": "5123c5964140312d0554c515814d00d8e1cdd6abe921aee48389a9292c4a644c",
+  "gallerySha256": "5de2df8a65bb7a5183342f4c3f7af8d8f6ef5322dca1c4c55dd13256b5e67ce8",
+  "checks": [
+    "40 original PNG hashes/dimensions and native decision/game bindings",
+    "Same native responsive decision; preserved saved data; real counter/tap witness; honest synthetic/concession/Commander scopes",
+    "All HTML image/document links exist locally; no server or external dependency",
+    "Every Windows and Cloud comparison image decodes in a real Windows browser",
+    "Capture filters, mouse preview, Enter/Escape controls and focus restoration",
+    "Readable narrow gallery layout; no JavaScript errors or external requests"
+  ],
+  "externalRequests": [],
+  "errors": [],
+  "browser": {
+    "name": "msedge",
+    "version": "160.0.4443.8"
+  },
+  "passed": true,
+  "finished": "2026-12-11T01:45:07.857Z"
+}

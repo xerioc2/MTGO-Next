@@ -1,0 +1,44 @@
+# Windows visual review — December 10, 2026
+
+[HTML gallery](Gallery.html) · [Assessment](../../WindowsVisualReview.md) · [Missing work](../../MissingCloudWork.md) · [Evidence](evidence.json)
+
+- [Main menu / Overview](Screenshots/constructed/main-menu.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Loaded collection: 32,828 engine card names](Screenshots/constructed/collection-loaded.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Collection search: Lightning Bolt](Screenshots/constructed/collection-lightning-bolt.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Exact-printing card inspection](Screenshots/constructed/collection-inspection.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Deckbuilder with card inspection open](Screenshots/constructed/deckbuilder.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Native match setup](Screenshots/constructed/match-setup.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Opening hand and native mulligan](Screenshots/constructed/opening-hand-mulligan.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Early native battlefield](Screenshots/constructed/early-battlefield.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Same native decision at 1366 × 768](Screenshots/constructed/priority-1366.png) · 1366 × 768 · **Native ordinary transport**. Same native decision; only window content dimensions changed
+- [Same native decision at 2560 × 1440](Screenshots/constructed/priority-2560.png) · 2560 × 1440 · **Native ordinary transport**. Same native decision; only window content dimensions changed
+- [Native stack interaction](Screenshots/constructed/stack-interaction.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Native tapped permanents](Screenshots/constructed/tapped-permanents.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Native mana payment](Screenshots/constructed/mana-payment.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Combat selection](Screenshots/constructed/combat-selection.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Declared combat](Screenshots/constructed/combat-declared.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Native target selection](Screenshots/constructed/targeting.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Developed native battlefield](Screenshots/constructed/developed-battlefield.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Native sideboarding after explicit concession](Screenshots/constructed/sideboarding.png) · 1920 × 1080 · **Native ordinary transport**. Fresh native sideboard after an explicitly conceded game; no natural full-match certification
+- [Native match completion after explicit concessions](Screenshots/constructed/match-completion.png) · 1920 × 1080 · **Native ordinary transport**. Actual engine result; this review explicitly conceded games to capture the completion surface
+- [Commander · Native match setup](Screenshots/commander/match-setup.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Commander · Opening hand and native mulligan](Screenshots/commander/opening-hand-mulligan.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Four-player Commander opening](Screenshots/commander/four-player-opening.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Early native battlefield](Screenshots/commander/early-battlefield.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Same native decision at 1366 × 768](Screenshots/commander/priority-1366.png) · 1366 × 768 · **Native ordinary transport**. Same native decision; only window content dimensions changed
+- [Commander · Same native decision at 2560 × 1440](Screenshots/commander/priority-2560.png) · 2560 × 1440 · **Native ordinary transport**. Same native decision; only window content dimensions changed
+- [Commander · Native stack interaction](Screenshots/commander/stack-interaction.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Native tapped permanents](Screenshots/commander/tapped-permanents.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Declared combat](Screenshots/commander/combat-declared.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Developed native battlefield](Screenshots/commander/developed-battlefield.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Native mana payment](Screenshots/commander/mana-payment.png) · 1920 × 1080 · **Native ordinary transport**. Actual Windows portable application
+- [Commander · Four-player Commander: bounded turn-8 board](Screenshots/commander/four-player-current-board.png) · 1920 × 1080 · **Native ordinary transport**. Bounded native four-seat sample; no complete Commander game claimed
+- [Native Aura, Equipment and +1/+1 counter](Screenshots/native/native-attachments-counters.png) · 1920 × 1080 · **Native custom-deck witness**. Actual XMage casting, costs, attachments, counter and tapping. External Freeform/custom-hand deck overlay and authorized DTO polling; not normal opening-hand or production SSE evidence.
+- [Native tapped creature, counter and independent attachments](Screenshots/native/native-tapped-attachments-counters.png) · 1920 × 1080 · **Native custom-deck witness**. Actual XMage casting, costs, attachments, counter and tapping. External Freeform/custom-hand deck overlay and authorized DTO polling; not normal opening-hand or production SSE evidence.
+- [Synthetic portrait cards, Aura, Equipment and counters](Screenshots/visual/portrait-permanents.png) · 1704 × 1015 · **Synthetic layout**. Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.
+- [Synthetic full-card rotation and attachment poses](Screenshots/visual/clockwise-full-card-attachments.png) · 1704 × 1015 · **Synthetic layout**. Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.
+- [Synthetic reduced-motion pose](Screenshots/visual/reduced-motion-tapped.png) · 1704 × 1015 · **Synthetic layout**. Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.
+- [Synthetic four-seat / 66-permanent board](Screenshots/visual/commander-overlapping-lands.png) · 1704 × 1015 · **Synthetic layout**. Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.
+- [Saved Modern deck in the deckbuilder](Screenshots/library/deckbuilder.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Deckbuilder: actual mainboard rows](Screenshots/library/deckbuilder-mainboard.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application
+- [Deckbuilder: actual sideboard rows](Screenshots/library/deckbuilder-sideboard.png) · 1920 × 1080 · **Application UI**. Actual Windows portable application

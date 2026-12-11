@@ -1,5 +1,9 @@
 # XMage native capability matrix
 
+## Current Windows review scope
+
+The **0.19.1-alpha.1** [Windows visual review](WindowsVisualReview.md) adds exact-artifact screenshots and short native witnesses, including real Aura/Equipment/counter/tap presentation. Format availability is unchanged. The new Modern result is explicitly concession-ended; the Commander sample stops at turn 8. Neither promotes full-match/event/card coverage. The [missing Cloud work inventory](MissingCloudWork.md) distinguishes absent portability implementation from missing reports and existing Windows features. M4.8 remains pending owner assessment.
+
 ## M4.3 multi-format community competitions
 
 Version **0.19.0-alpha.1** enables one private tournament coordinator for **Standard, Pioneer, Modern, Legacy, Vintage and Pauper**, with **2–8 entrants**. [Formats](M43TournamentFormats.md), [organizer workflow](M43CommunityTournamentUX.md), [bracket evidence](M43BracketValidation.md), [broadcast validation](M43BroadcastValidation.md) and [exact-artifact evidence](Validation/M43/evidence.json) distinguish configurations from played games. Historical evidence below retains its original scope.

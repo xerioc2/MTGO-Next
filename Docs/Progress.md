@@ -1,5 +1,13 @@
 # Progress and validation
 
+## Local Windows reconciliation and visual review — December 10, 2026
+
+Fetched GitHub safely from a clean local `af10451`; `main` and `origin/main` matched, with no merge/reset required. Local bundles preserve refs and old unpublished WIP objects. No M4.4–M4.6 Cloud implementation commits were recovered. Their known portability gaps, already-present Windows Limited guard and missing evidence are separated in the [recovery inventory](MissingCloudWork.md).
+
+The unchanged **0.19.1-alpha.1** Windows portable was rehashed and launched with bundled runtimes in isolated profiles. [The local HTML gallery](Validation/WindowsReview/Gallery.html) contains **40 fresh screenshots and 16 Cloud comparison pairs**. Ordinary native transport supplied **92 Modern / 77 Commander UI submissions**; Modern sideboard/completion captures follow **two explicit concessions**, and Commander stops at turn 8 with acknowledged owned-table termination. A separate **72-action native witness** actually casts/attaches Holy Strength and Bonesplitter to counter-bearing Arcbound Worker and taps it with Icy Manipulator. Its external custom-hand/deck and polling transport are labeled separately from ordinary Player Mode. Four deterministic dense-board screenshots retain the 66-permanent, exact-hit, mouse/keyboard, scrolling and reduced-motion checks. Three additional library views expose actual deck rows without gameplay.
+
+The Windows screenshots confirm the principal Cloud layout/decision findings; the Cloud catalog overview was a loading state, and its Linux initialization/guard failures do not establish Windows regressions. No authorized official artwork was available in the installed package/profile; remote artwork remains disabled. Exact saved records (**3 decks / 58 inventory rows**) and the development database hash remain unchanged. [Assessment, targeted validation and M4.8 recommendations](WindowsVisualReview.md) record the evidence and deferred suites. No production application source, new distribution, complete event or endurance run is included. **M4.8 implementation awaits owner visual assessment.**
+
 ## M4.7 visual audit rerun — December 10, 2026
 
 A fresh Cloud audit from published revision `07e910d` completed a native Modern best-of-three and captured the same priority decision at 1920 × 1080, 1366 × 768 and 2560 × 1440. The rerun also completed a two-seat Commander game and captured a 58-permanent peak in a four-seat Commander sample. The audit rated the captured experience **4.7/10**. The report records observed Linux runtime limits and identifies the M4.8 decisions that need owner review. [Assessment](M47VisualPlayerExperienceAudit.md) · [Gallery](Validation/M47/Gallery.html)

@@ -1,0 +1,3789 @@
+{
+  "reviewDate": "2026-12-10",
+  "timeZone": "America/Chicago",
+  "generatedAt": "2026-12-11T01:45:05.704Z",
+  "collectionCommand": "node scripts/Build-WindowsReview.mjs --constructed=.local/windows-review/constructed-1796952123846 --commander=.local/windows-review/commander-1796952253156 --native=.local/windows-review/native-1796952561296 --visual=.local/tapping/visual-1796952637953 --library=.local/windows-review/library-1796952863523 --package-file=.local/tapping-package.json",
+  "repository": {
+    "reviewedPublishedHead": "af1045148f96f4502e631df84a46ec4c3d38be4b",
+    "portableSource": "07e910dddf4d9ee59297af6c05aeb353169fd4d2",
+    "initialWorkingTree": "Clean",
+    "fetch": "git fetch origin --tags; main and origin/main identical afterward",
+    "applicationDelta": "",
+    "missingCloudObject": "261a047 unavailable locally; all refs/reflogs and unreachable commits inspected",
+    "unreachableCommits": [
+      [
+        "cc2d485a80276dc8151fb79b5933fe6a8a46a056",
+        "2026-12-06 M3.2 WIP"
+      ],
+      [
+        "579d8281c069eb6e6033a356831fc7088b690692",
+        "2026-12-06 M3.2 index"
+      ],
+      [
+        "7c326d86b4cbdfaa4bd1385f7c9bc801ee90f068",
+        "2026-12-09 pre-amend M4.2"
+      ]
+    ],
+    "backups": [
+      {
+        "file": ".local/windows-review/pre-fetch.bundle",
+        "sha256": "338d6909bd846cfbf0e14204615f40b9eaad948aab1167885fdf6d52415ff33d"
+      },
+      {
+        "file": ".local/windows-review/unpublished-wip.bundle",
+        "sha256": "adbec9918c6147fcb0436da39890e4498bd8f408ffbe92482dacfc48dd1c8629"
+      }
+    ]
+  },
+  "artifact": {
+    "version": "0.19.1-alpha.1",
+    "archiveSha256": "06eb25c351b0f5aa0ee82c2d763d9c0975dfab4b6ed5198388f704da31b1b32c",
+    "archiveBytes": 660697145,
+    "archiveRehashed": true,
+    "platform": "Windows x64",
+    "newPortableBuild": false,
+    "productionSourceChanged": false,
+    "limitedCorrection": {
+      "sourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+      "sourceSha256": "991c0fb98ac87ae70672738283bcd4fe48ed19e88e3f79c7a2d8a728b1250912",
+      "patchedSourceSha256": "5df2b0bc73fb2e602f8b21d37a2d1557a2a42fc4d9379d8f5d424adfe591b865",
+      "purpose": "Honor native zero construction-time option without null timeout access or automatic human deck construction",
+      "originalJarsModified": false
+    }
+  },
+  "invocations": [
+    {
+      "kind": "constructed",
+      "root": ".local/windows-review/constructed-1796952123846",
+      "started": "2026-12-11T01:22:03.847Z",
+      "finished": "2026-12-11T01:24:01.199Z",
+      "passed": true,
+      "commands": 92,
+      "screenshotCount": 19,
+      "errors": [],
+      "readBackoff": [],
+      "httpErrors": [
+        {
+          "path": "/api/xmage/state",
+          "status": 404
+        }
+      ],
+      "portsAfter": []
+    },
+    {
+      "kind": "commander",
+      "root": ".local/windows-review/commander-1796952253156",
+      "started": "2026-12-11T01:24:13.157Z",
+      "finished": "2026-12-11T01:29:07.107Z",
+      "passed": true,
+      "commands": 77,
+      "screenshotCount": 12,
+      "errors": [],
+      "readBackoff": [],
+      "httpErrors": [
+        {
+          "path": "/api/xmage/state",
+          "status": 404
+        }
+      ],
+      "portsAfter": []
+    },
+    {
+      "kind": "native",
+      "root": ".local/windows-review/native-1796952561296",
+      "started": "2026-12-11T01:29:21.297Z",
+      "finished": "2026-12-11T01:30:07.630Z",
+      "passed": true,
+      "commands": 72,
+      "screenshotCount": 2,
+      "errors": [],
+      "readBackoff": [],
+      "httpErrors": [],
+      "portsAfter": null
+    },
+    {
+      "kind": "visual",
+      "root": ".local/tapping/visual-1796952637953",
+      "started": "2026-12-11T01:30:37.954Z",
+      "finished": "2026-12-11T01:30:43.201Z",
+      "passed": true,
+      "commands": 0,
+      "screenshotCount": 4,
+      "errors": [],
+      "readBackoff": [],
+      "httpErrors": [],
+      "portsAfter": null
+    },
+    {
+      "kind": "library",
+      "root": ".local/windows-review/library-1796952863523",
+      "started": "2026-12-11T01:34:23.524Z",
+      "finished": "2026-12-11T01:35:06.792Z",
+      "passed": true,
+      "commands": 0,
+      "screenshotCount": 3,
+      "errors": [],
+      "readBackoff": [],
+      "httpErrors": [
+        {
+          "path": "/api/xmage/state",
+          "status": 404
+        }
+      ],
+      "portsAfter": []
+    }
+  ],
+  "constructed": {
+    "actions": 92,
+    "explicitConcessions": 2,
+    "result": {
+      "status": "finished",
+      "result": "XMage computer 1 [2-0], next_p_b33601 [0-2]",
+      "gameNumber": 2
+    },
+    "naturalFullMatchCertified": false
+  },
+  "commander": {
+    "actions": 77,
+    "stopTurn": 8,
+    "completeGame": false,
+    "cleanup": {
+      "acknowledged": true,
+      "action": "Explicit owned-table termination through visible UI; no winner awarded",
+      "at": "2026-12-11T01:29:03.744Z"
+    }
+  },
+  "attachmentWitness": {
+    "actions": 72,
+    "transport": "External QA HTTP forwarding to the real owned .NET API; authoritative native DTO polling instead of SSE. Production desktop origin/URL restrictions remain intact.",
+    "scenario": "Native visual-review witnesses: external deck/custom-hand overlay; real casting, attachments, counters and tapping; no seeded battlefield or outcomes",
+    "witness": {
+      "attachments": {
+        "gameId": "475e80e3-6365-4b94-8914-cae5614ec60f",
+        "sequence": 352,
+        "worker": "0a5f261e-4151-4524-a962-36a0e327e029",
+        "equipment": "7b399fa2-169f-497a-8411-2eebaed8272d",
+        "aura": "95969eb9-9e38-4106-9fe3-30efe072da6d",
+        "counters": {
+          "+1/+1": 1
+        }
+      },
+      "native-tapped-attachments-counters": {
+        "id": "0a5f261e-4151-4524-a962-36a0e327e029",
+        "name": "Arcbound Worker",
+        "sequence": 371,
+        "turn": 2,
+        "nativeTapped": true,
+        "matrix": "matrix(0, 1, -1, 0, 0, 0)",
+        "width": 180.390625,
+        "height": 114.390625,
+        "label": "Inspect Arcbound Worker",
+        "description": "Tapped permanent"
+      }
+    },
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1
+    },
+    "checks": [
+      "Native Arcbound Worker counter, cast Aura, equipped Equipment, and Icy Manipulator tap remain associated by exact native IDs"
+    ],
+    "onlyControlledHandIdentities": true,
+    "noLibraryIdentities": true
+  },
+  "synthetic": {
+    "gameplayPosts": 0,
+    "checks": [
+      "Rotated exact-ID mouse and keyboard inspection; native counter badges and independently upright attachments",
+      "Four-seat 66-permanent layout, grouped/overlapping lands, independent scrolling and exact pointer hits"
+    ],
+    "upright": {
+      "x": 945.734375,
+      "y": 555.6875,
+      "width": 92.390625,
+      "height": 149.59375,
+      "slot": {
+        "x": 902.84375,
+        "y": 541.390625,
+        "width": 178.1875,
+        "height": 202.1875
+      },
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "transition": "0.18s, 0.15s, 0.1s",
+      "visual": "block"
+    },
+    "tapped": {
+      "x": 102.59375,
+      "y": 591.984375,
+      "width": 180.390625,
+      "height": 114.390625,
+      "slot": {
+        "x": 85,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "transform": "matrix(0, 1, -1, 0, 0, 0)",
+      "transition": "0.18s, 0.15s, 0.1s",
+      "visual": "block"
+    },
+    "intermediate": {
+      "x": 86.76637268066406,
+      "y": 547.7904052734375,
+      "width": 212.04539489746094,
+      "height": 202.778564453125,
+      "slot": {
+        "x": 85,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "transform": "matrix(0.63341, 0.773816, -0.773816, 0.63341, 0, 0)",
+      "transition": "0.18s, 0.15s, 0.1s",
+      "visual": "block"
+    },
+    "reduced": {
+      "x": 102.59375,
+      "y": 591.984375,
+      "width": 180.390625,
+      "height": 114.390625,
+      "slot": {
+        "x": 85,
+        "y": 541.390625,
+        "width": 215.59375,
+        "height": 239.59375
+      },
+      "transform": "matrix(0, 1, -1, 0, 0, 0)",
+      "transition": "0s",
+      "visual": "block"
+    }
+  },
+  "preservation": {
+    "verifiedAt": "2026-12-11T01:43:25.114Z",
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "exactRawDeckRecordsUnchanged": true,
+    "exactInventoryUnchanged": true,
+    "developmentDatabaseSha256Unchanged": true,
+    "ownerDataReadOnly": true
+  },
+  "postCaptureOpenPorts": [],
+  "artwork": {
+    "bundled": "Original placeholders",
+    "ordinaryProfileIndexedDbArtworkCachePresent": false,
+    "remoteDownloads": "Disabled; unchanged policy",
+    "officialArtworkAvailableForThisReview": false
+  },
+  "deferred": [
+    "M4.8 implementation",
+    "Full leagues/tournaments/Commander games",
+    "Endurance",
+    "Full .NET/frontend/native regression suites: production source unchanged",
+    "New Windows distribution: existing exact artifact matches application source",
+    "Linux/macOS support, hosted CI and two-Windows LAN certification"
+  ],
+  "screenshots": [
+    {
+      "id": "constructed-main-menu",
+      "kind": "constructed",
+      "name": "main-menu",
+      "title": "Main menu / Overview",
+      "file": "Screenshots/constructed/main-menu.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 322581,
+      "sha256": "1ea2473ffb0ce22f66222d3330d8a880c375e45c4228c26ac6166390ca8b94af",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:05.991Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "constructed-collection-loaded",
+      "kind": "constructed",
+      "name": "collection-loaded",
+      "title": "Loaded collection: 32,828 engine card names",
+      "file": "Screenshots/constructed/collection-loaded.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 525359,
+      "sha256": "30b0f15c277224c4fdc3b0f253a76a9122a512ec07d0ade65fddd5b4fc69383b",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:07.343Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "constructed-collection-lightning-bolt",
+      "kind": "constructed",
+      "name": "collection-lightning-bolt",
+      "title": "Collection search: Lightning Bolt",
+      "file": "Screenshots/constructed/collection-lightning-bolt.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 115252,
+      "sha256": "7377cbcdf165d71b37b0256020cdd6bd7cead4349ddeec4ab172e20e1e467fc1",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:07.784Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "constructed-collection-inspection",
+      "kind": "constructed",
+      "name": "collection-inspection",
+      "title": "Exact-printing card inspection",
+      "file": "Screenshots/constructed/collection-inspection.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 133717,
+      "sha256": "9a534766513f9d665f2523c3aff0a4fe2e4bf14da53fc246ee2baecab3e10f64",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:08.195Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "constructed-deckbuilder",
+      "kind": "constructed",
+      "name": "deckbuilder",
+      "title": "Deckbuilder with card inspection open",
+      "file": "Screenshots/constructed/deckbuilder.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 138159,
+      "sha256": "58169b1eb81ba337865f668ff89da8e28602dc7a66948c5b964c07682d442a29",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:08.647Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "constructed-match-setup",
+      "kind": "constructed",
+      "name": "match-setup",
+      "title": "Native match setup",
+      "file": "Screenshots/constructed/match-setup.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 75222,
+      "sha256": "9090c80cc9845c77d468ef2f439fbabf1096a1bc36635ca9173c890ef0c60dad",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:09.064Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "constructed-opening-hand-mulligan",
+      "kind": "constructed",
+      "name": "opening-hand-mulligan",
+      "title": "Opening hand and native mulligan",
+      "file": "Screenshots/constructed/opening-hand-mulligan.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 852427,
+      "sha256": "fbde45a791f6cbdab546f1670f795430d4678d6981dfa2d412b683487027f320",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:11.196Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "abae66e1-d036-4ec1-9310-c720b5908f5e",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 11,
+        "turn": 1,
+        "phase": "null",
+        "decision": "question",
+        "decisionId": "abae66e1-d036-4ec1-9310-c720b5908f5e",
+        "players": 2,
+        "hand": 7,
+        "battlefield": 0,
+        "stack": 0
+      }
+    },
+    {
+      "id": "constructed-early-battlefield",
+      "kind": "constructed",
+      "name": "early-battlefield",
+      "title": "Early native battlefield",
+      "file": "Screenshots/constructed/early-battlefield.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 875280,
+      "sha256": "a51c8834acb1164774f31c582ac77b9b72775e72b0f57a36fb3fdaeb7a014254",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:12.624Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 267.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 28,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "players": 2,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-priority-1366",
+      "kind": "constructed",
+      "name": "priority-1366",
+      "title": "Same native decision at 1366 × 768",
+      "file": "Screenshots/constructed/priority-1366.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 525760,
+      "sha256": "8a13ab6ef59a6af9d06bbdcdc749293503d0670463a8c0c4b585d7d2f7de2ef9",
+      "tier": "Native ordinary transport",
+      "note": "Same native decision; only window content dimensions changed",
+      "at": "2026-12-11T01:23:13.466Z",
+      "geometry": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "bodyWidth": 1366,
+        "board": {
+          "x": 66,
+          "y": 82,
+          "width": 992,
+          "height": 668
+        },
+        "rail": {
+          "x": 1068,
+          "y": 82,
+          "width": 280,
+          "height": 668
+        },
+        "hand": {
+          "x": 66,
+          "y": 565,
+          "width": 992,
+          "height": 160
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 176.734375,
+            "y": 232.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 311.578125,
+            "y": 571
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 380.125,
+            "y": 571
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 448.671875,
+            "y": 571
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 517.21875,
+            "y": 571
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 585.765625,
+            "y": 571
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 654.3125,
+            "y": 571
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 722.859375,
+            "y": 571
+          }
+        ],
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 28,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "players": 2,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-priority-2560",
+      "kind": "constructed",
+      "name": "priority-2560",
+      "title": "Same native decision at 2560 × 1440",
+      "file": "Screenshots/constructed/priority-2560.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 1298025,
+      "sha256": "f425dc3bd5c601d328463abc15c65fcdf544320605c12f9ce10406a1dd9be251",
+      "tier": "Native ordinary transport",
+      "note": "Same native decision; only window content dimensions changed",
+      "at": "2026-12-11T01:23:14.555Z",
+      "geometry": {
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1,
+        "bodyWidth": 2560,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 2186,
+          "height": 1334
+        },
+        "rail": {
+          "x": 2262,
+          "y": 88,
+          "width": 280,
+          "height": 1334
+        },
+        "hand": {
+          "x": 66,
+          "y": 1181,
+          "width": 2186,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 371.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 750.203125,
+            "y": 1187
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 864,
+            "y": 1187
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 977.796875,
+            "y": 1187
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1091.59375,
+            "y": 1187
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1205.390625,
+            "y": 1187
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1319.1875,
+            "y": 1187
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1432.984375,
+            "y": 1187
+          }
+        ],
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 28,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "players": 2,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-stack-interaction",
+      "kind": "constructed",
+      "name": "stack-interaction",
+      "title": "Native stack interaction",
+      "file": "Screenshots/constructed/stack-interaction.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 886941,
+      "sha256": "aeede16829fdc3d0719d39020bf17747967ae21bb36ad6be1dccea8564126948",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:15.512Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 267.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 28,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "players": 2,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-tapped-permanents",
+      "kind": "constructed",
+      "name": "tapped-permanents",
+      "title": "Native tapped permanents",
+      "file": "Screenshots/constructed/tapped-permanents.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 886941,
+      "sha256": "aeede16829fdc3d0719d39020bf17747967ae21bb36ad6be1dccea8564126948",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:16.105Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 267.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 28,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "30ae0095-f374-474c-8b2b-54fdbd071034",
+        "players": 2,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-mana-payment",
+      "kind": "constructed",
+      "name": "mana-payment",
+      "title": "Native mana payment",
+      "file": "Screenshots/constructed/mana-payment.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 886696,
+      "sha256": "725006217e82540a502c2c94b9875313805e86040d1e3609c0e6e05b67d2470f",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:21.100Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 267.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 92.390625,
+            "height": 149.59375,
+            "x": 792.796875,
+            "y": 509.296875
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 487.109375,
+            "y": 818
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 600.90625,
+            "y": 818
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 714.703125,
+            "y": 818
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 828.5,
+            "y": 818
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 942.296875,
+            "y": 818
+          },
+          {
+            "id": "ef0ffbe5-35c8-44c2-8ee7-792f62f8e29d",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1056.09375,
+            "y": 818
+          }
+        ],
+        "decisionId": "e3fd418e-7fa7-4e8c-8d7e-c749278144dd",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 86,
+        "turn": 2,
+        "phase": "Precombat Main",
+        "decision": "mana",
+        "decisionId": "e3fd418e-7fa7-4e8c-8d7e-c749278144dd",
+        "players": 2,
+        "hand": 6,
+        "battlefield": 2,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-combat-selection",
+      "kind": "constructed",
+      "name": "combat-selection",
+      "title": "Combat selection",
+      "file": "Screenshots/constructed/combat-selection.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 905075,
+      "sha256": "f7f8aefed9cfe0f7ef0c4f9c7c354222bf90bdb9262f181370dc09b79d4d8fc7",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:23.676Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 267.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "false",
+            "width": 114.390625,
+            "height": 180.390625,
+            "x": 429.65625,
+            "y": 512.59375
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "true",
+            "width": 149.59375,
+            "height": 92.390625,
+            "x": 1177.0546875,
+            "y": 537.8984375
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 487.109375,
+            "y": 818
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 600.90625,
+            "y": 818
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 714.703125,
+            "y": 818
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 828.5,
+            "y": 818
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 942.296875,
+            "y": 818
+          },
+          {
+            "id": "ef0ffbe5-35c8-44c2-8ee7-792f62f8e29d",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1056.09375,
+            "y": 818
+          }
+        ],
+        "decisionId": "accd384b-61ff-4fe6-af11-5c58ed128787",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 109,
+        "turn": 2,
+        "phase": "Declare Attackers",
+        "decision": "attackers",
+        "decisionId": "accd384b-61ff-4fe6-af11-5c58ed128787",
+        "players": 2,
+        "hand": 6,
+        "battlefield": 3,
+        "stack": 0
+      }
+    },
+    {
+      "id": "constructed-combat-declared",
+      "kind": "constructed",
+      "name": "combat-declared",
+      "title": "Declared combat",
+      "file": "Screenshots/constructed/combat-declared.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 891682,
+      "sha256": "ca80dfb82ae2413b0f93cb6533af96b3ab69c288d2ac8f90dcbdfe7deacd9a16",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:24.657Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 267.421875,
+            "y": 248.890625
+          },
+          {
+            "id": "6a772958-09b6-4cc7-9143-f0c525ea697b",
+            "tapped": "true",
+            "width": 180.390625,
+            "height": 114.390625,
+            "x": 396.65625,
+            "y": 545.59375
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "true",
+            "width": 149.59375,
+            "height": 92.390625,
+            "x": 1177.0546875,
+            "y": 537.8984375
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 487.109375,
+            "y": 818
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 600.90625,
+            "y": 818
+          },
+          {
+            "id": "61448501-1493-4e3d-bbec-613eef509fb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 714.703125,
+            "y": 818
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 828.5,
+            "y": 818
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 942.296875,
+            "y": 818
+          },
+          {
+            "id": "ef0ffbe5-35c8-44c2-8ee7-792f62f8e29d",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1056.09375,
+            "y": 818
+          }
+        ],
+        "decisionId": "7a122d65-dae3-4d2b-af22-ebec41c8da18",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 112,
+        "turn": 2,
+        "phase": "Declare Attackers",
+        "decision": "attackers",
+        "decisionId": "7a122d65-dae3-4d2b-af22-ebec41c8da18",
+        "players": 2,
+        "hand": 6,
+        "battlefield": 3,
+        "stack": 0
+      }
+    },
+    {
+      "id": "constructed-targeting",
+      "kind": "constructed",
+      "name": "targeting",
+      "title": "Native target selection",
+      "file": "Screenshots/constructed/targeting.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 915644,
+      "sha256": "141788e30321214ed149a9d8ffca6b8a61f5dc69c4ec1ac8d16361d463306d9b",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:32.380Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "03f2ac32-9be0-4ca1-ae9a-0af2d0473e18",
+            "tapped": "false",
+            "width": 82.359375,
+            "height": 129.875,
+            "x": 545.53125,
+            "y": 230.671875
+          },
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1224.21875,
+            "y": 248.890625
+          },
+          {
+            "id": "a6381c51-5c53-4ee6-97f6-f96dce92383c",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1361.515625,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 92.390625,
+            "height": 149.59375,
+            "x": 792.796875,
+            "y": 509.296875
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 818
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 818
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 818
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 818
+          },
+          {
+            "id": "ef0ffbe5-35c8-44c2-8ee7-792f62f8e29d",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 818
+          }
+        ],
+        "decisionId": "fc42c1c3-59a4-4cf7-847e-25090936f707",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 215,
+        "turn": 4,
+        "phase": "Upkeep",
+        "decision": "target",
+        "decisionId": "fc42c1c3-59a4-4cf7-847e-25090936f707",
+        "players": 2,
+        "hand": 5,
+        "battlefield": 4,
+        "stack": 1
+      }
+    },
+    {
+      "id": "constructed-developed-battlefield",
+      "kind": "constructed",
+      "name": "developed-battlefield",
+      "title": "Developed native battlefield",
+      "file": "Screenshots/constructed/developed-battlefield.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 937038,
+      "sha256": "101c6d0c5d299e78b39e28e9dac4cc7e710b4da4d304b5745c2b51f491a1938e",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:23:39.950Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "03f2ac32-9be0-4ca1-ae9a-0af2d0473e18",
+            "tapped": "false",
+            "width": 82.359375,
+            "height": 129.875,
+            "x": 463.421875,
+            "y": 230.671875
+          },
+          {
+            "id": "87aae65f-4e10-41b9-b916-38ae4cd45d7b",
+            "tapped": "false",
+            "width": 82.359375,
+            "height": 129.875,
+            "x": 627.640625,
+            "y": 230.671875
+          },
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1155.578125,
+            "y": 248.890625
+          },
+          {
+            "id": "a6381c51-5c53-4ee6-97f6-f96dce92383c",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1292.875,
+            "y": 248.890625
+          },
+          {
+            "id": "a08ab2e5-86ff-42c9-a339-ab69e80391c9",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1430.171875,
+            "y": 248.890625
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "true",
+            "width": 149.59375,
+            "height": 92.390625,
+            "x": 670.6015625,
+            "y": 537.8984375
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 92.390625,
+            "height": 149.59375,
+            "x": 886.390625,
+            "y": 509.296875
+          },
+          {
+            "id": "56e7c0ba-1b4d-4e55-a0ba-cc9e0553fbe0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 818
+          },
+          {
+            "id": "8479949d-b51b-4bb9-b630-b68023ddb50c",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 818
+          },
+          {
+            "id": "9120fa3d-8a38-4148-b7c2-dfa764d096c9",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 818
+          },
+          {
+            "id": "ef0ffbe5-35c8-44c2-8ee7-792f62f8e29d",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 818
+          },
+          {
+            "id": "421d1d4d-7e47-4cc0-b56a-524cc97cb2b6",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 818
+          }
+        ],
+        "decisionId": "4881a4ea-d7ea-440c-a2cf-bcad59225724",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 313,
+        "turn": 5,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "4881a4ea-d7ea-440c-a2cf-bcad59225724",
+        "players": 2,
+        "hand": 5,
+        "battlefield": 7,
+        "stack": 0
+      }
+    },
+    {
+      "id": "constructed-sideboarding",
+      "kind": "constructed",
+      "name": "sideboarding",
+      "title": "Native sideboarding after explicit concession",
+      "file": "Screenshots/constructed/sideboarding.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 749150,
+      "sha256": "2f76cffbe7a10d98076af63b53c69d425f4500e8e3ef050615cca3c8922173b3",
+      "tier": "Native ordinary transport",
+      "note": "Fresh native sideboard after an explicitly conceded game; no natural full-match certification",
+      "at": "2026-12-11T01:23:54.978Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 1002,
+          "width": 1546,
+          "height": 35
+        },
+        "cards": [
+          {
+            "id": "03f2ac32-9be0-4ca1-ae9a-0af2d0473e18",
+            "tapped": "true",
+            "width": 129.875,
+            "height": 82.359375,
+            "x": 443.0703125,
+            "y": 254.4296875
+          },
+          {
+            "id": "87aae65f-4e10-41b9-b916-38ae4cd45d7b",
+            "tapped": "true",
+            "width": 129.875,
+            "height": 82.359375,
+            "x": 607.2890625,
+            "y": 254.4296875
+          },
+          {
+            "id": "2ffae6c3-a6f1-4282-bc74-20307546b821",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1127.546875,
+            "y": 248.890625
+          },
+          {
+            "id": "a6381c51-5c53-4ee6-97f6-f96dce92383c",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1264.84375,
+            "y": 248.890625
+          },
+          {
+            "id": "a08ab2e5-86ff-42c9-a339-ab69e80391c9",
+            "tapped": "true",
+            "width": 107.703125,
+            "height": 66.515625,
+            "x": 1402.140625,
+            "y": 248.890625
+          },
+          {
+            "id": "c8e44993-4698-47c3-8da1-9fea8074cd79",
+            "tapped": "false",
+            "width": 66.515625,
+            "height": 107.703125,
+            "x": 1560.03125,
+            "y": 228.296875
+          },
+          {
+            "id": "7cf894f3-2107-4177-98dc-0704f6c3a459",
+            "tapped": "false",
+            "width": 92.390625,
+            "height": 149.59375,
+            "x": 600.609375,
+            "y": 1003.296875
+          },
+          {
+            "id": "2d6a4a40-f23e-4089-a63f-5b44a0935078",
+            "tapped": "false",
+            "width": 92.390625,
+            "height": 149.59375,
+            "x": 787.796875,
+            "y": 1003.296875
+          },
+          {
+            "id": "421d1d4d-7e47-4cc0-b56a-524cc97cb2b6",
+            "tapped": "false",
+            "width": 92.390625,
+            "height": 149.59375,
+            "x": 974.984375,
+            "y": 1003.296875
+          }
+        ],
+        "decisionId": "aacb7ec2-a6b4-404d-8a4d-86fba4294991",
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2"
+      },
+      "native": {
+        "gameId": "2d62a531-3fc9-4d71-8c5c-8aed63eb45f2",
+        "sequence": 515,
+        "turn": 8,
+        "phase": "Upkeep",
+        "decision": "sideboard",
+        "decisionId": "aacb7ec2-a6b4-404d-8a4d-86fba4294991",
+        "players": 2,
+        "hand": 0,
+        "battlefield": 9,
+        "stack": 0
+      }
+    },
+    {
+      "id": "constructed-match-completion",
+      "kind": "constructed",
+      "name": "match-completion",
+      "title": "Native match completion after explicit concessions",
+      "file": "Screenshots/constructed/match-completion.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 161404,
+      "sha256": "ea8c9b666d22c24e9c88bdc3c1af945797913bc7338bb2db1a4e321690588f02",
+      "tier": "Native ordinary transport",
+      "note": "Actual engine result; this review explicitly conceded games to capture the completion surface",
+      "at": "2026-12-11T01:23:57.876Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": {
+          "x": 274,
+          "y": 350.390625,
+          "width": 1261,
+          "height": 680.5625
+        },
+        "rail": {
+          "x": 1553,
+          "y": 350.390625,
+          "width": 310,
+          "height": 680.5625
+        },
+        "hand": {
+          "x": 275,
+          "y": 918.359375,
+          "width": 1259,
+          "height": 81.59375
+        },
+        "cards": [],
+        "decisionId": "a93e28c7-15d0-4e97-bc04-76a003f8e188",
+        "gameId": "512f9246-e903-408e-9522-78558f082f02"
+      }
+    },
+    {
+      "id": "commander-match-setup",
+      "kind": "commander",
+      "name": "match-setup",
+      "title": "Commander · Native match setup",
+      "file": "Screenshots/commander/match-setup.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 77235,
+      "sha256": "b2591347e65867c2b3a10a6da2c9f077a11d8790a00bf4bd505b63067363be32",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:06.738Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "commander-opening-hand-mulligan",
+      "kind": "commander",
+      "name": "opening-hand-mulligan",
+      "title": "Commander · Opening hand and native mulligan",
+      "file": "Screenshots/commander/opening-hand-mulligan.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 894482,
+      "sha256": "56a5649897eece0f6cf768f5a4d35fe9d6b42ae81f24a449fdf71d856fb21860",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:09.224Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "74123e4b-45fe-4c9c-9712-68507dcfa855",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 16,
+        "turn": 1,
+        "phase": "null",
+        "decision": "question",
+        "decisionId": "74123e4b-45fe-4c9c-9712-68507dcfa855",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 0,
+        "stack": 0
+      }
+    },
+    {
+      "id": "commander-four-player-opening",
+      "kind": "commander",
+      "name": "four-player-opening",
+      "title": "Commander · Four-player Commander opening",
+      "file": "Screenshots/commander/four-player-opening.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 894482,
+      "sha256": "56a5649897eece0f6cf768f5a4d35fe9d6b42ae81f24a449fdf71d856fb21860",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:09.840Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "74123e4b-45fe-4c9c-9712-68507dcfa855",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 16,
+        "turn": 1,
+        "phase": "null",
+        "decision": "question",
+        "decisionId": "74123e4b-45fe-4c9c-9712-68507dcfa855",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 0,
+        "stack": 0
+      }
+    },
+    {
+      "id": "commander-early-battlefield",
+      "kind": "commander",
+      "name": "early-battlefield",
+      "title": "Commander · Early native battlefield",
+      "file": "Screenshots/commander/early-battlefield.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 894501,
+      "sha256": "60351e92dd7de24428168ff01a77cea324c68b49c84f4048e2bac1fda7d86ab6",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:12.084Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 615.8203125,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 44,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "commander-priority-1366",
+      "kind": "commander",
+      "name": "priority-1366",
+      "title": "Commander · Same native decision at 1366 × 768",
+      "file": "Screenshots/commander/priority-1366.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 529433,
+      "sha256": "53b0e7ffbaed8a8507b43f990f4dc3ae225646133f3ac4af5e1b79eae36f92ed",
+      "tier": "Native ordinary transport",
+      "note": "Same native decision; only window content dimensions changed",
+      "at": "2026-12-11T01:25:12.961Z",
+      "geometry": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "bodyWidth": 1366,
+        "board": {
+          "x": 66,
+          "y": 82,
+          "width": 992,
+          "height": 668
+        },
+        "rail": {
+          "x": 1068,
+          "y": 82,
+          "width": 280,
+          "height": 668
+        },
+        "hand": {
+          "x": 66,
+          "y": 565,
+          "width": 992,
+          "height": 160
+        },
+        "cards": [
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 423.7265625,
+            "y": 280.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 311.578125,
+            "y": 571
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 380.125,
+            "y": 571
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 448.671875,
+            "y": 571
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 517.21875,
+            "y": 571
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 585.765625,
+            "y": 571
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 654.3125,
+            "y": 571
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 79.546875,
+            "height": 153,
+            "x": 722.859375,
+            "y": 571
+          }
+        ],
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 44,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "commander-priority-2560",
+      "kind": "commander",
+      "name": "priority-2560",
+      "title": "Commander · Same native decision at 2560 × 1440",
+      "file": "Screenshots/commander/priority-2560.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 1339816,
+      "sha256": "65bc8c3d8f50fb7852df6042425615b33c02fae21ae3abb9c35d171ca3fda9c3",
+      "tier": "Native ordinary transport",
+      "note": "Same native decision; only window content dimensions changed",
+      "at": "2026-12-11T01:25:14.070Z",
+      "geometry": {
+        "width": 2560,
+        "height": 1440,
+        "dpr": 1,
+        "bodyWidth": 2560,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 2186,
+          "height": 1334
+        },
+        "rail": {
+          "x": 2262,
+          "y": 88,
+          "width": 280,
+          "height": 1334
+        },
+        "hand": {
+          "x": 66,
+          "y": 1181,
+          "width": 2186,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 864.8984375,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 750.203125,
+            "y": 1187
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 864,
+            "y": 1187
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 977.796875,
+            "y": 1187
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1091.59375,
+            "y": 1187
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1205.390625,
+            "y": 1187
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1319.1875,
+            "y": 1187
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1432.984375,
+            "y": 1187
+          }
+        ],
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 44,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "commander-stack-interaction",
+      "kind": "commander",
+      "name": "stack-interaction",
+      "title": "Commander · Native stack interaction",
+      "file": "Screenshots/commander/stack-interaction.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 916689,
+      "sha256": "4f3e40ee211edef5cf0175b705eca354c0906324093b5a7d2b887fe60efd72b1",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:15.042Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 615.8203125,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 44,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "commander-tapped-permanents",
+      "kind": "commander",
+      "name": "tapped-permanents",
+      "title": "Commander · Native tapped permanents",
+      "file": "Screenshots/commander/tapped-permanents.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 916689,
+      "sha256": "4f3e40ee211edef5cf0175b705eca354c0906324093b5a7d2b887fe60efd72b1",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:15.642Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 615.8203125,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 827
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 827
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 827
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 827
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 827
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 827
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 827
+          }
+        ],
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 44,
+        "turn": 1,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "813969ba-4a5d-4aab-bf99-fb849edade2c",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 1,
+        "stack": 1
+      }
+    },
+    {
+      "id": "commander-combat-declared",
+      "kind": "commander",
+      "name": "combat-declared",
+      "title": "Commander · Declared combat",
+      "file": "Screenshots/commander/combat-declared.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 969074,
+      "sha256": "5eeab38e5c571f46456858be92e9aa77c0657e73c5b7fa2a74c46bcc053fca9a",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:29.226Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "2fae5c5c-cb1b-47af-a9f0-ab9622794437",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 100.1640625,
+            "y": 286.1640625
+          },
+          {
+            "id": "b0670145-01c1-4614-9cc0-5489848c1ff0",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 708.8125,
+            "y": 267.1875
+          },
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 939.9609375,
+            "y": 286.1640625
+          },
+          {
+            "id": "163f8039-28c2-44bb-bc0c-a713638ca3a4",
+            "tapped": "true",
+            "width": 135.296875,
+            "height": 85.796875,
+            "x": 1199.734375,
+            "y": 291.9375
+          },
+          {
+            "id": "49d32e62-6f1a-4e2f-9e14-0e0c7e25d74c",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 1455.6328125,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 77.609375,
+            "height": 125.65625,
+            "x": 800.171875,
+            "y": 543.015625
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 818
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 818
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 818
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 818
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 818
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 818
+          },
+          {
+            "id": "67a45bc2-b862-4a54-b9e8-059639c1cf87",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 818
+          }
+        ],
+        "decisionId": "a349d550-8f2a-4403-bd10-e81f625d4111",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 278,
+        "turn": 4,
+        "phase": "Declare Attackers",
+        "decision": "priority",
+        "decisionId": "a349d550-8f2a-4403-bd10-e81f625d4111",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 6,
+        "stack": 0
+      }
+    },
+    {
+      "id": "commander-developed-battlefield",
+      "kind": "commander",
+      "name": "developed-battlefield",
+      "title": "Commander · Developed native battlefield",
+      "file": "Screenshots/commander/developed-battlefield.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 968632,
+      "sha256": "f2115fa36603e908d06385a1cff4813c40840f68992ead93a805bc60b5c4fce1",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:38.966Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "8c636180-8c3f-4a28-885e-6ea71847c3f6",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 190.078125,
+            "y": 267.1875
+          },
+          {
+            "id": "f7880922-b2d4-4933-aaa9-84171759218e",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 360.765625,
+            "y": 267.1875
+          },
+          {
+            "id": "2fae5c5c-cb1b-47af-a9f0-ab9622794437",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 95.7265625,
+            "y": 504.8515625
+          },
+          {
+            "id": "ec7783bf-4b79-47a8-a154-5c67e4ace0c8",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 238.3671875,
+            "y": 504.8515625
+          },
+          {
+            "id": "b0670145-01c1-4614-9cc0-5489848c1ff0",
+            "tapped": "true",
+            "width": 135.296875,
+            "height": 85.796875,
+            "x": 680.984375,
+            "y": 291.9375
+          },
+          {
+            "id": "68be341a-f302-4228-9a13-1ef789988313",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 876.421875,
+            "y": 267.1875
+          },
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 611.3828125,
+            "y": 504.8515625
+          },
+          {
+            "id": "e109b5d8-e902-4a14-9c1d-fe7d73e4b4d6",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 754.0234375,
+            "y": 504.8515625
+          },
+          {
+            "id": "163f8039-28c2-44bb-bc0c-a713638ca3a4",
+            "tapped": "true",
+            "width": 135.296875,
+            "height": 85.796875,
+            "x": 1199.734375,
+            "y": 291.9375
+          },
+          {
+            "id": "49d32e62-6f1a-4e2f-9e14-0e0c7e25d74c",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 1455.6328125,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 77.609375,
+            "height": 125.65625,
+            "x": 800.171875,
+            "y": 543.015625
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 430.203125,
+            "y": 818
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 544,
+            "y": 818
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 657.796875,
+            "y": 818
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 771.59375,
+            "y": 818
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 885.390625,
+            "y": 818
+          },
+          {
+            "id": "8c7c8b5c-c5c0-4474-bbdf-65b10ece7c4b",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 999.1875,
+            "y": 818
+          },
+          {
+            "id": "67a45bc2-b862-4a54-b9e8-059639c1cf87",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1112.984375,
+            "y": 818
+          }
+        ],
+        "decisionId": "dce641f5-3cab-4b22-b947-c3af1cf3fd68",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 450,
+        "turn": 6,
+        "phase": "Precombat Main",
+        "decision": "priority",
+        "decisionId": "dce641f5-3cab-4b22-b947-c3af1cf3fd68",
+        "players": 4,
+        "hand": 7,
+        "battlefield": 11,
+        "stack": 0
+      }
+    },
+    {
+      "id": "commander-mana-payment",
+      "kind": "commander",
+      "name": "mana-payment",
+      "title": "Commander · Native mana payment",
+      "file": "Screenshots/commander/mana-payment.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 974353,
+      "sha256": "0b0e06ec148a53cf13e31fcc2829a9ac38019f51ce297f652668b36bcdb9eb18",
+      "tier": "Native ordinary transport",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:25:43.659Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "8c636180-8c3f-4a28-885e-6ea71847c3f6",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 190.078125,
+            "y": 267.1875
+          },
+          {
+            "id": "f7880922-b2d4-4933-aaa9-84171759218e",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 360.765625,
+            "y": 267.1875
+          },
+          {
+            "id": "2fae5c5c-cb1b-47af-a9f0-ab9622794437",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 95.7265625,
+            "y": 504.8515625
+          },
+          {
+            "id": "ec7783bf-4b79-47a8-a154-5c67e4ace0c8",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 238.3671875,
+            "y": 504.8515625
+          },
+          {
+            "id": "b0670145-01c1-4614-9cc0-5489848c1ff0",
+            "tapped": "true",
+            "width": 135.296875,
+            "height": 85.796875,
+            "x": 680.984375,
+            "y": 291.9375
+          },
+          {
+            "id": "68be341a-f302-4228-9a13-1ef789988313",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 876.421875,
+            "y": 267.1875
+          },
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 611.3828125,
+            "y": 504.8515625
+          },
+          {
+            "id": "e109b5d8-e902-4a14-9c1d-fe7d73e4b4d6",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 754.0234375,
+            "y": 504.8515625
+          },
+          {
+            "id": "163f8039-28c2-44bb-bc0c-a713638ca3a4",
+            "tapped": "true",
+            "width": 135.296875,
+            "height": 85.796875,
+            "x": 1199.734375,
+            "y": 291.9375
+          },
+          {
+            "id": "49d32e62-6f1a-4e2f-9e14-0e0c7e25d74c",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 1455.6328125,
+            "y": 286.1640625
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "false",
+            "width": 77.609375,
+            "height": 125.65625,
+            "x": 720.828125,
+            "y": 543.015625
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "false",
+            "width": 77.609375,
+            "height": 125.65625,
+            "x": 879.515625,
+            "y": 543.015625
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 487.109375,
+            "y": 818
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 600.90625,
+            "y": 818
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 714.703125,
+            "y": 818
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 828.5,
+            "y": 818
+          },
+          {
+            "id": "67a45bc2-b862-4a54-b9e8-059639c1cf87",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 942.296875,
+            "y": 818
+          },
+          {
+            "id": "1fd24223-f3d0-48e4-a620-5a9b82be9649",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1056.09375,
+            "y": 818
+          }
+        ],
+        "decisionId": "d4a49a39-d0d3-4d41-8288-63cfda4fa3ad",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 516,
+        "turn": 7,
+        "phase": "Precombat Main",
+        "decision": "mana",
+        "decisionId": "d4a49a39-d0d3-4d41-8288-63cfda4fa3ad",
+        "players": 4,
+        "hand": 6,
+        "battlefield": 12,
+        "stack": 1
+      }
+    },
+    {
+      "id": "commander-four-player-current-board",
+      "kind": "commander",
+      "name": "four-player-current-board",
+      "title": "Commander · Four-player Commander: bounded turn-8 board",
+      "file": "Screenshots/commander/four-player-current-board.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 973651,
+      "sha256": "041835b5ad78f0a26280014718d53754cf4a59a83b3925989e693ce623e2ba4e",
+      "tier": "Native ordinary transport",
+      "note": "Bounded native four-seat sample; no complete Commander game claimed",
+      "at": "2026-12-11T01:25:49.602Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1920,
+        "board": {
+          "x": 66,
+          "y": 88,
+          "width": 1546,
+          "height": 974
+        },
+        "rail": {
+          "x": 1622,
+          "y": 88,
+          "width": 280,
+          "height": 974
+        },
+        "hand": {
+          "x": 66,
+          "y": 821,
+          "width": 1546,
+          "height": 216
+        },
+        "cards": [
+          {
+            "id": "8c636180-8c3f-4a28-885e-6ea71847c3f6",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 190.078125,
+            "y": 267.1875
+          },
+          {
+            "id": "f7880922-b2d4-4933-aaa9-84171759218e",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 360.765625,
+            "y": 267.1875
+          },
+          {
+            "id": "b0670145-01c1-4614-9cc0-5489848c1ff0",
+            "tapped": "true",
+            "width": 135.296875,
+            "height": 85.796875,
+            "x": 680.984375,
+            "y": 291.9375
+          },
+          {
+            "id": "68be341a-f302-4228-9a13-1ef789988313",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 876.421875,
+            "y": 267.1875
+          },
+          {
+            "id": "ecb96b50-60f7-45bb-8998-461f0922b340",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 611.3828125,
+            "y": 504.8515625
+          },
+          {
+            "id": "e109b5d8-e902-4a14-9c1d-fe7d73e4b4d6",
+            "tapped": "true",
+            "width": 112.1875,
+            "height": 69.296875,
+            "x": 754.0234375,
+            "y": 504.8515625
+          },
+          {
+            "id": "163f8039-28c2-44bb-bc0c-a713638ca3a4",
+            "tapped": "false",
+            "width": 85.796875,
+            "height": 135.296875,
+            "x": 1224.484375,
+            "y": 267.1875
+          },
+          {
+            "id": "49d32e62-6f1a-4e2f-9e14-0e0c7e25d74c",
+            "tapped": "false",
+            "width": 69.296875,
+            "height": 112.1875,
+            "x": 1477.078125,
+            "y": 264.71875
+          },
+          {
+            "id": "fb0358bf-506a-42d2-adde-e5a8a916f850",
+            "tapped": "true",
+            "width": 125.65625,
+            "height": 77.609375,
+            "x": 696.8046875,
+            "y": 567.0390625
+          },
+          {
+            "id": "51cc6bec-9b72-41ce-a3d0-354bd17ae5aa",
+            "tapped": "true",
+            "width": 125.65625,
+            "height": 77.609375,
+            "x": 855.4921875,
+            "y": 567.0390625
+          },
+          {
+            "id": "631a3e00-5e3f-40bc-ba87-8e71f6c97275",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 487.109375,
+            "y": 818
+          },
+          {
+            "id": "57294bef-1e9f-4ee0-b69d-07dbd6700eb0",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 600.90625,
+            "y": 818
+          },
+          {
+            "id": "5fef035a-f2c0-43ba-ba7f-fa080c57f4a3",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 714.703125,
+            "y": 818
+          },
+          {
+            "id": "881038d5-6c10-4018-9ed6-846cfccf2edd",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 828.5,
+            "y": 818
+          },
+          {
+            "id": "67a45bc2-b862-4a54-b9e8-059639c1cf87",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 942.296875,
+            "y": 818
+          },
+          {
+            "id": "1fd24223-f3d0-48e4-a620-5a9b82be9649",
+            "tapped": "false",
+            "width": 124.796875,
+            "height": 204,
+            "x": 1056.09375,
+            "y": 818
+          }
+        ],
+        "decisionId": "865116a8-892b-4f97-8389-cce19f9678a0",
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6"
+      },
+      "native": {
+        "gameId": "715da48e-7f97-437b-9259-dde986123cb6",
+        "sequence": 604,
+        "turn": 8,
+        "phase": "Upkeep",
+        "decision": "priority",
+        "decisionId": "865116a8-892b-4f97-8389-cce19f9678a0",
+        "players": 4,
+        "hand": 6,
+        "battlefield": 10,
+        "stack": 0
+      }
+    },
+    {
+      "id": "native-native-attachments-counters",
+      "kind": "native",
+      "name": "native-attachments-counters",
+      "title": "Native Aura, Equipment and +1/+1 counter",
+      "file": "Screenshots/native/native-attachments-counters.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 958392,
+      "sha256": "493fc5df32c47cc9d0984e6d18ea6d05c7585dd95cbd6e839cecc51ae80a0c1f",
+      "tier": "Native custom-deck witness",
+      "note": "Actual XMage casting, costs, attachments, counter and tapping. External Freeform/custom-hand deck overlay and authorized DTO polling; not normal opening-hand or production SSE evidence.",
+      "at": "2026-12-11T01:30:04.005Z"
+    },
+    {
+      "id": "native-native-tapped-attachments-counters",
+      "kind": "native",
+      "name": "native-tapped-attachments-counters",
+      "title": "Native tapped creature, counter and independent attachments",
+      "file": "Screenshots/native/native-tapped-attachments-counters.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 933347,
+      "sha256": "b5a221197863a3686984319bf664a03d343c7354c88112f4e68a60c6ad9bb1d8",
+      "tier": "Native custom-deck witness",
+      "note": "Actual XMage casting, costs, attachments, counter and tapping. External Freeform/custom-hand deck overlay and authorized DTO polling; not normal opening-hand or production SSE evidence.",
+      "at": "2026-12-11T01:30:06.074Z"
+    },
+    {
+      "id": "visual-portrait-permanents",
+      "kind": "visual",
+      "name": "portrait-permanents",
+      "title": "Synthetic portrait cards, Aura, Equipment and counters",
+      "file": "Screenshots/visual/portrait-permanents.png",
+      "width": 1704,
+      "height": 1015,
+      "bytes": 785735,
+      "sha256": "744f30e20f3e08f0a727a7ac3dd418557f00ec8168f259eb196365295ffb03a0",
+      "tier": "Synthetic layout",
+      "note": "Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.",
+      "at": "2026-12-11T01:30:41.424Z"
+    },
+    {
+      "id": "visual-clockwise-full-card-attachments",
+      "kind": "visual",
+      "name": "clockwise-full-card-attachments",
+      "title": "Synthetic full-card rotation and attachment poses",
+      "file": "Screenshots/visual/clockwise-full-card-attachments.png",
+      "width": 1704,
+      "height": 1015,
+      "bytes": 782287,
+      "sha256": "0ff04a9bd34baab89c9c36f0a32e574deb6ff09255a552968de86e1d67b0924f",
+      "tier": "Synthetic layout",
+      "note": "Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.",
+      "at": "2026-12-11T01:30:41.918Z"
+    },
+    {
+      "id": "visual-reduced-motion-tapped",
+      "kind": "visual",
+      "name": "reduced-motion-tapped",
+      "title": "Synthetic reduced-motion pose",
+      "file": "Screenshots/visual/reduced-motion-tapped.png",
+      "width": 1704,
+      "height": 1015,
+      "bytes": 779765,
+      "sha256": "68297f9acea04a8a19c96fe9619f326516376b0de13cbe8e77d4039e0ac9c0f4",
+      "tier": "Synthetic layout",
+      "note": "Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.",
+      "at": "2026-12-11T01:30:42.483Z"
+    },
+    {
+      "id": "visual-commander-overlapping-lands",
+      "kind": "visual",
+      "name": "commander-overlapping-lands",
+      "title": "Synthetic four-seat / 66-permanent board",
+      "file": "Screenshots/visual/commander-overlapping-lands.png",
+      "width": 1704,
+      "height": 1015,
+      "bytes": 800967,
+      "sha256": "079cf765ed996941a75610a62f08e0a2583fde8b568709c0c055794ee811b350",
+      "tier": "Synthetic layout",
+      "note": "Deterministic synthetic state in the unchanged packaged renderer. All game submissions blocked. No native outcome claimed.",
+      "at": "2026-12-11T01:30:43.195Z"
+    },
+    {
+      "id": "library-deckbuilder",
+      "kind": "library",
+      "name": "deckbuilder",
+      "title": "Saved Modern deck in the deckbuilder",
+      "file": "Screenshots/library/deckbuilder.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 542473,
+      "sha256": "5a6a0646d1013cc98e8662ed1e9ddbe14792958e2455e5152d46ea940d4e7e88",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:35:02.600Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "library-deckbuilder-mainboard",
+      "kind": "library",
+      "name": "deckbuilder-mainboard",
+      "title": "Deckbuilder: actual mainboard rows",
+      "file": "Screenshots/library/deckbuilder-mainboard.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 542525,
+      "sha256": "922dff012d05b57a0ab902005f9605fcb168ba9842d6671f7699f9cd0d3e837b",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:35:03.089Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    },
+    {
+      "id": "library-deckbuilder-sideboard",
+      "kind": "library",
+      "name": "deckbuilder-sideboard",
+      "title": "Deckbuilder: actual sideboard rows",
+      "file": "Screenshots/library/deckbuilder-sideboard.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 554494,
+      "sha256": "8156546d0a330018879e075031c1ff2c9bfc3e08ca6adf6cfb37dcc91e249c50",
+      "tier": "Application UI",
+      "note": "Actual Windows portable application",
+      "at": "2026-12-11T01:35:03.573Z",
+      "geometry": {
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "bodyWidth": 1905,
+        "board": null,
+        "rail": null,
+        "hand": null,
+        "cards": [],
+        "decisionId": null,
+        "gameId": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "title": "Menu",
+      "windows": "Screenshots/constructed/main-menu.png",
+      "cloud": "../M47/Screenshots/Navigation/paired-workspace.png",
+      "note": "The overview is a scripted practice landing page in both environments. It is not a live-game screenshot."
+    },
+    {
+      "title": "Loaded collection",
+      "windows": "Screenshots/constructed/collection-loaded.png",
+      "cloud": "../M47/Screenshots/Collection/catalog.png",
+      "note": "Cloud catalog.png still says Searching and 0 names. Windows was allowed to finish loading. This pair compares loading versus loaded states."
+    },
+    {
+      "title": "Card identity",
+      "windows": "Screenshots/constructed/collection-lightning-bolt.png",
+      "cloud": "../M47/Screenshots/Collection/filtered-lightning-bolt.png",
+      "note": "Both platforms show geometric placeholders, not official Magic artwork. The native catalog contains real metadata."
+    },
+    {
+      "title": "Deckbuilder",
+      "windows": "Screenshots/library/deckbuilder-sideboard.png",
+      "cloud": "../M47/Screenshots/Deckbuilder/pauper-red-mainboard.png",
+      "note": "Different selected decks and scroll positions; the Windows view shows both mainboard and sideboard rows. Compare hierarchy and editor width, not deck quantities."
+    },
+    {
+      "title": "Mulligan",
+      "windows": "Screenshots/constructed/opening-hand-mulligan.png",
+      "cloud": "../M47/Screenshots/Constructed/mulligan.png",
+      "note": "The alternate mulligan action is still a generic Yes inside All offered actions."
+    },
+    {
+      "title": "Early battlefield",
+      "windows": "Screenshots/constructed/early-battlefield.png",
+      "cloud": "../M47/Screenshots/Constructed/early-priority.png",
+      "note": "Different native games. Large board regions and small card faces persist on Windows."
+    },
+    {
+      "title": "Developed battlefield",
+      "windows": "Screenshots/constructed/developed-battlefield.png",
+      "cloud": "../M47/Screenshots/Constructed/midgame.png",
+      "note": "Different native boards; both leave substantial space around small readable-on-inspection cards."
+    },
+    {
+      "title": "Mana payment",
+      "windows": "Screenshots/constructed/mana-payment.png",
+      "cloud": "../M47/Screenshots/Constructed/mana.png",
+      "note": "Cancel payment remains the strongest visual action. Mana sources retain explicit native choices."
+    },
+    {
+      "title": "Targeting",
+      "windows": "Screenshots/constructed/targeting.png",
+      "cloud": "../M47/Screenshots/Constructed/stack.png",
+      "note": "Cloud target.png is a starting-player prompt, so the actual spell target/stack capture is the closer comparison."
+    },
+    {
+      "title": "Stack",
+      "windows": "Screenshots/constructed/stack-interaction.png",
+      "cloud": "../M47/Screenshots/Constructed/stack.png",
+      "note": "Both retain an independent stack rail and legal response controls. Targets/source clarity still needs work."
+    },
+    {
+      "title": "Tapped cards",
+      "windows": "Screenshots/constructed/tapped-permanents.png",
+      "cloud": "../M47/Screenshots/Constructed/tapped-card.png",
+      "note": "Whole portrait frames rotate on both platforms. Rotation is not a missing Cloud feature."
+    },
+    {
+      "title": "Four-player Commander",
+      "windows": "Screenshots/commander/four-player-current-board.png",
+      "cloud": "../M47/Screenshots/Commander/4-seat-developed.png",
+      "note": "Windows turn 8 versus Cloud turn 7, different deals. Three compact opponent panels and internal scrolling remain."
+    },
+    {
+      "title": "Sideboard",
+      "windows": "Screenshots/constructed/sideboarding.png",
+      "cloud": "../M47/Screenshots/Constructed/sideboard-1.png",
+      "note": "Windows explicitly conceded a game for this surface; Cloud played to the loss. Neither image certifies every sideboard flow."
+    },
+    {
+      "title": "Completion",
+      "windows": "Screenshots/constructed/match-completion.png",
+      "cloud": "../M47/Screenshots/Constructed/match-result.png",
+      "note": "The Windows result follows explicit native concessions. Setup, result and old battlefield compete in both layouts."
+    },
+    {
+      "title": "1366 × 768",
+      "windows": "Screenshots/constructed/priority-1366.png",
+      "cloud": "../M47/Screenshots/Responsive/priority-1366.png",
+      "note": "Matched viewport dimensions, different native games. The rail consumes a larger fraction of usable width."
+    },
+    {
+      "title": "2560 × 1440",
+      "windows": "Screenshots/constructed/priority-2560.png",
+      "cloud": "../M47/Screenshots/Responsive/priority-2560.png",
+      "note": "More board pixels do not proportionally enlarge card identity. Still screenshots do not measure animation timing."
+    }
+  ]
+}
