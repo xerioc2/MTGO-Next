@@ -1,0 +1,2613 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "baseline": {
+    "version": "0.21.0-alpha.1",
+    "commit": "7698d03673d8929edd261fa6da8cf1fb514dbcc6",
+    "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034",
+    "approved": true,
+    "defaultLayout": "natural-grouped",
+    "auditOnly": false,
+    "nextImplementationAuthorized": true,
+    "note": "Preserved M4.9 baseline; M5.1 was separately approved from M5.0 checkpoint 10d3c61. This does not authorize M5.2."
+  },
+  "statusDefinitions": {
+    "complete": "Bounded named behavior is implemented and evidenced at its stated scope; not all cards/platforms/events.",
+    "partial": "A useful player-facing implementation exists but has known limits, missing workflow pieces or non-exhaustive evidence.",
+    "missing": "No product path for the named capability; native inventory, design or QA hooks do not implement it.",
+    "unverified": "A path/claim is plausible or implemented, but the specific named acceptance is not established; not automatically broken."
+  },
+  "priorityDefinitions": {
+    "P0": "Retained safety/integrity invariant or blocker to broad release claims. No new critical defect is asserted merely from missing evidence.",
+    "P1": "High-impact playability, recognition, accessibility, supported-platform or private-play gap.",
+    "P2": "Breadth, productivity or later release/readiness work after essential paths.",
+    "P3": "Optional parity or explicitly deferred/excluded product scope."
+  },
+  "areas": {
+    "START": "Launch and onboarding",
+    "DECK": "Cards, collection and decks",
+    "RULE": "Manual gameplay and decisions",
+    "FORMAT": "Formats and card coverage",
+    "MULTI": "Human multiplayer and accounts",
+    "LIMIT": "Limited events",
+    "COMP": "Community competitions",
+    "TABLE": "Table and presentation",
+    "ART": "Artwork and customization",
+    "ACCESS": "Accessibility",
+    "RELY": "Reliability and recovery",
+    "PLATFORM": "Delivery and platforms",
+    "SOCIAL": "Social, review and support"
+  },
+  "evidence": {
+    "M49": {
+      "path": "Docs/Validation/M49/evidence.json",
+      "tier": "M49 packaged",
+      "note": "Approved 0.21.0 artifact: ordinary SSE, external native and deterministic presentation purposes remain separate."
+    },
+    "M49R": {
+      "path": "Docs/M49NaturalTabletopAndVisualIdentity.md",
+      "tier": "M49 review",
+      "note": "Critical visual assessment, limitations and executed validation."
+    },
+    "DEC": {
+      "path": "Docs/M33DecisionCoverage.md",
+      "tier": "historical native and source",
+      "note": "Ten native query families, manual defaults, choice windows and unobserved X-mana."
+    },
+    "DPLAY": {
+      "path": "Docs/M33GameplayValidation.md",
+      "tier": "historical packaged",
+      "note": "Actual named choices, targeting, native corrections and collection controls; exact older archive."
+    },
+    "MATRIX": {
+      "path": "Docs/XMageCapabilityMatrix.md",
+      "tier": "scoped historical inventory",
+      "note": "43 callbacks, 52 validators, 17 game types and 21 tournament types; chronological scopes require reconciliation."
+    },
+    "CONSTRUCT": {
+      "path": "Docs/Validation/MultiFormat-Alpha-2026-12-05.json",
+      "tier": "historical packaged",
+      "note": "Six independent representative constructed matches, not all cards or current official legality."
+    },
+    "COMMAND": {
+      "path": "Docs/CommanderValidation.md",
+      "tier": "historical packaged",
+      "note": "Local Commander, roles and game completion at its stated artifact."
+    },
+    "ACC": {
+      "path": "Docs/M37DesktopValidation.md",
+      "tier": "historical packaged",
+      "note": "Private accounts/lobbies, natural Modern match, four-account targets and bounded recovery/loss."
+    },
+    "LAN": {
+      "path": "Docs/M36CrossMachineValidation.md",
+      "tier": "historical environment",
+      "note": "Same-OS gameplay and unavailable two-Windows/Private-firewall acceptance."
+    },
+    "SEALED": {
+      "path": "Docs/SealedValidation.md",
+      "tier": "historical packaged",
+      "note": "M10/M15 Swiss products and complete native events; one human and native AI."
+    },
+    "DRAFT": {
+      "path": "Docs/DraftValidation.md",
+      "tier": "historical packaged",
+      "note": "M10 draft and selected Cube events, explicit picks, deadlines and manual building."
+    },
+    "COMP": {
+      "path": "Docs/M43TournamentFormats.md",
+      "tier": "historical packaged and fixtures",
+      "note": "Six formats/2–8 entrants; only exact stated matches/events are certified."
+    },
+    "BCAST": {
+      "path": "Docs/M43BroadcastValidation.md",
+      "tier": "historical packaged",
+      "note": "Native watched hands, explicit consent, switching and server delay with scoped read-only capture."
+    },
+    "LEAGUE": {
+      "path": "Docs/M41LeagueValidation.md",
+      "tier": "historical packaged",
+      "note": "Six-format seasons, selected complete courses, native trophies and audit corrections."
+    },
+    "STACK": {
+      "path": "Docs/StackValidation.md",
+      "tier": "historical native and packaged",
+      "note": "Visual stack and owned ordering lane; safe yield limitations and bounded history."
+    },
+    "SOAK": {
+      "path": "Docs/M271EnduranceResults.md",
+      "tier": "historical endurance",
+      "note": "Passed 7,422-second frozen M2.7.1 cohort; not current release certification."
+    },
+    "RECOVER": {
+      "path": "Docs/M26SessionRecovery.md",
+      "tier": "historical native and source",
+      "note": "Same-live-engine owner recovery; no game reconstruction after engine loss."
+    },
+    "LOST": {
+      "path": "Docs/MissingCloudWork.md",
+      "tier": "source and recovery inventory",
+      "note": "Confirmed Windows-only guards, unavailable Cloud deltas and separate missing evidence."
+    },
+    "ART": {
+      "path": "Docs/M32CardArtwork.md",
+      "tier": "policy and implementation",
+      "note": "Exact local printing/face assets; no remote permission clearance."
+    },
+    "HEX": {
+      "path": "Docs/BattlefieldUXResearch.md",
+      "tier": "historical research",
+      "note": "Inspected HEX media and isolated renderer benchmark; DOM retained."
+    },
+    "SDK": {
+      "path": "Docs/SDKCapabilityMatrix.md",
+      "tier": "historical research",
+      "note": "Official MTGO adapter remains disabled; SDK research is not independent server integration."
+    },
+    "M51": {
+      "path": "Docs/M51SupportedDeckPlayability.md",
+      "tier": "M5.1 exact artifact",
+      "note": "Import/legality, bounded ordinary UI samples, unresolved startup and explicit historical limits."
+    }
+  },
+  "references": [
+    {
+      "id": "mtgo-start",
+      "title": "Magic Online getting started",
+      "url": "https://www.mtgo.com/getting-started",
+      "note": "Official current guide; installation, open play and collection model.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-decks",
+      "title": "Magic Online deckbuilding",
+      "url": "https://www.mtgo.com/getting-started/getting-started-deckbuilding",
+      "note": "Official import/export/filter/role/analysis workflow.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-game",
+      "title": "Magic Online duels and solitaire",
+      "url": "https://www.mtgo.com/getting-started/getting-started-gameplay",
+      "note": "Official priority, zones, combat, alternatives, sideboarding and solitaire.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-stops",
+      "title": "Magic Online tips and tricks",
+      "url": "https://www.mtgo.com/getting-started/getting-started-tips-tricks",
+      "note": "Official stops, holds, yields, native undo, shortcuts and draft logs; not permission to automate MTGO Next.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-casual",
+      "title": "Magic Online casual games",
+      "url": "https://www.mtgo.com/getting-started/getting-started-find-casual-games",
+      "note": "Official deck-to-play, lobbies and buddy challenge.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-multi",
+      "title": "Magic Online multiplayer",
+      "url": "https://www.mtgo.com/getting-started/getting-started-multiplayer",
+      "note": "Official multiplayer/Commander workflow.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-limited",
+      "title": "Magic Online Limited",
+      "url": "https://www.mtgo.com/getting-started/getting-started-play-limited",
+      "note": "Official Sealed/Draft/Cube event workflow.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-events",
+      "title": "Magic Online events and formats",
+      "url": "https://www.mtgo.com/events",
+      "note": "Official event types; schedules or prize economics are not copied into MTGO Next.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-leagues",
+      "title": "Magic Online leagues",
+      "url": "https://www.mtgo.com/getting-started/getting-started-play-for-prizes",
+      "note": "Persistent course and prize model; MTGO Next keeps cosmetic records only.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "mtgo-trade",
+      "title": "Magic Online collect and trade",
+      "url": "https://www.mtgo.com/getting-started/getting-started-collect-trade",
+      "note": "Official economy reference only; excluded implementation scope.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "xmage-main",
+      "title": "XMage upstream readme",
+      "url": "https://github.com/magefree/mage/blob/master/readme.md",
+      "note": "Current upstream advertised features; not the pinned engine or this bridge coverage.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "xmage-client",
+      "title": "XMage client source",
+      "url": "https://github.com/magefree/mage/blob/master/Mage.Client/src/main/java/mage/client/MageFrame.java",
+      "note": "Repository source inspected for client tools; not hands-on current Swing acceptance.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "xmage-images",
+      "title": "XMage image-download client source",
+      "url": "https://github.com/magefree/mage/blob/master/Mage.Client/src/main/java/mage/client/MageFrame.java",
+      "note": "Presence of a downloader is not transferable image-use permission.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "arena-start",
+      "title": "MTG Arena getting started",
+      "url": "https://magic.wizards.com/en/mtgarena/getting-started",
+      "note": "Official onboarding, catalog modes, customization and current platform list.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "arena-formats",
+      "title": "MTG Arena State of the Formats 2026",
+      "url": "https://magic.wizards.com/en/news/mtg-arena/state-of-the-formats-2026",
+      "note": "Current official format discussion, preferred over old limited FAQ lists.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "arena-direct",
+      "title": "MTG Arena Direct Challenge FAQ",
+      "url": "https://mtgarena-support.wizards.com/hc/en-us/articles/360001447063-Direct-Challenge-FAQ",
+      "note": "Official challenge workflow; does not establish MTGO Next matchmaking.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "arena-mobile",
+      "title": "MTG Arena mobile FAQ",
+      "url": "https://magic.wizards.com/en/news/mtg-arena/mtg-arena-mobile-faqs-2021-01-28",
+      "note": "Dated official control/account concepts; no claim its old OS requirements are current.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "hex-history",
+      "title": "HEX historical presentation research",
+      "url": "Docs/BattlefieldUXResearch.md",
+      "note": "Prior inspected Steam gallery/trailer; historical comparison only, not a runnable current benchmark.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "hex-decks",
+      "title": "HEX historical deckbuilding tutorial",
+      "url": "https://www.games.ch/10431-hex---shards/artikel/hex---shards-of-fate-how-to-play-hex-HQd/",
+      "note": "October 2014 secondary source and screenshots, not present-day support.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "hex-closure",
+      "title": "HEX publisher sunset notice",
+      "url": "https://steamcommunity.com/app/410380/allnews/",
+      "note": "October 2020 publisher notice states December 31, 2020 closure; no proprietary assets reused.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "art-policy",
+      "title": "Wizards Fan Content Policy",
+      "url": "https://company.wizards.com/en/legal/fancontentpolicy",
+      "note": "Official policy reviewed; it does not supply a resolved permission basis for this standalone client.",
+      "reviewed": "2026-12-11"
+    },
+    {
+      "id": "wcag",
+      "title": "W3C WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "note": "Accessibility acceptance reference; no competitor or MTGO Next conformance inferred.",
+      "reviewed": "2026-12-11"
+    }
+  ],
+  "features": [
+    {
+      "id": "START01",
+      "area": "START",
+      "status": "complete",
+      "priority": "P2",
+      "title": "Portable Windows launch without developer tools",
+      "implemented": "Exact M4.9 EXE starts bundled services and closes normally.",
+      "gap": "Scope is the tested Windows host, not clean-VM or every Windows version.",
+      "acceptance": "Retain normal EXE/path-with-spaces and owned cleanup checks at package changes.",
+      "source": "src/desktop/main.cjs",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "mtgo-start",
+        "xmage-main"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "START02",
+      "area": "START",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Home to deck to first match",
+      "implemented": "Home, local play, saved decks and actual native setup are reachable.",
+      "gap": "Setup remains knowledge-heavy; engine status and uncommon failures need clearer next steps.",
+      "acceptance": "A fresh isolated profile imports a supported deck and reaches a manual mulligan with clear state.",
+      "source": "src/frontend/app/home.ts",
+      "evidence": [
+        "M49",
+        "M49R"
+      ],
+      "references": [
+        "arena-start",
+        "mtgo-casual"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "START03",
+      "area": "START",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Interactive new-player tutorial",
+      "implemented": "Starters and manual AI games exist.",
+      "gap": "No guided Magic/client tutorial or decision glossary workflow.",
+      "acceptance": "Teach controls using native legal situations; never teach fabricated game transitions.",
+      "source": "src/frontend/app/home.ts",
+      "evidence": [
+        "M49R"
+      ],
+      "references": [
+        "arena-start"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "START04",
+      "area": "START",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Capability and format availability explanations",
+      "implemented": "Installed engine build and pinned-dataset limitations are shown in the deck editor; native preflight identifies format and saved revision.",
+      "gap": "Complete local/human/Limited evidence tiers are still documented rather than a universal in-app support guarantee.",
+      "acceptance": "Expose installed dataset and clear local/human/limited/evidence limits before start.",
+      "source": "src/frontend/app/shell.html",
+      "evidence": [
+        "MATRIX",
+        "M51"
+      ],
+      "references": [
+        "xmage-main",
+        "arena-formats"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Native capability metadata and an expandable panel exist.",
+        "gap": "Chronological docs disagree; a selectable format is not a support guarantee."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "START05",
+      "area": "START",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Failure and waiting-state guidance",
+      "implemented": "Local practice explicitly uses native quit-ratio allowance so closing an unfinished practice table does not exclude its owner from the next table. Bounded controlled-player Create table notices are preserved. Queued notices retire only on native completion so the first hand action is not obstructed; uncertain warnings remain.",
+      "gap": "One initial normal-profile bridge readiness failure remains unresolved; a copied-cache diagnostic and explicit ordinary relaunch passed. Other uncommon startup/session failures retain scoped limits.",
+      "acceptance": "Distinguish waiting on opponent, mana, engine work, stale view and unsupported prompt without auto-answer.",
+      "source": "src/frontend/app/connection-health.ts",
+      "evidence": [
+        "ACC",
+        "M49R",
+        "M51"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Priority, waiting, connection state and loss/error messages exist.",
+        "gap": "Some native prose, stale account banners and raw setup vocabulary remain."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "START06",
+      "area": "START",
+      "status": "complete",
+      "priority": "P2",
+      "title": "Settings and presentation persistence",
+      "implemented": "Layouts, themes, dimming, sleeves/avatar and motion preferences persist.",
+      "gap": "Local appearance is not account identity or cross-device sync.",
+      "acceptance": "Keep legacy preference loading and reload tests.",
+      "source": "src/frontend/app/visual-preferences.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "arena-start"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "START07",
+      "area": "START",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Safe destructive-action guidance",
+      "implemented": "Deck delete and owned concession/table closure require explicit controls.",
+      "gap": "Unsaved-edit navigation and all lifecycle exits are not usability-certified.",
+      "acceptance": "Exercise cancel/confirm, dirty deck, match leave and lost-event explanations without silent data loss.",
+      "source": "src/frontend/app/engine-library.ts",
+      "evidence": [
+        "DPLAY",
+        "ACC"
+      ],
+      "references": [
+        "mtgo-decks"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "START08",
+      "area": "START",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Remove misleading future Trading entry",
+      "implemented": "Trading explicitly renders a future-workspace placeholder.",
+      "gap": "It still mentions obsolete mock-first scheduling and resembles an available destination.",
+      "acceptance": "Replace the dead end with an honest capability explanation or remove it; no economy integration.",
+      "source": "src/frontend/app/shell.html",
+      "evidence": [
+        "SDK"
+      ],
+      "references": [
+        "mtgo-trade"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "DECK01",
+      "area": "DECK",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Engine catalog and searchable printings",
+      "implemented": "Real names, exact native printings, faces, filters and pagination work.",
+      "gap": "Pinned dataset is not current all-Magic coverage; no complete metadata certification.",
+      "acceptance": "Publish dataset identity and report unsupported/missing printings without name substitution.",
+      "source": "src/frontend/app/engine-library.ts",
+      "evidence": [
+        "DPLAY",
+        "M49"
+      ],
+      "references": [
+        "xmage-main",
+        "mtgo-decks"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "DECK02",
+      "area": "DECK",
+      "status": "complete",
+      "priority": "P2",
+      "title": "Saved deck identities and revisions",
+      "implemented": "Local library preserves IDs, revisions and exact existing rows.",
+      "gap": "Local library only; it is not official ownership or cloud storage.",
+      "acceptance": "Retain migration and owner-data preservation checks on storage changes.",
+      "source": "src/MtgoNext.Data/LocalStore.cs",
+      "evidence": [
+        "M49",
+        "DPLAY"
+      ],
+      "references": [
+        "mtgo-decks"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "DECK03",
+      "area": "DECK",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Text and native-list import/export",
+      "implemented": "Read-only multi-line review; explicit MTGO blank-line sideboard mode; tested Arena/headered, Moxfield-tagged, Archidekt-tagged and XMage printing syntax; exact qualified round trips.",
+      "gap": "XML .dek, CSV, remote URLs, arbitrary export templates and non-English translation remain unavailable. Set-only ambiguous printings require a collector number; no substitution.",
+      "acceptance": "Round-trip exact roles/printings, explain line errors and unsupported syntax; never silently remap.",
+      "source": "src/MtgoNext.Data/DeckText.cs",
+      "evidence": [
+        "DPLAY",
+        "CONSTRUCT",
+        "M51"
+      ],
+      "references": [
+        "mtgo-decks"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Text, SB sections, roles and supported set-qualified entries resolve through native catalog.",
+        "gap": "No general .dek XML/web-URL importer; all foreign syntaxes are not supported."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "DECK04",
+      "area": "DECK",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Deck construction controls",
+      "implemented": "Add/remove, quantities, roles, drag, duplicate, delete and Ctrl+S exist.",
+      "gap": "Precise list UI is functional but advanced bulk editing/filtering needs polish.",
+      "acceptance": "Ordinary deck edits, discard/cancel and import recovery work by mouse and keyboard.",
+      "source": "src/frontend/app/engine-library.html",
+      "evidence": [
+        "DPLAY",
+        "M49"
+      ],
+      "references": [
+        "mtgo-decks",
+        "hex-decks"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "DECK05",
+      "area": "DECK",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Legality and unsupported-card explanations",
+      "implemented": "Check with XMage validates exact saved revisions through the installed native validator before a game exists; recognizes names versus missing/ambiguous printings and reports native size/sideboard/role/format errors.",
+      "gap": "Pinned native policy is not a live official legality feed. Every-card eligibility, more per-format final-artifact preflight examples and inline printing resolution remain partial.",
+      "acceptance": "Offer explainable preflight with installed format policy, per-line problems and no guessed legality.",
+      "source": "src/frontend/app/engine-library.ts",
+      "evidence": [
+        "CONSTRUCT",
+        "COMP",
+        "M51"
+      ],
+      "references": [
+        "mtgo-decks"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Native validators reject illegal lists and unknown cards.",
+        "gap": "Validation is often at start; pinned legality differs from current official lists."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "DECK06",
+      "area": "DECK",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Deck analysis and sample hands",
+      "implemented": "Deck totals and card metadata are visible.",
+      "gap": "No dedicated mana-curve/color-distribution/sample-hand workbench.",
+      "acceptance": "Add presentation-only analysis and clearly separate sample draws from authoritative games.",
+      "source": "src/frontend/app/engine-library.ts",
+      "evidence": [
+        "DPLAY"
+      ],
+      "references": [
+        "mtgo-decks"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "DECK07",
+      "area": "DECK",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Commander, Background and Companion roles",
+      "implemented": "Explicit saved roles, native validator and command casting exist.",
+      "gap": "Every partnership, identity restriction and companion situation is not certified.",
+      "acceptance": "Use representative multi-role decks and preserve exact role/printing export.",
+      "source": "src/frontend/app/engine-library.ts",
+      "evidence": [
+        "COMMAND",
+        "ACC"
+      ],
+      "references": [
+        "mtgo-decks",
+        "xmage-main"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "DECK08",
+      "area": "DECK",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Collection versus inventory",
+      "implemented": "Catalog availability and preserved sample inventory are labeled separately.",
+      "gap": "No official collection synchronization, acquisition or trade-backed ownership.",
+      "acceptance": "Keep ownership claims explicit and offer useful local organization without inventing assets.",
+      "source": "src/frontend/app/engine-library.html",
+      "evidence": [
+        "DPLAY",
+        "M49"
+      ],
+      "references": [
+        "mtgo-trade",
+        "hex-decks"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "DECK09",
+      "area": "DECK",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Player-facing backup and restore",
+      "implemented": "SQLite and stable data are retained; development preservation tools exist.",
+      "gap": "No complete in-app encrypted account/media/deck backup/restore wizard.",
+      "acceptance": "Design scoped export/import with identity conflict, corruption and rollback checks.",
+      "source": "src/MtgoNext.Host/ApplicationStorage.cs",
+      "evidence": [
+        "M49",
+        "LOST"
+      ],
+      "references": [
+        "arena-mobile"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "DECK10",
+      "area": "DECK",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Cross-device deck synchronization",
+      "implemented": "Private matches stage only explicitly selected deck revisions.",
+      "gap": "No general account-linked cloud deck library.",
+      "acceptance": "Require explicit privacy, conflict and authentication design; never expose other local decks.",
+      "source": "src/MtgoNext.Host/AccountClient.cs",
+      "evidence": [
+        "ACC"
+      ],
+      "references": [
+        "mtgo-decks",
+        "arena-mobile"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "RULE01",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "General manual decisions",
+      "implemented": "Existing ten generic query handlers retained; selected ordinary-deck UI witnesses and explanatory decision controls are recorded per exact native method.",
+      "gap": "No every-card or every-variant certification. Actual witnesses, external QA limitations and unsupported contracts remain distinct.",
+      "acceptance": "Use a decision-to-card witness ledger and prioritize actual blocked supported decks.",
+      "source": "spikes/xmage/bridge/NativeDecisionRegistry.java",
+      "evidence": [
+        "DEC",
+        "DPLAY",
+        "M51"
+      ],
+      "references": [
+        "xmage-main",
+        "mtgo-game"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Ten native query families are normalized into reusable controls.",
+        "gap": "Implemented contracts do not certify every variant/card; some labels use English prompts."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "RULE02",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Mulligan and bottom-card selection",
+      "implemented": "Native keep/mulligan/target decisions are manual.",
+      "gap": "Free/variant mulligan setup and all formats lack independent coverage.",
+      "acceptance": "Show offered counts clearly; prove representative rules variants without client rules.",
+      "source": "src/frontend/app/decision-presentation.ts",
+      "evidence": [
+        "COMMAND",
+        "M49"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE03",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Priority, holds, stops and stack responses",
+      "implemented": "Existing manual stops, one-shot hold and native pass remain; decision help explains holding before play and self-response without answering decisions.",
+      "gap": "Not all competitive priority/yield scenarios are recertified on 0.22. Existing exact-artifact M4.1.1 evidence remains historical.",
+      "acceptance": "Preserve manual default and cancellation; verify each new native preference before exposure.",
+      "source": "src/frontend/app/priority-controls.ts",
+      "evidence": [
+        "STACK",
+        "M49",
+        "M51"
+      ],
+      "references": [
+        "mtgo-stops",
+        "arena-mobile"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Explicit priority, hold, phase profiles and safe current-stack yield exist.",
+        "gap": "No verified trigger-specific automatic yields or stack-ignoring pass; profile permutations are bounded."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "RULE04",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Mana and activation choices",
+      "implemented": "Existing exact native mana/payment controls retained with manual payment/cancel explanations.",
+      "gap": "GAME_PLAY_XMANA remains an independent unobserved acceptance gate; no local mana solver or undo added.",
+      "acceptance": "Improve native cost/available-offer explanation; use focused payment witnesses.",
+      "source": "src/frontend/app/decision-options.ts",
+      "evidence": [
+        "DEC",
+        "M49",
+        "M51"
+      ],
+      "references": [
+        "mtgo-game",
+        "arena-mobile"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Native sources/pool, ability picker and color payments are manual.",
+        "gap": "Uncommon costs remain partial; no independent payment optimizer or general undo."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "RULE05",
+      "area": "RULE",
+      "status": "unverified",
+      "priority": "P2",
+      "title": "Actual GAME_PLAY_XMANA emission",
+      "implemented": "Handler and verified response contract exist.",
+      "gap": "Installed ordinary card caller remains unobserved; GET_AMOUNT is not this callback.",
+      "acceptance": "Find an ordinary installed native emitter or explicitly retain unverified; no fake callback certification.",
+      "source": "spikes/xmage/bridge/NativeDecisionRegistry.java",
+      "evidence": [
+        "DEC",
+        "DPLAY"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE06",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Targets across players and zones",
+      "implemented": "Existing exact native target/candidate/zone controls retain manual group semantics; help distinguishes finish/removal from inspection.",
+      "gap": "Multiple groups, repeat targets, division and rare private reveals remain non-exhaustive.",
+      "acceptance": "Validate real offered sets, stale removal and multi-seat targeting with no visibility expansion.",
+      "source": "src/frontend/app/decision-options.ts",
+      "evidence": [
+        "DEC",
+        "DPLAY",
+        "M49",
+        "M51"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Exact offered UUIDs, candidate cards, remove/finish and zone grouping exist.",
+        "gap": "Multiple target groups, unusual repeated targets and all hidden reveals are not exhaustive."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "RULE07",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Modes, alternatives and additional costs",
+      "implemented": "Native choice, amount and cost controls retained with explicit exact-offer explanations; selected card witnesses are in the M5.1 ledger.",
+      "gap": "An archetype sample does not certify all mode, alternative/additional-cost or replacement variants.",
+      "acceptance": "Present native modes/cost choices clearly and keep every confirmation explicit.",
+      "source": "spikes/xmage/bridge/DecisionProtocol.java",
+      "evidence": [
+        "DEC",
+        "CONSTRUCT",
+        "M51"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Native ability/string/amount choices support demonstrated costs and modes.",
+        "gap": "Some dialogs retain generic labels and missing explanatory context."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    },
+    {
+      "id": "RULE08",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Activated and triggered abilities",
+      "implemented": "Manual abilities, stack identities and source relationships exist.",
+      "gap": "All ability payload variants and card combinations are not certified.",
+      "acceptance": "Add high-value ordinary-deck witnesses rather than card-name-specific production branches.",
+      "source": "src/frontend/app/visual-stack.ts",
+      "evidence": [
+        "STACK",
+        "M49"
+      ],
+      "references": [
+        "xmage-main",
+        "mtgo-game"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE09",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Replacement effects and optional actions",
+      "implemented": "Native yes/no, modes and replacement choices stay manual.",
+      "gap": "Not every replacement ordering, optional payment or prevention case is observed.",
+      "acceptance": "Exercise one meaningful uncovered native contract per change; never auto-skip.",
+      "source": "spikes/xmage/bridge/ManualPreferences.java",
+      "evidence": [
+        "DEC",
+        "CONSTRUCT"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE10",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Trigger ordering and repeated groups",
+      "implemented": "One-time/game-only native first/last matching order and visual piles exist.",
+      "gap": "No arbitrary on-stack reorder, cross-game trigger policy or automatic yes/no.",
+      "acceptance": "Keep exact native rules/UUID matching and reset at target/mode/cost/optional decisions.",
+      "source": "src/frontend/app/trigger-ordering.ts",
+      "evidence": [
+        "STACK"
+      ],
+      "references": [
+        "mtgo-stops"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE11",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Combat, blockers and damage assignment",
+      "implemented": "Native attackers, defenders, deselection, blockers and bounded amounts exist.",
+      "gap": "Large multi-blocker, damage-order and special combat permutations remain partial.",
+      "acceptance": "Targeted real native combat plus dense exact-hit keyboard checks, not local combat rules.",
+      "source": "src/frontend/app/battlefield-feedback.ts",
+      "evidence": [
+        "COMMAND",
+        "DEC",
+        "M49"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE12",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Sideboarding and game transitions",
+      "implemented": "Native temporary sideboards and following games are manual.",
+      "gap": "Controls are list-heavy; unusual pools/deadlines and every format lack final-artifact coverage.",
+      "acceptance": "Keep saved decks locked/unchanged; validate changed lifecycle only when modified.",
+      "source": "src/frontend/app/shell.html",
+      "evidence": [
+        "M49",
+        "CONSTRUCT",
+        "SEALED"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "RULE13",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Scry, surveil, searches, ordering and piles",
+      "implemented": "Native candidate cards, choice sets, order and two-pile decisions exist.",
+      "gap": "All ordering/card-list combinations are not player-certified.",
+      "acceptance": "Make order/destination visible from native data; verify hidden-zone restrictions and native count limits.",
+      "source": "src/frontend/app/decision-options.ts",
+      "evidence": [
+        "DEC",
+        "DPLAY",
+        "CONSTRUCT"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE14",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Huge name/choice searches and numbers",
+      "implemented": "Bounded retained values, choice windows, scalar and vector amounts exist.",
+      "gap": "All native encodings/card variants are not observed; some choices are difficult to discover.",
+      "acceptance": "Preserve the uncompressed correction, exact native values and quotas; test uncommon shapes.",
+      "source": "src/frontend/app/decision-options.ts",
+      "evidence": [
+        "DEC",
+        "DPLAY"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE15",
+      "area": "RULE",
+      "status": "complete",
+      "priority": "P0",
+      "title": "Reject stale, foreign and unoffered responses",
+      "implemented": "Owned, versioned command contexts and receipt guards reject invalid submissions.",
+      "gap": "This safety property does not promise recovery or certify all game decisions.",
+      "acceptance": "Retain rejection/no-replay tests with every affected command change.",
+      "source": "src/MtgoNext.XMage/XMageAdapter.cs",
+      "evidence": [
+        "M49",
+        "DEC",
+        "ACC"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "RULE16",
+      "area": "RULE",
+      "status": "complete",
+      "priority": "P0",
+      "title": "Keep human decisions independent of QA and animation",
+      "implemented": "Manual preferences, isolated external QA and inert animations are retained.",
+      "gap": "Native computers act only for their own seats; no silent player automation is authorized.",
+      "acceptance": "Keep runtime-overlay exclusion, manual defaults and reduced-motion state parity.",
+      "source": "spikes/xmage/bridge/ManualPreferences.java",
+      "evidence": [
+        "M49",
+        "DEC"
+      ],
+      "references": [
+        "mtgo-stops",
+        "arena-mobile"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "RULE17",
+      "area": "RULE",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Verified reversible mana/action undo",
+      "implemented": "Native cancel may be offered; this is not undo.",
+      "gap": "No general player-facing native mana undo or turn rollback initiation/completion.",
+      "acceptance": "First verify the exact native reversible contract and hidden-info boundaries; never rewind snapshots.",
+      "source": "spikes/xmage/bridge/UserRequests.java",
+      "evidence": [
+        "DEC",
+        "DPLAY"
+      ],
+      "references": [
+        "mtgo-stops"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "RULE18",
+      "area": "RULE",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Native privacy and rollback consent requests",
+      "implemented": "A constrained sideband request/vote UI exists.",
+      "gap": "Rollback voting is not rollback initiation/completion; uncommon management dialogs pause.",
+      "acceptance": "Keep requests separate from rules decisions; observe each additional native contract before enabling.",
+      "source": "src/frontend/app/native-requests.ts",
+      "evidence": [
+        "DEC",
+        "DPLAY",
+        "BCAST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "FORMAT01",
+      "area": "FORMAT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Six constructed formats",
+      "implemented": "Standard/Pioneer/Modern/Legacy/Vintage/Pauper have native setup and representative matches.",
+      "gap": "Historic exact-artifact results are not M4.9 all-card or current legality certification.",
+      "acceptance": "Maintain separate listed/validated/created/manual/full-match/limitations columns per format.",
+      "source": "spikes/xmage/bridge/ConstructedFormats.java",
+      "evidence": [
+        "CONSTRUCT",
+        "LEAGUE",
+        "M49"
+      ],
+      "references": [
+        "mtgo-start",
+        "arena-formats"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "FORMAT02",
+      "area": "FORMAT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Local two/four-seat Commander",
+      "implemented": "Native command casting, replacement costs and results are available.",
+      "gap": "Other seat counts/variants and full structured tax/damage presentation are incomplete.",
+      "acceptance": "Retain 2/4-seat workflows; verify additional native role/game contracts independently.",
+      "source": "spikes/xmage/bridge/MatchLane.java",
+      "evidence": [
+        "COMMAND",
+        "M49"
+      ],
+      "references": [
+        "mtgo-multi",
+        "xmage-main"
+      ],
+      "batch": "R4"
+    },
+    {
+      "id": "FORMAT03",
+      "area": "FORMAT",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Other XMage formats and game variants",
+      "implemented": "Native inventory lists many additional validators/types.",
+      "gap": "No end-to-end product workflow for Brawl/Oathbreaker/other variants merely from inventory.",
+      "acceptance": "Select one demanded variant, verify roles/rules/settings and demonstrate ordinary play separately.",
+      "source": "spikes/xmage/bridge/NativeCapabilities.java",
+      "evidence": [
+        "MATRIX"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "FORMAT04",
+      "area": "FORMAT",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "Every installed card and unusual mechanic",
+      "implemented": "The full engine catalog can be selected by supported import/editor paths.",
+      "gap": "No exhaustive card-mechanic/player-contract certification; unsupported dialogs fail closed.",
+      "acceptance": "Publish tested archetypes/known blockers and native-method evidence without claiming every card.",
+      "source": "spikes/xmage/bridge/NativeCapabilities.java",
+      "evidence": [
+        "DEC",
+        "CONSTRUCT",
+        "M49"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "FORMAT05",
+      "area": "FORMAT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Card-set, rotation and ban-list freshness",
+      "implemented": "Deck validation uses the pinned installed engine/dataset.",
+      "gap": "No reviewed automatic update path or assurance of current official rules/legality.",
+      "acceptance": "Show exact installed build and inspected source; upgrade only with bounded compatibility/security evidence.",
+      "source": "spikes/xmage/bridge/NativeCapabilities.java",
+      "evidence": [
+        "DEC",
+        "COMP"
+      ],
+      "references": [
+        "xmage-main",
+        "arena-formats"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "FORMAT06",
+      "area": "FORMAT",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Configurable match rules and table variants",
+      "implemented": "Selected formats, player counts and native defaults are offered.",
+      "gap": "No full table-options surface for custom mulligans, timers, teams/range or singleton variants.",
+      "acceptance": "Expose only verified native settings and label distinct validation gates.",
+      "source": "src/frontend/app/shell.html",
+      "evidence": [
+        "MATRIX",
+        "COMMAND"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "FORMAT07",
+      "area": "FORMAT",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Rules-enforced solitaire/sandbox product",
+      "implemented": "Mock replay is available for independent fixtures.",
+      "gap": "No ordinary rules-enforced one-seat setup or controlled native test-mode UI.",
+      "acceptance": "Keep QA seeded scenarios out of Player Mode; define explicit separate sandbox if approved.",
+      "source": "src/frontend/app/app.ts",
+      "evidence": [
+        "M49",
+        "SDK"
+      ],
+      "references": [
+        "mtgo-game",
+        "xmage-main"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "FORMAT08",
+      "area": "FORMAT",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Arena-only mechanics and HEX-specific modes",
+      "implemented": "Architecture runs installed XMage Magic rules.",
+      "gap": "Digital-only card/mode and HEX RPG parity are not established or requested implementations.",
+      "acceptance": "Treat engine support separately; do not write an alternative rules engine to claim parity.",
+      "source": "spikes/xmage/bridge/NativeCapabilities.java",
+      "evidence": [
+        "MATRIX",
+        "HEX"
+      ],
+      "references": [
+        "arena-formats",
+        "hex-history"
+      ],
+      "batch": "deferred"
+    },
+    {
+      "id": "MULTI01",
+      "area": "MULTI",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Persistent first-party private accounts",
+      "implemented": "Enrollment, protected sessions, lockout, stable IDs and sign-in exist.",
+      "gap": "No public identity service, email recovery, MFA or public-scale account operations.",
+      "acceptance": "Retain private-server scope; document lost-password/revocation/admin recovery before broader use.",
+      "source": "src/MtgoNext.Multiplayer.Server/PrivateAccounts.cs",
+      "evidence": [
+        "ACC"
+      ],
+      "references": [
+        "arena-direct"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "MULTI02",
+      "area": "MULTI",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Private named lobbies and deck readiness",
+      "implemented": "Invitations, membership, independent submitted decks and ready/start exist.",
+      "gap": "Some setup/stale banner UX remains; invite/readiness edge cases are not universal usability certification.",
+      "acceptance": "Fresh accounts complete join/deck/ready/wait/return with clear errors and no guest bypass.",
+      "source": "src/MtgoNext.Multiplayer.Server/PersistentLobbies.cs",
+      "evidence": [
+        "ACC"
+      ],
+      "references": [
+        "mtgo-casual",
+        "arena-direct"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "MULTI03",
+      "area": "MULTI",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Two/four independent human gameplay",
+      "implemented": "Natural two-human matches and four-human games exist on older packages.",
+      "gap": "M4.9 Commander samples use native AI; do not relabel them four-human current-build certification.",
+      "acceptance": "Retain past evidence; use bounded current human-seat regression when that boundary changes.",
+      "source": "src/MtgoNext.Multiplayer.Server/NativePeers.cs",
+      "evidence": [
+        "ACC",
+        "LAN",
+        "M49"
+      ],
+      "references": [
+        "mtgo-multi",
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "MULTI04",
+      "area": "MULTI",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Private LAN setup and reviewed trust",
+      "implemented": "Opt-in IPv4 interface/port, exact TLS pin and narrow firewall helper exist.",
+      "gap": "Default remains local-only; no public DNS/IPv6/internet deployment.",
+      "acceptance": "Keep independent credential ownership, strict TLS and Private-only scoped ingress.",
+      "source": "src/MtgoNext.Sdk/MultiplayerTransport.cs",
+      "evidence": [
+        "LAN",
+        "ACC"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "MULTI05",
+      "area": "MULTI",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "Two independent Windows environments on LAN",
+      "implemented": "Connection and gameplay implementation exists.",
+      "gap": "Two installations on one OS/WSL transport are not two-Windows gameplay or real Private-firewall proof.",
+      "acceptance": "AI executes host/join/targets/reconnect/shutdown in two Windows environments; retain unavailable gate if absent.",
+      "source": "Docs/M36CrossMachineValidation.md",
+      "evidence": [
+        "LAN"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "MULTI06",
+      "area": "MULTI",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Own-seat reconnection and return to lobby",
+      "implemented": "Living authority, account/seat identity and generation checks support bounded reconnect.",
+      "gap": "Lost engine state cannot be rebuilt; native peer-crash restoration is incomplete/unverified.",
+      "acceptance": "Separate reload, gateway restart, peer crash and engine loss with zero uncertain replay.",
+      "source": "src/MtgoNext.Multiplayer.Server/NativePeers.cs",
+      "evidence": [
+        "ACC",
+        "RECOVER"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "MULTI07",
+      "area": "MULTI",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Commander multiplayer information",
+      "implemented": "Life, native text, seat order, elimination and command objects are exposed.",
+      "gap": "No complete structured commander-damage matrix, tax ledger or all role variants.",
+      "acceptance": "Use native-provided metadata only; retain owner/controller and exact seat targeting.",
+      "source": "src/frontend/app/battlefield-zones.ts",
+      "evidence": [
+        "COMMAND",
+        "ACC",
+        "M49"
+      ],
+      "references": [
+        "mtgo-multi"
+      ],
+      "batch": "R4"
+    },
+    {
+      "id": "MULTI08",
+      "area": "MULTI",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Public matchmaking/server directory and unrestricted hosting",
+      "implemented": "Private lobbies and private league queues exist.",
+      "gap": "No reviewed public service, moderation, abuse/rate operation or internet-scale readiness.",
+      "acceptance": "Require separately authorized security/operations work; private success does not enable public listeners.",
+      "source": "src/MtgoNext.Multiplayer.Server/Program.cs",
+      "evidence": [
+        "ACC",
+        "LAN"
+      ],
+      "references": [
+        "mtgo-casual",
+        "xmage-main"
+      ],
+      "batch": "deferred"
+    },
+    {
+      "id": "LIMIT01",
+      "area": "LIMIT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Native Sealed against AI",
+      "implemented": "M10/M15 six-booster Swiss 2/4-seat products and manual owned-pool editor exist.",
+      "gap": "Few products/round configurations and older artifact event evidence only.",
+      "acceptance": "Retain native collation/validation/results; make product availability and evidence explicit.",
+      "source": "src/frontend/app/limited-event.ts",
+      "evidence": [
+        "SEALED",
+        "MATRIX"
+      ],
+      "references": [
+        "mtgo-limited",
+        "xmage-main"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "LIMIT02",
+      "area": "LIMIT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Native Booster Draft against AI",
+      "implemented": "M10 4/8-seat Swiss/Elimination, explicit picks and native timer handling exist.",
+      "gap": "Not all products, draft modes or current-set pools are enabled.",
+      "acceptance": "Observe native pick/version/deadline and manual construction for each new product.",
+      "source": "src/frontend/app/native-draft.ts",
+      "evidence": [
+        "DRAFT"
+      ],
+      "references": [
+        "mtgo-limited",
+        "xmage-main"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "LIMIT03",
+      "area": "LIMIT",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Installed Cube workflow",
+      "implemented": "Selected Cube Tutor 360 Pauper Swiss workflow has complete historical event evidence.",
+      "gap": "Other listed cubes/modes are not automatically offered or certified.",
+      "acceptance": "Enable one installed definition at a time after native setup/build/play evidence.",
+      "source": "spikes/xmage/bridge/DraftLane.java",
+      "evidence": [
+        "DRAFT",
+        "MATRIX"
+      ],
+      "references": [
+        "mtgo-limited",
+        "xmage-main"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "LIMIT04",
+      "area": "LIMIT",
+      "status": "missing",
+      "priority": "P1",
+      "title": "Human-versus-human Draft and Sealed",
+      "implemented": "Local one-human/AI event flow is implemented.",
+      "gap": "Private account/lobby registration, shared human pods and event scopes are absent.",
+      "acceptance": "Design native human event admission/pool privacy before enabling; validate a changed complete event once.",
+      "source": "src/frontend/app/limited-event.ts",
+      "evidence": [
+        "SEALED",
+        "DRAFT",
+        "ACC"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "LIMIT05",
+      "area": "LIMIT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Pool building, basic lands and legal submission",
+      "implemented": "Owned native pool allocation, quantities, save/reload, native validation and archive exist.",
+      "gap": "Search/sort/curve assistance and card-oriented construction remain limited.",
+      "acceptance": "Make owned-pool building keyboard-friendly; no silent human auto-build or foreign pool copies.",
+      "source": "src/frontend/app/limited-event.html",
+      "evidence": [
+        "SEALED",
+        "DRAFT"
+      ],
+      "references": [
+        "mtgo-limited"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "LIMIT06",
+      "area": "LIMIT",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Draft pick history and event review",
+      "implemented": "Live pack/pick, native timeout state and local archived final deck exist.",
+      "gap": "No complete player export of authorized offered-pack/pick chronology or durable event review.",
+      "acceptance": "Retain only authorized own data; separate archived practice copy from native authority.",
+      "source": "src/frontend/app/native-draft.ts",
+      "evidence": [
+        "DRAFT"
+      ],
+      "references": [
+        "mtgo-stops"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "LIMIT07",
+      "area": "LIMIT",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Additional Limited modes and products",
+      "implemented": "Native inventory includes more event types.",
+      "gap": "Sealed elimination, Cube Sealed, Jumpstart and custom/cross-set products lack full workflows.",
+      "acceptance": "Verify installed native definitions and product legality; no fabricated boosters or application collation.",
+      "source": "spikes/xmage/bridge/NativeCapabilities.java",
+      "evidence": [
+        "MATRIX"
+      ],
+      "references": [
+        "xmage-main",
+        "mtgo-limited"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "LIMIT08",
+      "area": "LIMIT",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Limited recovery and source correction portability",
+      "implemented": "Living event/pick reload and pinned construction correction exist on Windows.",
+      "gap": "Cold engine loss cannot restore an event; Linux acquisition/checksum/rebuild remains unresolved.",
+      "acceptance": "Keep hash/UID/serialization bounds; distinguish lost authority from a cached pool.",
+      "source": "scripts/Prepare-XMageLimited.ps1",
+      "evidence": [
+        "DRAFT",
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R4"
+    },
+    {
+      "id": "COMP01",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Community event registration and locked decks",
+      "implemented": "Organizer events, invitations, submissions, ready/check-in and private formats exist.",
+      "gap": "2–8 entrants; not public/sanctioned MTGO event parity.",
+      "acceptance": "Retain locked deck revisions and independent account acceptance.",
+      "source": "src/frontend/app/tournaments.ts",
+      "evidence": [
+        "COMP"
+      ],
+      "references": [
+        "mtgo-events"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP02",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Swiss standings and seeded brackets",
+      "implemented": "Pinned native Swiss and application elimination schedule policies exist.",
+      "gap": "1–3 rounds/eight entrant cap; 16/32/64 fixtures do not enable hosting.",
+      "acceptance": "Keep native-result gates; add format/event combinations only with scoped lifecycle validation.",
+      "source": "src/MtgoNext.Multiplayer.Server/CompetitionService.cs",
+      "evidence": [
+        "COMP"
+      ],
+      "references": [
+        "mtgo-events",
+        "xmage-main"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP03",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Authoritative results and exception handling",
+      "implemented": "Only bound native two-peer results advance; corrections/drops are audited.",
+      "gap": "Drawn/ambiguous outcomes need review; no-shows never fabricate wins.",
+      "acceptance": "Verify native draw/disconnect contracts before supporting automation; preserve no-award uncertainty.",
+      "source": "src/MtgoNext.Multiplayer.Server/CompetitionResultAuthority.cs",
+      "evidence": [
+        "COMP",
+        "ACC"
+      ],
+      "references": [
+        "mtgo-events"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "COMP04",
+      "area": "COMP",
+      "status": "unverified",
+      "priority": "P2",
+      "title": "Complete eight-entrant community event",
+      "implemented": "Eight account check-ins and concurrent openings are verified historically.",
+      "gap": "No completed eight-player event on the approved artifact.",
+      "acceptance": "Run once when changing its lifecycle or release scope, not as a UI regression gate.",
+      "source": "Docs/M43TournamentFormats.md",
+      "evidence": [
+        "COMP"
+      ],
+      "references": [
+        "mtgo-events"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP05",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Read-only spectators and broadcaster roles",
+      "implemented": "Independent native public watchers, authorized roles and dedicated capture exist.",
+      "gap": "Private event scope and bounded watcher count, not general open spectating.",
+      "acceptance": "Keep gameplay/admin denials and exact event/account/game authority on switches.",
+      "source": "src/MtgoNext.Multiplayer.Server/CompetitionSpectators.cs",
+      "evidence": [
+        "BCAST"
+      ],
+      "references": [
+        "mtgo-multi",
+        "xmage-main"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP06",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Private hand consent and delayed broadcast",
+      "implemented": "Dual native/application consent, server delay and immediate retirement exist.",
+      "gap": "No consent inheritance across games, public player feed or stream-sniping certification.",
+      "acceptance": "Preserve buffer disposal, epoch/role checks and native watchedHands; never infer hand visibility.",
+      "source": "src/MtgoNext.Multiplayer.Server/CompetitionBroadcasts.cs",
+      "evidence": [
+        "BCAST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "COMP07",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Broadcast capture and feature switching",
+      "implemented": "Packaged read-only window, scoreboard, clean mode and selected feature matches exist.",
+      "gap": "No OBS plugin, durable broadcast editor or public share link.",
+      "acceptance": "Improve labels/switch readiness without widening cookies, commands or private retention.",
+      "source": "src/frontend/app/broadcast-screen.ts",
+      "evidence": [
+        "BCAST",
+        "M49"
+      ],
+      "references": [
+        "hex-history"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP08",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Account-linked five-match leagues",
+      "implemented": "Six constructed formats, queue consent, locked courses and histories exist.",
+      "gap": "Only specific formats/courses have complete exact-artifact runs.",
+      "acceptance": "Keep format configuration, played match, course and trophy tiers separate.",
+      "source": "src/MtgoNext.Multiplayer.Server/LeagueService.cs",
+      "evidence": [
+        "LEAGUE"
+      ],
+      "references": [
+        "mtgo-leagues"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP09",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Seasons, trophies, records and profiles",
+      "implemented": "Persistent season lifecycle, canonical standings and cosmetic native-win trophies exist.",
+      "gap": "Not universal match/correction coverage or an official ranking service.",
+      "acceptance": "Retain unique-opponent provenance, archive/revocation audit and private membership boundaries.",
+      "source": "src/frontend/app/leagues.ts",
+      "evidence": [
+        "LEAGUE"
+      ],
+      "references": [
+        "mtgo-leagues"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP10",
+      "area": "COMP",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Competitive integrity and administration",
+      "implemented": "Duplicate results, repeat-opponent policy and reasoned corrections are bounded.",
+      "gap": "No proven Sybil/win-trading prevention, judge toolkit or public-scale moderation.",
+      "acceptance": "Threat-model private abuse and native exceptions; never accept client winner claims.",
+      "source": "Docs/M41CompetitiveIntegrity.md",
+      "evidence": [
+        "LEAGUE",
+        "COMP"
+      ],
+      "references": [
+        "mtgo-events"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "COMP11",
+      "area": "COMP",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Entry fees, prizes, trading and sanctioned economy",
+      "implemented": "Cosmetic records only; no official accounts are connected.",
+      "gap": "Payments, redeemable prizes and MTGO inventory are intentionally excluded.",
+      "acceptance": "Do not implement without a separately approved product/legal/security mandate.",
+      "source": "src/frontend/app/shell.html",
+      "evidence": [
+        "SDK",
+        "LEAGUE"
+      ],
+      "references": [
+        "mtgo-trade",
+        "mtgo-leagues"
+      ],
+      "batch": "excluded"
+    },
+    {
+      "id": "TABLE01",
+      "area": "TABLE",
+      "status": "complete",
+      "priority": "P1",
+      "title": "Natural + Grouped default and four layout preferences",
+      "implemented": "Approved controller-relative current-type clusters and optional focus exist.",
+      "gap": "Automatic arrangement only; no paper-style free placement.",
+      "acceptance": "Retain current types, exact IDs and independent attachment poses; no broad redesign.",
+      "source": "src/frontend/app/battlefield-layout.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "hex-history"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "TABLE02",
+      "area": "TABLE",
+      "status": "complete",
+      "priority": "P1",
+      "title": "Physical player zones and separate command zone",
+      "implemented": "Exile, Library, Graveyard and command access remain on-table.",
+      "gap": "Native visibility/order restrictions intentionally limit previews.",
+      "acceptance": "Preserve empty exile, library counts and exact offered zone-gallery actions.",
+      "source": "src/frontend/app/physical-zones.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "TABLE03",
+      "area": "TABLE",
+      "status": "complete",
+      "priority": "P1",
+      "title": "Authoritative whole-card tapping",
+      "implemented": "Entire portrait rotates clockwise 90 degrees from native flag, with reduced motion.",
+      "gap": "No local tapping, vigilance, cost or combat rules.",
+      "acceptance": "Retain full diagonal, exact hits, accessible state and independent attachments.",
+      "source": "src/frontend/app/game-card.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "mtgo-game"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "TABLE04",
+      "area": "TABLE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Dense battlefield readability",
+      "implemented": "Grouping, reserved footprints, scroll and focus keep exact objects accessible.",
+      "gap": "80-object access is not ideal readability; small type/counter labels and attachment families crowd.",
+      "acceptance": "Target existing layouts with selected-group focus, legible minimums and reachable exact hit targets.",
+      "source": "src/frontend/app/natural-table.css",
+      "evidence": [
+        "M49",
+        "M49R"
+      ],
+      "references": [
+        "hex-history"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "TABLE05",
+      "area": "TABLE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Commander compact seat information",
+      "implemented": "Stable four-seat geometry and ordinary six-per-seat no-scroll fixtures exist.",
+      "gap": "At 1366, far command text and hand/battlefield counts visibly compete; geometry is insufficient.",
+      "acceptance": "Resolve local text/control collisions in the approved arrangement; inspect actual screenshots and keyboard hits.",
+      "source": "Docs/Validation/M49/Screenshots/visual/ordinary-six-1366.png",
+      "evidence": [
+        "M49",
+        "M49R"
+      ],
+      "references": [
+        "mtgo-multi",
+        "hex-history"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "TABLE06",
+      "area": "TABLE",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Direct card actions and inspection",
+      "implemented": "Faces inspect, offered badges/context menus select, drag has explicit alternatives.",
+      "gap": "Small badges need discoverability; all large/crowded gestures lack usability certification.",
+      "acceptance": "Make action purpose clear and validate mouse/keyboard exact IDs without accidental inspection commands.",
+      "source": "src/frontend/app/game-card.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "mtgo-game",
+        "hex-history"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "TABLE07",
+      "area": "TABLE",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Stack, targets, combat and movement feedback",
+      "implemented": "Native relationships, top-first stack, neutral motion/counter/life feedback exist.",
+      "gap": "Unknown causes/destinations stay neutral; many crossing relations still clutter.",
+      "acceptance": "Improve isolation/explanation without predicting resolutions or inventing target/identity links.",
+      "source": "src/frontend/app/gameplay-effects.ts",
+      "evidence": [
+        "M49",
+        "STACK"
+      ],
+      "references": [
+        "hex-history",
+        "mtgo-game"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "TABLE08",
+      "area": "TABLE",
+      "status": "unverified",
+      "priority": "P2",
+      "title": "Sustained dense-board responsiveness on modest PCs",
+      "implemented": "Short clips, fixture geometry and historical isolated renderer measurements exist.",
+      "gap": "No current sustained FPS/input/heap study on low-resource GPUs/CPUs.",
+      "acceptance": "Profile ordinary and dense real decisions briefly on target hardware before considering any renderer migration.",
+      "source": "Docs/BattlefieldUXResearch.md",
+      "evidence": [
+        "M49",
+        "HEX"
+      ],
+      "references": [
+        "hex-history"
+      ],
+      "batch": "R8"
+    },
+    {
+      "id": "ART01",
+      "area": "ART",
+      "status": "complete",
+      "priority": "P2",
+      "title": "Five original offline playmats and local customization",
+      "implemented": "Bundled materials, dimming/preview/reset/local import, sleeves and avatar persist.",
+      "gap": "Local presentation, not account identity or licensed Magic artwork.",
+      "acceptance": "Preserve attribution/provenance, no-network startup and local data.",
+      "source": "src/frontend/app/visual-settings.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "arena-start",
+        "hex-history"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "ART02",
+      "area": "ART",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Authorized local artwork batches",
+      "implemented": "Exact-printing/face manifest, explicit files/permission, progress/errors/cancel and cache management exist.",
+      "gap": "User must author a manifest; no set-selection or archive assistant.",
+      "acceptance": "Build catalog-driven local mapping/review and missing-face tooling without name guessing or uploads.",
+      "source": "src/frontend/app/artwork-batch.ts",
+      "evidence": [
+        "M49",
+        "ART"
+      ],
+      "references": [
+        "xmage-images"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ART03",
+      "area": "ART",
+      "status": "missing",
+      "priority": "P1",
+      "title": "Permission-cleared remote artwork acquisition",
+      "implemented": "Remote provider remains disabled; no official images bundled.",
+      "gap": "No established source/client-use permission or reviewed acquisition policy.",
+      "acceptance": "Resolve authorization and provenance first; if unresolved, improve authorized local import instead.",
+      "source": "Docs/M32CardArtwork.md",
+      "evidence": [
+        "ART",
+        "M49R"
+      ],
+      "references": [
+        "art-policy"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ART04",
+      "area": "ART",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Card recognition without artwork",
+      "implemented": "Color/type silhouettes, native names, costs and inspection distinguish some cards.",
+      "gap": "Many cards share the same symbol; tiny rotated names are hard to read.",
+      "acceptance": "Improve original placeholders/text legibility and inspection within the approved layout.",
+      "source": "src/frontend/app/game-card.ts",
+      "evidence": [
+        "M49R"
+      ],
+      "references": [
+        "hex-history"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ART05",
+      "area": "ART",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Transformed faces, tokens and alternate printings",
+      "implemented": "Known exact native printing/face images and authorized face inspection work.",
+      "gap": "Unknown token/emblem identities and every unusual layout remain incomplete.",
+      "acceptance": "Retain redaction and exact identities; test ordinary DFC/token cases before extending mappings.",
+      "source": "src/frontend/app/card-artwork.ts",
+      "evidence": [
+        "ART",
+        "DPLAY"
+      ],
+      "references": [
+        "xmage-images"
+      ],
+      "batch": "R1"
+    },
+    {
+      "id": "ART06",
+      "area": "ART",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Player-friendly media backup, repair and cache inventory",
+      "implemented": "Individual replace/remove, budgets and local persistence exist.",
+      "gap": "No full export/import or guided missing/corrupt/duplicate-face repair workflow.",
+      "acceptance": "Add explicit local cache inventory/export with credits and bounded decoding; no silent downloads.",
+      "source": "src/frontend/app/local-media.ts",
+      "evidence": [
+        "M49",
+        "ART"
+      ],
+      "references": [
+        "xmage-images"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ACCESS01",
+      "area": "ACCESS",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Keyboard access to normal gameplay",
+      "implemented": "Named controls, menu keys, Escape and limited shortcuts have focused tests.",
+      "gap": "Every card, zone, sideboard, draft and account flow has not been traversed end-to-end without mouse.",
+      "acceptance": "Run bounded keyboard-only tasks and fix focus order/loss within existing components.",
+      "source": "src/frontend/app/game-card.ts",
+      "evidence": [
+        "M49",
+        "DPLAY"
+      ],
+      "references": [
+        "wcag"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ACCESS02",
+      "area": "ACCESS",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "Screen-reader playable path",
+      "implemented": "DOM roles, names and tapped descriptions exist.",
+      "gap": "No NVDA/assistive-technology certification for live priority, selections and outcomes.",
+      "acceptance": "AI exercises accessibility tree/announcements on a scoped game task; record exact tested assistive stack.",
+      "source": "src/frontend/app/shell.html",
+      "evidence": [
+        "M49R"
+      ],
+      "references": [
+        "wcag"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ACCESS03",
+      "area": "ACCESS",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "Contrast, color-independent meaning and target-size conformance",
+      "implemented": "Text labels, outlines and reduced motion help.",
+      "gap": "No comprehensive measured WCAG 2.2 AA conformance claim; scaled/native cards need inspection.",
+      "acceptance": "Measure actual contrast/targets/focus visibility in all themes and status states.",
+      "source": "src/frontend/app/game-card.css",
+      "evidence": [
+        "M49R"
+      ],
+      "references": [
+        "wcag"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ACCESS04",
+      "area": "ACCESS",
+      "status": "complete",
+      "priority": "P1",
+      "title": "Reduced-motion and motion-off final-state parity",
+      "implemented": "Native poses apply immediately, with inspection/command controls retained.",
+      "gap": "Bounded tested presentation states, not whole-app accessibility certification.",
+      "acceptance": "Keep media preferences and exact snapshot/pose parity regressions.",
+      "source": "src/frontend/app/visual-preferences.ts",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "wcag"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "ACCESS05",
+      "area": "ACCESS",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "High DPI, OS text scaling and zoom",
+      "implemented": "Three physical content sizes and card-size preferences are tested.",
+      "gap": "1366/1920/2560 are not 125/150/200% Windows DPI or text-zoom certification.",
+      "acceptance": "Test mixed-DPI monitors, 200% text/zoom, focus and readable controls without state loss.",
+      "source": "src/frontend/app/natural-table.css",
+      "evidence": [
+        "M49R"
+      ],
+      "references": [
+        "wcag"
+      ],
+      "batch": "R2"
+    },
+    {
+      "id": "ACCESS06",
+      "area": "ACCESS",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Remappable complete input scheme and alternative controls",
+      "implemented": "A bounded shortcut set and click alternatives exist.",
+      "gap": "No key rebinding, controller/touch product path or complete shortcut glossary.",
+      "acceptance": "Start with discoverable/remappable keyboard controls; preserve typing/repeat/decision guards.",
+      "source": "src/frontend/app/app.ts",
+      "evidence": [
+        "M49",
+        "STACK"
+      ],
+      "references": [
+        "mtgo-stops"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "ACCESS07",
+      "area": "ACCESS",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Localization and language-independent decision labels",
+      "implemented": "Current client and much native prose are English.",
+      "gap": "No localized UI; some classification relies on English text.",
+      "acceptance": "Prefer verified structured native options, then localize presentation without changing native response values.",
+      "source": "src/frontend/app/decision-presentation.ts",
+      "evidence": [
+        "DEC"
+      ],
+      "references": [
+        "wcag"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "RELY01",
+      "area": "RELY",
+      "status": "complete",
+      "priority": "P0",
+      "title": "Authoritative state and hidden-information boundary",
+      "implemented": "Normalized viewer-specific DTOs and current owned command checks are preserved.",
+      "gap": "Completeness of every native payload shape remains a separate gap.",
+      "acceptance": "Keep negative privacy, stale decision and serialization tests at affected boundaries.",
+      "source": "src/MtgoNext.XMage/XMageAdapter.cs",
+      "evidence": [
+        "M49",
+        "DEC",
+        "BCAST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "RELY02",
+      "area": "RELY",
+      "status": "complete",
+      "priority": "P0",
+      "title": "Fixed callback serialization and bounded choice delivery",
+      "implemented": "M2.7.1 loss correction and M3.3 uncompressed choice correction are retained.",
+      "gap": "Neither proves universal future-engine compatibility or every historical stall cause.",
+      "acceptance": "Preserve exact source/hash/UID/resource bounds; never reopen the reproduced fixed mechanism as unfixed.",
+      "source": "Docs/M271RootCauseEvidence.md",
+      "evidence": [
+        "SOAK",
+        "DEC"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "RELY03",
+      "area": "RELY",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Healthy SSE renewal and fresh controls",
+      "implemented": "Bounded streams reauthenticate and wait for a fresh authorized view; no action replay.",
+      "gap": "Native peer/gateway/network failure permutations still need separate coverage.",
+      "acceptance": "Retain browser abort/upstream lifetime separation and focused renewal/reconnect tests.",
+      "source": "src/MtgoNext.Host/SseRotation.cs",
+      "evidence": [
+        "ACC",
+        "M49"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "RELY04",
+      "area": "RELY",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "Current-build active-match gateway/peer crash recovery",
+      "implemented": "Historical same-generation gateway restarts retain living authority.",
+      "gap": "Current artifact active peer-crash matrix and earlier unrelated bootstrap causes are not closed.",
+      "acceptance": "Run short exact-process fault reproductions with pending native decisions and no uncertain replay.",
+      "source": "src/MtgoNext.Multiplayer.Server/NativePeers.cs",
+      "evidence": [
+        "ACC",
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "RELY05",
+      "area": "RELY",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Engine-loss explanation and lost-match handling",
+      "implemented": "Generation changes preserve metadata, mark unfinished games lost and award no winner.",
+      "gap": "Native in-memory game cannot be restored after server death.",
+      "acceptance": "Keep honest no-result review, cleanup and explicit return; do not rebuild authority from snapshots.",
+      "source": "src/MtgoNext.Multiplayer.Server/ServiceState.cs",
+      "evidence": [
+        "ACC",
+        "RECOVER"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "RELY06",
+      "area": "RELY",
+      "status": "unverified",
+      "priority": "P2",
+      "title": "Current release endurance across complex workloads",
+      "implemented": "A frozen M2.7.1 7,422-second run passed the reproduced callback-loss checks.",
+      "gap": "That old red-deck cohort is not 0.21 release certification for multiplayer/Limited/broadcast.",
+      "acceptance": "Retain historical evidence; schedule broad endurance only for explicit beta/release readiness or critical reproducer.",
+      "source": "Docs/M271EnduranceResults.md",
+      "evidence": [
+        "SOAK",
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R8"
+    },
+    {
+      "id": "RELY07",
+      "area": "RELY",
+      "status": "complete",
+      "priority": "P0",
+      "title": "Narrow reversible known-cache refresh",
+      "implemented": "Four exact historical files retire into verified backups; unknown extras fail closed.",
+      "gap": "Not a general engine upgrader or arbitrary cache repair.",
+      "acceptance": "Retain exact hashes, preflight, initial-copy safety, link refusal and data-preservation tests.",
+      "source": "src/MtgoNext.Desktop.Runtime/NativeCacheMigration.cs",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "RELY08",
+      "area": "RELY",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Diagnostics and support export",
+      "implemented": "Bounded opt-in metadata traces and native error/status messages exist.",
+      "gap": "No unified player-safe report bundle; cannot export raw private state/credentials.",
+      "acceptance": "Offer explicit redacted logs with artifact/process IDs, bounded retention and clear uncertain-action states.",
+      "source": "src/frontend/app/decision-trace.ts",
+      "evidence": [
+        "SOAK",
+        "M49"
+      ],
+      "references": [
+        "arena-mobile"
+      ],
+      "batch": "R3"
+    },
+    {
+      "id": "RELY09",
+      "area": "RELY",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Data durability and migration rollback",
+      "implemented": "Exact decks/inventory and account/course migrations have scoped tests.",
+      "gap": "No complete corrupted-disk/media/account restore or power-loss matrix.",
+      "acceptance": "Add targeted atomicity/backup/restore acceptance as persistence changes, not unrelated full events.",
+      "source": "src/MtgoNext.Data/LocalStore.cs",
+      "evidence": [
+        "M49",
+        "LEAGUE",
+        "ACC"
+      ],
+      "references": [
+        "mtgo-decks"
+      ],
+      "batch": "R6"
+    },
+    {
+      "id": "PLATFORM01",
+      "area": "PLATFORM",
+      "status": "complete",
+      "priority": "P1",
+      "title": "Approved Windows x64 delivery",
+      "implemented": "0.21 portable is extracted, launchable and hash-bound to M4.9 evidence.",
+      "gap": "Local alpha distribution only; not a signed public installer.",
+      "acceptance": "Preserve exact 7698d03/version/archive and evidence; do not rebuild for this audit.",
+      "source": "src/desktop/package.json",
+      "evidence": [
+        "M49"
+      ],
+      "references": [
+        "mtgo-start"
+      ],
+      "batch": "retain"
+    },
+    {
+      "id": "PLATFORM02",
+      "area": "PLATFORM",
+      "status": "unverified",
+      "priority": "P1",
+      "title": "Clean Windows install and modest-machine requirements",
+      "implemented": "Developer tools were removed from child PATH in real launch tests.",
+      "gap": "No clean Windows VM, low-RAM, non-ASCII path or broad GPU/AV certification.",
+      "acceptance": "AI validates extraction/start/data/close in clean Windows environments and documents real requirements.",
+      "source": "scripts/Build-Portable.ps1",
+      "evidence": [
+        "M49",
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R8"
+    },
+    {
+      "id": "PLATFORM03",
+      "area": "PLATFORM",
+      "status": "missing",
+      "priority": "P1",
+      "title": "Secure Linux backend and private accounts",
+      "implemented": "Angular/.NET/Java components are portable in principle.",
+      "gap": "Windows ACL/DPAPI/platform guards are actual missing implementations.",
+      "acceptance": "Add reviewed OS-owned storage/key/process abstractions without weakening Windows or storing secrets plaintext.",
+      "source": "src/MtgoNext.Host/LocalAccess.cs",
+      "evidence": [
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R4"
+    },
+    {
+      "id": "PLATFORM04",
+      "area": "PLATFORM",
+      "status": "missing",
+      "priority": "P1",
+      "title": "Linux portable desktop package",
+      "implemented": "No supported Linux artifact exists.",
+      "gap": "Need bundled runtimes, Electron launch, secure bootstrap, permissions and process ownership/cleanup.",
+      "acceptance": "Run real Linux packaged local/limited/account smoke after secure abstractions; do not claim Cloud screenshots as a port.",
+      "source": "src/MtgoNext.Desktop.Runtime/Program.cs",
+      "evidence": [
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R4"
+    },
+    {
+      "id": "PLATFORM05",
+      "area": "PLATFORM",
+      "status": "missing",
+      "priority": "P2",
+      "title": "macOS and mobile product delivery",
+      "implemented": "No supported macOS/mobile MTGO Next packages exist.",
+      "gap": "Key storage, signing/notarization, native runtime and touch workflows are absent.",
+      "acceptance": "Separate future platform scope; neither XMage nor Arena portability transfers to this client.",
+      "source": "src/desktop/package.json",
+      "evidence": [
+        "LOST"
+      ],
+      "references": [
+        "arena-start",
+        "xmage-main"
+      ],
+      "batch": "deferred"
+    },
+    {
+      "id": "PLATFORM06",
+      "area": "PLATFORM",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Hosted CI and reproducible platform builds",
+      "implemented": "Local test groups and pinned source corrections exist.",
+      "gap": "No tracked hosted Windows/Linux CI workflow or full clean-builder certificate.",
+      "acceptance": "Provision securely, keep native/offline tests isolated and secrets out; preserve exact correction pins.",
+      "source": "scripts/Build-Portable.ps1",
+      "evidence": [
+        "LOST"
+      ],
+      "references": [
+        "xmage-main"
+      ],
+      "batch": "R4"
+    },
+    {
+      "id": "PLATFORM07",
+      "area": "PLATFORM",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Signed installer and safe application updates",
+      "implemented": "Local portable archive and manifest checks exist.",
+      "gap": "No signed installer, rollback-safe updater or public binary release channel.",
+      "acceptance": "Define license/signing/distribution approval, data compatibility and update provenance first.",
+      "source": "src/desktop/package.json",
+      "evidence": [
+        "M49",
+        "ART"
+      ],
+      "references": [
+        "mtgo-start",
+        "xmage-main"
+      ],
+      "batch": "R8"
+    },
+    {
+      "id": "PLATFORM08",
+      "area": "PLATFORM",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Third-party notices, rights and redistribution review",
+      "implemented": "MIT/pinned dependency notices and original asset provenance are retained.",
+      "gap": "No blanket permission for official Magic art or a certified public binary distribution review.",
+      "acceptance": "Track engine/dependency/source/media licenses separately; keep local alpha and source publication distinct.",
+      "source": "Docs/XMageFeasibility.md",
+      "evidence": [
+        "ART",
+        "M49R"
+      ],
+      "references": [
+        "art-policy",
+        "xmage-main"
+      ],
+      "batch": "R8"
+    },
+    {
+      "id": "SOCIAL01",
+      "area": "SOCIAL",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Buddies, chat and private match invitations UX",
+      "implemented": "Private lobby/account invitations exist; game log is not player chat.",
+      "gap": "No complete buddy list, direct messaging, table chat, mute/block/report workflow.",
+      "acceptance": "Start with private consent/membership-aware communication and bounded moderation scope.",
+      "source": "src/frontend/app/multiplayer.ts",
+      "evidence": [
+        "ACC"
+      ],
+      "references": [
+        "mtgo-casual",
+        "arena-direct"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "SOCIAL02",
+      "area": "SOCIAL",
+      "status": "partial",
+      "priority": "P2",
+      "title": "Live history and local text export",
+      "implemented": "Searchable bounded native prose, current exact links and local export exist.",
+      "gap": "2,000 entries/4,000 chars, no durable full replay or fabricated actor/causal data.",
+      "acceptance": "Explain omission/unknown metadata and preserve authorized export limits.",
+      "source": "src/frontend/app/game-timeline.ts",
+      "evidence": [
+        "STACK"
+      ],
+      "references": [
+        "mtgo-stops"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "SOCIAL03",
+      "area": "SOCIAL",
+      "status": "missing",
+      "priority": "P2",
+      "title": "Authoritative replay and post-match analysis",
+      "implemented": "Final battlefield can be inspected and ordinary clips are QA artifacts.",
+      "gap": "Native replay callback workflow and durable authorized match archive are absent.",
+      "acceptance": "Verify native replay contracts, perspective/consent and persistence before playable replay UI.",
+      "source": "spikes/xmage/bridge/NativeCapabilities.java",
+      "evidence": [
+        "MATRIX",
+        "STACK"
+      ],
+      "references": [
+        "xmage-client"
+      ],
+      "batch": "R7"
+    },
+    {
+      "id": "SOCIAL04",
+      "area": "SOCIAL",
+      "status": "partial",
+      "priority": "P2",
+      "title": "AI practice beyond curated examples",
+      "implemented": "Native AI may play supported chosen decks; humans remain manual.",
+      "gap": "AI skill, setup options, broad archetype quality and a training campaign are not certified.",
+      "acceptance": "Add explicit opponent choices only from verified engine capabilities; no human auto-play.",
+      "source": "spikes/xmage/bridge/MatchLane.java",
+      "evidence": [
+        "CONSTRUCT",
+        "COMMAND",
+        "M49"
+      ],
+      "references": [
+        "xmage-main",
+        "arena-start"
+      ],
+      "batch": "R5"
+    },
+    {
+      "id": "SOCIAL05",
+      "area": "SOCIAL",
+      "status": "missing",
+      "priority": "P3",
+      "title": "Ranked ladder, quests and campaigns",
+      "implemented": "Private cosmetic leagues/season profiles exist.",
+      "gap": "No global skill ladder, daily quest economy or HEX-style PvE campaign.",
+      "acceptance": "Optional future product decisions; do not divert core manual gameplay or introduce payments.",
+      "source": "src/frontend/app/leagues.ts",
+      "evidence": [
+        "LEAGUE",
+        "HEX"
+      ],
+      "references": [
+        "xmage-main",
+        "arena-start",
+        "hex-history"
+      ],
+      "batch": "deferred"
+    },
+    {
+      "id": "SOCIAL06",
+      "area": "SOCIAL",
+      "status": "partial",
+      "priority": "P1",
+      "title": "Trustworthy player documentation and support table",
+      "implemented": "Current supported-deck guide, artifact-bound deck/decision/blocker ledger and feature inventory supplement the historical capability matrix.",
+      "gap": "The full player documentation/support/onboarding surface is still partial; old reports remain historical rather than rewritten.",
+      "acceptance": "Publish a current-scope index and known gaps; preserve all old artifact claims as history.",
+      "source": "Docs/XMageCapabilityMatrix.md",
+      "evidence": [
+        "MATRIX",
+        "M49R",
+        "M51"
+      ],
+      "references": [
+        "mtgo-start"
+      ],
+      "batch": "R1",
+      "previousAudit": {
+        "milestone": "M5.0",
+        "status": "partial",
+        "implemented": "Extensive historical reports and capability metadata exist.",
+        "gap": "Stale historical summaries can contradict implemented workflows; no single player-facing supported-deck guide."
+      },
+      "statusChange": "Retained partial: bounded improvement does not establish complete parity."
+    }
+  ],
+  "research": {
+    "reviewDate": "2026-12-11",
+    "method": "Current repository/source/evidence and published documentation; no competitor account/client sessions or third-party proprietary assets.",
+    "upstreamReference": {
+      "repository": "magefree/mage",
+      "branch": "master",
+      "observedHead": "275e0a5956ddb59f8431edcd97d7b542ae8f06bc",
+      "scope": "Upstream reference only; not the installed runtime, its verified binary Git identity, or an upgrade."
+    },
+    "limitations": [
+      "Scryfall API, image docs and terms pages were unavailable through the research tool; no new image-use permission was inferred.",
+      "Steam storefront/screenshots were unavailable to this pass; prior directly inspected HEX media/benchmark research is retained as historical evidence, and the publisher sunset notice was accessible.",
+      "The GitHub connector read repository files but rejected a wiki endpoint; source and README were used instead.",
+      "Dated general Arena FAQs can lag current product scope; 2026 format documentation and current getting-started pages were consulted separately.",
+      "No current competitor performance, assistive-technology, replay or spectator completeness claims were certified.",
+      "All M4.9 and earlier exact-artifact evidence retains its original date, purpose, player/AI scope and outcome tier."
+    ]
+  },
+  "milestone": "M5.1",
+  "historicalAudit": "Docs/Validation/M50/FeatureInventory.json",
+  "application": {
+    "version": "0.22.0-alpha.1",
+    "report": "Docs/M51SupportedDeckPlayability.md",
+    "scope": "Bounded R1 improvements; no every-card, new-format, Linux or public-hosting certification"
+  }
+}

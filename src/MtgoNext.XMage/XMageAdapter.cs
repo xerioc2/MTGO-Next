@@ -8,7 +8,7 @@ using MtgoNext.Domain;
 namespace MtgoNext.XMage;
 
 /// <summary>Optional local spike adapter. It cannot connect to MTGO or arbitrary remote Java servers.</summary>
-public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, ILimitedEventProvider, IDraftDecisionProvider, IDisposable
+public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentials> credentials,IDecisionTrace? trace=null) : IEngineDeckValidationProvider, IGameStateProvider, IGameActionProvider, ISessionProvider, IEngineStateStream, IMatchLifecycleProvider, IEngineRecoveryProvider, IEngineCapabilityProvider, ILimitedEventProvider, IDraftDecisionProvider, IDisposable
 {
     public void Trace(string stage,GameSnapshot state,string status,string? commandId=null){if(trace?.Enabled==true&&state.Engine is { } e)trace.Write(new(DateTimeOffset.UtcNow,stage,e.SessionId,state.GameId,e.PlayerId,e.Decision?.Id,state.Sequence,commandId,status,state.Actions.Length));}
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -20,6 +20,15 @@ public sealed partial class XMageAdapter(HttpClient client, Func<BridgeCredentia
     // Trusted lifecycle entry point for services that create/join a native table
     // outside ControlMatchAsync. Never register an ID learned only from a view.
     public void ExpectMatchStart(Guid commandId){if(commandId==Guid.Empty)throw new ArgumentException("A concrete owned start intent is required");lock(gate){issuedMatchStarts.Add(commandId.ToString());if(issuedMatchStarts.Count>256)issuedMatchStarts.Remove(issuedMatchStarts.First());}}
+    public async Task<DeckPreflightResult> ValidateDeckAsync(string format,EngineDeckEntry[] entries,CancellationToken ct){
+        if(!ConstructedFormats.Names.Contains(format)||entries.Length is <1 or >512)throw new ArgumentException("Choose a supported format and 1–512 printing entries.");
+        var credential=credentials();using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(15));
+        using var request=Request(HttpMethod.Post,"validate-deck",credential);request.Content=JsonContent.Create(new{format,deck=entries},options:Json);
+        using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();
+        var result=await response.Content.ReadFromJsonAsync<DeckPreflightResult>(Json,timeout.Token)??throw new InvalidDataException("Missing native deck validation");
+        if(result.ProtocolVersion!=1||result.SessionId!=credential.SessionId||result.Format!=format||result.Error is null||result.Error.Length>4000||string.IsNullOrWhiteSpace(result.EngineVersion)||!DateTimeOffset.TryParse(result.CheckedAt,out _))throw new InvalidDataException("Invalid native deck validation");
+        return result;
+    }
     public async Task<EngineCapabilities> ReadCapabilitiesAsync(CancellationToken ct){
         var credential=credentials();using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(5));
         using var request=Request(HttpMethod.Get,"capabilities",credential);using var response=await Send(request,HttpCompletionOption.ResponseContentRead,timeout.Token);response.EnsureSuccessStatusCode();

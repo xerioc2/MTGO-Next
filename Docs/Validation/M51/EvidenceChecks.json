@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-12T00:09:47.386Z",
+  "milestone": "M5.1",
+  "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f",
+  "passed": true,
+  "checks": [
+    "Version, immutable archive and verified runtime integrity/QA exclusion agree",
+    "Eight exact native deck/printing samples are bounded; storm rerun supersedes its progress-limited sample",
+    "Feature tiers and unobserved native contracts stay partial; startup failure and passing recheck both retained",
+    "M4.8/M4.9/M5.0 historical validation artifacts unchanged",
+    "Every screenshot hash, PNG frame and immutable artifact binding agrees",
+    "Report links, honest limits and saved-data preservation are present",
+    "Actual offline gallery renders; full-resolution image opens by keyboard; no network requests"
+  ]
+}

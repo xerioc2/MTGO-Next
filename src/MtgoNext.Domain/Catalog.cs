@@ -16,8 +16,15 @@ public record CatalogStatus(int Cards, int OwnedCards, string Source, string? Up
 public record LibraryDeck(Guid Id, string Name, string Format, string Description, bool Favorite,
     DeckEntry[] Entries, long Revision, string UpdatedAt);
 public record DeckLibrary(LibraryDeck[] Decks, Guid? ActiveId);
-public record DeckImport(string Text, string Name,string Format="Modern");
+public record DeckImport(string Text, string Name,string Format="Modern",string Syntax="auto");
 public record CatalogImportResult(int Imported, string UpdatedAt);
 public record CardLookup(string Id);
 public record DeckDelete(long Revision);
 public record DeckCreate(string Name,string Format);
+public record DeckImportIssue(int Line,string Code,string Message,string Severity="error");
+public record DeckImportReview(DeckEntry[] Entries,DeckImportIssue[] Issues,int Main,int Sideboard,int Special)
+{
+    public bool CanImport => Entries.Length>0&&!Issues.Any(i=>i.Severity=="error");
+}
+public record DeckPreflightRequest(Guid DeckId,long DeckRevision,string Format);
+public record DeckPreflightResult(int ProtocolVersion,string SessionId,string Format,bool Valid,string Error,string EngineVersion,string CheckedAt);

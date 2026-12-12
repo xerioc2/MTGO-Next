@@ -1,0 +1,36 @@
+{
+  "archive": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261211T233302Z-759f48\\MTGO-Next-0.22.0-alpha.1-win-x64-portable.zip",
+  "directory": "C:\\Users\\xerio\\mtgo2.0\\.local\\M51 Portable\\9ac232d4eebc\\MTGO Next-win32-x64",
+  "at": "2026-12-11T23:34:25.7473264Z",
+  "publicRedistributionReview": "Pending; local alpha build only; no upload or publication authorized",
+  "sha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f",
+  "playerMode": true,
+  "bytes": 674096943,
+  "stage": "C:\\Users\\xerio\\mtgo2.0\\.local\\portable\\20261211T233302Z-759f48",
+  "runtimeFiles": 1311,
+  "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\M51 Portable\\9ac232d4eebc\\MTGO Next-win32-x64\\MTGO Next.exe",
+  "version": "0.22.0-alpha.1",
+  "milestone": "M5.1",
+  "inspectedAt": "2026-12-11T23:40:15.685Z",
+  "baseline": {
+    "version": "0.21.0-alpha.1",
+    "checkpoint": "7698d03673d8929edd261fa6da8cf1fb514dbcc6",
+    "archiveSha256": "4a1e4092b1ae0ba39897e595cb40ba05c1cc195fa130219ad6e16029cf47b034"
+  },
+  "sourceStartingCheckpoint": "10d3c61974d646e0573ff39c9ba8c146a32677c0",
+  "runtimeIntegrity": {
+    "files": 1311,
+    "allHashesVerified": true,
+    "manifestSha256": "b6f471b984ed2384c6fd7e72ad1bde0771c1766fd17df5d42c5594971c063317",
+    "bridgeJarSha256": "ccb67796d073f5cf537d898b60c242256fd1cb3c707e28550eb8dbee37a59fb6",
+    "qaChecksAndCustomScenarioClassesAbsent": true
+  },
+  "native": {
+    "distribution": "XMage 1.4.63-V2",
+    "reportedBuild": "2026-11-17 17:59",
+    "upstreamArchiveSha256": "b6f5d182aafd40e531e05647a15245456ff9e7e3d5ef684cd946af397150f191",
+    "inspectedSourceRevision": "3094d3759325641498c084f912e33b2149e65143",
+    "sourceRevisionIsVerifiedBinaryGitSha": false
+  },
+  "publication": "Source/evidence checkpoint authorized; no public binary upload."
+}

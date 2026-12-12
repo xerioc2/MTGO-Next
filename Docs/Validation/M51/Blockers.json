@@ -1,0 +1,106 @@
+{
+  "milestone": "M5.1",
+  "policy": "Observed failures, incomplete evidence and missing implementation are separate. A deck check or bounded sample is not every-card certification.",
+  "items": [
+    {
+      "id": "B51-01",
+      "kind": "observed-import-gap",
+      "status": "fixed-at-bounded-scope",
+      "area": "DECK03",
+      "problem": "Common role/finish/category exports failed at the first unrecognized line; callers could not review all problems before saving.",
+      "resolution": "Bounded structured review, explicit roles/tags, per-line diagnostics and exact-printing handling. Five text variants, role conflicts, missing/ambiguous printings and atomic failure are regression-tested.",
+      "source": "src/MtgoNext.Data/DeckText.cs"
+    },
+    {
+      "id": "B51-02",
+      "kind": "observed-import-gap",
+      "status": "fixed-at-bounded-scope",
+      "area": "DECK03",
+      "problem": "Headerless MTGO text sideboards were interpreted as mainboard when separated only by a blank line.",
+      "resolution": "Explicit MTGO two-block syntax; default header/tag interpretation remains separate. Review exposes main/side/special counts, and no commander is inferred from the second block.",
+      "source": "tests/MtgoNext.Tests/DeckImportReviewTests.cs"
+    },
+    {
+      "id": "B51-03",
+      "kind": "observed-native-setup-blocker",
+      "status": "fixed-at-bounded-scope",
+      "area": "START05",
+      "deck": "Modern blue control after an acknowledged owned aggro table closure",
+      "nativeContract": "MageServerImpl.CreateTableAction / MatchOptions.getQuitRatio / User.getMatchQuitRatio; controlled-player SHOW_USERMESSAGE Create table",
+      "observed": "Deck validation passed; the next start failed with XMage did not create the table.",
+      "reproduce": [
+        "Start an ordinary local practice game.",
+        "Use the owned Leave this match control before a result.",
+        "Import/select a second legal saved deck and start it in the same bridge session."
+      ],
+      "resolution": "Local practice explicitly requests native 100% quit-ratio allowance. Private human hosting unchanged. Bounded Create table notices are retained. No game rule, result, auth check or uncertain-command retry changed.",
+      "regression": "DeckPreflightChecks native option assertion and repeated packaged native starts in DeckLedger.json"
+    },
+    {
+      "id": "B51-04",
+      "kind": "observed-player-input-blocker",
+      "status": "fixed-at-bounded-scope",
+      "area": "START05",
+      "deck": "Modern ritual storm",
+      "nativeMethod": "GAME_SELECT",
+      "nativePrompt": "Play spells and abilities",
+      "observed": "Persistent Match request queued notification intercepted the first Island action badge after the native game was already playing. The external click timed out without an accepted input.",
+      "reproduce": [
+        "Start an imported deck with a land in the leftmost hand slot.",
+        "Wait for actual native priority.",
+        "Click its explicit card-action badge while the stale queued toast covers it."
+      ],
+      "resolution": "Queued match notices retire only on confirmed native match status; pending/unknown and uncertain-outcome warnings stay visible. No live action is moved or force-clicked.",
+      "regression": "decision-help.spec.ts plus actual card hits and storm sample in DeckLedger.json"
+    },
+    {
+      "id": "G51-XMANA",
+      "kind": "evidence-gap",
+      "status": "unverified",
+      "area": "RULE04",
+      "nativeMethod": "GAME_PLAY_XMANA",
+      "problem": "Implemented family lacks an ordinary-card emission witness. GAME_GET_AMOUNT and GAME_PLAY_MANA do not establish it.",
+      "next": "Find an actual pinned-card/native decision reproducer; retain exact response/ownership bounds. Do not synthesize the callback."
+    },
+    {
+      "id": "G51-UNDO",
+      "kind": "missing-product-contract",
+      "status": "missing",
+      "area": "RULE17",
+      "problem": "UNDO/ROLLBACK enum members and rollback-consent responses exist, but safe offered reversible mana undo and end-to-end rollback initiation/completion are not verified.",
+      "next": "Verify native reversibility, hidden-information and receipt/authorization contracts before exposing a control. Never rewind snapshots."
+    },
+    {
+      "id": "G51-EXPORTS",
+      "kind": "scope-limit",
+      "status": "partial",
+      "area": "DECK03",
+      "problem": "XML .dek, CSV, deck URLs, arbitrary custom templates and translated names are unavailable. Multi-face set-only aliases and exotic qualifiers are not exhaustively validated.",
+      "next": "Use front-face names and exact set/collector identifiers for multi-face imports. Add concrete foreign-export reproducers; no silent printing substitutions."
+    },
+    {
+      "id": "G51-DECISIONS",
+      "kind": "coverage-limit",
+      "status": "partial",
+      "area": "RULE01",
+      "problem": "Selected archetypes do not certify every card, mode combination, multiple-target/division variant, replacement, alternative/additional cost, search, combat or alternate-zone interaction.",
+      "next": "Use DecisionWitnesses.json to distinguish actual emitted methods from unobserved variants. Capture exact deck/card/native method/prompt before a generic fix."
+    },
+    {
+      "id": "G51-BACKLOG",
+      "kind": "retained-roadmap",
+      "status": "partial",
+      "problem": "Artwork authorization/acquisition, dense-board readability, accessibility, human Limited, two-Windows LAN, private-peer recovery/reliability, competition durability and secure Linux delivery retain their approved backlog/evidence gates.",
+      "next": "Owner reviews M5.1 before choosing M5.2. No broad redesign, remote artwork, unrelated full event or endurance run is included."
+    },
+    {
+      "id": "G51-STARTUP",
+      "kind": "observed-intermittent-reliability-failure",
+      "status": "unresolved",
+      "area": "RELY",
+      "problem": "One ordinary existing-profile launch exited before bridge port 5280 became ready. Native server and two native sessions had connected. No game started.",
+      "evidence": "FailedAttempts.json and NormalLaunch.json",
+      "followup": "Copied-cache/space-path startup diagnostic succeeded, as did explicit ordinary relaunch. Preserve the failure; add bounded sanitized stage diagnostics/reproducer before declaring it fixed. No profile deletion, security relaxation or endurance run."
+    }
+  ]
+}

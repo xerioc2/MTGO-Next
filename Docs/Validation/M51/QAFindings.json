@@ -1,0 +1,17 @@
+{
+  "originalCohort": {
+    "root": ".local/m51/constructed-1797032368987",
+    "acceptedUiSubmissions": 789,
+    "transportAndOfferChecksPassed": true,
+    "stormProgressQualification": "Insufficient: 105 mana submissions included repeated blue pool attempts against a red cost. Do not treat its action limit as meaningful storm progress."
+  },
+  "correction": "External QA cycles only distinct currently offered mana controls for an unchanged native cost/pool/permanent state. No production solver, native preference or player automation added.",
+  "focusedRerun": {
+    "root": ".local/m51/constructed-1797033454623",
+    "selectedCase": "combo",
+    "actions": 93,
+    "lastTurn": 9
+  },
+  "commanderLimit": "Krenko deck validated and ordinary spells/creatures/Equipment/combat observed; no Krenko command-zone cast in this cohort. Historical commander-cast evidence is separate.",
+  "everyCardCertified": false
+}

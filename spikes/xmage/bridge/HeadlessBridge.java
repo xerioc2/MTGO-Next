@@ -52,6 +52,7 @@ public final class HeadlessBridge {
     private static long matchSubmittedAt;
     private static final DecisionProtocol PROTOCOL = new DecisionProtocol(Optional.ofNullable(System.getenv("MTGONEXT_BRIDGE_SESSION")).orElseGet(()->UUID.randomUUID().toString()));
     private static final Semaphore STREAM_SLOTS = new Semaphore(8);
+    private static final Semaphore DECK_CHECK = new Semaphore(1);
     private static final String SCENARIO=Optional.ofNullable(System.getenv("MTGONEXT_BRIDGE_SCENARIO")).orElse("default");
     private static final boolean PLAYABLE=SCENARIO.equals("play");
     private static final boolean MULTIPLAYER="1".equals(System.getenv("MTGONEXT_MULTIPLAYER_PLAYER"));
@@ -163,7 +164,7 @@ public final class HeadlessBridge {
                 callback.decompressData();
                 Object data=callback.getData(); String method=callback.getMethod().name();
                 if(PLAYABLE&&!harness&&limitedCallback(callback,method,data))return;
-                if(PLAYABLE&&!harness&&method.equals("SHOW_USERMESSAGE")&&data instanceof List<?> notice&&notice.size()==2&&Set.of("Join Table","Submit deck").contains(String.valueOf(notice.get(0)))){
+                if(PLAYABLE&&!harness&&method.equals("SHOW_USERMESSAGE")&&data instanceof List<?> notice&&notice.size()==2&&Set.of("Create table","Join Table","Submit deck").contains(String.valueOf(notice.get(0)))){
                     String detail=plain(String.valueOf(notice.get(1)));String secret=session.getSessionId();if(secret!=null&&!secret.isEmpty())detail=detail.replace(secret,"[session]");MATCH.error=detail.substring(0,Math.min(detail.length(),4000));publish();return;
                 }
                 if(PLAYABLE&&!harness&&!MATCH.status.equals("terminated")&&method.equals("END_GAME_INFO")&&data instanceof GameEndView end&&end.getMatchView()!=null&&Objects.equals(MATCH.tableId,end.getMatchView().getTableId())){
@@ -906,7 +907,7 @@ public final class HeadlessBridge {
         try{
             var deck=MatchLane.resolve(entries,MATCH.format);
             opponent.matchDeck=deck.copy();
-            MatchOptions options=new MatchOptions("MTGO Next playable alpha",MATCH.gameType,true);
+            MatchOptions options=ConstructedFormats.localPracticeOptions("MTGO Next playable alpha",MATCH.gameType);
             options.setDeckType(ConstructedFormats.nativeName(MATCH.format));options.setLimited(false);options.setWinsNeeded(MATCH.format.equals("Commander")?1:2);options.setRange(RangeOfInfluence.ALL);options.setAttackOption(MultiplayerAttackOption.MULTIPLE);options.setMatchTimeLimit(MatchTimeLimit.MIN__60);options.setMullgianType(mage.game.mulligan.MulliganType.LONDON);
             var type=kind.equals("computer")?mage.players.PlayerType.COMPUTER_MAD:mage.players.PlayerType.HUMAN;
             options.getPlayerTypes().add(mage.players.PlayerType.HUMAN);for(int seat=1;seat<MATCH.playerCount;seat++)options.getPlayerTypes().add(type);
@@ -1124,6 +1125,15 @@ public final class HeadlessBridge {
         context("/state",e->{String state=state();json(e,state==null?(PLAYABLE?404:503):200,state==null?(PLAYABLE?"{\"code\":\"game_not_started\",\"error\":\"No active game\"}":"{\"error\":\"Waiting for engine\"}"):state);});
         context("/diagnostics",e->{synchronized(HeadlessBridge.class){json(e,200,JSON.toJson(diagnostics()));}});
         context("/capabilities",e->{if(!e.getRequestMethod().equals("GET")){json(e,405,"{}");return;}json(e,200,JSON.toJson(NativeCapabilities.inspect(viewer.session,PROTOCOL.sessionId)));});
+        context("/validate-deck",e->{
+            if(!e.getRequestMethod().equals("POST")){json(e,405,"{}");return;}
+            if(!DECK_CHECK.tryAcquire()){json(e,429,"{\"error\":\"A native deck check is already running. Try again explicitly.\"}");return;}
+            try{byte[] body=e.getRequestBody().readNBytes(131073);if(body.length>131072){json(e,413,"{}");return;}
+                json(e,200,JSON.toJson(DeckPreflight.validate(JsonParser.parseString(new String(body,StandardCharsets.UTF_8)).getAsJsonObject(),PROTOCOL.sessionId,viewer.session.getVersionInfo())));
+            }catch(IllegalArgumentException invalid){json(e,400,"{\"error\":\"Invalid deck check request\"}");}
+            catch(Exception unavailable){json(e,503,"{\"error\":\"Installed native deck validator unavailable; no legality result was invented\"}");}
+            finally{DECK_CHECK.release();}
+        });
         context("/test/miss-next-decision",e->{if(!TEST_CONTROL){json(e,404,"{}");return;}byte[] body=e.getRequestBody().readNBytes(8193);if(body.length>8192){json(e,413,"{}");return;}synchronized(HeadlessBridge.class){missNextDecision=true;}json(e,200,"{\"armed\":true}");});
         context("/test/decision-fault",e->{
             if(!TEST_CONTROL){json(e,404,"{}");return;}

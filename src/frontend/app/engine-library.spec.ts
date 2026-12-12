@@ -68,6 +68,17 @@ describe('engine library player workflows',()=>{
   f.componentInstance.draft.set(deck());f.componentInstance.importText.set('4 Unimplemented Card');await f.componentInstance.importDeck();
   expect(f.componentInstance.error()).toContain('pinned XMage catalog');expect(f.componentInstance.draft()?.id).toBe('deck');expect(vi.mocked(fetch).mock.calls).toHaveLength(1);
  });
+ it('reviews all import issues without saving, and retires a review when text changes',async()=>{
+  const review={canImport:false,main:0,sideboard:0,special:0,issues:[{line:1,code:'printing_unavailable',severity:'error',message:'Line 1: printing unavailable; choose a collector number.'}]};
+  const f=await setup(()=>ok(review)),c=f.componentInstance;c.importText.set('1 Fireblast (VIS) 999');await c.reviewImport();expect(c.currentReview()?.canImport).toBe(false);await c.importDeck();expect(fetch).toHaveBeenCalledTimes(1);expect(c.library()).toEqual([]);c.importText.set('1 Fireblast');expect(c.currentReview()).toBeNull();
+ });
+ it('checks only saved revisions, invalidates edited results and never submits a game action',async()=>{
+  const d=deck(),result={deckId:d.id,deckRevision:1,validation:{format:'Pauper',valid:false,error:'Native sideboard rejection',engineVersion:'1.4.63-V2',sessionId:'owned',checkedAt:'now'}};
+  const f=await setup(()=>ok(result)),c=f.componentInstance;c.draft.set(d);c.original.set(JSON.stringify(d));await c.validateDeck();expect(c.currentCheck()?.validation.error).toContain('sideboard');expect(vi.mocked(fetch).mock.calls[0][0]).toBe('/api/decks/validate');c.quantity('absent',false,2);c.change('name','edited');expect(c.currentCheck()).toBeNull();await c.validateDeck();expect(fetch).toHaveBeenCalledTimes(1);
+ });
+ it('discards delayed legality results after selecting a different deck',async()=>{
+  let resolve!:(value:unknown)=>void;const f=await setup(()=>new Promise(r=>resolve=r)),c=f.componentInstance,d=deck();c.draft.set(d);c.original.set(JSON.stringify(d));const pending=c.validateDeck();c.draft.set(deck('other'));c.original.set(JSON.stringify(deck('other')));resolve(ok({deckId:d.id,deckRevision:1,validation:{format:'Pauper',valid:true}}));await pending;expect(c.check()).toBeNull();
+ });
  it('preserves multiple explicit commander roles independently from mainboard and companion entries',async()=>{
   const f=await setup(()=>ok({}));f.componentInstance.draft.set({...deck(),format:'Commander'});
   f.componentInstance.add({...card,id:'rog',name:'Rograkh, Son of Rohgahh'},false,'commander');f.componentInstance.add({...card,id:'ked',name:'Kediss, Emberclaw Familiar'},false,'commander');f.componentInstance.add(card);

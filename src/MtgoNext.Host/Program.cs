@@ -134,8 +134,21 @@ app.MapGet("/api/decks/{id:guid}",(Guid id,LocalStore store)=>{
 app.MapPost("/api/decks/create",(DeckCreate input,LocalStore store)=>{
     try{return Results.Ok(store.CreateWithEntries(input.Name,ConstructedFormats.Require(input.Format),"",[]));}catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
+app.MapPost("/api/decks/review",(DeckImport input,LocalStore store)=>Results.Ok(DeckText.Review(input.Text,store,input.Syntax)));
+app.MapPost("/api/decks/validate",async(DeckPreflightRequest request,LocalStore store,XMageAdapter adapter,CancellationToken ct)=>{
+    if(!ConstructedFormats.Names.Contains(request.Format))return Results.BadRequest(new{error="Unsupported format. Choose an available constructed or Commander workflow."});
+    var deck=store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==request.DeckId);
+    if(deck is null||deck.Revision!=request.DeckRevision)return Results.Conflict(new{error="This saved deck changed. Reload and check its current revision."});
+    try{
+        var entries=deck.Entries.Select(e=>{var c=store.Get(e.CardId)??throw new ArgumentException("A saved printing is missing. Replace that entry from the installed catalog.");return new EngineDeckEntry(c.Name,c.SetCode,c.CollectorNumber,e.Quantity,e.Sideboard,DeckRoles.Region(e));}).ToArray();
+        var validation=await adapter.ValidateDeckAsync(request.Format,entries,ct);
+        if(store.ReadLibrary().Decks.SingleOrDefault(d=>d.Id==request.DeckId)?.Revision!=request.DeckRevision)return Results.Conflict(new{error="The deck changed during validation. Check the new saved revision."});
+        return Results.Ok(new{deckId=deck.Id,deckRevision=deck.Revision,validation});
+    }catch(ArgumentException e){return Results.BadRequest(new{error=e.Message});}
+    catch(Exception e)when(e is HttpRequestException or InvalidDataException or OperationCanceledException){return Results.Json(new{error="The native deck check could not finish. Check the local engine connection and try again explicitly. No game was started or action retried."},statusCode:503);}
+});
 app.MapPost("/api/decks/import",(DeckImport input,LocalStore store)=>{
-    try{var entries=DeckText.Parse(input.Text,store);return Results.Ok(store.CreateWithEntries(input.Name,ConstructedFormats.Require(input.Format),"Imported list",entries));}
+    try{var entries=DeckText.Parse(input.Text,store,input.Syntax);return Results.Ok(store.CreateWithEntries(input.Name,ConstructedFormats.Require(input.Format),"Imported list",entries));}
     catch(ArgumentException error){return Results.BadRequest(new{error=error.Message});}
 });
 app.MapPost("/api/decks/from-draft",(Deck input,LocalStore store)=>{

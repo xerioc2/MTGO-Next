@@ -42,7 +42,7 @@ import {GameplaySound} from './gameplay-sound';
 import {ConnectionFault,LocalServiceError,responseFailure,transportFailure,faultLabels} from './connection-health';
 import {pairingHelp} from './desktop';
 import {VisualStack} from './visual-stack';import {GameTimeline} from './game-timeline';import {TriggerOrderingControls,TriggerOrderRequest} from './trigger-ordering';
-import {ManaSymbols} from './mana-symbols';import {actionLabel,isMulligan} from './decision-presentation';
+import {ManaSymbols} from './mana-symbols';import {actionLabel,isMulligan,decisionHelp,matchNotice} from './decision-presentation';
 import {Home} from './home';import {tableImage} from './table-themes';
 class RetiredPlayerContext extends Error {}
 @Component({
@@ -58,6 +58,8 @@ export class App implements OnInit, OnDestroy, AfterViewChecked {
   readonly tableNavigation=signal(false);readonly showCompletedTable=signal(false);readonly resultSetup=signal(false);
   readonly decisionExpanded=signal(false);
   phaseDisplay(){const phase=this.state()?.phase;return !phase||phase==='null'?'Pregame':phase.replaceAll('_',' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
+  readonly decisionHelp=decisionHelp;
+  visibleNotice(){return matchNotice(this.notice(),this.match());}
   contextualHeading(){const s=this.state();return s?.engine?.decision?.category==='priority'&&s.engine.decision.status==='open'?'Your priority':this.decisionPrompt();}
   readonly matchFinished=computed(()=>this.match()?.status==='finished');
   readonly mulliganPrompt=computed(()=>isMulligan(this.state()));readonly actionLabel=(action:Action)=>actionLabel(this.state(),action);

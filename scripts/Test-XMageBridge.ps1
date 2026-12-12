@@ -12,14 +12,14 @@ if($LASTEXITCODE -ne 0){throw 'Bridge check compilation failed.'}
 & (Join-Path $PSScriptRoot 'Prepare-XMageLimited.ps1') -Classes $classes -SpikeRoot $SpikeRoot
 & (Join-Path $PSScriptRoot 'Prepare-XMageChoices.ps1') -Classes $classes -SpikeRoot $SpikeRoot
 & (Join-Path $PSScriptRoot 'Prepare-XMageStack.ps1') -Classes $classes -SpikeRoot $SpikeRoot
-$available=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','PriorityPreferenceChecks','StackInteractionChecks','BroadcastChecks','ChoiceTransportChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks','ObserverChecks','CompetitionValidationChecks','SwissPairingChecks')
+$available=@('ProjectionChecks','ProtocolChecks','NativeDecisionChecks','GeneralChoiceChecks','PriorityPreferenceChecks','StackInteractionChecks','BroadcastChecks','ChoiceTransportChecks','AmountChecks','SerializationChecks','FramePolicyChecks','MatchChecks','RecoveryChecks','SelectionChecks','TraceChecks','CommanderChecks','LimitedChecks','DraftChecks','ObserverChecks','CompetitionValidationChecks','DeckPreflightChecks','SwissPairingChecks')
 if($WithServer){$available+=@('RemotingChecks','RestoreChecks','CrashRestoreChecks')}
 $selectedChecks=if($Checks.Count){$Checks}else{$available}
 foreach($name in $selectedChecks){if($name -notin $available){throw ('Unknown or unavailable native check: '+$name)}}
 foreach($check in $selectedChecks){
     # Native Deck.load requires the real initialized card database. Isolate its writable H2 copy.
     $validatorRoot=$null
-    if($check -eq 'CompetitionValidationChecks'){
+    if($check -in @('CompetitionValidationChecks','DeckPreflightChecks')){
         $validatorRoot=Join-Path $classes ('validator-'+[Guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path (Join-Path $validatorRoot 'db') -Force|Out-Null
         Copy-Item -LiteralPath (Join-Path $SpikeRoot 'server/db/cards.h2.mv.db') -Destination (Join-Path $validatorRoot 'db/cards.h2.mv.db')

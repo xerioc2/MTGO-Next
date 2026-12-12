@@ -1,0 +1,99 @@
+{
+  "milestone": "M5.1",
+  "attempts": [
+    {
+      "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797030643743",
+      "started": "2026-12-11T23:10:43.744Z",
+      "finished": "2026-12-11T23:11:47.722Z",
+      "archiveSha256": "de22dc7d596122cbcba9d7a555e8ac91b355c161848158fcb4204dceb4238fdd",
+      "passed": false,
+      "error": "locator.selectOption: Timeout 20000ms exceeded.",
+      "acceptedUiSubmissions": 0,
+      "screenshots": 3,
+      "deckFindings": [],
+      "portsAfter": []
+    },
+    {
+      "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797030744954",
+      "started": "2026-12-11T23:12:24.955Z",
+      "finished": "2026-12-11T23:13:54.069Z",
+      "archiveSha256": "de22dc7d596122cbcba9d7a555e8ac91b355c161848158fcb4204dceb4238fdd",
+      "passed": false,
+      "error": "locator.fill: Timeout 20000ms exceeded.",
+      "acceptedUiSubmissions": 55,
+      "screenshots": 9,
+      "deckFindings": [],
+      "portsAfter": []
+    },
+    {
+      "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797031067182",
+      "started": "2026-12-11T23:17:47.183Z",
+      "finished": "2026-12-11T23:19:00.368Z",
+      "archiveSha256": "5b90645ce6988d1f656432345abb78beaf02ea4fe09024cd870e1d3e07cd8750",
+      "passed": false,
+      "error": "Error: XMage did not create the table",
+      "acceptedUiSubmissions": 57,
+      "screenshots": 12,
+      "deckFindings": [],
+      "portsAfter": []
+    },
+    {
+      "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797031510291",
+      "started": "2026-12-11T23:25:10.291Z",
+      "finished": "2026-12-11T23:26:21.750Z",
+      "archiveSha256": "b30e696195285368f3b753adba1f7059fa15f8195b372a4a414ef8bc928ed196",
+      "passed": false,
+      "error": "page.waitForResponse: Timeout 25000ms exceeded while waiting for event \"response\"",
+      "acceptedUiSubmissions": 0,
+      "screenshots": 7,
+      "deckFindings": [],
+      "portsAfter": []
+    },
+    {
+      "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797031639243",
+      "started": "2026-12-11T23:27:19.244Z",
+      "finished": "2026-12-11T23:31:14.495Z",
+      "archiveSha256": "b30e696195285368f3b753adba1f7059fa15f8195b372a4a414ef8bc928ed196",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+      "acceptedUiSubmissions": 393,
+      "screenshots": 30,
+      "deckFindings": [
+        {
+          "id": "combo",
+          "blocker": {
+            "message": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[data-card-action=\"feee0a62-a126-4fa6-98f2-42c1700e14a3\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"card-select\" _ngcontent-ng-c80412254=\"\" aria-label=\"Select Island\" data-card-action=\"feee0a62-a126-4fa6-98f2-42c1700e14a3\" title=\"Use current native offer for Island · card face inspects\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"status\" class=\"notice\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"status\" class=\"notice\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    23 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"status\" class=\"notice\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+            "scenario": "GAME_SELECT: Play spells and abilities",
+            "nativeMethod": "GAME_SELECT",
+            "category": "priority",
+            "status": "open",
+            "sequence": 1629
+          }
+        }
+      ],
+      "portsAfter": []
+    },
+    {
+      "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797032154791",
+      "started": "2026-12-11T23:35:54.792Z",
+      "finished": "2026-12-11T23:37:24.871Z",
+      "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f",
+      "passed": false,
+      "error": "locator.click: Timeout 20000ms exceeded.",
+      "acceptedUiSubmissions": 53,
+      "screenshots": 11,
+      "deckFindings": [],
+      "portsAfter": []
+    }
+  ],
+  "ordinaryLaunchFailure": {
+    "started": "2026-12-11T23:47:59.992Z",
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f",
+    "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\M51 Portable\\9ac232d4eebc\\MTGO Next-win32-x64\\MTGO Next.exe",
+    "checks": [],
+    "passed": false,
+    "error": "Bundled local service on port 5280 did not become ready. No existing process was adopted.",
+    "finished": "2026-12-11T23:48:23.873Z"
+  },
+  "explanation": "Candidate failures remain failed. Native quit-ratio admission and stale-toast input blockers received production fixes. Locator/disclosure/focus/origin errors were external QA issues. One normal-profile bridge startup failed; copied-cache diagnostic and explicit ordinary relaunch passed. Startup root cause remains unresolved."
+}

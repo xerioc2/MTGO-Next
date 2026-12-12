@@ -1,0 +1,5412 @@
+[
+  {
+    "name": "import-actionable-errors",
+    "file": "images/run-1-import-actionable-errors.png",
+    "at": "2026-12-11T23:40:06.704Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "287f99cd619ed6a1667bb301bbbc78b46755c8a18a2172f478867cb2e7f74012",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "size-rejected-native-legality",
+    "file": "images/run-1-size-rejected-native-legality.png",
+    "at": "2026-12-11T23:40:07.597Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "0960ecbde60eaba0897723d93ff5ed8997141bc7f4f2418f248e21ac1ae7cc51",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "sideboard-rejected-native-legality",
+    "file": "images/run-1-sideboard-rejected-native-legality.png",
+    "at": "2026-12-11T23:40:08.318Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "7b65d04b40ff39aa3f607a83ebd276e413a4d39d94ec2ed6839ae61647f0a61c",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "format-legality-rejected-native-legality",
+    "file": "images/run-1-format-legality-rejected-native-legality.png",
+    "at": "2026-12-11T23:40:09.004Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "0c6530672fb3f7eb8d8b424d6544c2cd8f8a16f49f8764e5889cd0187944b02c",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-role-rejected-native-legality",
+    "file": "images/run-1-commander-role-rejected-native-legality.png",
+    "at": "2026-12-11T23:40:09.659Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "743be51f304c68c9590719056a843e883b724e0e5b118e78f894123753cdb209",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "import-review",
+    "file": "images/run-1-import-review.png",
+    "at": "2026-12-11T23:40:10.230Z",
+    "note": "Actual import recognition, not native legality",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "c8a445e96fdd59b6ba8eb4bc29325e608688b3a23357b5565f12f1047f4947a3",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "aggro-native-legality",
+    "file": "images/run-1-aggro-native-legality.png",
+    "at": "2026-12-11T23:40:10.931Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "11cc18250c31722a0a86ff05f633f5912c0c940426151f704555bb9c98bd1c71",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "aggro-mana",
+    "file": "images/run-1-aggro-mana.png",
+    "at": "2026-12-11T23:40:15.363Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "7e74efd4-628e-4e4c-8414-1d49394e6d33",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 596.546875
+        },
+        {
+          "id": "60eedd65-555d-4978-8f3e-058584b84878",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "982a765c-06df-4407-9457-4c3d082d78e6",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "d1d3ab5f-f089-4626-a860-c032107ed071",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "5f39d497-2af4-4e27-887d-e7c8942ec2b2",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "d1aac220-313f-478c-963b-5b9c1c295263",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "35e3b3b5-2c8b-4081-bb0f-b8ac05df0dfb",
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107"
+    },
+    "native": {
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107",
+      "sequence": 34,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "35e3b3b5-2c8b-4081-bb0f-b8ac05df0dfb",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "4a48f98e194d9cb9b895de874fb0a9514c97b868a3cbe5fe6b9a9d069aa303fb",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "aggro-mana-help",
+    "file": "images/run-1-aggro-mana-help.png",
+    "at": "2026-12-11T23:40:16.195Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "7e74efd4-628e-4e4c-8414-1d49394e6d33",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 596.546875
+        },
+        {
+          "id": "60eedd65-555d-4978-8f3e-058584b84878",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "982a765c-06df-4407-9457-4c3d082d78e6",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "d1d3ab5f-f089-4626-a860-c032107ed071",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "5f39d497-2af4-4e27-887d-e7c8942ec2b2",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "d1aac220-313f-478c-963b-5b9c1c295263",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "35e3b3b5-2c8b-4081-bb0f-b8ac05df0dfb",
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107"
+    },
+    "native": {
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107",
+      "sequence": 34,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "35e3b3b5-2c8b-4081-bb0f-b8ac05df0dfb",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "749863dbf7d65468b0b89943a0665ff1a54124aedae851c8342404159b823488",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "aggro-target",
+    "file": "images/run-1-aggro-target.png",
+    "at": "2026-12-11T23:40:26.608Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "ea5392b3-57fd-41a2-b1c0-eeba5abaf7f0",
+          "tapped": "true",
+          "width": 145.953125,
+          "height": 92.546875,
+          "x": 767.015625,
+          "y": 285.234375
+        },
+        {
+          "id": "509b51bf-5ebe-4d33-9f5e-1f810ba77968",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 794.4375,
+          "y": 149.890625
+        },
+        {
+          "id": "ebe73563-c158-4115-8cf1-366d5efb47e5",
+          "tapped": "false",
+          "width": 92.546875,
+          "height": 145.953125,
+          "x": 793.71875,
+          "y": 524.5
+        },
+        {
+          "id": "7e74efd4-628e-4e4c-8414-1d49394e6d33",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 811.859375,
+          "y": 705.40625
+        },
+        {
+          "id": "60eedd65-555d-4978-8f3e-058584b84878",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "982a765c-06df-4407-9457-4c3d082d78e6",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "5f39d497-2af4-4e27-887d-e7c8942ec2b2",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "d1aac220-313f-478c-963b-5b9c1c295263",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        }
+      ],
+      "decisionId": "66c3be06-eeea-478c-b57a-4acf9fa005fd",
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107"
+    },
+    "native": {
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107",
+      "sequence": 176,
+      "turn": 3,
+      "phase": "Upkeep",
+      "decision": "target",
+      "decisionId": "66c3be06-eeea-478c-b57a-4acf9fa005fd",
+      "players": 2,
+      "hand": 4,
+      "battlefield": 4,
+      "stack": 1
+    },
+    "sha256": "c3c1c3ab9d2140c0bba7c31540fc358b03f0d1ee911c043ecf1ba29dade330ce",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "aggro-current-table",
+    "file": "images/run-1-aggro-current-table.png",
+    "at": "2026-12-11T23:40:40.350Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 856.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "ea5392b3-57fd-41a2-b1c0-eeba5abaf7f0",
+          "tapped": "true",
+          "width": 147.59375,
+          "height": 93.59375,
+          "x": 682,
+          "y": 284.703125
+        },
+        {
+          "id": "cb4f8801-3077-46f9-aa7e-724c631bc6c5",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 877.390625,
+          "y": 257.703125
+        },
+        {
+          "id": "509b51bf-5ebe-4d33-9f5e-1f810ba77968",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 753.90625,
+          "y": 148.90625
+        },
+        {
+          "id": "5b937e5e-ebd4-4d78-86e4-1274bcbcc5ca",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 834.96875,
+          "y": 148.90625
+        },
+        {
+          "id": "ebe73563-c158-4115-8cf1-366d5efb47e5",
+          "tapped": "false",
+          "width": 92.546875,
+          "height": 145.953125,
+          "x": 793.71875,
+          "y": 524.5
+        },
+        {
+          "id": "7e74efd4-628e-4e4c-8414-1d49394e6d33",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 771.328125,
+          "y": 705.40625
+        },
+        {
+          "id": "60eedd65-555d-4978-8f3e-058584b84878",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 852.390625,
+          "y": 705.40625
+        },
+        {
+          "id": "5f39d497-2af4-4e27-887d-e7c8942ec2b2",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "d1aac220-313f-478c-963b-5b9c1c295263",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "baf32b16-6cbb-44d9-9e9f-5f005958b1b8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        }
+      ],
+      "decisionId": "393d224f-3d59-45cd-8c43-a485a3841130",
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107"
+    },
+    "native": {
+      "gameId": "71bb5741-4b75-40f8-b1af-8a43fd0dc107",
+      "sequence": 364,
+      "turn": 5,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "393d224f-3d59-45cd-8c43-a485a3841130",
+      "players": 2,
+      "hand": 3,
+      "battlefield": 7,
+      "stack": 0
+    },
+    "sha256": "c03139828dd5a404823b1b0fb6f9ed1c28279179d12fa3ed066dfd33f995234e",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "control-native-legality",
+    "file": "images/run-1-control-native-legality.png",
+    "at": "2026-12-11T23:40:41.677Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "c7df90c981d0680140018a451b09c300724bb5a8164a7643259c85f9efe82cd8",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "control-mana",
+    "file": "images/run-1-control-mana.png",
+    "at": "2026-12-11T23:40:48.279Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "e569da07-f594-4015-9fd9-bf5a670cfd2f",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "ca33e84e-25de-44ad-a762-975f94203065",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 596.546875
+        },
+        {
+          "id": "9af1ca62-e897-44a2-b259-98db2c992e57",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 855
+        },
+        {
+          "id": "e70fd8fb-0029-4b30-9bd1-f491b943e22f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "d9d5ccf5-32ff-45af-a580-b36e72406d71",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "388f362a-68f7-4ace-819d-9b1b454c711d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "c6f741c6-74ec-4632-8a7d-38932f2bbee6",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        },
+        {
+          "id": "c86ceb6c-5b7d-460c-87aa-bd39cb95a54c",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 855
+        }
+      ],
+      "decisionId": "dc8f04eb-0ca2-40b1-9779-44d1d3b48187",
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6"
+    },
+    "native": {
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6",
+      "sequence": 444,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "dc8f04eb-0ca2-40b1-9779-44d1d3b48187",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 2,
+      "stack": 1
+    },
+    "sha256": "73a5b1bceef2b3f2db546e5aac0ca41537593cc75ebc6873554bb8d11c73fafa",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "control-mana-help",
+    "file": "images/run-1-control-mana-help.png",
+    "at": "2026-12-11T23:40:49.087Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "e569da07-f594-4015-9fd9-bf5a670cfd2f",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "ca33e84e-25de-44ad-a762-975f94203065",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 596.546875
+        },
+        {
+          "id": "9af1ca62-e897-44a2-b259-98db2c992e57",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 855
+        },
+        {
+          "id": "e70fd8fb-0029-4b30-9bd1-f491b943e22f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "d9d5ccf5-32ff-45af-a580-b36e72406d71",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "388f362a-68f7-4ace-819d-9b1b454c711d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "c6f741c6-74ec-4632-8a7d-38932f2bbee6",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        },
+        {
+          "id": "c86ceb6c-5b7d-460c-87aa-bd39cb95a54c",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 855
+        }
+      ],
+      "decisionId": "dc8f04eb-0ca2-40b1-9779-44d1d3b48187",
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6"
+    },
+    "native": {
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6",
+      "sequence": 444,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "dc8f04eb-0ca2-40b1-9779-44d1d3b48187",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 2,
+      "stack": 1
+    },
+    "sha256": "d19e71cf7222ee8468993981f87763f2aef8d821ab3018c18463853cfdb54b3e",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "control-target",
+    "file": "images/run-1-control-target.png",
+    "at": "2026-12-11T23:40:51.013Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "e569da07-f594-4015-9fd9-bf5a670cfd2f",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "ca33e84e-25de-44ad-a762-975f94203065",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 778.7890625,
+          "y": 619.9453125
+        },
+        {
+          "id": "9af1ca62-e897-44a2-b259-98db2c992e57",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 855
+        },
+        {
+          "id": "e70fd8fb-0029-4b30-9bd1-f491b943e22f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "d9d5ccf5-32ff-45af-a580-b36e72406d71",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "388f362a-68f7-4ace-819d-9b1b454c711d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "c6f741c6-74ec-4632-8a7d-38932f2bbee6",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        },
+        {
+          "id": "c86ceb6c-5b7d-460c-87aa-bd39cb95a54c",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 855
+        },
+        {
+          "id": "c4e6ad6f-9029-4f3b-86b3-203e2d9e53cd",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1594,
+          "y": 923.59375
+        }
+      ],
+      "decisionId": "311872ba-0ae7-479a-b189-2609c203e76f",
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6"
+    },
+    "native": {
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6",
+      "sequence": 456,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "target",
+      "decisionId": "311872ba-0ae7-479a-b189-2609c203e76f",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 2,
+      "stack": 1
+    },
+    "sha256": "48f1f2bd7c456824a8f0cea04c4bc5c26ec3217a9ad4721bd40f06d4450e17dd",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "control-current-table",
+    "file": "images/run-1-control-current-table.png",
+    "at": "2026-12-11T23:41:32.029Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 856.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "85fe902c-80c6-45ee-a34b-419f01f5bf85",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 709,
+          "y": 257.703125
+        },
+        {
+          "id": "6a851dc2-8e83-48d7-aee5-18f246fa3ddc",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 877.390625,
+          "y": 257.703125
+        },
+        {
+          "id": "e569da07-f594-4015-9fd9-bf5a670cfd2f",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 690.265625,
+          "y": 131.484375
+        },
+        {
+          "id": "6d028706-45ff-40e8-8626-bdae4cf0b473",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 771.328125,
+          "y": 131.484375
+        },
+        {
+          "id": "fa85f070-1ae0-4ad8-abd2-b7f6fafd2f94",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 852.390625,
+          "y": 131.484375
+        },
+        {
+          "id": "17411a4d-3841-4545-884e-16459ce9f56f",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 933.453125,
+          "y": 131.484375
+        },
+        {
+          "id": "89a7643c-9413-4aa3-b48b-fc9f6bf2997b",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 709,
+          "y": 523.671875
+        },
+        {
+          "id": "eaa4fc52-d91f-4728-a58e-77f758ac4e23",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 877.390625,
+          "y": 523.671875
+        },
+        {
+          "id": "ca33e84e-25de-44ad-a762-975f94203065",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 672.84375,
+          "y": 723.796875
+        },
+        {
+          "id": "9af1ca62-e897-44a2-b259-98db2c992e57",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 753.90625,
+          "y": 723.796875
+        },
+        {
+          "id": "c86ceb6c-5b7d-460c-87aa-bd39cb95a54c",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 834.96875,
+          "y": 723.796875
+        },
+        {
+          "id": "9a9a5ae0-906b-4e94-95b9-ded94b50c147",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 916.03125,
+          "y": 723.796875
+        },
+        {
+          "id": "e70fd8fb-0029-4b30-9bd1-f491b943e22f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "132ec63b-4202-4a1c-ac65-86b332bd5a89",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "5f09de09-371d-4d88-9778-33b72557473c",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "5cb8fab1-5bfe-4739-9cdd-426effc8d4e4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "15b45621-59b0-49b3-a54f-68ebe757ad0d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "f6a53954-ed06-4a7e-a01c-37b30128e9fd",
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6"
+    },
+    "native": {
+      "gameId": "295beefa-e2ac-4f80-bf01-bc90ccac4fd6",
+      "sequence": 1017,
+      "turn": 9,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "f6a53954-ed06-4a7e-a01c-37b30128e9fd",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 12,
+      "stack": 1
+    },
+    "sha256": "08dff865a592bbafa71a4cf5f20f0504e504870f957b0deec8c9c216e1a6258b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "midrange-native-legality",
+    "file": "images/run-1-midrange-native-legality.png",
+    "at": "2026-12-11T23:41:33.363Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "14f7cdacc4aa2c0ed78ac443aae76f19f9fce32b5cbbe14a87d64210c0187800",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "midrange-target",
+    "file": "images/run-1-midrange-target.png",
+    "at": "2026-12-11T23:41:43.686Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "63aee520-15fe-4990-9849-21f8889c07d6",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "f7dcc939-4584-4a21-a9d3-921fe451ddb1",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 596.546875
+        },
+        {
+          "id": "3317dc27-dbb9-4759-b951-dff0937b3735",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 596.546875
+        },
+        {
+          "id": "e6dd2bdd-7fd3-4558-aa4a-970db06adc02",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "4e3f255e-84a8-451f-8df2-9d9a94298fe1",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "a3c7dc7a-8ae9-4151-afc3-96fe6810fb04",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "376cb4e6-541f-4f69-8662-9ca3133b62c4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "6bcfbaae-93d7-4613-9015-f488bf4c9296",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "8a75c652-6dc5-4bf6-9fd8-8c87164ef1ae",
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77"
+    },
+    "native": {
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77",
+      "sequence": 1148,
+      "turn": 3,
+      "phase": "Precombat Main",
+      "decision": "target",
+      "decisionId": "8a75c652-6dc5-4bf6-9fd8-8c87164ef1ae",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 3,
+      "stack": 1
+    },
+    "sha256": "0f73d6747fbc880212ac07fe1499810f10363b83f1b30e8127a0dc907e390dea",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "midrange-mana",
+    "file": "images/run-1-midrange-mana.png",
+    "at": "2026-12-11T23:41:44.844Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "63aee520-15fe-4990-9849-21f8889c07d6",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "f7dcc939-4584-4a21-a9d3-921fe451ddb1",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 596.546875
+        },
+        {
+          "id": "3317dc27-dbb9-4759-b951-dff0937b3735",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 596.546875
+        },
+        {
+          "id": "e6dd2bdd-7fd3-4558-aa4a-970db06adc02",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "4e3f255e-84a8-451f-8df2-9d9a94298fe1",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "a3c7dc7a-8ae9-4151-afc3-96fe6810fb04",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "376cb4e6-541f-4f69-8662-9ca3133b62c4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "6bcfbaae-93d7-4613-9015-f488bf4c9296",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "bf8a2c43-fbaa-4c4e-aed9-ecea6d668f80",
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77"
+    },
+    "native": {
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77",
+      "sequence": 1151,
+      "turn": 3,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "bf8a2c43-fbaa-4c4e-aed9-ecea6d668f80",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 3,
+      "stack": 1
+    },
+    "sha256": "9be5091e68e86bbddbb1606ff3a746f96794cca443b42333afbf88d6cfecf132",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "midrange-mana-help",
+    "file": "images/run-1-midrange-mana-help.png",
+    "at": "2026-12-11T23:41:45.654Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "63aee520-15fe-4990-9849-21f8889c07d6",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "f7dcc939-4584-4a21-a9d3-921fe451ddb1",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 596.546875
+        },
+        {
+          "id": "3317dc27-dbb9-4759-b951-dff0937b3735",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 596.546875
+        },
+        {
+          "id": "e6dd2bdd-7fd3-4558-aa4a-970db06adc02",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "4e3f255e-84a8-451f-8df2-9d9a94298fe1",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "a3c7dc7a-8ae9-4151-afc3-96fe6810fb04",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "376cb4e6-541f-4f69-8662-9ca3133b62c4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "6bcfbaae-93d7-4613-9015-f488bf4c9296",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "bf8a2c43-fbaa-4c4e-aed9-ecea6d668f80",
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77"
+    },
+    "native": {
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77",
+      "sequence": 1151,
+      "turn": 3,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "bf8a2c43-fbaa-4c4e-aed9-ecea6d668f80",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 3,
+      "stack": 1
+    },
+    "sha256": "4f9cef63fdfca2d1e4c64d83ebcad3dfc0e6eebebc2353e8dc24d44f9d65aef8",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "midrange-current-table",
+    "file": "images/run-1-midrange-current-table.png",
+    "at": "2026-12-11T23:42:16.989Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 856.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "2fe05315-1226-4fc8-ad06-17f8e0cd4047",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 793.1875,
+          "y": 257.703125
+        },
+        {
+          "id": "63aee520-15fe-4990-9849-21f8889c07d6",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 672.84375,
+          "y": 148.90625
+        },
+        {
+          "id": "d5dea37c-dd15-4072-a179-a32f5b78301d",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 753.90625,
+          "y": 148.90625
+        },
+        {
+          "id": "b92a4028-0fdf-4ae8-bc6d-268b8edbea35",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 834.96875,
+          "y": 148.90625
+        },
+        {
+          "id": "8a63f655-57d0-4d53-96a5-f28bc61eab73",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 933.453125,
+          "y": 131.484375
+        },
+        {
+          "id": "f7dcc939-4584-4a21-a9d3-921fe451ddb1",
+          "tapped": "false",
+          "width": 69.71875,
+          "height": 112.875,
+          "x": 655.21875,
+          "y": 601.296875
+        },
+        {
+          "id": "3317dc27-dbb9-4759-b951-dff0937b3735",
+          "tapped": "false",
+          "width": 69.71875,
+          "height": 112.875,
+          "x": 755.15625,
+          "y": 601.296875
+        },
+        {
+          "id": "e6dd2bdd-7fd3-4558-aa4a-970db06adc02",
+          "tapped": "false",
+          "width": 69.71875,
+          "height": 112.875,
+          "x": 855.09375,
+          "y": 601.296875
+        },
+        {
+          "id": "ae3f23f6-d8de-4473-aa45-63beb5c04fb0",
+          "tapped": "false",
+          "width": 69.71875,
+          "height": 112.875,
+          "x": 955.03125,
+          "y": 601.296875
+        },
+        {
+          "id": "376cb4e6-541f-4f69-8662-9ca3133b62c4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "52913af0-3910-46b5-a6d8-6d153f840620",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "91422054-99de-4a8b-89af-02572140c908",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "7b434af8-32de-4e81-9bd4-02e6efe5abc4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        }
+      ],
+      "decisionId": "809500ab-2418-49d1-a5ef-1490f1d7ff82",
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77"
+    },
+    "native": {
+      "gameId": "7ac0ea5c-a428-40a6-b662-0f8872d60c77",
+      "sequence": 1569,
+      "turn": 9,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "809500ab-2418-49d1-a5ef-1490f1d7ff82",
+      "players": 2,
+      "hand": 4,
+      "battlefield": 9,
+      "stack": 0
+    },
+    "sha256": "ced7f4f59ff9e2fce761d21524b5b685cc698e75e62eb8a5d6e86fb99a216f13",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-native-legality",
+    "file": "images/run-1-combo-native-legality.png",
+    "at": "2026-12-11T23:42:18.411Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "0642f43a092bdee937e71202867a8bbe724de8ebd5a2878199de92f5748cbdf8",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-mana",
+    "file": "images/run-1-combo-mana.png",
+    "at": "2026-12-11T23:42:22.441Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "8a86c5f9-7bdf-4b88-8a6e-5abd2bce361d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 596.546875
+        },
+        {
+          "id": "e88a93d4-2a94-4c72-881a-b6b762b5e29b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "02e16962-e33c-481f-8c11-64db5f9b55e0",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "e1f3080b-4370-4c67-aeb5-4d7e237d7416",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "6cbb03a7-c3c4-4cae-8757-6075a96682c9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "96260ce7-43c7-4255-a752-4a1340d2d360",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "d2fa4f29-edc5-4951-b9c5-d6373ffdf3ab",
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12"
+    },
+    "native": {
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12",
+      "sequence": 1606,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "d2fa4f29-edc5-4951-b9c5-d6373ffdf3ab",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "59ac8716cf0dc5b425e177e405833de4ba044736199759f1d67b34b55a7102c5",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-mana-help",
+    "file": "images/run-1-combo-mana-help.png",
+    "at": "2026-12-11T23:42:23.255Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "8a86c5f9-7bdf-4b88-8a6e-5abd2bce361d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 596.546875
+        },
+        {
+          "id": "e88a93d4-2a94-4c72-881a-b6b762b5e29b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "02e16962-e33c-481f-8c11-64db5f9b55e0",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "e1f3080b-4370-4c67-aeb5-4d7e237d7416",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "6cbb03a7-c3c4-4cae-8757-6075a96682c9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "96260ce7-43c7-4255-a752-4a1340d2d360",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        }
+      ],
+      "decisionId": "d2fa4f29-edc5-4951-b9c5-d6373ffdf3ab",
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12"
+    },
+    "native": {
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12",
+      "sequence": 1606,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "d2fa4f29-edc5-4951-b9c5-d6373ffdf3ab",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "12fc9e2f7e54590b38f0640d96baae2eebf113f4b58c02a3791c1ce3ede6258d",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-target",
+    "file": "images/run-1-combo-target.png",
+    "at": "2026-12-11T23:42:25.222Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "8a86c5f9-7bdf-4b88-8a6e-5abd2bce361d",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 778.7890625,
+          "y": 619.9453125
+        },
+        {
+          "id": "e88a93d4-2a94-4c72-881a-b6b762b5e29b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "02e16962-e33c-481f-8c11-64db5f9b55e0",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "e1f3080b-4370-4c67-aeb5-4d7e237d7416",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "6cbb03a7-c3c4-4cae-8757-6075a96682c9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "96260ce7-43c7-4255-a752-4a1340d2d360",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        },
+        {
+          "id": "d2680db5-08e1-4631-9aed-87bbc703fef0",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1594,
+          "y": 923.59375
+        },
+        {
+          "id": "b0a01595-aa27-4373-a2d6-2f73c80272eb",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1716.390625,
+          "y": 923.59375
+        }
+      ],
+      "decisionId": "eac728c2-2881-49e1-b23c-a791f8169936",
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12"
+    },
+    "native": {
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12",
+      "sequence": 1618,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "target",
+      "decisionId": "eac728c2-2881-49e1-b23c-a791f8169936",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "a31c80435352d9a28b948934ad3d1b59df02b75ed893aae7b94549f8ac920a60",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-current-table",
+    "file": "images/run-1-combo-current-table.png",
+    "at": "2026-12-11T23:43:19.312Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "f14c05f2-498e-4497-8aba-b9f3216c3cb5",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 185.796875
+        },
+        {
+          "id": "0c355b8c-0f39-4ab9-a548-3f4a4da08444",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 185.796875
+        },
+        {
+          "id": "8a86c5f9-7bdf-4b88-8a6e-5abd2bce361d",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 650.7890625,
+          "y": 547.1953125
+        },
+        {
+          "id": "e88a93d4-2a94-4c72-881a-b6b762b5e29b",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 758.9921875,
+          "y": 547.1953125
+        },
+        {
+          "id": "02e16962-e33c-481f-8c11-64db5f9b55e0",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 930.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "e1f3080b-4370-4c67-aeb5-4d7e237d7416",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 758
+        },
+        {
+          "id": "6cbb03a7-c3c4-4cae-8757-6075a96682c9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 758
+        },
+        {
+          "id": "d2680db5-08e1-4631-9aed-87bbc703fef0",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 758
+        },
+        {
+          "id": "d85ce771-9c37-43ce-a86d-f3056a5c46ac",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 758
+        },
+        {
+          "id": "77bef252-8816-4db0-a1a4-14e717cb2172",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 758
+        }
+      ],
+      "decisionId": "981f2eab-744b-48d0-9b09-9b1f2f26ff62",
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12"
+    },
+    "native": {
+      "gameId": "3c289045-5377-477b-8693-8ec88a9fec12",
+      "sequence": 2143,
+      "turn": 5,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "981f2eab-744b-48d0-9b09-9b1f2f26ff62",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 5,
+      "stack": 1
+    },
+    "sha256": "1ffd4c30564acae0187f82543ce7400836a1eff61786a0d67e7b0c05daf4b64e",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "mill-native-legality",
+    "file": "images/run-1-mill-native-legality.png",
+    "at": "2026-12-11T23:43:20.527Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "16722b41b41d3229f36ef551ffa828950d0aaf82375e0edd5a271963f16aebd4",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "mill-mana",
+    "file": "images/run-1-mill-mana.png",
+    "at": "2026-12-11T23:43:33.446Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "c668365a-0bff-42fb-af0a-36f0167f4b1d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 728.296875,
+          "y": 185.796875
+        },
+        {
+          "id": "830bf66f-60c5-404b-8041-5f5eda8b9266",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 876.09375,
+          "y": 185.796875
+        },
+        {
+          "id": "6baf4b57-bcbf-4ab9-837e-d2eea29b3f30",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 728.296875,
+          "y": 523.796875
+        },
+        {
+          "id": "d9a3bcc0-f2d0-42c0-bc4a-c700dc0fbdec",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 876.09375,
+          "y": 523.796875
+        },
+        {
+          "id": "9170f179-d696-4bce-8b73-e5731c96db36",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "2618671f-0934-4264-ac38-7351e3e4c686",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "fcfdb1f8-dcd2-4af1-9bf3-3e91368351b9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "84bc13fa-c255-4d14-ac0a-2b4472885257",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "df1fcfc2-5863-4ef0-a9ab-d588ea53c006",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "3fa3cf3e-56f6-4cd2-87e7-b4b8b0ca9443",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "d29f62ef-e69d-4233-8345-6970bce94704",
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7"
+    },
+    "native": {
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7",
+      "sequence": 2317,
+      "turn": 4,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "d29f62ef-e69d-4233-8345-6970bce94704",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 4,
+      "stack": 1
+    },
+    "sha256": "f308e949e250ed8177715ebc3e0ab3a8b9e921457d69369d1f884b9c63a851b3",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "mill-mana-help",
+    "file": "images/run-1-mill-mana-help.png",
+    "at": "2026-12-11T23:43:34.244Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "c668365a-0bff-42fb-af0a-36f0167f4b1d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 728.296875,
+          "y": 185.796875
+        },
+        {
+          "id": "830bf66f-60c5-404b-8041-5f5eda8b9266",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 876.09375,
+          "y": 185.796875
+        },
+        {
+          "id": "6baf4b57-bcbf-4ab9-837e-d2eea29b3f30",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 728.296875,
+          "y": 523.796875
+        },
+        {
+          "id": "d9a3bcc0-f2d0-42c0-bc4a-c700dc0fbdec",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 876.09375,
+          "y": 523.796875
+        },
+        {
+          "id": "9170f179-d696-4bce-8b73-e5731c96db36",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "2618671f-0934-4264-ac38-7351e3e4c686",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "fcfdb1f8-dcd2-4af1-9bf3-3e91368351b9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "84bc13fa-c255-4d14-ac0a-2b4472885257",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "df1fcfc2-5863-4ef0-a9ab-d588ea53c006",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "3fa3cf3e-56f6-4cd2-87e7-b4b8b0ca9443",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "d29f62ef-e69d-4233-8345-6970bce94704",
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7"
+    },
+    "native": {
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7",
+      "sequence": 2317,
+      "turn": 4,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "d29f62ef-e69d-4233-8345-6970bce94704",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 4,
+      "stack": 1
+    },
+    "sha256": "1804c77b3faa7c48383b4172b086e119ceebcf46fb617b27e077388a27e7bf8b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "mill-target",
+    "file": "images/run-1-mill-target.png",
+    "at": "2026-12-11T23:43:36.974Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "c668365a-0bff-42fb-af0a-36f0167f4b1d",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 704.8984375,
+          "y": 209.1953125
+        },
+        {
+          "id": "830bf66f-60c5-404b-8041-5f5eda8b9266",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 852.6953125,
+          "y": 209.1953125
+        },
+        {
+          "id": "6baf4b57-bcbf-4ab9-837e-d2eea29b3f30",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 704.8984375,
+          "y": 547.1953125
+        },
+        {
+          "id": "d9a3bcc0-f2d0-42c0-bc4a-c700dc0fbdec",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 876.09375,
+          "y": 523.796875
+        },
+        {
+          "id": "9170f179-d696-4bce-8b73-e5731c96db36",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "2618671f-0934-4264-ac38-7351e3e4c686",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "fcfdb1f8-dcd2-4af1-9bf3-3e91368351b9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "84bc13fa-c255-4d14-ac0a-2b4472885257",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "df1fcfc2-5863-4ef0-a9ab-d588ea53c006",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "3fa3cf3e-56f6-4cd2-87e7-b4b8b0ca9443",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        },
+        {
+          "id": "6c21b685-d7ac-4bab-bdb8-aecaa10370d9",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1594,
+          "y": 847.390625
+        },
+        {
+          "id": "7b830231-a37b-494c-bc01-7b21bdf2a803",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1716.390625,
+          "y": 847.390625
+        },
+        {
+          "id": "21be2e41-73a6-4e0b-98c8-27ebaf3b68b8",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1838.78125,
+          "y": 847.390625
+        },
+        {
+          "id": "82d65f53-7206-4d14-8db5-d4a0a44c4f87",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1961.171875,
+          "y": 847.390625
+        }
+      ],
+      "decisionId": "a1ed58e3-b951-4a90-90d2-c307b8307034",
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7"
+    },
+    "native": {
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7",
+      "sequence": 2337,
+      "turn": 4,
+      "phase": "Precombat Main",
+      "decision": "target",
+      "decisionId": "a1ed58e3-b951-4a90-90d2-c307b8307034",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 4,
+      "stack": 3
+    },
+    "sha256": "9475ec37d6511cc61bc4183fd70a77ac32ae0c3806f2fca99bd78fd0a344def4",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "mill-current-table",
+    "file": "images/run-1-mill-current-table.png",
+    "at": "2026-12-11T23:43:43.541Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 759.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "c668365a-0bff-42fb-af0a-36f0167f4b1d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 728.296875,
+          "y": 185.796875
+        },
+        {
+          "id": "830bf66f-60c5-404b-8041-5f5eda8b9266",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 876.09375,
+          "y": 185.796875
+        },
+        {
+          "id": "b0de5eb8-e52a-4a93-8d69-79586adfd212",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 734.5,
+          "y": 474.578125
+        },
+        {
+          "id": "84bc13fa-c255-4d14-ac0a-2b4472885257",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 869.578125,
+          "y": 474.578125
+        },
+        {
+          "id": "6baf4b57-bcbf-4ab9-837e-d2eea29b3f30",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 757.0546875,
+          "y": 639.4296875
+        },
+        {
+          "id": "d9a3bcc0-f2d0-42c0-bc4a-c700dc0fbdec",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 848.1484375,
+          "y": 639.4296875
+        },
+        {
+          "id": "9170f179-d696-4bce-8b73-e5731c96db36",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 758
+        },
+        {
+          "id": "2618671f-0934-4264-ac38-7351e3e4c686",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 758
+        },
+        {
+          "id": "fcfdb1f8-dcd2-4af1-9bf3-3e91368351b9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 758
+        },
+        {
+          "id": "df1fcfc2-5863-4ef0-a9ab-d588ea53c006",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 758
+        },
+        {
+          "id": "3fa3cf3e-56f6-4cd2-87e7-b4b8b0ca9443",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 758
+        }
+      ],
+      "decisionId": "2f0b9e9e-3d3c-4d3a-97b8-237f79b68aaf",
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7"
+    },
+    "native": {
+      "gameId": "070824e5-f222-4946-97e6-53f6bd9f79c7",
+      "sequence": 2416,
+      "turn": 5,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "2f0b9e9e-3d3c-4d3a-97b8-237f79b68aaf",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 6,
+      "stack": 0
+    },
+    "sha256": "a4960afeb6c6b54430b1820684b37618777c6a50048455298e6a767dc02a762b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "artifacts-native-legality",
+    "file": "images/run-1-artifacts-native-legality.png",
+    "at": "2026-12-11T23:43:44.867Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "5b8ebe94c43df650d55f749bc5635f34e14bc7e3f0b3d378e24f497e6dbd97de",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "artifacts-mana",
+    "file": "images/run-1-artifacts-mana.png",
+    "at": "2026-12-11T23:43:49.215Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "cc95d5fb-d437-4b87-b5c1-2cbfc442030d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "eb69e9b6-8e82-44fa-b046-ad77a1531cf9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 758
+        },
+        {
+          "id": "3622f56d-1f38-4ad7-8b57-d185d7e5631a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 758
+        },
+        {
+          "id": "3c522025-670b-471e-bb64-9c90b69100ac",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 758
+        },
+        {
+          "id": "fc6389b4-ab4e-4b16-90cb-af336e2b2d3f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 758
+        },
+        {
+          "id": "978d88d2-67f5-4969-9051-7202d3c1d00b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 758
+        }
+      ],
+      "decisionId": "bf4dfa0f-229b-4c3e-aae9-dba1b4a80a59",
+      "gameId": "b8b7f291-2a8e-499f-bab7-e849381fb464"
+    },
+    "native": {
+      "gameId": "b8b7f291-2a8e-499f-bab7-e849381fb464",
+      "sequence": 2456,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "bf4dfa0f-229b-4c3e-aae9-dba1b4a80a59",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "30f1a072d57c724ea057999d8a3f3deef455a98b4db405742280527dd2d34688",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "artifacts-mana-help",
+    "file": "images/run-1-artifacts-mana-help.png",
+    "at": "2026-12-11T23:43:49.995Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "cc95d5fb-d437-4b87-b5c1-2cbfc442030d",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "eb69e9b6-8e82-44fa-b046-ad77a1531cf9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 758
+        },
+        {
+          "id": "3622f56d-1f38-4ad7-8b57-d185d7e5631a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 758
+        },
+        {
+          "id": "3c522025-670b-471e-bb64-9c90b69100ac",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 758
+        },
+        {
+          "id": "fc6389b4-ab4e-4b16-90cb-af336e2b2d3f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 758
+        },
+        {
+          "id": "978d88d2-67f5-4969-9051-7202d3c1d00b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 758
+        }
+      ],
+      "decisionId": "bf4dfa0f-229b-4c3e-aae9-dba1b4a80a59",
+      "gameId": "b8b7f291-2a8e-499f-bab7-e849381fb464"
+    },
+    "native": {
+      "gameId": "b8b7f291-2a8e-499f-bab7-e849381fb464",
+      "sequence": 2456,
+      "turn": 1,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "bf4dfa0f-229b-4c3e-aae9-dba1b4a80a59",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 1,
+      "stack": 1
+    },
+    "sha256": "cda1832a853316ed300bcd68dd142228244f57e39c2a4caa201595e2e7bd7563",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "artifacts-current-table",
+    "file": "images/run-1-artifacts-current-table.png",
+    "at": "2026-12-11T23:44:07.223Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 759.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "1e9a73bc-c532-4cbd-bb26-f8357c8f2341",
+          "tapped": "false",
+          "width": 74.875,
+          "height": 118.078125,
+          "x": 802.546875,
+          "y": 237.6875
+        },
+        {
+          "id": "d1972265-b304-497b-964f-73df38fc39d4",
+          "tapped": "false",
+          "width": 45.359375,
+          "height": 73.4375,
+          "x": 772.578125,
+          "y": 133.71875
+        },
+        {
+          "id": "e4911306-a98c-46c5-9c48-81af04241ff5",
+          "tapped": "false",
+          "width": 45.359375,
+          "height": 73.4375,
+          "x": 862.046875,
+          "y": 133.71875
+        },
+        {
+          "id": "ec9d6f5c-ad04-4e1b-9f20-645c968fb022",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 734.5,
+          "y": 474.578125
+        },
+        {
+          "id": "978d88d2-67f5-4969-9051-7202d3c1d00b",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 869.578125,
+          "y": 474.578125
+        },
+        {
+          "id": "cc95d5fb-d437-4b87-b5c1-2cbfc442030d",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 783.453125,
+          "y": 625.125
+        },
+        {
+          "id": "eb69e9b6-8e82-44fa-b046-ad77a1531cf9",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 850.359375,
+          "y": 625.125
+        },
+        {
+          "id": "3622f56d-1f38-4ad7-8b57-d185d7e5631a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "3c522025-670b-471e-bb64-9c90b69100ac",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "fc6389b4-ab4e-4b16-90cb-af336e2b2d3f",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "dddb3f0a-eef8-4014-8412-708f223d4992",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        }
+      ],
+      "decisionId": "d9927497-85eb-4bf9-8868-c8c8e35a15df",
+      "gameId": "b8b7f291-2a8e-499f-bab7-e849381fb464"
+    },
+    "native": {
+      "gameId": "b8b7f291-2a8e-499f-bab7-e849381fb464",
+      "sequence": 2687,
+      "turn": 5,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "d9927497-85eb-4bf9-8868-c8c8e35a15df",
+      "players": 2,
+      "hand": 4,
+      "battlefield": 7,
+      "stack": 0
+    },
+    "sha256": "09d3d69a1ed00da545314a6f26bf10c2156a2a3f4fd4592b938a48ad7e72674b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "graveyard-native-legality",
+    "file": "images/run-1-graveyard-native-legality.png",
+    "at": "2026-12-11T23:44:08.469Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "b39655a8f4ef137d8a32f11a1ddbb931363daed6e1e70670be3a05b2a16f3ba3",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "graveyard-mana",
+    "file": "images/run-1-graveyard-mana.png",
+    "at": "2026-12-11T23:44:15.411Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "77c9c667-fa7a-4480-803b-82945dd06d72",
+          "tapped": "false",
+          "width": 74.875,
+          "height": 118.078125,
+          "x": 802.546875,
+          "y": 237.6875
+        },
+        {
+          "id": "dbca3656-0339-4559-9330-68d5a757dc43",
+          "tapped": "true",
+          "width": 73.4375,
+          "height": 45.359375,
+          "x": 803.2734375,
+          "y": 147.7578125
+        },
+        {
+          "id": "2ed3bfe8-bde4-4862-8771-4af5daee2af5",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "b2460c98-018b-4e32-9452-2217d4eefd2a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "82548e57-750c-4300-8006-b221ae37a661",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "fc58b1e0-766b-4946-be68-aeaec5607653",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "3698995f-6241-46a4-8001-381fa0297c58",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "70994c20-47a5-4ab4-b92b-38fd5d05b771",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "15670bec-6d07-46ca-8618-db0e48e5271d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "a761f8ae-c9b0-4a9c-969e-a585c04e5ac9",
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163"
+    },
+    "native": {
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163",
+      "sequence": 2775,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "a761f8ae-c9b0-4a9c-969e-a585c04e5ac9",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 3,
+      "stack": 1
+    },
+    "sha256": "8c5af4a2f7e3e2b8489eab76074e77e04e237d46e3822e482cd285304c2061ed",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "graveyard-mana-help",
+    "file": "images/run-1-graveyard-mana-help.png",
+    "at": "2026-12-11T23:44:16.199Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "77c9c667-fa7a-4480-803b-82945dd06d72",
+          "tapped": "false",
+          "width": 74.875,
+          "height": 118.078125,
+          "x": 802.546875,
+          "y": 237.6875
+        },
+        {
+          "id": "dbca3656-0339-4559-9330-68d5a757dc43",
+          "tapped": "true",
+          "width": 73.4375,
+          "height": 45.359375,
+          "x": 803.2734375,
+          "y": 147.7578125
+        },
+        {
+          "id": "2ed3bfe8-bde4-4862-8771-4af5daee2af5",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "b2460c98-018b-4e32-9452-2217d4eefd2a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "82548e57-750c-4300-8006-b221ae37a661",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "fc58b1e0-766b-4946-be68-aeaec5607653",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "3698995f-6241-46a4-8001-381fa0297c58",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "70994c20-47a5-4ab4-b92b-38fd5d05b771",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "15670bec-6d07-46ca-8618-db0e48e5271d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "a761f8ae-c9b0-4a9c-969e-a585c04e5ac9",
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163"
+    },
+    "native": {
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163",
+      "sequence": 2775,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "a761f8ae-c9b0-4a9c-969e-a585c04e5ac9",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 3,
+      "stack": 1
+    },
+    "sha256": "c641c7a710e4f248941368c3e43e3835263eaa6146a372d4f621a1fb32ea33f7",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "graveyard-target",
+    "file": "images/run-1-graveyard-target.png",
+    "at": "2026-12-11T23:44:29.614Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "77c9c667-fa7a-4480-803b-82945dd06d72",
+          "tapped": "true",
+          "width": 119.71875,
+          "height": 75.90625,
+          "x": 712.59375,
+          "y": 259.578125
+        },
+        {
+          "id": "dd731eb3-cd06-4fc7-8abf-6d63af2a01a1",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 869.578125,
+          "y": 237.671875
+        },
+        {
+          "id": "dbca3656-0339-4559-9330-68d5a757dc43",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 769.1484375,
+          "y": 146.3515625
+        },
+        {
+          "id": "c17667cf-d18b-4540-9844-aad04b39e6cb",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 836.0546875,
+          "y": 146.3515625
+        },
+        {
+          "id": "b59b598e-3c49-40e3-a484-fd3be86eda28",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 734.5,
+          "y": 474.578125
+        },
+        {
+          "id": "70994c20-47a5-4ab4-b92b-38fd5d05b771",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 869.578125,
+          "y": 474.578125
+        },
+        {
+          "id": "2ed3bfe8-bde4-4862-8771-4af5daee2af5",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 769.1484375,
+          "y": 639.4296875
+        },
+        {
+          "id": "b2460c98-018b-4e32-9452-2217d4eefd2a",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 836.0546875,
+          "y": 639.4296875
+        },
+        {
+          "id": "82548e57-750c-4300-8006-b221ae37a661",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 758
+        },
+        {
+          "id": "fc58b1e0-766b-4946-be68-aeaec5607653",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 758
+        },
+        {
+          "id": "3698995f-6241-46a4-8001-381fa0297c58",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 758
+        },
+        {
+          "id": "15670bec-6d07-46ca-8618-db0e48e5271d",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 758
+        },
+        {
+          "id": "fe5602f9-9716-4588-8189-fbad95eefdee",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 758
+        },
+        {
+          "id": "0211287c-08a1-472c-8597-cadd2737fddb",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1594,
+          "y": 847.390625
+        },
+        {
+          "id": "80d862da-6eb2-4e4d-92aa-2bc97639cbcc",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1716.390625,
+          "y": 847.390625
+        },
+        {
+          "id": "62d59184-ba10-4112-927f-1c4cc2be4de9",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1838.78125,
+          "y": 847.390625
+        }
+      ],
+      "decisionId": "740eb269-c2d6-41e5-b631-580a787ca084",
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163"
+    },
+    "native": {
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163",
+      "sequence": 2947,
+      "turn": 4,
+      "phase": "Precombat Main",
+      "decision": "target",
+      "decisionId": "740eb269-c2d6-41e5-b631-580a787ca084",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 8,
+      "stack": 1
+    },
+    "sha256": "a12e8a2e96b4344c882f15cbe9231ae0cc09638b4d0a156a8345a65d3eff3216",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "graveyard-current-table",
+    "file": "images/run-1-graveyard-current-table.png",
+    "at": "2026-12-11T23:45:07.401Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 759.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "77c9c667-fa7a-4480-803b-82945dd06d72",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 599.421875,
+          "y": 237.671875
+        },
+        {
+          "id": "f2627850-9b71-466d-920b-ae2ae6406055",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 734.5,
+          "y": 237.671875
+        },
+        {
+          "id": "0f8a1b45-9b96-42b0-b943-04c1c1d87ae2",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 869.578125,
+          "y": 237.671875
+        },
+        {
+          "id": "e08ceace-fa9e-4680-ab84-200a30397a8b",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 1004.65625,
+          "y": 237.671875
+        },
+        {
+          "id": "dbca3656-0339-4559-9330-68d5a757dc43",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 750,
+          "y": 132.046875
+        },
+        {
+          "id": "c17667cf-d18b-4540-9844-aad04b39e6cb",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 816.90625,
+          "y": 132.046875
+        },
+        {
+          "id": "e65c5299-dd84-4a15-b92a-f16a1f037972",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 883.8125,
+          "y": 132.046875
+        },
+        {
+          "id": "70994c20-47a5-4ab4-b92b-38fd5d05b771",
+          "tapped": "true",
+          "width": 119.71875,
+          "height": 75.90625,
+          "x": 645.046875,
+          "y": 496.484375
+        },
+        {
+          "id": "f8734b2d-4546-40e3-bd30-3ee0245cd0cf",
+          "tapped": "true",
+          "width": 119.71875,
+          "height": 75.90625,
+          "x": 780.125,
+          "y": 496.484375
+        },
+        {
+          "id": "975745f1-c3b1-45ea-8455-a583b710acf2",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 937.109375,
+          "y": 474.578125
+        },
+        {
+          "id": "2ed3bfe8-bde4-4862-8771-4af5daee2af5",
+          "tapped": "true",
+          "width": 74.796875,
+          "height": 46.1875,
+          "x": 702.2421875,
+          "y": 639.4296875
+        },
+        {
+          "id": "b2460c98-018b-4e32-9452-2217d4eefd2a",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 783.453125,
+          "y": 625.125
+        },
+        {
+          "id": "82548e57-750c-4300-8006-b221ae37a661",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 850.359375,
+          "y": 625.125
+        },
+        {
+          "id": "fc58b1e0-766b-4946-be68-aeaec5607653",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 917.265625,
+          "y": 625.125
+        },
+        {
+          "id": "3698995f-6241-46a4-8001-381fa0297c58",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "fe5602f9-9716-4588-8189-fbad95eefdee",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        }
+      ],
+      "decisionId": "f4590768-057e-474d-b807-52e95b26d963",
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163"
+    },
+    "native": {
+      "gameId": "74bdacc6-5895-4c5f-9bf3-8d7384e47163",
+      "sequence": 3457,
+      "turn": 9,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "f4590768-057e-474d-b807-52e95b26d963",
+      "players": 2,
+      "hand": 2,
+      "battlefield": 14,
+      "stack": 0
+    },
+    "sha256": "4f563aa3459966a6c83e21133caae44c1658650a6459e913ce4ae383dcf58643",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-native-legality",
+    "file": "images/run-1-commander-native-legality.png",
+    "at": "2026-12-11T23:45:09.311Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "29aa47cec84ac0c24d938091b8eb89cefa71f5c33b55eafa0852e8afa9744dd4",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-mana",
+    "file": "images/run-1-commander-mana.png",
+    "at": "2026-12-11T23:45:16.538Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "bdb7623c-c6d3-4c39-bc28-802e5b2dbeaa",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 778.7890625,
+          "y": 209.1953125
+        },
+        {
+          "id": "08a16156-b970-49c1-8769-7a7c0972746c",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "4095c9b9-7446-4f73-85ee-b2c328db8867",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "5da39308-3588-4857-97de-cc1ec4d3ae7a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "78d1c78d-b871-42ee-b285-d12e7ecc9cb8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "825c45ac-30be-4a95-8af6-8b4cc8edfe67",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "8561a8e1-3d5e-483a-8d4a-5bf1b96d8efb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "4861be78-c2fb-4d2e-9c43-e08383a22ed7",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "29b6d9ef-10e3-4080-852b-51e9c3357716",
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c"
+    },
+    "native": {
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c",
+      "sequence": 3556,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "29b6d9ef-10e3-4080-852b-51e9c3357716",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 2,
+      "stack": 1
+    },
+    "sha256": "609a3c543f131d327e7723538aca42fcd54ee6436c26f1c34bf7e7ebbe59879b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-mana-help",
+    "file": "images/run-1-commander-mana-help.png",
+    "at": "2026-12-11T23:45:17.333Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "bdb7623c-c6d3-4c39-bc28-802e5b2dbeaa",
+          "tapped": "true",
+          "width": 122.390625,
+          "height": 75.59375,
+          "x": 778.7890625,
+          "y": 209.1953125
+        },
+        {
+          "id": "08a16156-b970-49c1-8769-7a7c0972746c",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "4095c9b9-7446-4f73-85ee-b2c328db8867",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "5da39308-3588-4857-97de-cc1ec4d3ae7a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "78d1c78d-b871-42ee-b285-d12e7ecc9cb8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "825c45ac-30be-4a95-8af6-8b4cc8edfe67",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "8561a8e1-3d5e-483a-8d4a-5bf1b96d8efb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "4861be78-c2fb-4d2e-9c43-e08383a22ed7",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "29b6d9ef-10e3-4080-852b-51e9c3357716",
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c"
+    },
+    "native": {
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c",
+      "sequence": 3556,
+      "turn": 2,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "29b6d9ef-10e3-4080-852b-51e9c3357716",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 2,
+      "stack": 1
+    },
+    "sha256": "d4ac83cdf8e7361d076c2c8354e3aa9c0474f0a0785b43b856febea393ea2203",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-target",
+    "file": "images/run-1-commander-target.png",
+    "at": "2026-12-11T23:45:31.423Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 754,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "9130c7e9-b75d-406d-bea8-9cb0561c229b",
+          "tapped": "false",
+          "width": 74.875,
+          "height": 118.078125,
+          "x": 802.546875,
+          "y": 237.6875
+        },
+        {
+          "id": "bdb7623c-c6d3-4c39-bc28-802e5b2dbeaa",
+          "tapped": "true",
+          "width": 73.4375,
+          "height": 45.359375,
+          "x": 770.4140625,
+          "y": 147.7578125
+        },
+        {
+          "id": "fd2fb4a3-331b-4626-9d13-dd1013c1f6ea",
+          "tapped": "true",
+          "width": 73.4375,
+          "height": 45.359375,
+          "x": 836.1328125,
+          "y": 147.7578125
+        },
+        {
+          "id": "4861be78-c2fb-4d2e-9c43-e08383a22ed7",
+          "tapped": "false",
+          "width": 74.875,
+          "height": 118.078125,
+          "x": 802.546875,
+          "y": 476.21875
+        },
+        {
+          "id": "08a16156-b970-49c1-8769-7a7c0972746c",
+          "tapped": "true",
+          "width": 73.4375,
+          "height": 45.359375,
+          "x": 803.2734375,
+          "y": 638.8671875
+        },
+        {
+          "id": "4095c9b9-7446-4f73-85ee-b2c328db8867",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 758
+        },
+        {
+          "id": "5da39308-3588-4857-97de-cc1ec4d3ae7a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 758
+        },
+        {
+          "id": "78d1c78d-b871-42ee-b285-d12e7ecc9cb8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 758
+        },
+        {
+          "id": "825c45ac-30be-4a95-8af6-8b4cc8edfe67",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 758
+        },
+        {
+          "id": "8561a8e1-3d5e-483a-8d4a-5bf1b96d8efb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 758
+        },
+        {
+          "id": "9b647c0a-c3fd-41c9-9b88-49f0eabd2f23",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 758
+        }
+      ],
+      "decisionId": "cb572f39-e522-4571-86ca-98f3c89d851e",
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c"
+    },
+    "native": {
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c",
+      "sequence": 3727,
+      "turn": 4,
+      "phase": "Combat Damage",
+      "decision": "target",
+      "decisionId": "cb572f39-e522-4571-86ca-98f3c89d851e",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 5,
+      "stack": 1
+    },
+    "sha256": "7a4d34dae1401ba910317d9a12f0936c162b0bfa9cf71384d1de7b21a3ec1797",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-current-table",
+    "file": "images/run-1-commander-current-table.png",
+    "at": "2026-12-11T23:45:57.027Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 983,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 918
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 759.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 753,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "9130c7e9-b75d-406d-bea8-9cb0561c229b",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 612.453125,
+          "y": 237.671875
+        },
+        {
+          "id": "e17b2198-9b2d-4441-879a-690412e5340b",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 751.40625,
+          "y": 276.125
+        },
+        {
+          "id": "0dae53b9-502a-4b68-b9f5-e9453f8d9b30",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 856.53125,
+          "y": 237.671875
+        },
+        {
+          "id": "ce112b07-5454-4f13-b390-b0278f504bc5",
+          "tapped": "false",
+          "width": 75.90625,
+          "height": 119.71875,
+          "x": 991.609375,
+          "y": 237.671875
+        },
+        {
+          "id": "bdb7623c-c6d3-4c39-bc28-802e5b2dbeaa",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 750,
+          "y": 132.046875
+        },
+        {
+          "id": "fd2fb4a3-331b-4626-9d13-dd1013c1f6ea",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 816.90625,
+          "y": 132.046875
+        },
+        {
+          "id": "3fef8efb-a957-42e1-9432-8a2e52def54f",
+          "tapped": "false",
+          "width": 46.1875,
+          "height": 74.796875,
+          "x": 883.8125,
+          "y": 132.046875
+        },
+        {
+          "id": "08a16156-b970-49c1-8769-7a7c0972746c",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 523.796875
+        },
+        {
+          "id": "4095c9b9-7446-4f73-85ee-b2c328db8867",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 375.90625,
+          "y": 758
+        },
+        {
+          "id": "5da39308-3588-4857-97de-cc1ec4d3ae7a",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 758
+        },
+        {
+          "id": "78d1c78d-b871-42ee-b285-d12e7ecc9cb8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 758
+        },
+        {
+          "id": "825c45ac-30be-4a95-8af6-8b4cc8edfe67",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 758
+        },
+        {
+          "id": "8561a8e1-3d5e-483a-8d4a-5bf1b96d8efb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 758
+        },
+        {
+          "id": "9b647c0a-c3fd-41c9-9b88-49f0eabd2f23",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 758
+        },
+        {
+          "id": "ea2e0cd9-d6d3-4c23-a3d0-946a3d5653e4",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1085.78125,
+          "y": 758
+        }
+      ],
+      "decisionId": "232bd6a9-d9dd-4e89-a2f6-4de1345f188c",
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c"
+    },
+    "native": {
+      "gameId": "220da3cb-50e8-49e5-a2c6-b6bf20c1972c",
+      "sequence": 4058,
+      "turn": 9,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "232bd6a9-d9dd-4e89-a2f6-4de1345f188c",
+      "players": 2,
+      "hand": 7,
+      "battlefield": 8,
+      "stack": 0
+    },
+    "sha256": "535fbee0e16a37de45461fca96d998810078a4d551eade11b3fe6ae065edf83b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "import-actionable-errors",
+    "file": "images/run-2-import-actionable-errors.png",
+    "at": "2026-12-11T23:58:12.919Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "287f99cd619ed6a1667bb301bbbc78b46755c8a18a2172f478867cb2e7f74012",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "size-rejected-native-legality",
+    "file": "images/run-2-size-rejected-native-legality.png",
+    "at": "2026-12-11T23:58:13.814Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "f3880b5b7cb094aa623e6cfb6700476bfd87e5f1facaf9e5758c8a3ac9220706",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "sideboard-rejected-native-legality",
+    "file": "images/run-2-sideboard-rejected-native-legality.png",
+    "at": "2026-12-11T23:58:14.537Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "137f56039240721c2d114ed08f8e9f4378e087f9468cbfdb7555f54913ceb27b",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "format-legality-rejected-native-legality",
+    "file": "images/run-2-format-legality-rejected-native-legality.png",
+    "at": "2026-12-11T23:58:15.224Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "1472f10297c04b66d868a30d7930971736756aaa48a390c28492f8d3bd35c6ca",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "commander-role-rejected-native-legality",
+    "file": "images/run-2-commander-role-rejected-native-legality.png",
+    "at": "2026-12-11T23:58:15.873Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "1183ceca09928548cf3a07ad45cef9666697ca38ce10864283f99af0352fe3e1",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "import-review",
+    "file": "images/run-2-import-review.png",
+    "at": "2026-12-11T23:58:16.434Z",
+    "note": "Actual import recognition, not native legality",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "02465f2f0c202fe3c497c681ec8a755b42413b712e048a3372e7e384612dd886",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-native-legality",
+    "file": "images/run-2-combo-native-legality.png",
+    "at": "2026-12-11T23:58:17.085Z",
+    "note": "Native read-only validation of exact imported revision",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1905,
+      "board": null,
+      "rail": null,
+      "dock": null,
+      "hud": null,
+      "hand": null,
+      "cards": [],
+      "decisionId": null,
+      "gameId": null
+    },
+    "sha256": "5dcc93484e156e46b7159b08dd3ee9753effb6e448476d450a0420000a457d3d",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-mana",
+    "file": "images/run-2-combo-mana.png",
+    "at": "2026-12-11T23:58:30.154Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "1b399ec1-5b62-4529-a48c-3a213582ace0",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 210.046875
+        },
+        {
+          "id": "5ad139ce-4783-486e-a298-76d6e883a780",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 210.046875
+        },
+        {
+          "id": "d7962a49-1f67-4541-944f-cb16280dcc3a",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 596.546875
+        },
+        {
+          "id": "a12bee3b-2cdb-4795-9f4e-ade6bb6047d7",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 596.546875
+        },
+        {
+          "id": "d0847e52-bf73-4675-8cc9-21457d49ded2",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 855
+        },
+        {
+          "id": "71d55907-51a9-4b3a-855b-0dcf8ce7b17b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "bb7ab6fb-d497-4164-9a66-675f08a98eeb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "a43a2656-d5cc-4549-96c9-6378e9a737a8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "f5157797-6da8-487d-a79e-b6dcf16fa68e",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        },
+        {
+          "id": "c29b7c55-2b72-49a7-97d6-4d6439c11ae9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 855
+        }
+      ],
+      "decisionId": "647de345-df0e-445c-b2c1-b26d6cd416e4",
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9"
+    },
+    "native": {
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9",
+      "sequence": 171,
+      "turn": 4,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "647de345-df0e-445c-b2c1-b26d6cd416e4",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 4,
+      "stack": 1
+    },
+    "sha256": "d3b2f334990e3e3a49258a92b70db34eb01e1ce182083e4f1c954b1ca3b819b7",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-mana-help",
+    "file": "images/run-2-combo-mana-help.png",
+    "at": "2026-12-11T23:58:30.975Z",
+    "note": "Manual native payment explanation; no extra command",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "1b399ec1-5b62-4529-a48c-3a213582ace0",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 210.046875
+        },
+        {
+          "id": "5ad139ce-4783-486e-a298-76d6e883a780",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 210.046875
+        },
+        {
+          "id": "d7962a49-1f67-4541-944f-cb16280dcc3a",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 748.09375,
+          "y": 596.546875
+        },
+        {
+          "id": "a12bee3b-2cdb-4795-9f4e-ade6bb6047d7",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 856.296875,
+          "y": 596.546875
+        },
+        {
+          "id": "d0847e52-bf73-4675-8cc9-21457d49ded2",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 855
+        },
+        {
+          "id": "71d55907-51a9-4b3a-855b-0dcf8ce7b17b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "bb7ab6fb-d497-4164-9a66-675f08a98eeb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "a43a2656-d5cc-4549-96c9-6378e9a737a8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "f5157797-6da8-487d-a79e-b6dcf16fa68e",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        },
+        {
+          "id": "c29b7c55-2b72-49a7-97d6-4d6439c11ae9",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 855
+        }
+      ],
+      "decisionId": "647de345-df0e-445c-b2c1-b26d6cd416e4",
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9"
+    },
+    "native": {
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9",
+      "sequence": 171,
+      "turn": 4,
+      "phase": "Precombat Main",
+      "decision": "mana",
+      "decisionId": "647de345-df0e-445c-b2c1-b26d6cd416e4",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 4,
+      "stack": 1
+    },
+    "sha256": "31b8db859e7f3bc9fe957ccdf4929c6ff20aa6a45837e5841759c57d164e5745",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-target",
+    "file": "images/run-2-combo-target.png",
+    "at": "2026-12-11T23:58:41.577Z",
+    "note": "Actual Windows portable application",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 851,
+        "width": 322,
+        "height": 205
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "1b399ec1-5b62-4529-a48c-3a213582ace0",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 693.984375,
+          "y": 210.046875
+        },
+        {
+          "id": "5ad139ce-4783-486e-a298-76d6e883a780",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 802.1875,
+          "y": 210.046875
+        },
+        {
+          "id": "6e640049-2915-4193-b76a-8c6df803aa38",
+          "tapped": "false",
+          "width": 75.59375,
+          "height": 122.390625,
+          "x": 910.390625,
+          "y": 210.046875
+        },
+        {
+          "id": "f5390a3a-35da-441c-a3a6-1fc5e1a51eb2",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 793.1875,
+          "y": 523.671875
+        },
+        {
+          "id": "d7962a49-1f67-4541-944f-cb16280dcc3a",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 730.796875,
+          "y": 706.375
+        },
+        {
+          "id": "a12bee3b-2cdb-4795-9f4e-ade6bb6047d7",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 794.4375,
+          "y": 723.796875
+        },
+        {
+          "id": "d0847e52-bf73-4675-8cc9-21457d49ded2",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 892.921875,
+          "y": 706.375
+        },
+        {
+          "id": "71d55907-51a9-4b3a-855b-0dcf8ce7b17b",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 494.21875,
+          "y": 855
+        },
+        {
+          "id": "bb7ab6fb-d497-4164-9a66-675f08a98eeb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 612.53125,
+          "y": 855
+        },
+        {
+          "id": "a43a2656-d5cc-4549-96c9-6378e9a737a8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 730.84375,
+          "y": 855
+        },
+        {
+          "id": "f5157797-6da8-487d-a79e-b6dcf16fa68e",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 849.15625,
+          "y": 855
+        },
+        {
+          "id": "cb2112d1-8b96-4b9e-ac59-864fd6ab1135",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 967.46875,
+          "y": 855
+        },
+        {
+          "id": "9893f13d-bcd1-4396-ab62-e890fe748f0d",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1594,
+          "y": 923.59375
+        },
+        {
+          "id": "371d7ded-9c70-40db-8ab6-3d4a9ebd9ca7",
+          "tapped": "false",
+          "width": 114.390625,
+          "height": 180.390625,
+          "x": 1716.390625,
+          "y": 923.59375
+        }
+      ],
+      "decisionId": "5b82c97e-5103-424a-b7af-052b5ca6fb69",
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9"
+    },
+    "native": {
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9",
+      "sequence": 300,
+      "turn": 6,
+      "phase": "Precombat Main",
+      "decision": "target",
+      "decisionId": "5b82c97e-5103-424a-b7af-052b5ca6fb69",
+      "players": 2,
+      "hand": 5,
+      "battlefield": 7,
+      "stack": 1
+    },
+    "sha256": "72c1186ff50ddfb9fa9cf1034416fb1e14ae3be7d24da8346839eaddc5da20bf",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "name": "combo-current-table",
+    "file": "images/run-2-combo-current-table.png",
+    "at": "2026-12-11T23:58:56.747Z",
+    "note": "Bounded ordinary-deck play; no full-match or every-card certification",
+    "geometry": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bodyWidth": 1920,
+      "board": {
+        "x": 0,
+        "y": 65,
+        "width": 1920,
+        "height": 1015
+      },
+      "rail": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "dock": {
+        "x": 1578,
+        "y": 856.203125,
+        "width": 322,
+        "height": 199.796875
+      },
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65
+      },
+      "hand": {
+        "x": 24,
+        "y": 850,
+        "width": 1536,
+        "height": 208
+      },
+      "cards": [
+        {
+          "id": "01ce05dd-3950-4608-92e8-d25c48d2dd0b",
+          "tapped": "false",
+          "width": 93.59375,
+          "height": 147.59375,
+          "x": 793.1875,
+          "y": 257.703125
+        },
+        {
+          "id": "1b399ec1-5b62-4529-a48c-3a213582ace0",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 675.53125,
+          "y": 131.484375
+        },
+        {
+          "id": "5ad139ce-4783-486e-a298-76d6e883a780",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 756.59375,
+          "y": 131.484375
+        },
+        {
+          "id": "6e640049-2915-4193-b76a-8c6df803aa38",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 837.65625,
+          "y": 131.484375
+        },
+        {
+          "id": "fdb69296-c8cb-406c-8615-a779bafaed03",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 948.1875,
+          "y": 131.484375
+        },
+        {
+          "id": "f5390a3a-35da-441c-a3a6-1fc5e1a51eb2",
+          "tapped": "true",
+          "width": 147.59375,
+          "height": 93.59375,
+          "x": 766.1875,
+          "y": 550.671875
+        },
+        {
+          "id": "d7962a49-1f67-4541-944f-cb16280dcc3a",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 690.265625,
+          "y": 706.375
+        },
+        {
+          "id": "a12bee3b-2cdb-4795-9f4e-ade6bb6047d7",
+          "tapped": "true",
+          "width": 91.109375,
+          "height": 56.265625,
+          "x": 753.90625,
+          "y": 723.796875
+        },
+        {
+          "id": "d0847e52-bf73-4675-8cc9-21457d49ded2",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 852.390625,
+          "y": 706.375
+        },
+        {
+          "id": "71d55907-51a9-4b3a-855b-0dcf8ce7b17b",
+          "tapped": "false",
+          "width": 56.265625,
+          "height": 91.109375,
+          "x": 933.453125,
+          "y": 706.375
+        },
+        {
+          "id": "bb7ab6fb-d497-4164-9a66-675f08a98eeb",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 435.0625,
+          "y": 855
+        },
+        {
+          "id": "a43a2656-d5cc-4549-96c9-6378e9a737a8",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 553.375,
+          "y": 855
+        },
+        {
+          "id": "f5157797-6da8-487d-a79e-b6dcf16fa68e",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 671.6875,
+          "y": 855
+        },
+        {
+          "id": "cb2112d1-8b96-4b9e-ac59-864fd6ab1135",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 790,
+          "y": 855
+        },
+        {
+          "id": "371d7ded-9c70-40db-8ab6-3d4a9ebd9ca7",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 908.3125,
+          "y": 855
+        },
+        {
+          "id": "171d0353-1eaa-41b3-8541-f21a237db8cd",
+          "tapped": "false",
+          "width": 112.3125,
+          "height": 177.109375,
+          "x": 1026.625,
+          "y": 855
+        }
+      ],
+      "decisionId": "349e7a96-172c-49e0-85c1-756bc3650903",
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9"
+    },
+    "native": {
+      "gameId": "11418c01-dda5-4380-9991-b443d211a6f9",
+      "sequence": 503,
+      "turn": 9,
+      "phase": "Upkeep",
+      "decision": "priority",
+      "decisionId": "349e7a96-172c-49e0-85c1-756bc3650903",
+      "players": 2,
+      "hand": 6,
+      "battlefield": 10,
+      "stack": 0
+    },
+    "sha256": "9829006fd4126d073f1ff13d1bd654a9e8021a81381afdbedba4653ed0bdf529",
+    "runPassed": true,
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  }
+]

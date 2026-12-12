@@ -41,9 +41,9 @@
     <div role="alert" class="alert">
       {{error()}} <button (click)="synchronize()">Synchronize</button>
     </div>
-    } @if(notice()&&!(matchFinished()&&notice().startsWith('Match request queued'))){
+    } @if(visibleNotice();as message){
     <div role="status" class="notice">
-      {{notice()}}
+      {{message}}
       <button aria-label="Dismiss notification" (click)="notice.set('')">
         ×
       </button>
@@ -321,7 +321,7 @@
             @if(s.engine?.decision;as decision){
               @if(s.engine?.decision?.detail){<p class="native-decision-detail">{{s.engine?.decision?.detail}}</p>}<p [class.compact-native-status]="decision.status==='open'">{{decision.category}} · {{decision.status}}</p>
               @if(decision.category==='priority'&&decision.status==='open'){<label class="hold-priority"><input type="checkbox" aria-label="Hold priority after this play" [ngModel]="holdPriority()" (ngModelChange)="holdPriority.set($event)" [disabled]="busy()||!connected()" />Hold priority after this play</label>}
-              @if(decision.status!=='open'){<p>Waiting for the engine or opponent. No automatic replay.</p>}
+              @if(decision.status!=='open'){<p role="status">{{decisionHelp(s)}}</p>}@else{<details class="decision-help"><summary>How this decision works</summary><p>{{decisionHelp(s)}}</p></details>}
               @if(decision.category==='target'){
                 <p class="target-progress">{{decision.optional?'You may finish this selection.':'A selection is required by this prompt.'}} {{decision.selectedObjects?.length??0}} selected in this target group.</p>
                 @for(id of decision.selectedObjects??[];track id){<span class="selected-chip">{{objectName(id)}} @if(canRemoveSelection(id)){<button [disabled]="busy()||!connected()" [attr.data-action-id]="'remove:'+id" [attr.aria-label]="'Remove target '+objectName(id)" (click)="removeSelection(id)">Remove</button>}</span>}

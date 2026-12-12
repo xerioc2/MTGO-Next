@@ -1,0 +1,36 @@
+[
+  {
+    "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797032368987",
+    "started": "2026-12-11T23:39:28.988Z",
+    "finished": "2026-12-11T23:46:00.884Z",
+    "runnerSha256": "8d42d7f0d55b6d2d143d9de4dd59862b1b5848c9fdae6b1d53785a0f1bbdf86e",
+    "arguments": [],
+    "passed": true,
+    "error": null,
+    "actions": 789,
+    "readBackoff": [],
+    "checks": [
+      "Native preflight without the private per-launch credential is denied"
+    ],
+    "portsAfter": [],
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  },
+  {
+    "root": "C:\\Users\\xerio\\mtgo2.0\\.local\\m51\\constructed-1797033454623",
+    "started": "2026-12-11T23:57:34.624Z",
+    "finished": "2026-12-11T23:59:00.585Z",
+    "runnerSha256": "d58894b4c25458c0480ef1bdd37b97eef5c84d1ee022a5a3531f6308e7a4d5e0",
+    "arguments": [
+      "--deck=combo"
+    ],
+    "passed": true,
+    "error": null,
+    "actions": 93,
+    "readBackoff": [],
+    "checks": [
+      "Native preflight without the private per-launch credential is denied"
+    ],
+    "portsAfter": [],
+    "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f"
+  }
+]

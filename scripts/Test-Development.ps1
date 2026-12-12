@@ -19,6 +19,7 @@ $catalog=@{
   NativeCacheMigration=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~NativeCacheMigrationTests','--verbosity','quiet')}
  }
  Integration=@{
+  DeckPreflight=@{script='scripts/Test-XMageBridge.ps1';checks=@('DeckPreflightChecks','ProtocolChecks','GeneralChoiceChecks')}
   Adapter=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~XMageTransportTests','--verbosity','quiet')}
   NativeStack=@{script='scripts/Test-XMageBridge.ps1';checks=@('StackInteractionChecks','ProjectionChecks','ProtocolChecks','PriorityPreferenceChecks','ObserverChecks')}
   Broadcast=@{tool='dotnet';args=@('test','--no-restore','--filter','FullyQualifiedName~BroadcastTests|FullyQualifiedName~CompetitionTests','--verbosity','quiet')}
@@ -26,6 +27,7 @@ $catalog=@{
   TournamentFormats=@{script='scripts/Test-XMageBridge.ps1';checks=@('CompetitionValidationChecks','SwissPairingChecks')}
  }
  Desktop=@{
+  DeckReviewM51=@{tool='node';args=@('spikes/xmage/m51-player.mjs','--validation-only',$packageFlag)}
   StackVisual=@{tool='node';args=@('spikes/xmage/m411-visual-qa.mjs','--phase=after',$packageFlag)}
   BroadcastVisual=@{tool='node';args=@('spikes/xmage/m42-broadcast-visual-qa.mjs',$packageFlag)}
   TournamentOrganizer=@{tool='node';args=@('spikes/xmage/m43-tournaments-qa.mjs','--organizer-probe',$packageFlag)}
@@ -38,6 +40,7 @@ $catalog=@{
   CacheMigrationM49=@{tool='node';args=@('spikes/xmage/m49-cache.mjs',$packageFlag)}
  }
  RealEngine=@{
+  SupportedDecksM51=@{tool='node';args=@('spikes/xmage/m51-player.mjs',$packageFlag)}
   TargetedTriggers=@{tool='node';args=@('spikes/xmage/m411-native-qa.mjs','--targets-only',$packageFlag)}
   SavedTriggerLast=@{tool='node';args=@('spikes/xmage/m411-native-qa.mjs','--targets-only','--saved-last',$packageFlag)}
   LargeStack=@{tool='node';args=@('spikes/xmage/m411-native-qa.mjs',$packageFlag)}

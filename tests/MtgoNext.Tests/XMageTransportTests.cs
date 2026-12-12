@@ -19,6 +19,16 @@ public sealed class XMageTransportTests
     }
     private static HttpResponseMessage Response<T>(T value) => new(HttpStatusCode.OK) { Content = JsonContent.Create(value, options: Json) };
     private static XMageAdapter Adapter(Handler handler) => new(new HttpClient(handler) { BaseAddress = new("http://127.0.0.1:5280/") }, () => Credential);
+    [Fact] public async Task DeckPreflightIsOwnedReadOnlyAndRejectsForeignGeneration(){
+        var calls=0;using var adapter=Adapter(new Handler(async(request,ct)=>{
+            calls++;Assert.Equal("/validate-deck",request.RequestUri!.AbsolutePath);Assert.Equal(HttpMethod.Post,request.Method);Assert.Equal(Credential.Token,request.Headers.Authorization!.Parameter);
+            var body=await request.Content!.ReadFromJsonAsync<JsonElement>(ct);Assert.Equal("Modern",body.GetProperty("format").GetString());Assert.False(body.TryGetProperty("operation",out _));
+            return Response(new DeckPreflightResult(1,calls==1?Credential.SessionId:"foreign","Modern",true,"","1.4.63-V2",DateTimeOffset.UtcNow.ToString("O")));
+        }));
+        Assert.True((await adapter.ValidateDeckAsync("Modern",[new("Forest","m10","246",60,false)],default)).Valid);
+        await Assert.ThrowsAsync<InvalidDataException>(()=>adapter.ValidateDeckAsync("Modern",[new("Forest","m10","246",60,false)],default));
+        await Assert.ThrowsAsync<ArgumentException>(()=>adapter.ValidateDeckAsync("Not enabled",[],default));Assert.Equal(2,calls);
+    }
     [Fact] public async Task GeneralChoiceBrowseUsesAuthenticatedTypedTransportAndFreshSnapshot()
     {
         using var adapter=Adapter(new Handler((request,_)=>{Assert.Equal("/choices",request.RequestUri!.AbsolutePath);Assert.Equal(HttpMethod.Post,request.Method);Assert.Equal(Credential.Token,request.Headers.Authorization!.Parameter);return Task.FromResult(Response(new CommandResult(true,null,State(8))));}));

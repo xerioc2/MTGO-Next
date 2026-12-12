@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-11T23:54:31.657Z",
+  "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f",
+  "executable": "C:\\Users\\xerio\\mtgo2.0\\.local\\M51 Portable\\9ac232d4eebc\\MTGO Next-win32-x64\\MTGO Next.exe",
+  "checks": [
+    "Exact extracted EXE launches normally with bundled services, no QA/debugging arguments and no developer tools on child PATH",
+    "All five service ports are ready and bound exclusively to loopback",
+    "Normal window closure stops the owned backend, bridge and engine without a forced exit"
+  ],
+  "ready": {
+    "at": "2026-12-11T23:54:55.870Z",
+    "stage": "ready"
+  },
+  "mainPid": 44956,
+  "qaFlags": false,
+  "debuggingFlags": false,
+  "developerToolsInPath": false,
+  "passed": true,
+  "finished": "2026-12-11T23:55:00.676Z"
+}

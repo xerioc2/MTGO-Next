@@ -1,0 +1,84 @@
+{
+  "milestone": "M5.1",
+  "date": "2026-12-11",
+  "timezone": "America/Chicago",
+  "version": "0.22.0-alpha.1",
+  "archiveSha256": "9ac232d4eebc507dd4bd257888899063737ffb8f9f1150d0f194e80bb8effa1f",
+  "backend": {
+    "command": "dotnet test tests/MtgoNext.Tests/MtgoNext.Tests.csproj --no-restore",
+    "passed": 308,
+    "failed": 0,
+    "scope": "Full backend suite, including auth/persistence/regression; later changes were Java/UI only and a notice-string refinement."
+  },
+  "frontend": {
+    "command": "npm.cmd test -- --watch=false",
+    "files": 24,
+    "passed": 241,
+    "failed": 0,
+    "scope": "Full frontend suite after final production UI wiring, including notice-warning preservation."
+  },
+  "native": {
+    "programs": [
+      "DeckPreflightChecks",
+      "MatchChecks",
+      "ProtocolChecks",
+      "GeneralChoiceChecks"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "scope": "Pinned native validator, table-admission option, match metadata, exact printing/sideboard, stale ownership, manual choices/sideband. Earlier FramePolicyChecks also passed; unchanged serialization limits retained, not a new endurance claim."
+  },
+  "build": {
+    "passed": true,
+    "frameworks": [
+      "Angular 21",
+      "self-contained .NET 10 Windows x64",
+      "pinned bundled Java/XMage",
+      "Electron 45.6.1"
+    ],
+    "runtimeManifestFiles": 1311,
+    "allRuntimeHashesVerified": true,
+    "frontendWarning": "Initial bundle 834.90 kB exceeds the existing 500 kB warning budget; budget unchanged."
+  },
+  "desktop": {
+    "selectedDecks": 8,
+    "nativeValidatedPrintings": 137,
+    "selectedVisibleNativePrintings": 40,
+    "acceptedPlayerUiSubmissions": 732,
+    "screenshots": 56,
+    "normalLaunchPassed": true,
+    "noDeveloperTools": true,
+    "loopbackOnly": true,
+    "ownedShutdownVerified": true,
+    "manualPlayerMode": true,
+    "qaExternal": true,
+    "qualification": "Four native query methods observed; no new query family or every-card certification. Original storm nonprogress is superseded only by its focused rerun."
+  },
+  "preservation": {
+    "savedDecks": 3,
+    "inventoryRows": 58,
+    "rawRecordsUnchanged": true,
+    "accountRegistryPresent": false,
+    "noAccountMigrationClaim": true
+  },
+  "unresolved": [
+    "One initial normal-profile bridge-readiness failure; explicit recheck passed without source/profile repair. Root cause unresolved.",
+    "Only selected ordinary-deck interactions; uncommon query variants/X-mana/modes/division/alternate costs not newly certified.",
+    "Krenko command-zone cast unobserved in this cohort; existing historical evidence retained separately."
+  ],
+  "intentionallyDeferred": [
+    {
+      "group": "Full matches/events",
+      "reason": "No scoring, competition, match-result or event lifecycle change. Table admission and input obstruction validated through repeated bounded starts and actual hits; no full leagues/tournaments required."
+    },
+    {
+      "group": "Endurance/release certification",
+      "reason": "Feature milestone; no multi-hour run. Historical M2.7.1 evidence remains historical."
+    },
+    {
+      "group": "Other formats/four-seat/Limited/LAN/Linux/artwork",
+      "reason": "No changed workflow or broad renderer/transport implementation. Preserve prior exact-artifact tiers and open roadmap gates."
+    }
+  ],
+  "passedAtDeclaredScope": true
+}

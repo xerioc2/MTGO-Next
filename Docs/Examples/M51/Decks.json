@@ -1,0 +1,163 @@
+[
+  {
+    "id": "aggro",
+    "name": "M51 Modern red aggro",
+    "format": "Modern",
+    "description": "Burn/prowess shell; historical archetype, not a current metagame recommendation.",
+    "main": {
+      "Mountain": 20,
+      "Goblin Guide": 4,
+      "Monastery Swiftspear": 4,
+      "Eidolon of the Great Revel": 4,
+      "Lightning Bolt": 4,
+      "Lava Spike": 4,
+      "Rift Bolt": 4,
+      "Skewer the Critics": 4,
+      "Searing Blaze": 4,
+      "Light Up the Stage": 4,
+      "Keldon Marauders": 4
+    },
+    "syntax": "mtgo",
+    "sideboard": {
+      "Smash to Smithereens": 3,
+      "Dragon's Claw": 3,
+      "Relic of Progenitus": 3,
+      "Roiling Vortex": 3,
+      "Pyroclasm": 3
+    }
+  },
+  {
+    "id": "control",
+    "name": "M51 Modern blue control",
+    "format": "Modern",
+    "description": "Casual mono-blue control/tempo: card selection, counterspells, modal spell and flashback.",
+    "main": {
+      "Island": 20,
+      "Halimar Depths": 4,
+      "Counterspell": 4,
+      "Opt": 4,
+      "Consider": 4,
+      "Preordain": 4,
+      "Snapcaster Mage": 4,
+      "Delver of Secrets": 4,
+      "Mana Leak": 4,
+      "Cryptic Command": 4,
+      "Remand": 4
+    },
+    "textStyle": "archidekt",
+    "maxTurn": 9,
+    "maxActions": 150
+  },
+  {
+    "id": "midrange",
+    "name": "M51 Modern black midrange",
+    "format": "Modern",
+    "description": "Casual discard/removal/midrange: opposing hand selection, planeswalker modes and transforming permanent.",
+    "main": {
+      "Swamp": 24,
+      "Thoughtseize": 4,
+      "Inquisition of Kozilek": 4,
+      "Fatal Push": 4,
+      "Go for the Throat": 4,
+      "Sign in Blood": 4,
+      "Gifted Aetherborn": 4,
+      "Graveyard Trespasser": 4,
+      "Sheoldred, the Apocalypse": 4,
+      "Liliana of the Veil": 4
+    },
+    "maxTurn": 9,
+    "maxActions": 150
+  },
+  {
+    "id": "combo",
+    "name": "M51 Modern ritual storm",
+    "format": "Modern",
+    "description": "UR ritual/storm shell: multi-color mana, graveyard casting, storm copies and divided piles. No scripted combo outcome.",
+    "main": {
+      "Island": 10,
+      "Mountain": 10,
+      "Desperate Ritual": 4,
+      "Pyretic Ritual": 4,
+      "Manamorphose": 4,
+      "Goblin Electromancer": 4,
+      "Baral, Chief of Compliance": 4,
+      "Grapeshot": 4,
+      "Past in Flames": 4,
+      "Serum Visions": 4,
+      "Sleight of Hand": 4,
+      "Pieces of the Puzzle": 4
+    },
+    "maxTurn": 9,
+    "maxActions": 150
+  },
+  {
+    "id": "mill",
+    "name": "M51 Modern UB mill",
+    "format": "Modern",
+    "description": "UB mill shell: landfall triggers, variable costs, alternate casting cost and opponent targeting.",
+    "main": {
+      "Island": 12,
+      "Swamp": 8,
+      "Drowned Catacomb": 4,
+      "Hedron Crab": 4,
+      "Ruin Crab": 4,
+      "Maddening Cacophony": 4,
+      "Tasha's Hideous Laughter": 4,
+      "Archive Trap": 4,
+      "Glimpse the Unthinkable": 4,
+      "Fractured Sanity": 4,
+      "Visions of Beyond": 4,
+      "Fatal Push": 4
+    }
+  },
+  {
+    "id": "artifacts",
+    "name": "M51 Modern affinity artifacts",
+    "format": "Modern",
+    "description": "Casual blue affinity shell: zero-cost creatures, alternative payment, tap-cost mana ability, equipment and affinity.",
+    "main": {
+      "Island": 20,
+      "Darksteel Citadel": 4,
+      "Memnite": 4,
+      "Ornithopter": 4,
+      "Signal Pest": 4,
+      "Vault Skirge": 4,
+      "Thought Monitor": 4,
+      "Thoughtcast": 4,
+      "Springleaf Drum": 4,
+      "Myr Enforcer": 4,
+      "Nettlecyst": 4
+    },
+    "textStyle": "xmage"
+  },
+  {
+    "id": "graveyard",
+    "name": "M51 Modern graveyard recursion",
+    "format": "Modern",
+    "description": "Casual black recursion shell: self-mill, sacrifice additional cost, graveyard casting, search and reanimation.",
+    "main": {
+      "Swamp": 24,
+      "Stitcher's Supplier": 4,
+      "Undead Butler": 4,
+      "Gravecrawler": 4,
+      "Unearth": 4,
+      "Persist": 4,
+      "Unmarked Grave": 4,
+      "Collective Brutality": 4,
+      "Bloodghast": 4,
+      "Village Rites": 4
+    },
+    "textStyle": "moxfield",
+    "maxTurn": 9,
+    "maxActions": 150
+  },
+  {
+    "id": "commander",
+    "name": "M51 Commander goblins",
+    "format": "Commander",
+    "file": "Docs/Examples/Commander/Goblins.txt",
+    "description": "Existing full mono-red Krenko Commander example: command-zone casting, mana abilities, goblin triggers and combat. Historical match evidence remains separate.",
+    "maxTurn": 9,
+    "maxActions": 150
+  }
+]
